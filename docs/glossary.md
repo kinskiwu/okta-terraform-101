@@ -100,7 +100,7 @@ The secret half of the key pair the [service app](#service-app) signs in with. O
 
 ### Provider
 
-The plugin that teaches Terraform to talk to one product's API. These labs use `okta/okta`, with its version pinned in `providers.tf`. Introduced in [setup](../labs/setup/README.md). See [Providers](https://developer.hashicorp.com/terraform/language/providers).
+The plugin that teaches Terraform to talk to one product's API. These labs use `okta/okta`. `providers.tf` sets the allowed versions; the [lock file](#lock-file) holds the exact build. Introduced in [setup](../labs/setup/README.md). See [Providers](https://developer.hashicorp.com/terraform/language/providers).
 
 ### Reference
 

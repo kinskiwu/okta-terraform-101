@@ -293,4 +293,4 @@ Lab details:
 
 None.
 
-TL;DR: one run folder, `test-tenant/`, grows into a real single-tenant Okta Terraform project, with files named by Okta object type, across eleven unnumbered labs on a free Integrator tenant, with private-key auth and `okta/okta` pinned to 8.0.0.
+TL;DR: one run folder, `test-tenant/`, grows into a real single-tenant Okta Terraform project, with files named by Okta object type, across eleven unnumbered labs on a free Integrator tenant, with private-key auth and `okta/okta` constrained to `~> 8.0`, with the lock file holding 8.0.0.
