@@ -12,7 +12,7 @@ The older way to sign in the [provider](#provider): an [API token](https://devel
 
 ### apply
 
-`terraform apply` shows the [plan](#plan), asks for `yes`, then makes the changes in Okta and records them in the [state file](#state-file). Introduced in [first_group](../labs/first_group/README.md).
+`terraform apply` shows the [plan](#plan), asks for `yes`, then makes the changes in Okta and records them in the [state file](#state-file). Introduced in [first_group](../labs/first_group/README.md). See [apply](https://developer.hashicorp.com/terraform/cli/commands/apply).
 
 ### Argument
 
@@ -28,7 +28,7 @@ A setting that makes Terraform create one block only after another. Terraform ig
 
 ### destroy
 
-`terraform destroy` deletes everything the configuration manages in Okta, after you type `yes`. Objects Terraform does not manage stay. The README uses it to [start over](../README.md#stuck) and [when you're finished](../README.md#when-youre-finished).
+`terraform destroy` deletes everything the configuration manages in Okta, after you type `yes`. Objects Terraform does not manage stay. The README uses it to [start over](../README.md#stuck) and [when you're finished](../README.md#when-youre-finished). See [destroy](https://developer.hashicorp.com/terraform/cli/commands/destroy).
 
 ### Drift
 
@@ -40,7 +40,7 @@ A `\"` inside a Terraform string. Terraform strings start and end with `"`, so a
 
 ### fmt
 
-`terraform fmt` lines up the `.tf` files in the folder to Terraform's standard layout. It changes spacing only. Introduced in [first_group](../labs/first_group/README.md).
+`terraform fmt` rewrites the `.tf` files in the folder to Terraform's standard layout. It changes how the files look, never what they do. Introduced in [first_group](../labs/first_group/README.md). See [fmt](https://developer.hashicorp.com/terraform/cli/commands/fmt).
 
 ### for_each
 
@@ -52,7 +52,7 @@ The `.tf` file that `terraform plan -generate-config-out=generated.tf` writes fo
 
 ### HCL
 
-HashiCorp Configuration Language, the language of `.tf` files: blocks, [arguments](#argument) and values. Introduced in [first_group](../labs/first_group/README.md).
+HashiCorp Configuration Language, the language of `.tf` files: blocks, [arguments](#argument) and values. Introduced in [first_group](../labs/first_group/README.md). See [Configuration syntax](https://developer.hashicorp.com/terraform/language/syntax/configuration).
 
 ### Import block
 
@@ -60,7 +60,7 @@ An `import` block that brings an object made in the Admin Console under Terrafor
 
 ### init
 
-`terraform init` prepares the folder: it downloads the [provider](#provider) into `.terraform/` and checks it against the [lock file](#lock-file). Run it once per folder, and again after a provider pin changes. Introduced in [setup](../labs/setup/README.md).
+`terraform init` prepares the folder: it downloads the [provider](#provider) into `.terraform/` and checks it against the [lock file](#lock-file). Run it once per folder, and again after a provider pin changes. Introduced in [setup](../labs/setup/README.md). See [init](https://developer.hashicorp.com/terraform/cli/commands/init).
 
 ### Lock file
 
@@ -68,7 +68,7 @@ An `import` block that brings an object made in the Admin Console under Terrafor
 
 ### Map
 
-A list of `key = value` pairs in braces, such as `{ engineering = "Engineering" }`. The key names each object inside Terraform; the value here is the group name in Okta. Introduced in [many_groups](../labs/many_groups/README.md).
+A list of `key = value` pairs in braces, such as `{ engineering = "Engineering" }`. The key names each object inside Terraform; the value here is the group name in Okta. Introduced in [many_groups](../labs/many_groups/README.md). See [Types and values](https://developer.hashicorp.com/terraform/language/expressions/types).
 
 ### Moved block
 
@@ -80,7 +80,7 @@ The expression syntax the Admin Console uses in group rules and profile mappings
 
 ### OpenTofu
 
-An open-source fork of Terraform. It runs the same `.tf` files with the `tofu` command. The labs use Terraform. See [OpenTofu](https://opentofu.org/docs/intro/).
+An open-source fork of Terraform ([OpenTofu FAQ](https://opentofu.org/faq/)). Most Terraform code runs on it unchanged, with the `tofu` command in place of `terraform` ([migration guide](https://opentofu.org/docs/intro/migration/)). The labs use Terraform.
 
 ### Output
 
@@ -88,7 +88,7 @@ An `output` block that prints a value after `apply`, such as group IDs. `terrafo
 
 ### plan
 
-`terraform plan` compares the configuration with Okta and lists what `apply` would add, change or destroy. It changes nothing. Introduced in [setup](../labs/setup/README.md).
+`terraform plan` compares the configuration with Okta and lists what `apply` would add, change or destroy. It changes nothing. Introduced in [setup](../labs/setup/README.md). See [plan](https://developer.hashicorp.com/terraform/cli/commands/plan).
 
 ### Priority
 
@@ -100,7 +100,7 @@ The secret half of the key pair the [service app](#service-app) signs in with. O
 
 ### Provider
 
-The plugin that teaches Terraform to talk to one product's API. These labs use `okta/okta`, pinned to version 8.0.0 in `providers.tf`. Introduced in [setup](../labs/setup/README.md). See [Providers](https://developer.hashicorp.com/terraform/language/providers).
+The plugin that teaches Terraform to talk to one product's API. These labs use `okta/okta`, with its version pinned in `providers.tf`. Introduced in [setup](../labs/setup/README.md). See [Providers](https://developer.hashicorp.com/terraform/language/providers).
 
 ### Reference
 
@@ -140,7 +140,7 @@ The file that holds your tenant's values for the credential [variables](#variabl
 
 ### validate
 
-`terraform validate` checks the `.tf` files for mistakes such as a missing bracket or an unknown [argument](#argument). It does not contact Okta. Introduced in [first_group](../labs/first_group/README.md).
+`terraform validate` checks the `.tf` files for mistakes such as a missing bracket or an unknown [argument](#argument). It does not contact Okta. Introduced in [first_group](../labs/first_group/README.md). See [validate](https://developer.hashicorp.com/terraform/cli/commands/validate).
 
 ### Variable
 
