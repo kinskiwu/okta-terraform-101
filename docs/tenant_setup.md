@@ -4,7 +4,7 @@ Okta's [Enable Terraform access](https://developer.okta.com/docs/guides/terrafor
 
 ## Admin role
 
-Assign the service app **Super Administrator**. Okta's guide uses Organization Administrator as its example. That role cannot manage app sign-on policies ([admin role comparison](https://help.okta.com/oie/en-us/content/topics/security/administrators-admin-comparison.htm)), and the [app_sign_on_policy](../labs/app_sign_on_policy/README.md) lab needs it. [production.md](production.md) covers least-privilege roles.
+Assign the service app **Super Administrator**. Okta's guide uses Organization Administrator as its example. That role cannot manage app sign-on policies ([admin role comparison](https://help.okta.com/oie/en-us/content/topics/security/administrators-admin-comparison.htm)). The [app_sign_on_policy](../labs/app_sign_on_policy/README.md) lab creates an app sign-on policy. [production.md](production.md) covers least-privilege roles.
 
 Granting scopes also needs Super Administrator. The account that created the tenant has this role.
 
