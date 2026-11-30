@@ -39,13 +39,13 @@ Store state in a [remote backend](https://developer.hashicorp.com/terraform/lang
 
 The labs keep the private key in `okta.pem` and the client ID in `terraform.tfvars`. In production:
 
-- Keep the private key in a secrets manager, such as HashiCorp Vault, or in your CI system's secret store. Pass it to Terraform at run time.
+- Keep the private key in a secrets manager, such as HashiCorp Vault, or in the secret store of your continuous integration (CI) system. A CI system runs Terraform for you, as in [CI that applies after review](#ci-that-applies-after-review). Pass the key to Terraform at run time.
 - The provider reads `OKTA_API_PRIVATE_KEY`, `OKTA_API_PRIVATE_KEY_ID`, `OKTA_API_CLIENT_ID` and its other settings from environment variables ([provider docs](https://github.com/okta/terraform-provider-okta/blob/v8.0.0/docs/index.md)).
 - Mark any variable that holds a secret `sensitive = true`. Terraform then hides its value in output ([sensitive values](https://developer.hashicorp.com/terraform/language/values/variables#sensitive-values-in-variables)).
 
 ## CI that applies after review
 
-In production, people do not run `apply` from their laptops. A continuous integration (CI) pipeline runs it instead:
+In production, people do not run `apply` from their laptops. A CI pipeline runs it instead:
 
 1. A pull request runs `terraform fmt -check`, `terraform validate` and `terraform plan`, and posts the plan for review.
 2. A reviewer reads the plan and approves.
@@ -58,8 +58,8 @@ The service app's credentials exist only in the pipeline. See HashiCorp's [Runni
 The labs give the service app Super Administrator ([why](tenant_setup.md#admin-role)). In production:
 
 1. Build a [custom admin role](https://help.okta.com/oie/en-us/content/topics/security/custom-admin-role/custom-admin-roles.htm) with only the permissions your configuration needs.
-2. Scope the role to the groups and apps that Terraform manages.
-3. Assign the role to the service app.
+2. Create a resource set that holds only the groups and apps that Terraform manages.
+3. Assign the role, with that resource set, to the service app.
 4. Grant the app only the scopes those resources need.
 
 A new resource type then needs three changes ([Enable Terraform access](https://developer.okta.com/docs/guides/terraform-enable-org-access/main/)):
