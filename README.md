@@ -20,7 +20,7 @@ Start with [setup](labs/setup/README.md), then work through the labs in order. T
 
 | Lab | Goal |
 |---|---|
-| [setup](labs/setup/README.md) | `terraform plan` in `test-tenant/` connects to your new tenant and reports no changes |
+| [setup](labs/setup/README.md) | `terraform plan` in `test-tenant/` reads your configuration and reports no changes |
 | [first_group](labs/first_group/README.md) | One group, Lab Admins, appears in the Admin Console |
 | [many_groups](labs/many_groups/README.md) | Three team groups are created from one block, and an output prints their IDs |
 | [users](labs/users/README.md) | Three staged test users with a department appear under Directory > People |
