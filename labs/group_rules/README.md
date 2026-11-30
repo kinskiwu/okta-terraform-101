@@ -47,8 +47,6 @@ resource "okta_group_rule" "engineering" {
 
    Expected result: `Plan: 1 to add, 0 to change, 0 to destroy.`
 
-   If you see this instead: a 403 error. The service app lacks the Super Administrator role; see [errors](../../docs/tenant_setup.md#errors).
-
 3. **Create the rule.**
 
    ```
@@ -56,6 +54,8 @@ resource "okta_group_rule" "engineering" {
    ```
 
    Type `yes` when asked. Expected result: `Apply complete! Resources: 1 added, 0 changed, 0 destroyed.`
+
+   If you see this instead: a 403 error. The service app lacks the Super Administrator role; see [errors](../../docs/tenant_setup.md#errors).
 
 ## Check
 
