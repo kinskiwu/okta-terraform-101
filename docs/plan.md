@@ -4,7 +4,7 @@
 
 **Goal:** Build the repo described in `docs/design.md`: a `test-tenant/` run folder, eleven labs that grow it, a README and three `docs/` pages.
 
-**Architecture:** One feature per task. Each task has one GitHub issue, one branch `feat/<feature>`, one PR, a paired review and a squash merge to `main`. Lab files are cumulative, so labs merge strictly in README order. The three `docs/` pages touch no lab file and run in parallel with the labs.
+**Architecture:** One feature per task. Each task has one GitHub issue, one branch `feat/<feature>`, one PR, a paired review and a rebase merge to `main`. Lab files are cumulative, so labs merge strictly in README order. The three `docs/` pages touch no lab file and run in parallel with the labs.
 
 **Tech Stack:** Terraform `>= 1.8.5` (tested 1.17.2), `okta/okta` provider `8.0.0` exact, Markdown, git, `gh`.
 
@@ -92,10 +92,14 @@ Expected: `fmt` prints nothing; every lab up to `LAB` prints `Success! The confi
 
 ## Workflow per task
 
-- [ ] Writer: `gh issue create` titled `<feature>: <goal>`; branch `feat/<feature>` in its own git worktree; write; run Validation; commit; push; `gh pr create` with `Closes #<issue>`.
-- [ ] Reviewer: in its own worktree, check the diff against `docs/design.md`, this plan and the house style; run Validation; post findings with `gh pr review --comment`.
-- [ ] Writer fixes each finding on the same branch; reviewer re-checks. At most two rounds; then the orchestrator decides.
-- [ ] Reviewer merges with `gh pr merge --squash --delete-branch` after a clean review.
+- [ ] Writer opens the issue. Title names the outcome. Body: a bold **Problem:** line, a bold **Outcome:** line, then **Acceptance criteria** as testable checkboxes.
+- [ ] Writer works on branch `feat/<feature>` in its own git worktree, runs Validation, commits, pushes and opens the PR.
+  - Commit: all lowercase, imperative, lowercase type, subject at most 50 characters, e.g. `feat: add first_group lab`. Body only for a non-obvious why, wrapped at 72. File names and identifiers keep their case.
+  - PR title: type and description capitalized, ending in the issue number, e.g. `Feat: Add first_group lab (#4)`.
+  - PR body: **What:**, **Why:**, then three ticked boxes, the last ending in `Closes #<issue>`.
+- [ ] Reviewer, given only the PR and its issue, checks the diff against `docs/design.md`, this plan and the house style; runs Validation; posts findings with `gh pr review --comment`.
+- [ ] Writer fixes each finding on the same branch; reviewer re-checks. At most two fix rounds.
+- [ ] Reviewer merges after a clean review with `gh pr merge --rebase`. Branch commits land on `main` as written.
 
 ---
 
