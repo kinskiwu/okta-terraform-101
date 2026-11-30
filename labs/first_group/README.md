@@ -32,9 +32,12 @@ resource "okta_group" "lab_admins" {
 
    ```
    cp ../labs/first_group/groups.tf .
+   ls
    ```
 
    Expected result: `ls` lists `groups.tf`.
+
+   `terraform init` already ran in setup. Run it again only when `providers.tf` or the lock file changes; it reads them and downloads the provider ([init](../../docs/glossary.md#init)).
 
 2. **Format the files.**
 
