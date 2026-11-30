@@ -78,7 +78,7 @@ output "everyone_group_id" {
 
    Type `yes` when asked. Expected result: `Apply complete! Resources: 2 added, 0 changed, 0 destroyed.` and `everyone_group_id` with an ID starting `00g`.
 
-   If you see this instead: a 403 error. The service app lacks `okta.apps.manage`. See [errors](../../docs/tenant_setup.md#errors).
+   If you see this instead: a 403 error. The service app lacks the Super Administrator role. See [errors](../../docs/tenant_setup.md#errors).
 
 ## Check
 
