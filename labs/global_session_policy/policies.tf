@@ -40,6 +40,7 @@ resource "okta_policy_rule_signon" "engineering_first" {
   network_connection = "OFF_NETWORK"
   mfa_required       = true
   mfa_prompt         = "SESSION"
+  mfa_lifetime       = 15
   session_lifetime   = 240
 }
 
