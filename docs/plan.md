@@ -6,13 +6,13 @@
 
 **Architecture:** One feature per task. Each task has one GitHub issue, one branch `feat/<feature>`, one PR, a paired review and a rebase merge to `main`. Lab files are cumulative, so labs merge strictly in README order. The three `docs/` pages touch no lab file and run in parallel with the labs.
 
-**Tech Stack:** Terraform `>= 1.8.5` (tested 1.17.2), `okta/okta` provider `8.0.0` exact, Markdown, git, `gh`.
+**Tech Stack:** Terraform `>= 1.8.5` (tested 1.17.2), `okta/okta` provider `~> 8.0` (lock file holds 8.0.0), Markdown, git, `gh`.
 
 **Spec:** `docs/design.md`. Read it whole before any task. It decides; this plan only pins the names and values it leaves open.
 
 ## Global Constraints
 
-- Provider pin `version = "8.0.0"`; `required_version = ">= 1.8.5"`.
+- Provider constraint `version = "~> 8.0"`, with 8.0.0 recorded in the committed lock file; `required_version = ">= 1.8.5"`.
 - Scopes, in this order: `okta.groups.manage`, `okta.users.manage`, `okta.apps.manage`, `okta.policies.manage`.
 - Multi-word file and folder names use underscores. Terraform files are named for the Okta object type, plural.
 - Fictional names only. Users log in as `<first>.<last>@example.com`. Example org name: `integrator-1234567`.
