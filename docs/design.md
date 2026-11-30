@@ -163,7 +163,7 @@ Each lab page has these sections, in order:
 
 | Lab | Ships | Goal |
 |---|---|---|
-| setup | nothing; the learner makes `terraform.tfvars` and `okta.pem` | `terraform plan` in `test-tenant/` connects to the new free tenant and reports no changes |
+| setup | nothing; the learner makes `terraform.tfvars` and `okta.pem` | `terraform plan` in `test-tenant/` reads the configuration and reports no changes |
 | first_group | `groups.tf` | One group, Lab Admins, appears in the Admin Console. Also covers `init`, `fmt`, `validate`, `plan`, `apply`, `state list`, `state show`, and why the lock file and state file exist |
 | many_groups | `groups.tf`, `variables.tf`, `outputs.tf` | Three team groups are created from one block with `for_each` over a `team_groups` variable, and an output prints their IDs |
 | users | `users.tf` | Three staged test users with a `department` attribute appear under Directory > People |
@@ -186,7 +186,8 @@ Lab details:
   6. Copy `terraform.tfvars.example` to `terraform.tfvars` and fill it in.
   7. Open a terminal in `test-tenant/` and check the location with `pwd` and `ls`.
   8. Before the first `plan`, confirm the org name in `terraform.tfvars` matches the new tenant's URL.
-- **first_group.** The resource address `okta_group.lab_admins` stays unchanged until move_resources.
+  9. Run `terraform init` and `terraform plan`. With no resources yet, `plan` does not configure the provider or contact the tenant, so wrong credentials still show no changes; the first sign-in is first_group's `apply`.
+- **first_group.** The resource address `okta_group.lab_admins` stays unchanged until move_resources. Its `apply` is the first call to the tenant, so its "If you see this instead" line covers `invalid_client`, `invalid_scope` and 403.
 - **many_groups.** The learner's first own variable: `team_groups`, a map with a default value, added to `variables.tf` next to the credential variables. `okta_group.lab_admins` is left as it is, so nothing is recreated.
 - **users.** At most three users, `status = "STAGED"`, `@example.com` logins. Staged users get no activation email. The small count keeps the tenant well inside the free plan's 10-active-user limit.
 - **group_rules.** Group rules assign STAGED users, so membership shows under the team group's People tab without activating anyone.

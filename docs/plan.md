@@ -121,7 +121,7 @@ Expected: `fmt` prints nothing; every lab up to `LAB` prints `Success! The confi
 **Pair:** labs. **Files:** create `labs/setup/README.md`.
 
 - [ ] Steps 1 to 8 exactly as the design's setup list, including the public-fork warning, the ZIP alternative, the PEM view switch and the PKCS#1 or PKCS#8 note.
-- [ ] Final step: `terraform init`, then `terraform plan`; expected result `No changes. Your infrastructure matches the configuration.`
+- [ ] Final step: `terraform init`, then `terraform plan`; expected result `No changes. Your infrastructure matches the configuration.` The page says the first sign-in to the tenant happens at first_group's `apply`.
 - [ ] Links Okta's Enable Terraform access guide and `docs/tenant_setup.md` instead of repeating them.
 - [ ] Next lab: `../first_group/README.md`.
 
@@ -131,6 +131,7 @@ Expected: `fmt` prints nothing; every lab up to `LAB` prints `Success! The confi
 
 - [ ] `groups.tf` holds `okta_group.lab_admins` only.
 - [ ] Steps cover `cp`, `terraform fmt`, `terraform validate`, `terraform plan` (expected `1 to add`), `terraform apply`, `terraform state list`, `terraform state show okta_group.lab_admins`, and one line each on why the lock file and the state file exist.
+- [ ] The `apply` step's "If you see this instead" line covers `invalid_client`, `invalid_scope` and 403, linked to the error table.
 - [ ] Check: Directory > Groups shows Lab Admins.
 - [ ] Validation with `LAB=first_group`.
 
