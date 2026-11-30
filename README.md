@@ -22,11 +22,6 @@ Hands-on labs that teach Okta administrators to manage Okta with Terraform. You 
   - stop managing an object without deleting it
   - undo a console edit
 
-## Time and cost
-
-- **Cost: free.** The [Okta Integrator Free Plan](https://developer.okta.com/signup/) is free. [Terraform](https://developer.hashicorp.com/terraform/install) is free to download and use.
-- **Time: 11 labs, at your own pace.** Do them in order. Each lab builds on the one before.
-
 ## Before you start
 
 - **Use a new test tenant. Never use a work tenant.** I recommend a new [Okta Integrator Free Plan](https://developer.okta.com/signup/) tenant. A [30-day free trial](https://www.okta.com/free-trial/) also works, but it expires. The labs make real changes: they give a service app Super Administrator and add a global session policy.
