@@ -98,7 +98,7 @@ Expected: `fmt` prints nothing; every lab up to `LAB` prints `Success! The confi
   - PR title: type and description capitalized, ending in the issue number, e.g. `Feat: Add first_group lab (#4)`.
   - PR body: **What:**, **Why:**, then three ticked boxes, the last ending in `Closes #<issue>`.
 - [ ] Reviewer, given only the PR and its issue, checks the diff against `docs/design.md`, this plan and the house style; runs Validation; posts findings with `gh pr review --comment`.
-- [ ] Writer fixes each finding on the same branch; reviewer re-checks. At most two fix rounds.
+- [ ] Writer fixes each finding on the same branch; reviewer re-checks. At most two fix rounds; then the parent session decides.
 - [ ] Reviewer merges after a clean review with `gh pr merge --rebase`. Branch commits land on `main` as written.
 
 ---
