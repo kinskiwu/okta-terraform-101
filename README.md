@@ -73,12 +73,7 @@ Okta deactivates an Integrator Free Plan org after 90 days with no sign-in ([org
 
 ## When you're finished
 
-You can keep the tenant and the lab objects, or delete the lab objects.
-
-- **To keep an Integrator Free Plan tenant:** sign in at least once every 90 days, as in [Keep your tenant](#keep-your-tenant). A 30-day trial tenant expires at the end of the trial.
-- **To delete the lab objects:** follow the steps below. This is optional. Do it if you no longer need the objects.
-
-**Delete everything Terraform manages.** In `test-tenant/`:
+**Delete what the labs made, if you no longer need it.** In `test-tenant/`:
 
 ```
 terraform destroy
@@ -86,16 +81,7 @@ terraform destroy
 
 Type `yes` when asked. Expected result: `Destroy complete! Resources: 15 destroyed.`
 
-This deletes:
-
-- the four team groups: Engineering, Sales, Support and Lab Admins
-- the three test users
-- the group rule
-- Lab Web App and its group assignment
-- the app sign-on policy and its rules
-- the global session policy and its rules
-
-Console Group stays, because Terraform stopped tracking it in move_resources. Delete it by hand under Directory > Groups.
+This deletes every object the labs created except Console Group, which Terraform stopped tracking in move_resources. Delete Console Group by hand under **Directory > Groups**.
 
 ## License
 
