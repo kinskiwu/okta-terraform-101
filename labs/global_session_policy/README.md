@@ -56,7 +56,7 @@ resource "okta_policy_rule_signon" "engineering_second" {
 }
 ```
 
-The first rule asks for multifactor authentication (MFA) when `network_connection` is `OFF_NETWORK`, and asks again after 15 minutes ([provider docs](https://github.com/okta/terraform-provider-okta/blob/v8.0.0/docs/resources/policy_rule_signon.md)). The second rule covers every other sign-in.
+The first rule asks for multifactor authentication (MFA) when `network_connection` is `OFF_NETWORK`, and asks again once `mfa_lifetime` has passed ([provider docs](https://github.com/okta/terraform-provider-okta/blob/v8.0.0/docs/resources/policy_rule_signon.md)). The second rule covers every other sign-in.
 
 Terraform ignores `priority` when it decides what to create first ([Okta syntax tips](https://developer.okta.com/docs/guides/terraform-syntax-tips/main/)). `depends_on` makes the second rule wait for the first, so Okta receives them in priority order.
 
