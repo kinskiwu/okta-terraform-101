@@ -1,6 +1,6 @@
 # app
 
-Goal: an OIDC web app, Lab Web App, exists and is assigned to the Engineering group, and an output prints the ID of a group Terraform does not manage.
+Goal: an OpenID Connect (OIDC) web app, Lab Web App, is assigned to the Engineering group. An output prints the ID of a group Terraform does not manage.
 
 ## New words
 
@@ -68,7 +68,7 @@ output "everyone_group_id" {
    terraform plan
    ```
 
-   Expected result: `Plan: 2 to add, 0 to change, 0 to destroy.` The plan reads `data.okta_group.everyone` but does not list it as a change.
+   Expected result: `Plan: 2 to add, 0 to change, 0 to destroy.` The plan reads `data.okta_group.everyone`. It does not list it as a change.
 
 3. **Create the app and its assignment.**
 
@@ -78,11 +78,11 @@ output "everyone_group_id" {
 
    Type `yes` when asked. Expected result: `Apply complete! Resources: 2 added, 0 changed, 0 destroyed.` and `everyone_group_id` with an ID starting `00g`.
 
-   If you see this instead: a 403 error. The service app lacks `okta.apps.manage`; see [errors](../../docs/tenant_setup.md#errors).
+   If you see this instead: a 403 error. The service app lacks `okta.apps.manage`. See [errors](../../docs/tenant_setup.md#errors).
 
 ## Check
 
-In the Admin Console, open **Applications > Applications > Lab Web App > Assignments**. Engineering is the only assigned group. Under **Directory > Groups > Everyone**, the ID in the URL matches `everyone_group_id`.
+In the Admin Console, open **Applications > Applications > Lab Web App > Assignments**. Engineering is the only assigned group. Under **Directory > Groups > Everyone**, the ID at the end of the page address matches `everyone_group_id`.
 
 ## What you learned
 
