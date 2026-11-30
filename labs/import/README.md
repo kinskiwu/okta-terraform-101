@@ -45,6 +45,8 @@ resource "okta_group" "console_group" {
 
    Open `imports.tf` in a text editor and replace `paste-group-id-here` with the group ID. Keep the quotes.
 
+   Expected result: `imports.tf` reads `id = "00g..."`, with your group ID inside the quotes.
+
 3. **Let Terraform write the block for you.** The file name must not exist yet.
 
    ```
@@ -53,9 +55,7 @@ resource "okta_group" "console_group" {
 
    Expected result: `Plan: 1 to import, 0 to add, 0 to change, 0 to destroy.` and a new file, `generated.tf`.
 
-   `Cannot import non-existent remote object` means the ID in `imports.tf` is wrong; copy it from the group's URL again.
-
-   If you see this instead: a 403 error. The service app lacks the Super Administrator role; see [errors](../../docs/tenant_setup.md#errors).
+   If you see this instead: `Cannot import non-existent remote object`. The ID in `imports.tf` is wrong; copy it from the group's URL again. Other errors are in [errors](../../docs/tenant_setup.md#errors).
 
 4. **Compare `generated.tf` with the shipped `groups.tf`.** Open both.
 
