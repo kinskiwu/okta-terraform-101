@@ -220,7 +220,7 @@ Lab details:
 
 ## README sections beyond the lab table
 
-- **Before you start:** create a new free tenant for this course and never use a work tenant (bold); use a separate browser profile; your fork is public, so `terraform.tfvars`, `okta.pem` and state files never leave your machine.
+- **Before you start:** use a test tenant, recommending a new Integrator Free Plan tenant or the 30-day free trial (bold); for learners new to git, a link to GitHub's [Set up Git](https://docs.github.com/en/get-started/git-basics/set-up-git) guide and the ZIP option; use a separate browser profile; your fork is public, so `terraform.tfvars`, `okta.pem` and state files never leave your machine.
 - **Before you paste an error anywhere:** remove the org URL, client ID and email addresses from it.
 - **Stuck?**
   - An apply failed partway: run `plan` again and apply what it shows.
