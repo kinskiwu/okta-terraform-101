@@ -64,11 +64,11 @@ An `import` block brings an object made in the Admin Console under Terraform, wi
 
 ### init
 
-`terraform init` prepares the folder. It downloads the [provider](#provider) into `.terraform/` and checks it against the [lock file](#lock-file). Run it once per folder. Run it again only if the provider version in `providers.tf` changes. Introduced in [setup](../labs/setup/README.md). See [init](https://developer.hashicorp.com/terraform/cli/commands/init).
+`terraform init` prepares the folder. It downloads the [provider](#provider) version that the [lock file](#lock-file) records, 8.0.0, into `.terraform/`. That version is inside the range `~> 8.0` that `providers.tf` allows. Run it once per folder. The labs never change the provider version. Introduced in [setup](../labs/setup/README.md). See [init](https://developer.hashicorp.com/terraform/cli/commands/init).
 
 ### Lock file
 
-`.terraform.lock.hcl` records the exact provider version and its checksums. A checksum proves that a download is the expected file. The repo includes this file, so every learner downloads the same provider version, 8.0.0. Introduced in [first_group](../labs/first_group/README.md). See [Dependency lock file](https://developer.hashicorp.com/terraform/language/files/dependency-lock).
+`.terraform.lock.hcl` records the exact provider version and its checksums. `providers.tf` allows any 8.x version with `~> 8.0`. The lock file fixes the exact one, 8.0.0. A checksum proves that a download is the expected file. The repo includes this file, so every learner downloads the same provider version. Introduced in [first_group](../labs/first_group/README.md). See [Dependency lock file](https://developer.hashicorp.com/terraform/language/files/dependency-lock).
 
 ### Map
 
