@@ -90,9 +90,7 @@ removed {
    - `okta_group.console_group will no longer be managed by Terraform`
    - a summary that starts `Plan: 0 to add, 0 to change, 0 to destroy`
 
-   A plan that shows `to destroy` means a file was not copied. Repeat steps 1 and 2.
-
-   If you see this instead: `No configuration files`. The terminal is not in `test-tenant/`. See [errors](../../docs/tenant_setup.md#errors).
+   If you see this instead: a plan that shows `to destroy`. A file was not copied. Repeat steps 1 and 2. Other errors are in [errors](../../docs/tenant_setup.md#errors).
 
 4. **Apply the change.**
 
@@ -112,7 +110,7 @@ removed {
 
 ## Check
 
-In the Admin Console, open **Directory > Groups**. Lab Admins and Console Group are both still there, with the same IDs in their URLs as before.
+In the Admin Console, open **Directory > Groups**. Lab Admins and Console Group are both still there, with the same IDs at the end of their page addresses as before.
 
 ## What you learned
 
