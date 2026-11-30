@@ -253,11 +253,11 @@ Lab details:
 | Tool | Pin | Why |
 |---|---|---|
 | Terraform | `required_version = ">= 1.8.5"`; labs tested on 1.17.2 | 1.8.5 is the floor Okta's import guide states, and covers `moved` and `removed` blocks; 1.17.2 was the latest release on 2026-11-30 ([install](https://developer.hashicorp.com/terraform/install)) |
-| `okta/okta` provider | `version = "8.0.0"`, exact | Latest, released 2026-11-24 ([releases](https://github.com/okta/terraform-provider-okta/releases)); 7.0.0 and 8.0.0 have breaking changes |
+| `okta/okta` provider | `version = "~> 8.0"`; the lock file holds 8.0.0 | 8.0.0 is the latest, released 2026-11-24 ([releases](https://github.com/okta/terraform-provider-okta/releases)). `~> 8.0` allows 8.x and blocks 9.0, since major releases such as 7.0.0 and 8.0.0 have breaking changes. HashiCorp recommends a `~>` constraint for each provider of a root module ([version constraints](https://developer.hashicorp.com/terraform/language/expressions/version-constraints)) |
 
-- Learners install the latest Terraform and never change either pin.
-- The repo raises a pin only after every lab passes again on the new version. Each lab's "Tested" line then records it.
-- The committed `.terraform.lock.hcl` holds the provider's checksums, so every learner gets the same provider build.
+- Learners install the latest Terraform and never change the constraints or run `terraform init -upgrade`.
+- The committed `.terraform.lock.hcl` records provider 8.0.0 and its checksums, so every learner gets the same provider build.
+- The repo moves to a newer provider (`terraform init -upgrade`, which rewrites the lock file) only after every lab passes again on it. Each lab's "Tested" line then records it.
 
 ## docs/ plan
 

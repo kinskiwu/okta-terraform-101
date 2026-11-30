@@ -3,7 +3,7 @@
 
 provider "registry.terraform.io/okta/okta" {
   version     = "8.0.0"
-  constraints = "8.0.0"
+  constraints = "~> 8.0"
   hashes = [
     "h1:BDAQgSlG0votzmMSv1FGCeL5CSHSQZdES0eNELo4sb0=",
     "h1:ITo2JFvkG9NplHsT3Vp37UCYWFQiVDWhO6T0vQ8jWk0=",
