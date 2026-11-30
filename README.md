@@ -25,9 +25,9 @@ Start with [setup](labs/setup/README.md), then work through the labs in order. T
 | [many_groups](labs/many_groups/README.md) | Three team groups are created from one block, and an output prints their IDs |
 | [users](labs/users/README.md) | Three staged test users with a department appear under Directory > People |
 | [group_rules](labs/group_rules/README.md) | A group rule places users into a team group by department |
-| [import](labs/import/README.md) | A group made by hand in the Admin Console comes under Terraform |
-| [app](labs/app/README.md) | An OIDC web app exists and is assigned to a team group |
-| [app_sign_on_policy](labs/app_sign_on_policy/README.md) | The lab app uses its own app sign-on policy with ordered rules |
+| [import](labs/import/README.md) | A group made by hand in the Admin Console comes under Terraform, and `plan` then shows no changes |
+| [app](labs/app/README.md) | An OIDC web app exists and is assigned to a team group; a data source reads a group Terraform does not manage |
+| [app_sign_on_policy](labs/app_sign_on_policy/README.md) | The lab app uses its own app sign-on policy with ordered rules, and the policy's page shows them in that order |
 | [global_session_policy](labs/global_session_policy/README.md) | A global session policy scoped to one team group sits at priority 1 with two ordered rules |
 | [move_resources](labs/move_resources/README.md) | Lab Admins moves into the team groups and keeps its ID; the imported group leaves Terraform and stays in Okta |
 | [drift](labs/drift/README.md) | A console edit to a managed group shows in `plan`, and `apply` puts it back |
