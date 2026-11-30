@@ -60,8 +60,6 @@ resource "okta_group" "lab_admins" {
 
    Expected result: `Plan: 1 to add, 0 to change, 0 to destroy.` with `okta_group.lab_admins will be created`.
 
-   If you see this instead: `No configuration files`. You are not in `test-tenant/`; see [errors](../../docs/tenant_setup.md#errors).
-
 5. **Create the group.**
 
    ```
