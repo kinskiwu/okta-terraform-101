@@ -1,0 +1,8 @@
+*.tfvars
+!*.tfvars.example
+*.pem
+*.tfstate
+*.tfstate.*
+.terraform/
+*.tfplan
+crash.log

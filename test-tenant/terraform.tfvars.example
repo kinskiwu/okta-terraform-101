@@ -1,0 +1,4 @@
+org_name       = "integrator-1234567"
+base_url       = "okta.com"
+client_id      = "paste-client-id-here"
+private_key_id = "paste-key-id-here"
