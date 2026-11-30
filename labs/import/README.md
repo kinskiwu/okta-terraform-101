@@ -1,0 +1,116 @@
+# import
+
+Goal: a group made by hand in the Admin Console comes under Terraform, and `plan` then shows no changes.
+
+## New words
+
+- [import block](../../docs/glossary.md#import-block)
+- [generated config](../../docs/glossary.md#generated-config)
+
+## You need
+
+- [group_rules](../group_rules/README.md) done.
+- `test-tenant/` holds the setup files and `groups.tf`, `variables.tf`, `outputs.tf`, `users.tf` and `group_rules.tf`.
+
+## What changes
+
+`imports.tf` is new. It tells Terraform which existing Okta object a resource address should take over:
+
+```hcl
+import {
+  to = okta_group.console_group
+  id = "paste-group-id-here"
+}
+```
+
+`groups.tf` gains a block for that group:
+
+```hcl
+resource "okta_group" "console_group" {
+  name = "Console Group"
+}
+```
+
+## Steps
+
+1. **Create the group by hand.** In the Admin Console, open **Directory > Groups**, click **Add group**, name it `Console Group`, leave the description empty and save.
+
+   Expected result: the group's page opens. Its URL ends in the group ID, which starts with `00g`.
+
+2. **Copy `imports.tf` in.** In `test-tenant/`:
+
+   ```
+   cp ../labs/import/imports.tf .
+   ```
+
+   Open `imports.tf` in a text editor and replace `paste-group-id-here` with the group ID. Keep the quotes.
+
+3. **Let Terraform write the block for you.** The file name must not exist yet.
+
+   ```
+   terraform plan -generate-config-out=generated.tf
+   ```
+
+   Expected result: `Plan: 1 to import, 0 to add, 0 to change, 0 to destroy.` and a new file, `generated.tf`.
+
+   `Cannot import non-existent remote object` means the ID in `imports.tf` is wrong; copy it from the group's URL again.
+
+   If you see this instead: a 403 error. The service app lacks the Super Administrator role; see [errors](../../docs/tenant_setup.md#errors).
+
+4. **Compare `generated.tf` with the shipped `groups.tf`.** Open both.
+
+   Expected result: `generated.tf` holds one `okta_group` block named `console_group` with `name = "Console Group"`, plus attributes set to `null`. The shipped block keeps only `name`.
+
+5. **Copy in the shipped `groups.tf` and delete `generated.tf`.** Keeping both declares the group twice.
+
+   ```
+   cp ../labs/import/groups.tf .
+   rm generated.tf
+   ls
+   ```
+
+   Expected result: `ls` lists `imports.tf` and no `generated.tf`.
+
+6. **Preview until only the import is left.**
+
+   ```
+   terraform plan
+   ```
+
+   Expected result: `Plan: 1 to import, 0 to add, 0 to change, 0 to destroy.` If the plan also shows a change, the block differs from the group in Okta: edit `groups.tf` to match and run `plan` again.
+
+7. **Import the group.**
+
+   ```
+   terraform apply
+   ```
+
+   Type `yes` when asked. Expected result: `Apply complete! Resources: 1 imported, 0 added, 0 changed, 0 destroyed.`
+
+8. **Confirm Terraform and Okta agree.**
+
+   ```
+   terraform plan
+   ```
+
+   Expected result: `No changes. Your infrastructure matches the configuration.`
+
+Policy rules are not imported in these labs: a rule's ID is not in the console URL, which shows the policy's ID instead.
+
+## Check
+
+In the Admin Console, open **Directory > Groups > Console Group**. The group is unchanged, with the same ID as in `imports.tf`. `terraform state list` now includes `okta_group.console_group`.
+
+## What you learned
+
+- An `import` block brings an existing object under Terraform without recreating it.
+- `-generate-config-out` drafts the resource block; you tidy it and delete the draft.
+- Run `plan` until it shows only the import, before you `apply`.
+
+## Tested
+
+Tested: Not yet run on a live tenant.
+
+## Next lab
+
+[app](../app/README.md)
