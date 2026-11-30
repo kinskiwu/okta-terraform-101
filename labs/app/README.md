@@ -1,6 +1,6 @@
 # app
 
-Goal: an OpenID Connect (OIDC) web app, Lab Web App, is assigned to the Engineering group. An output prints the ID of a group Terraform does not manage.
+Goal: an OpenID Connect (OIDC) web app, Lab Web App, is assigned to the Engineering group. An [output](../../docs/glossary.md#output) prints the ID of a group Terraform does not manage.
 
 ## New words
 
@@ -39,7 +39,9 @@ data "okta_group" "everyone" {
 }
 ```
 
-Each nested `group {}` block assigns one group. The app is not assigned to Everyone. A `data` block only reads: Terraform never changes or deletes the Everyone group.
+A block is a section of code that starts with a name and is wrapped in braces, `{ }`. Each nested `group {}` block assigns one group. The app is not assigned to Everyone.
+
+A `data` block only reads. Terraform never changes or deletes the Everyone group.
 
 `outputs.tf` gains one output:
 
@@ -86,7 +88,7 @@ In the Admin Console, open **Applications > Applications > Lab Web App > Assignm
 
 ## What you learned
 
-- A reference such as `okta_app_oauth.lab_web_app.id` connects resources and sets the order Terraform creates them in.
+- A reference such as `okta_app_oauth.lab_web_app.id` connects [resources](../../docs/glossary.md#resource) and sets the order Terraform creates them in.
 - `okta_app_group_assignments` assigns groups through nested `group {}` blocks.
 - A data source reads an object Terraform does not manage.
 
