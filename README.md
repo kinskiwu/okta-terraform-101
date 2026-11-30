@@ -78,6 +78,11 @@ Okta deactivates an Integrator Free Plan org after 90 days with no sign-in ([org
 
 ## When you're finished
 
+You can keep the tenant and the lab objects, or delete the lab objects.
+
+- **To keep the tenant:** sign in at least once every 90 days, as in [Keep your tenant](#keep-your-tenant).
+- **To delete the lab objects:** follow the steps below. This is optional. Do it if you no longer need the objects.
+
 **Delete everything Terraform manages.** In `test-tenant/`:
 
 ```

@@ -146,7 +146,7 @@ terraform apply
 - `cp`, `ls` and `pwd` work the same in macOS and Linux terminals and in Windows PowerShell, where they are built-in aliases.
 - **Each file in a lab folder is the complete file as it stands after that lab**, including everything earlier labs put in it. Copying it over the earlier version is therefore safe, and copying every lab's files in order rebuilds `test-tenant/` up to any lab, with two exceptions: at import, the learner creates Console Group by hand and pastes its ID into `imports.tf`; at move_resources, the learner deletes `imports.tf`.
 - Each lab page shows what changed in each file it ships, so the learner reads the change before copying it.
-- Labs build on each other and none ends with `destroy`. The README's "When you're finished" section runs `terraform destroy` once and lists what it deletes and what it leaves (the group released in move_resources).
+- Labs build on each other and none ends with `destroy`. The README's "When you're finished" section offers an optional `terraform destroy` and lists what it deletes and what it leaves (the group released in move_resources).
 
 Each lab page has these sections, in order:
 
@@ -228,7 +228,7 @@ Lab details:
   - Jump to a lab: copy every earlier lab's files into `test-tenant/` in lab order, handle the import and move_resources exceptions, then run `apply`.
   - Start over: run `terraform destroy`, then begin again at first_group.
 - **Keep your tenant:** an Integrator Free Plan org is deactivated after 90 days with no sign-in, so sign in at least once every 90 days.
-- **When you're finished:** `terraform destroy`, what it deletes, and that Console Group stays until deleted by hand.
+- **When you're finished:** keep the tenant by signing in every 90 days, or run the optional `terraform destroy`; what it deletes, and that Console Group stays until deleted by hand.
 
 ## Tenant
 
