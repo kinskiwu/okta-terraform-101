@@ -34,7 +34,7 @@ Store state in a [remote backend](https://developer.hashicorp.com/terraform/lang
 
 ## A secrets manager
 
-The labs keep the private key in `okta.pem` and the client ID in `terraform.tfvars`. In production, keep the private key in a secrets manager such as HashiCorp Vault, or in your CI system's secret store, and pass it at run time. The provider reads `OKTA_API_PRIVATE_KEY`, `OKTA_API_PRIVATE_KEY_ID`, `OKTA_API_CLIENT_ID` and the other settings from environment variables ([provider docs](https://github.com/okta/terraform-provider-okta/blob/v8.0.0/docs/index.md)). Mark any variable that holds a secret `sensitive = true` so Terraform hides it in output.
+The labs keep the private key in `okta.pem` and the client ID in `terraform.tfvars`. In production, keep the private key in a secrets manager such as HashiCorp Vault, or in your CI system's secret store, and pass it at run time. The provider reads `OKTA_API_PRIVATE_KEY`, `OKTA_API_PRIVATE_KEY_ID`, `OKTA_API_CLIENT_ID` and the other settings from environment variables ([provider docs](https://github.com/okta/terraform-provider-okta/blob/v8.0.0/docs/index.md)). Mark any variable that holds a secret `sensitive = true` so Terraform hides it in output ([sensitive values](https://developer.hashicorp.com/terraform/language/values/variables#sensitive-values-in-variables)).
 
 ## CI that applies after review
 
@@ -52,11 +52,12 @@ The labs give the service app Super Administrator ([why](tenant_setup.md#admin-r
 
 ## Rate limits
 
-Every `plan` and `apply` reads each managed object from Okta. A large configuration can reach an Okta rate limit, and a reached limit also pauses other calls to that endpoint, such as user sign-in ([Okta rate limit guide](https://developer.okta.com/docs/guides/terraform-design-rate-limits/main/)). Three tools reduce the risk:
+Every `plan` and `apply` reads each managed object from Okta. A large configuration can reach an Okta rate limit, and a reached limit also pauses other calls to that endpoint, such as user sign-in ([Okta rate limit guide](https://developer.okta.com/docs/guides/terraform-design-rate-limits/main/)). Four tools reduce the risk:
 
-- **`max_api_capacity`** in the provider block sets the percentage of the org's rate limits, from 1 to 100, that Terraform may use ([provider docs](https://github.com/okta/terraform-provider-okta/blob/v8.0.0/docs/index.md)). Terraform waits when it reaches it. The service app's **Application Rate Limits** tab sets a similar cap on the Okta side.
+- **`max_api_capacity`** in the provider block sets the percentage of the org's rate limits, from 1 to 100, that Terraform may use ([provider docs](https://github.com/okta/terraform-provider-okta/blob/v8.0.0/docs/index.md)). Terraform pauses when it reaches it, until usage drops.
+- **Application Rate Limits** on the service app's tab caps the app as a percentage of the org's limits. All clients of the app share it. When it is reached, Okta returns HTTP 429 and Terraform stops ([Okta rate limit guide](https://developer.okta.com/docs/guides/terraform-design-rate-limits/main/)).
 - **Saved plans.** `terraform plan -out=okta.tfplan` reads Okta once and saves the plan; `terraform apply okta.tfplan` applies exactly that plan with no second read ([apply](https://developer.hashicorp.com/terraform/cli/commands/apply)). Apply it soon after you make it, before anything changes in Okta.
-- **`-refresh=false`** skips reading Okta and trusts the state file ([plan](https://developer.hashicorp.com/terraform/cli/commands/plan)). It is safe only when nothing changed outside Terraform since the last refresh, such as an apply that runs right after a reviewed plan in the same pipeline. Otherwise Terraform ignores those changes and the plan can be wrong. Okta's guide prints the flag as `-refresh-false`; the flag is `-refresh=false`.
+- **`-refresh=false`** skips reading Okta and trusts the state file ([plan](https://developer.hashicorp.com/terraform/cli/commands/plan)). It is safe only when no admins or other apps change the objects Terraform manages, so the state file still matches Okta ([Okta rate limit guide](https://developer.okta.com/docs/guides/terraform-design-rate-limits/main/)). Otherwise Terraform ignores those changes and the plan can be wrong. Okta's guide prints the flag as `-refresh-false`; the flag is `-refresh=false`.
 
 ## Never edit managed objects in the console
 
