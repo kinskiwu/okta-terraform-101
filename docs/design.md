@@ -139,7 +139,7 @@ okta-terraform-101/
 ```
 
 - Lab folders are not numbered. The order lives in the lab list, `labs/README.md`, and each lab page links to the next. A new lab adds a folder and a row; no folder is renamed.
-- `test-tenant/` plays the part of a development environment. `production.md` shows one common layout with development and production.
+- `test-tenant/` plays the part of a development environment. `production.md` notes that real layouts vary by company.
 - `.gitignore`: `*.tfvars` with `!*.tfvars.example`, `*.pem`, `*.tfstate`, `*.tfstate.*`, `.terraform/`, `*.tfplan`, `crash.log`, `.claude/worktrees/`, `.claude/settings.local.json`.
 - `AGENTS.md` applies when someone is learning the labs. Its one hard rule: never read, ask for or repeat `okta.pem`, `terraform.tfvars` or the service app's client ID. Codex reads it directly ([Codex](https://learn.chatgpt.com/docs/agent-configuration/agents-md)); Claude Code reads it through the `@AGENTS.md` import in `CLAUDE.md` ([memory](https://code.claude.com/docs/en/memory)). It holds no lab values; those stay on the lab pages and in the starters.
 - `.claude/settings.json` denies Claude Code's `Read` of `**/*.tfvars` and `**/*.pem`, which also stops `cat`, `head`, `tail`, `sed` and `tee` on them, but not a script or `grep -r` ([permissions](https://code.claude.com/docs/en/permissions)). `terraform.tfvars.example` stays readable. Codex gets the rule only as text in `AGENTS.md`.
@@ -311,7 +311,7 @@ Lab details:
 | `glossary.md` | Each term the labs use, in admin words, with the lab that introduces it; also `api_token`, which the labs do not use |
 | `tenant_setup.md` | What Okta's guide leaves out (see Authentication), plus the error table |
 | `concepts.md` | The ideas the labs rely on: desired state, reading a plan, what deletes a real object, recovering from a failed apply or lost state, and which Okta policy applies. Labs link to the section they need |
-| `production.md` | One common production pattern, linking out for detail: development and production environments, how a change moves between them, remote state, secrets, custom least-privilege roles, rate limits, what belongs in Terraform at work, deprovisioning users, adopting an existing tenant, and other tools (OpenTofu, Pulumi) |
+| `production.md` | Ideas to look up for production, without one prescribed design: environments, how a change moves, state and secrets, custom least-privilege roles, rate limits, what belongs in Terraform at work, deprovisioning users, adopting an existing tenant, and tools (OpenTofu, Pulumi, Terragrunt, Atlantis, OpenTaco, HCP Terraform) |
 
 ## Coverage of Okta's Terraform guides
 
