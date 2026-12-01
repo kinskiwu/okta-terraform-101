@@ -28,7 +28,7 @@ This lab changes what Terraform tracks, not what exists in Okta. Teams reorganiz
 
 ## Steps
 
-1. **Open the starters.** In `test-tenant/`, copy them in, open each file in a text editor and write the code at each TODO. The copies of `groups.tf` and `variables.tf` replace your versions of those files. `moves.tf` is new.
+1. **Open the starters.** In `test-tenant/`, copy them in, open each file in a text editor and write the code at each TODO. Delete each TODO comment once its code is written, then run `terraform fmt`. The copies of `groups.tf` and `variables.tf` replace your versions of those files. `moves.tf` is new.
 
    ```
    cp ../labs/move_resources/groups.tf .
@@ -43,8 +43,6 @@ This lab changes what Terraform tracks, not what exists in Okta. Teams reorganiz
    cp ../labs/move_resources/answer/variables.tf .
    cp ../labs/move_resources/answer/moves.tf .
    ```
-
-   Delete each TODO comment once its code is written, then run `terraform fmt`.
 
 2. **Delete `imports.tf`.** Its target, `okta_group.app_zoom_users`, is gone from the configuration. An import block without its target is an error.
 

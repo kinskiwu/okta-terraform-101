@@ -38,7 +38,7 @@ A catalog app sets `preconfigured_app` instead of the fields marked "for a custo
 
 ## Steps
 
-1. **Open the starters.** In `test-tenant/`, copy them in, open each file in a text editor and write the code at each TODO. Each copy replaces your version of that file.
+1. **Open the starters.** In `test-tenant/`, copy them in, open each file in a text editor and write the code at each TODO. Delete each TODO comment once its code is written, then run `terraform fmt`. Each copy replaces your version of that file.
 
    ```
    cp ../labs/saml_app/groups.tf .
@@ -51,8 +51,6 @@ A catalog app sets `preconfigured_app` instead of the fields marked "for a custo
    cp ../labs/saml_app/answer/groups.tf .
    cp ../labs/saml_app/answer/apps.tf .
    ```
-
-   Delete each TODO comment once its code is written, then run `terraform fmt`.
 
 2. **Preview the change.**
 

@@ -48,15 +48,13 @@ See [`okta_policy_signon`](https://github.com/okta/terraform-provider-okta/blob/
 
 ## Steps
 
-1. **Open the starter.** In `test-tenant/`, copy it in, open `policies.tf` in a text editor and write the code at each TODO. The copy replaces your version of `policies.tf`.
+1. **Open the starter.** In `test-tenant/`, copy it in, open `policies.tf` in a text editor and write the code at each TODO. Delete each TODO comment once its code is written, then run `terraform fmt`. The copy replaces your version of `policies.tf`.
 
    ```
    cp ../labs/global_session_policy/policies.tf .
    ```
 
    Short on time or stuck? Copy the answer instead: `cp ../labs/global_session_policy/answer/policies.tf .`
-
-   Delete each TODO comment once its code is written, then run `terraform fmt`.
 
 2. **Check the scope before you apply.**
 
