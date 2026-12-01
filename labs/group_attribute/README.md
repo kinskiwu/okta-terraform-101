@@ -117,4 +117,4 @@ Tested: Not yet run on a live tenant.
 
 ## Next lab
 
-You have finished the labs. See [When you're finished](../../README.md#when-youre-finished).
+[saml_app](../saml_app/README.md)
