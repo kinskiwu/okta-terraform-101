@@ -51,7 +51,7 @@ A public repo that teaches Okta administrators who have never used Terraform to 
 | State | Local; remote | Local. `production.md` explains remote state |
 | Auth | API token; **OAuth 2.0 service app with a private key** | Service app, per Okta's guidance; `api_token` is legacy |
 | Lab code | Copy the finished file; **write into a starter, answer in `answer/`** | Starter: typing the code builds the skill an admin needs to read and write Terraform. Copying the answer is the catch-up path |
-| Agent help | None; coach only; **tutor to the request** | Tutor to the request: `AGENTS.md` coaches by default and does more when the learner asks. It never reads the credentials |
+| Agent help | None; coach only; **tutor to the request** | Tutor to the request: `AGENTS.md` coaches by default and does more when the learner asks. It never reads the credentials: Claude Code enforces this with a deny rule, Codex follows the text |
 
 ## Repository layout
 
@@ -141,8 +141,8 @@ okta-terraform-101/
 - Lab folders are not numbered. The order lives in the lab list, `labs/README.md`, and each lab page links to the next. A new lab adds a folder and a row; no folder is renamed.
 - `test-tenant/` follows the real-project pattern of one folder per Okta org. `production.md` shows it next to a `prod-tenant/`.
 - `.gitignore`: `*.tfvars` with `!*.tfvars.example`, `*.pem`, `*.tfstate`, `*.tfstate.*`, `.terraform/`, `*.tfplan`, `crash.log`, `.claude/worktrees/`, `.claude/settings.local.json`.
-- `AGENTS.md` applies when someone is learning the labs. Its one hard rule: never read, ask for or repeat `okta.pem`, `terraform.tfvars` or the service app's client ID. Codex reads it directly ([Codex](https://learn.chatgpt.com/docs/agent-configuration/agents-md)); Claude Code reads it through the `@AGENTS.md` import in `CLAUDE.md` ([memory](https://code.claude.com/docs/en/memory)). It holds no lab facts.
-- `.claude/settings.json` denies Claude Code's `Read` of `**/*.tfvars` and `**/*.pem`, which also stops `cat`, `head`, `tail`, `sed` and `tee` on them ([permissions](https://code.claude.com/docs/en/permissions)). `terraform.tfvars.example` stays readable. Codex gets the rule only as text in `AGENTS.md`.
+- `AGENTS.md` applies when someone is learning the labs. Its one hard rule: never read, ask for or repeat `okta.pem`, `terraform.tfvars` or the service app's client ID. Codex reads it directly ([Codex](https://learn.chatgpt.com/docs/agent-configuration/agents-md)); Claude Code reads it through the `@AGENTS.md` import in `CLAUDE.md` ([memory](https://code.claude.com/docs/en/memory)). It holds no lab values; those stay on the lab pages and in the starters.
+- `.claude/settings.json` denies Claude Code's `Read` of `**/*.tfvars` and `**/*.pem`, which also stops `cat`, `head`, `tail`, `sed` and `tee` on them, but not a script or `grep -r` ([permissions](https://code.claude.com/docs/en/permissions)). `terraform.tfvars.example` stays readable. Codex gets the rule only as text in `AGENTS.md`.
 
 `test-tenant/` after the last lab:
 
@@ -173,6 +173,7 @@ The learner works in one terminal window opened in `test-tenant/`. A lab copies 
 
 ```
 cp ../labs/first_group/groups.tf .
+# write the code at each TODO in groups.tf
 terraform plan
 terraform apply
 ```
@@ -263,7 +264,7 @@ Lab details:
 ## README sections
 
 - **Before you start:** use a test tenant, recommending a new Integrator Free Plan tenant or the 30-day free trial (bold), state what the labs change, and leave the choice to the learner's judgment; for learners new to git, a link to GitHub's [Set up Git](https://docs.github.com/en/get-started/git-basics/set-up-git) guide and the ZIP option; use a separate browser profile; your fork is public, so `terraform.tfvars`, `okta.pem` and state files never leave your machine.
-- **How you learn:** after Get started, five lines at most: each lab gives a starter to finish and keeps the finished file in `answer/`; write it yourself, use Claude Code or Codex as a tutor, or copy the answer and read it.
+- **How you learn:** after Get started, five lines at most: each lab that adds code gives a starter to finish and keeps the finished file in `answer/`; write it yourself, use Claude Code or Codex as a tutor, or copy the answer and read it.
 - **Before you paste an error anywhere:** remove the org URL, client ID and email addresses from it.
 - **Stuck?**
   - An apply failed partway: run `plan` again and apply what it shows.
@@ -341,4 +342,4 @@ Lab details:
 
 None.
 
-TL;DR: one run folder, `test-tenant/`, grows into a real single-tenant Okta Terraform project, with files named by Okta object type, across thirteen unnumbered labs on a free Integrator tenant, where the learner writes each file from a starter and the finished file waits in `answer/`, with private-key auth and `okta/okta` constrained to `~> 8.0`, with the lock file holding 8.0.0.
+TL;DR: one run folder, `test-tenant/`, grows into a real single-tenant Okta Terraform project across thirteen unnumbered labs on a free Integrator tenant; the learner writes each file from a starter, the finished file sits in `answer/`, auth uses a private key, and `okta/okta` is constrained to `~> 8.0`.
