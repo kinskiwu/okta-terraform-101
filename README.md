@@ -1,12 +1,14 @@
 # okta-terraform-101
 
+When I was learning to manage Okta with Terraform, I couldn't find much written for beginners. That was my biggest pain point, so I made the labs I wish I'd had.
+
 These labs are for Okta administrators who want to learn how to use Terraform to manage Okta. You work through hands-on labs in your own free Okta tenant.
 
 [Terraform](docs/glossary.md#terraform) is a tool that reads text files describing how Okta should look, then changes Okta to match. Each lab ties a Terraform change to the Admin Console page you already know.
 
 ## What you will have at the end
 
-- One Terraform project in `test-tenant/`, laid out the way real projects are.
+- One Terraform project in `test-tenant/`, laid out like a real project.
 - In your tenant: six groups with a custom Managed by Terraform attribute, three staged test users, a group rule, an OpenID Connect (OIDC) web app, a SAML app, an app sign-on policy and a global session policy. Terraform creates and changes all of them.
 - Practice with everyday Terraform tasks:
   - preview a change, then make it
