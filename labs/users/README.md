@@ -55,7 +55,7 @@ Sam Patel (Sales) and Jordan Lee (Support) follow the same pattern. `example.com
 
    Type `yes` when asked. Expected result: `Apply complete! Resources: 3 added, 0 changed, 0 destroyed.`
 
-   If you see this instead: a 403 error. The service app lacks the scope or admin role; see [errors](../../docs/tenant_setup.md#errors).
+   If you see this instead: a 403 error. The service app does not have the Super Administrator role; see [errors](../../docs/tenant_setup.md#errors).
 
 ## Check
 
