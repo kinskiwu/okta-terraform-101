@@ -12,7 +12,7 @@ An older way for the [provider](#provider) to sign in to Okta: an [API token](ht
 
 ### App sign-on policy
 
-An Okta policy that sets the checks a user passes before opening an app, such as how many factors. The Admin Console calls it an authentication policy, under Security > Authentication Policies. In Terraform it is `okta_app_signon_policy` ([provider docs](https://github.com/okta/terraform-provider-okta/blob/v8.0.0/docs/resources/app_signon_policy.md)). Introduced in [app_sign_on_policy](../labs/app_sign_on_policy/README.md). See [which Okta policy applies](concepts.md#which-okta-policy-applies).
+An Okta policy that sets the checks a user passes before opening an app, such as how many factors. The Admin Console calls it an authentication policy, under Security > Authentication Policies. In Terraform it is `okta_app_signon_policy` ([provider docs](https://github.com/okta/terraform-provider-okta/blob/v8.0.0/docs/resources/app_signon_policy.md)). Introduced in [app](../labs/app/README.md). See [which Okta policy applies](concepts.md#which-okta-policy-applies).
 
 ### apply
 
@@ -64,7 +64,7 @@ A setting that makes one block create one object for each item in a [map](#map).
 
 ### Fork
 
-Your own copy of a repository on GitHub ([GitHub docs](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/working-with-forks/fork-a-repo)). A fork of a public repository is public. Introduced in [setup](../labs/setup/README.md).
+Your own copy of a repository on GitHub ([GitHub docs](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/working-with-forks/fork-a-repo)). Introduced in [setup](../labs/setup/README.md).
 
 ### Generated config
 
@@ -112,7 +112,7 @@ An open-source project started from a copy of Terraform's code ([OpenTofu FAQ](h
 
 ### Org
 
-Okta's word for a tenant. The docs use both words for the same thing.
+Okta's word for a tenant. The docs use both words for the same thing. Introduced in [first_group](../labs/first_group/README.md).
 
 ### Output
 
@@ -120,7 +120,7 @@ An `output` block prints a value after `apply`, such as group IDs. `terraform ou
 
 ### path.module
 
-The folder of the module the expression is in. `providers.tf` uses `"${path.module}/okta.pem"` to find the key file next to the `.tf` files ([references](https://developer.hashicorp.com/terraform/language/expressions/references)). Introduced in [setup](../labs/setup/README.md).
+The folder of the module the expression is in. `providers.tf` uses `"${path.module}/okta.pem"` to find the key file next to the `.tf` files ([references](https://developer.hashicorp.com/terraform/language/expressions/references)). You get `providers.tf` in [setup](../labs/setup/README.md) and never change it.
 
 ### plan
 
