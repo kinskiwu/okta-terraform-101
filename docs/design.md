@@ -61,6 +61,7 @@ okta-terraform-101/
 ├── docs/
 │   ├── design.md                   # this file
 │   ├── glossary.md                 # every term the labs use, in admin words
+│   ├── concepts.md                 # desired state, plans, deletes, recovery, policies
 │   ├── tenant_setup.md             # what Okta's setup guide misses, error table
 │   └── production.md               # how real projects differ
 ├── labs/
