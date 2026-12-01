@@ -44,7 +44,7 @@ A setting that makes Terraform create one block's object only after another bloc
 
 ### destroy
 
-`terraform destroy` deletes everything the configuration manages in Okta, after you type `yes`. Objects that Terraform does not manage stay. For a user, Terraform deactivates the account and then deletes it, and Okta can't undo a deletion ([Okta docs](https://help.okta.com/oie/en-us/content/topics/users-groups-profiles/usgp-deactivate-user-account.htm)). Deleting an `okta_user` block does the same on the next `apply`. In the labs this removes three staged test users. On a real org it deletes real people. The README uses it to [start over](../README.md#stuck) and [when you're finished](../README.md#when-youre-finished). See [destroy](https://developer.hashicorp.com/terraform/cli/commands/destroy).
+`terraform destroy` deletes everything the configuration manages in Okta, after you type `yes`. Objects that Terraform does not manage stay. For a user, Terraform deactivates the account and then deletes it, and Okta can't undo a deletion ([Okta docs](https://help.okta.com/oie/en-us/content/topics/users-groups-profiles/usgp-deactivate-user-account.htm)). Deleting an `okta_user` block does the same on the next `apply`. In the labs this removes three staged test users. On a real org it deletes real people. The README uses it [when you're finished](../README.md#when-youre-finished). See [destroy](https://developer.hashicorp.com/terraform/cli/commands/destroy).
 
 ### Drift
 
