@@ -12,7 +12,7 @@ Run every Terraform command in `test-tenant/`.
 | [users](users/README.md) | Three staged test users with a department appear under Directory > People. |
 | [group_rules](group_rules/README.md) | A group rule places users into a team group by department. |
 | [import](import/README.md) | A group made by hand in the Admin Console comes under Terraform. `plan` then shows no changes. |
-| [app](app/README.md) | An OIDC web app exists and is assigned to a team group. A [data source](../docs/glossary.md#data-source) reads a group that Terraform does not manage. |
+| [app](app/README.md) | An OpenID Connect (OIDC) web app exists and is assigned to a team group. A [data source](../docs/glossary.md#data-source) reads a group that Terraform does not manage. |
 | [app_sign_on_policy](app_sign_on_policy/README.md) | The lab app uses its own app sign-on policy. The policy's page shows its rules in the order you set. |
 | [global_session_policy](global_session_policy/README.md) | A global session policy for one team group sits at priority 1, with two rules in order. |
 | [move_resources](move_resources/README.md) | Lab Admins moves into the team groups and keeps its ID. The imported group leaves Terraform and stays in Okta. |

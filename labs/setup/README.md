@@ -39,15 +39,15 @@ Goal: `terraform plan` in `test-tenant/` reads your configuration and reports no
 
    Expected result: an Admin Console at a URL like `https://integrator-1234567-admin.okta.com`.
 
-4. **Create the Terraform service app** by following Okta's [Enable Terraform access](https://developer.okta.com/docs/guides/terraform-enable-org-access/main/) guide, with the scopes and admin role in [tenant setup](../../docs/tenant_setup.md). Generate the key in the Admin Console. The key shows as JWK; click **PEM** to switch.
+4. **Create the Terraform service app** by following Okta's [Enable Terraform access](https://developer.okta.com/docs/guides/terraform-enable-org-access/main/) guide, with the scopes and admin role in [tenant setup](../../docs/tenant_setup.md). Generate the key in the Admin Console. The key shows as a JSON Web Key (JWK). Click **PEM** to switch.
 
-   Expected result: the app's **Public Keys** list shows one active key with a KID.
+   Expected result: the app's **Public Keys** list shows one active key with a key ID (KID).
 
-5. **Save the private key in `test-tenant/` as `okta.pem`, not `okta.pem.txt`.** Create the file in a text editor and paste the PEM key as is, from the `-----BEGIN` line to the `-----END` line. Okta shows the private key only once.
+5. **Save the private key in `test-tenant/` as `okta.pem`, not `okta.pem.txt`.** Create the file in a text editor. Paste the whole PEM key, from the `-----BEGIN` line to the `-----END` line. Okta shows the private key only once.
 
    Expected result: the file's first line starts with `-----BEGIN` and its last line starts with `-----END`.
 
-   No `openssl` conversion is needed: provider 8.0.0 reads both `BEGIN RSA PRIVATE KEY` (PKCS#1) and `BEGIN PRIVATE KEY` (PKCS#8) keys ([provider source](https://github.com/okta/terraform-provider-okta/blob/v8.0.0/sdk/v2_requestExecutor.go)). Okta's guide still says to convert to PKCS#1; that step predates PKCS#8 support.
+   No `openssl` conversion is needed: provider 8.0.0 reads both `BEGIN RSA PRIVATE KEY` (PKCS#1) and `BEGIN PRIVATE KEY` (PKCS#8) keys ([provider source](https://github.com/okta/terraform-provider-okta/blob/v8.0.0/sdk/v2_requestExecutor.go)). Okta's guide still says to convert to PKCS#1. That step is older than PKCS#8 support.
 
 6. **Open a terminal in `test-tenant/` and copy the example variables file.** Use `okta-terraform-101-main` in the `cd` command if you downloaded the ZIP.
 
@@ -87,7 +87,7 @@ Goal: `terraform plan` in `test-tenant/` reads your configuration and reports no
 
     Expected result: `No changes. Your infrastructure matches the configuration.`
 
-    If you see this instead: `No configuration files`. You are not in `test-tenant/`; see [errors](../../docs/tenant_setup.md#errors).
+    If you see this instead: `No configuration files`. You are not in `test-tenant/`. See [errors](../../docs/tenant_setup.md#errors).
 
     This `plan` does not sign in to your tenant yet: with nothing to manage, Terraform skips the provider. The first sign-in happens at the `apply` in [first_group](../first_group/README.md).
 
@@ -98,7 +98,7 @@ In the Admin Console, open **Applications > Applications** and select your servi
 ## What you learned
 
 - Terraform runs from one folder, `test-tenant/`, and reads every `.tf` file in it.
-- The provider signs in as a service app with a private key; no admin password is involved.
+- The provider signs in as a service app with a private key. It uses no admin password.
 - `terraform.tfvars` and `okta.pem` hold your credentials and never leave your machine.
 
 ## Tested
