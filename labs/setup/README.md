@@ -43,7 +43,9 @@ Goal: `terraform plan` in `test-tenant/` reads your configuration and reports no
 
    Expected result: an Admin Console at a URL like `https://integrator-1234567-admin.okta.com`.
 
-4. **Create the Terraform service app** by following Okta's [Enable Terraform access](https://developer.okta.com/docs/guides/terraform-enable-org-access/main/) guide, with the scopes and admin role in [tenant setup](../../docs/tenant_setup.md). Generate the key in the Admin Console. The key shows as a JSON Web Key (JWK). Click **PEM** to switch to Privacy-Enhanced Mail (PEM) format. Okta shows the private key only once, so keep the dialog open until step 5 is done.
+4. **Create the Terraform service app** by following Okta's [Enable Terraform access](https://developer.okta.com/docs/guides/terraform-enable-org-access/main/) guide, with the scopes and admin role in [tenant setup](../../docs/tenant_setup.md). Generate the key in the Admin Console. Okta shows the private key only once, so keep the dialog open until step 5 is done.
+
+   The key shows as a JSON Web Key (JWK). Click **PEM** (Privacy-Enhanced Mail) to switch.
 
    Expected result: the app's **Public Keys** list shows one active key with a key ID (KID).
 
@@ -51,7 +53,7 @@ Goal: `terraform plan` in `test-tenant/` reads your configuration and reports no
 
    Expected result: the file's first line starts with `-----BEGIN` and its last line starts with `-----END`.
 
-   No `openssl` conversion is needed. Provider 8.0.0 reads both Public-Key Cryptography Standards (PKCS) key formats: `BEGIN RSA PRIVATE KEY` (PKCS#1) and `BEGIN PRIVATE KEY` (PKCS#8) ([provider source](https://github.com/okta/terraform-provider-okta/blob/v8.0.0/sdk/v2_requestExecutor.go)). Okta's guide still says to convert to PKCS#1. That step is older than PKCS#8 support.
+   No `openssl` conversion is needed, because provider 8.0.0 reads both Public-Key Cryptography Standards (PKCS) key formats: `BEGIN RSA PRIVATE KEY` (PKCS#1) and `BEGIN PRIVATE KEY` (PKCS#8) ([provider source](https://github.com/okta/terraform-provider-okta/blob/v8.0.0/sdk/v2_requestExecutor.go)). Okta's guide still says to convert to PKCS#1. That step is older than PKCS#8 support.
 
 6. **Open a terminal in `test-tenant/` and copy the example variables file.** Use `okta-terraform-101-main` in the `cd` command if you downloaded the ZIP.
 
