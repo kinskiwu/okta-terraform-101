@@ -77,7 +77,7 @@ resource "okta_group" "console_group" {
    terraform plan
    ```
 
-   Expected result: `Plan: 1 to import, 0 to add, 0 to change, 0 to destroy.` If the plan also shows a change, the block differs from the group in Okta. Edit `groups.tf` to match, then run `plan` again.
+   Expected result: `Plan: 1 to import, 0 to add, 0 to change, 0 to destroy.` If the plan also shows a change, the block differs from the group in Okta. Edit `groups.tf` to match, then run `plan` again. Otherwise `apply` changes the group in Okta to match the block.
 
 7. **Import the group.**
 

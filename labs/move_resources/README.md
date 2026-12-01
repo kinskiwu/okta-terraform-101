@@ -17,8 +17,6 @@ Goal: Lab Admins moves into the team groups and keeps its ID. Console Group leav
 
 This lab changes what Terraform tracks, not what exists in Okta.
 
-A block is a section of code that starts with a name and is wrapped in braces, `{ }`.
-
 `groups.tf` keeps only the team groups block. The `lab_admins` and `console_group` blocks leave:
 
 ```hcl

@@ -27,7 +27,7 @@ Goal: `terraform plan` in `test-tenant/` reads your configuration and reports no
 
    Expected result: a new `okta-terraform-101` folder.
 
-   If you fork, push only what `.gitignore` allows. Never run `git add -f`, and keep the key file named `okta.pem`.
+   No lab needs a push. If you fork and push, push only what `.gitignore` allows. Never run `git add -f`, and keep the key file named `okta.pem`.
 
 2. **Install Terraform** from HashiCorp's [install page](https://developer.hashicorp.com/terraform/install).
 

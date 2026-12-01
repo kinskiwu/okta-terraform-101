@@ -27,7 +27,7 @@ Hands-on labs that teach Okta administrators to manage Okta with Terraform. You 
 - **Use a test tenant.** I recommend a new [Okta Integrator Free Plan](https://developer.okta.com/signup/) tenant. A [30-day free trial](https://www.okta.com/free-trial/) also works, but it expires. The labs make real changes: they give a service app Super Administrator and add a global session policy. Use your judgment about which tenant fits.
 - **New to Git?** Git is a tool that copies a project's files to your computer and tracks changes to them. GitHub's [Set up Git](https://docs.github.com/en/get-started/git-basics/set-up-git) guide shows how to install it. You can also skip Git and download the files as a ZIP. The [setup lab](labs/setup/README.md) shows both ways.
 - Use a separate browser profile from any work Okta account.
-- Your fork is public ([GitHub docs](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/working-with-forks/about-permissions-and-visibility-of-forks)). `terraform.tfvars`, `okta.pem` and state files stay on your machine. `.gitignore` keeps them out of git.
+- If you fork this repo, your fork is public ([GitHub docs](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/working-with-forks/about-permissions-and-visibility-of-forks)). `terraform.tfvars`, `okta.pem` and state files stay on your machine. `.gitignore` keeps them out of git.
 
 ## Get started
 
@@ -68,6 +68,8 @@ terraform destroy
 Type `yes` when asked. Expected result: `Destroy complete! Resources: 15 destroyed.`
 
 This deletes every object the labs created except Console Group, which Terraform stopped tracking in move_resources. Delete Console Group by hand under **Directory > Groups**.
+
+Terraform deactivates the three test users and then deletes them. Okta can't undo a user deletion ([Okta docs](https://help.okta.com/oie/en-us/content/topics/users-groups-profiles/usgp-deactivate-user-account.htm)). Never run `terraform destroy` in a folder that manages real users.
 
 ## License
 

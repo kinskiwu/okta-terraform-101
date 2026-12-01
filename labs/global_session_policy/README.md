@@ -19,7 +19,7 @@ Goal: a global session policy for the Engineering group appears at priority 1. I
 
 ## What changes
 
-`policies.tf` keeps the app sign-on policy and adds a global session policy with two rules. Each is a block: a section of code that starts with a name and is wrapped in braces, `{ }`.
+`policies.tf` keeps the app sign-on policy and adds a global session policy with two rules.
 
 ```hcl
 resource "okta_policy_signon" "engineering" {
@@ -52,6 +52,7 @@ resource "okta_policy_rule_signon" "engineering_second" {
   network_connection = "ANYWHERE"
   session_lifetime   = 480
 
+  # Terraform ignores priority when ordering creates, so Okta must get rule 1 first.
   depends_on = [okta_policy_rule_signon.engineering_first]
 }
 ```

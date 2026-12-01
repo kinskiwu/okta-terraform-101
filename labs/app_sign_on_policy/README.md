@@ -42,15 +42,13 @@ resource "okta_app_signon_policy_rules" "lab_web_app" {
 }
 ```
 
-- `okta_app_signon_policy_rules` applies every rule in order, as one unit. It needs [provider](../../docs/glossary.md#provider) 6.6.0 or later ([Okta guide](https://developer.okta.com/docs/guides/terraform-migrate-consolidated-app-sign-on-policy-rules/main/)).
+- `okta_app_signon_policy_rules` applies every rule in order, as one unit ([Okta guide](https://developer.okta.com/docs/guides/terraform-migrate-consolidated-app-sign-on-policy-rules/main/)).
 - Every rule sets an explicit priority.
 - Rule names are unique within the policy.
 - The policy's built-in Catch-all Rule sits at priority 99 ([provider docs](https://github.com/okta/terraform-provider-okta/blob/v8.0.0/docs/resources/app_signon_policy_rules.md)). It is a system rule, so this lab does not declare it. No rule takes its priority.
 - `policies.tf` will hold every policy type later labs add.
 
-A block is a section of code that starts with a name and is wrapped in braces, `{ }`.
-
-`apps.tf` gets one line in the app block, which attaches the policy to Lab Web App only:
+The shipped `apps.tf` is the app lab's file with one new line in the app block. The line attaches the policy to Lab Web App only:
 
 ```hcl
   authentication_policy = okta_app_signon_policy.lab_web_app.id
