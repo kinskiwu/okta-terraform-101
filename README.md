@@ -33,6 +33,7 @@ Hands-on labs that teach Okta administrators to manage Okta with Terraform. You 
 
 1. Start with [setup](labs/setup/README.md).
 2. Work through the labs in the order of the [lab list](labs/README.md). It also shows what you see when each lab works.
+3. When a lab links to [concepts](docs/concepts.md), read that section. It explains how Terraform decides what to change.
 
 Run every Terraform command in `test-tenant/`.
 

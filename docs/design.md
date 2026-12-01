@@ -271,6 +271,7 @@ Lab details:
 |---|---|
 | `glossary.md` | Each term the labs use, in admin words, with the lab that introduces it; also `api_token`, which the labs do not use |
 | `tenant_setup.md` | What Okta's guide leaves out (see Authentication), plus the error table |
+| `concepts.md` | The ideas the labs rely on: desired state, reading a plan, what deletes a real object, recovering from a failed apply or lost state, and which Okta policy applies. Labs link to the section they need |
 | `production.md` | What changes for real use: remote state with locking, a secrets manager, CI that applies after review, custom least-privilege roles, one folder per org, rate limits (`max_api_capacity`, saved plans with `-out`, when `-refresh=false` is safe), and never editing managed objects in the console |
 
 ## Coverage of Okta's Terraform guides
