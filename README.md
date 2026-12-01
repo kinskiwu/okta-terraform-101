@@ -24,7 +24,7 @@ Hands-on labs that teach Okta administrators to manage Okta with Terraform. You 
 
 ## Before you start
 
-- **Use a new test tenant. Never use a work tenant.** I recommend a new [Okta Integrator Free Plan](https://developer.okta.com/signup/) tenant. A [30-day free trial](https://www.okta.com/free-trial/) also works, but it expires. The labs make real changes: they give a service app Super Administrator and add a global session policy.
+- **Use a test tenant.** I recommend a new [Okta Integrator Free Plan](https://developer.okta.com/signup/) tenant. A [30-day free trial](https://www.okta.com/free-trial/) also works, but it expires. The labs make real changes: they give a service app Super Administrator and add a global session policy. Use your judgment about which tenant fits.
 - **New to Git?** Git is a tool that copies a project's files to your computer and tracks changes to them. GitHub's [Set up Git](https://docs.github.com/en/get-started/git-basics/set-up-git) guide shows how to install it. You can also skip Git and download the files as a ZIP. The [setup lab](labs/setup/README.md) shows both ways.
 - Use a separate browser profile from any work Okta account.
 - Your fork is public ([GitHub docs](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/working-with-forks/about-permissions-and-visibility-of-forks)). `terraform.tfvars`, `okta.pem` and state files stay on your machine. `.gitignore` keeps them out of git.
