@@ -40,13 +40,11 @@ See [`okta_group`](https://github.com/okta/terraform-provider-okta/blob/v8.0.0/d
 
    Expected result: `ls` lists `groups.tf`.
 
-   Open `groups.tf` in a text editor and write the code at each TODO.
+   Open `groups.tf` in a text editor and write the code at each TODO. Delete each TODO comment once its code is written.
 
    Short on time or stuck? Copy the answer instead: `cp ../labs/first_group/answer/groups.tf .`
 
    `terraform init` already ran in setup. Run it again only when `providers.tf` or the lock file changes. It reads both files and downloads the [provider](../../docs/glossary.md#provider) ([init](../../docs/glossary.md#init)).
-
-   Delete each TODO comment once its code is written, then run `terraform fmt`.
 
 2. **Format the files.**
 

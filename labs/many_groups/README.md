@@ -36,7 +36,7 @@ Goal: one block with `for_each` creates three department groups. An output print
 
    Expected result: `ls` lists `groups.tf`, `outputs.tf` and `variables.tf`.
 
-   The `groups.tf` and `variables.tf` copies replace your versions of those files. `outputs.tf` is new. Open the three files in a text editor and write the code at each TODO.
+   The `groups.tf` and `variables.tf` copies replace your versions of those files. `outputs.tf` is new. Open the three files in a text editor and write the code at each TODO. Delete each TODO comment once its code is written, then run `terraform fmt`.
 
    Short on time or stuck? Copy the answers instead:
 
@@ -45,8 +45,6 @@ Goal: one block with `for_each` creates three department groups. An output print
    cp ../labs/many_groups/answer/variables.tf .
    cp ../labs/many_groups/answer/outputs.tf .
    ```
-
-   Delete each TODO comment once its code is written, then run `terraform fmt`.
 
 2. **Preview the change.**
 

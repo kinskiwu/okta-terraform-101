@@ -43,11 +43,9 @@ See [`okta_group_rule`](https://github.com/okta/terraform-provider-okta/blob/v8.
 
    Expected result: `ls` lists `group_rules.tf`.
 
-   Open `group_rules.tf` in a text editor and write the code at each TODO.
+   Open `group_rules.tf` in a text editor and write the code at each TODO. Delete each TODO comment once its code is written, then run `terraform fmt`.
 
    Short on time or stuck? Copy the answer instead: `cp ../labs/group_rules/answer/group_rules.tf .`
-
-   Delete each TODO comment once its code is written, then run `terraform fmt`.
 
 2. **Preview the change.**
 

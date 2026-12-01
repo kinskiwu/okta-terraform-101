@@ -41,11 +41,9 @@ See [`okta_user`](https://github.com/okta/terraform-provider-okta/blob/v8.0.0/do
 
    Expected result: `ls` lists `users.tf`.
 
-   Open `users.tf` in a text editor and write the code at each TODO.
+   Open `users.tf` in a text editor and write the code at each TODO. Delete each TODO comment once its code is written, then run `terraform fmt`.
 
    Short on time or stuck? Copy the answer instead: `cp ../labs/users/answer/users.tf .`
-
-   Delete each TODO comment once its code is written, then run `terraform fmt`.
 
 2. **Preview the change.**
 
