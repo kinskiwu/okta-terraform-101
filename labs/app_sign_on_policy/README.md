@@ -11,36 +11,9 @@ Goal: Salesforce uses its own app sign-on policy with two ordered rules. The pol
 - [app](../app/README.md) done.
 - `test-tenant/` holds the setup files and `groups.tf`, `variables.tf`, `outputs.tf`, `users.tf`, `group_rules.tf`, `imports.tf` and `apps.tf`.
 
-## What changes
+## What to build
 
-`policies.tf` is new. It creates the policy and all its rules as one unit. [Which Okta policy applies](../../docs/concepts.md#which-okta-policy-applies) explains how app sign-on policies relate to the default policy:
-
-```hcl
-resource "okta_app_signon_policy" "salesforce_policy" {
-  name        = "Salesforce policy"
-  description = "Sign-on rules for the Salesforce app"
-}
-
-resource "okta_app_signon_policy_rules" "salesforce_policy_rules" {
-  policy_id = okta_app_signon_policy.salesforce_policy.id
-
-  rule {
-    name            = "Engineering two factor rule"
-    priority        = 1
-    access          = "ALLOW"
-    factor_mode     = "2FA"
-    groups_included = [okta_group.managed["dept_engineering"].id]
-  }
-
-  rule {
-    name            = "Sales one factor rule"
-    priority        = 2
-    access          = "ALLOW"
-    factor_mode     = "1FA"
-    groups_included = [okta_group.managed["dept_sales"].id]
-  }
-}
-```
+`policies.tf` is new. At its TODOs, create the policy and all its rules as one unit. [Which Okta policy applies](../../docs/concepts.md#which-okta-policy-applies) explains how app sign-on policies relate to the default policy.
 
 - `okta_app_signon_policy_rules` applies every rule in order, as one unit ([Okta guide](https://developer.okta.com/docs/guides/terraform-migrate-consolidated-app-sign-on-policy-rules/main/)).
 - Every rule sets an explicit priority.
@@ -64,23 +37,28 @@ resource "okta_app_signon_policy_rules" "salesforce_policy_rules" {
 
 See [`okta_app_signon_policy`](https://github.com/okta/terraform-provider-okta/blob/v8.0.0/docs/resources/app_signon_policy.md) and [`okta_app_signon_policy_rules`](https://github.com/okta/terraform-provider-okta/blob/v8.0.0/docs/resources/app_signon_policy_rules.md) for every argument.
 
-The shipped `apps.tf` is the app lab's file with one new line in the app block. The line attaches the policy to Salesforce only:
-
-```hcl
-  authentication_policy = okta_app_signon_policy.salesforce_policy.id
-```
+`apps.tf` gets one new line in the Salesforce app block, at the TODO. The line sets `authentication_policy`, which attaches the policy to Salesforce only.
 
 ## Steps
 
-1. **Copy the two files in.** In `test-tenant/`:
+1. **Open the starters.** In `test-tenant/`:
 
    ```
-   cp ../labs/app_sign_on_policy/answer/policies.tf .
-   cp ../labs/app_sign_on_policy/answer/apps.tf .
+   cp ../labs/app_sign_on_policy/policies.tf .
+   cp ../labs/app_sign_on_policy/apps.tf .
    ls
    ```
 
    Expected result: `ls` lists `apps.tf` and `policies.tf`.
+
+   The copy replaces your `apps.tf`. Open each file in a text editor and write the code at each TODO.
+
+   Short on time or stuck? Copy the answer instead:
+
+   ```
+   cp ../labs/app_sign_on_policy/answer/policies.tf .
+   cp ../labs/app_sign_on_policy/answer/apps.tf .
+   ```
 
 2. **Preview the change.**
 
@@ -108,6 +86,8 @@ In the Admin Console, open **Security > Authentication Policies > Salesforce pol
 
 - The rules read, top to bottom: Engineering two factor rule, Sales one factor rule, Catch-all Rule.
 - **Applications** on the same page lists only Salesforce.
+
+Compare your file with `answer/` if `plan` differs from the expected result.
 
 ## What you learned
 
