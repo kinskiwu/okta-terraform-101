@@ -11,42 +11,11 @@ Goal: an OpenID Connect (OIDC) web app named Salesforce is assigned to a new gro
 - [import](../import/README.md) done.
 - `test-tenant/` holds the setup files and `groups.tf`, `variables.tf`, `outputs.tf`, `users.tf`, `group_rules.tf` and `imports.tf`.
 
-## What changes
+## What to build
 
-`groups.tf` gets one group for the app's users:
+`groups.tf` gets one group for the app's users, at the TODO at the end.
 
-```hcl
-resource "okta_group" "app_salesforce_users" {
-  name        = "app_salesforce_users"
-  description = "People assigned the Salesforce app"
-}
-```
-
-`apps.tf` is new. It creates the app, assigns it to app_salesforce_users, and reads the built-in Everyone group:
-
-```hcl
-resource "okta_app_oauth" "salesforce" {
-  label          = "Salesforce"
-  type           = "web"
-  grant_types    = ["authorization_code"]
-  response_types = ["code"]
-  redirect_uris  = ["http://localhost:8080/authorization-code/callback"]
-  omit_secret    = true
-}
-
-resource "okta_app_group_assignments" "salesforce" {
-  app_id = okta_app_oauth.salesforce.id
-
-  group {
-    id = okta_group.app_salesforce_users.id
-  }
-}
-
-data "okta_group" "everyone" {
-  name = "Everyone"
-  type = "BUILT_IN"
-}
-```
+`apps.tf` is new. At its TODOs, create the app, assign it to app_salesforce_users, and read the built-in Everyone group.
 
 The app is a generic OIDC web app named Salesforce, so the names look like a real tenant's. It is not the Salesforce integration from the Okta Integration Network, and it signs no one in to Salesforce.
 
@@ -80,27 +49,30 @@ Okta generates a client secret for the app. By default the provider stores it in
 
 See [`okta_app_oauth`](https://github.com/okta/terraform-provider-okta/blob/v8.0.0/docs/resources/app_oauth.md) and [`okta_app_group_assignments`](https://github.com/okta/terraform-provider-okta/blob/v8.0.0/docs/resources/app_group_assignments.md) for every argument.
 
-`outputs.tf` gets one output. It shows that the data source read an object Terraform does not manage. Nothing else uses it:
-
-```hcl
-output "everyone_group_id" {
-  description = "Okta ID of the built-in Everyone group, read but not managed"
-  value       = data.okta_group.everyone.id
-}
-```
+`outputs.tf` gets one output, at the TODO at the end. It shows that the data source read an object Terraform does not manage. Nothing else uses it.
 
 ## Steps
 
-1. **Copy the three files in.** In `test-tenant/`:
+1. **Open the starters.** In `test-tenant/`:
+
+   ```
+   cp ../labs/app/groups.tf .
+   cp ../labs/app/apps.tf .
+   cp ../labs/app/outputs.tf .
+   ls
+   ```
+
+   Expected result: `ls` lists `apps.tf`, `groups.tf` and `outputs.tf`.
+
+   The copies of `groups.tf` and `outputs.tf` replace your versions of those files. Open each file in a text editor and write the code at each TODO. Delete each TODO comment once its code is written, then run `terraform fmt`.
+
+   Short on time or stuck? Copy the answers instead:
 
    ```
    cp ../labs/app/answer/groups.tf .
    cp ../labs/app/answer/apps.tf .
    cp ../labs/app/answer/outputs.tf .
-   ls
    ```
-
-   Expected result: `ls` lists `apps.tf`, `groups.tf` and `outputs.tf`.
 
 2. **Preview the change.**
 
@@ -123,6 +95,8 @@ output "everyone_group_id" {
 ## Check
 
 In the Admin Console, open **Applications > Applications > Salesforce > Assignments**. app_salesforce_users is the only assigned group. Under **Directory > Groups > Everyone**, the ID at the end of the page address matches `everyone_group_id`.
+
+Compare your file with `answer/` if `plan` differs from the expected result.
 
 ## What you learned
 

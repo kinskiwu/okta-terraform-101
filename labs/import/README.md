@@ -12,24 +12,11 @@ Goal: a group made by hand in the Admin Console comes under Terraform, and `plan
 - [group_rules](../group_rules/README.md) done.
 - `test-tenant/` holds the setup files and `groups.tf`, `variables.tf`, `outputs.tf`, `users.tf` and `group_rules.tf`.
 
-## What changes
+## What to build
 
-`imports.tf` is new. It tells Terraform which existing Okta object a resource address should take over:
+`imports.tf` is new: uncomment its `import` block and paste in the group ID. It tells Terraform which existing Okta object a resource address should take over.
 
-```hcl
-import {
-  to = okta_group.app_zoom_users
-  id = "paste-group-id-here"
-}
-```
-
-`groups.tf` gets a block for that group:
-
-```hcl
-resource "okta_group" "app_zoom_users" {
-  name = "app_zoom_users"
-}
-```
+`groups.tf` gets a block for that group at the end, tidied from the block Terraform writes for you in step 3.
 
 ## Steps
 
@@ -37,13 +24,15 @@ resource "okta_group" "app_zoom_users" {
 
    Expected result: the group's page opens. Its URL ends in the group ID, which starts with `00g`.
 
-2. **Copy `imports.tf` in.** In `test-tenant/`:
+2. **Open the `imports.tf` starter.** In `test-tenant/`:
 
    ```
-   cp ../labs/import/answer/imports.tf .
+   cp ../labs/import/imports.tf .
    ```
 
-   Open `imports.tf` in a text editor and replace `paste-group-id-here` with the group ID. Keep the quotes.
+   Open `imports.tf` in a text editor and write the code at the TODO: remove the `#` marks and replace `paste-group-id-here` with the group ID. Keep the quotes. Delete each TODO comment once its code is written, then run `terraform fmt`.
+
+   Short on time or stuck? Copy the answer instead: `cp ../labs/import/answer/imports.tf .`, then paste the group ID the same way.
 
    Expected result: `imports.tf` reads `id = "00g..."`, with your group ID inside the quotes.
 
@@ -57,17 +46,24 @@ resource "okta_group" "app_zoom_users" {
 
    If you see this instead: `Cannot import non-existent remote object`. The ID in `imports.tf` is wrong. Copy it from the group's URL again. Other errors are in [errors](../../docs/tenant_setup.md#errors).
 
-4. **Compare `generated.tf` with the shipped `groups.tf`.** Open both.
+4. **Read `generated.tf`.** Open it in a text editor.
 
-   Expected result: `generated.tf` holds one `okta_group` block named `app_zoom_users` with `name = "app_zoom_users"`, plus attributes set to `null`. `null` means the argument is left out, so its default applies ([types and values](https://developer.hashicorp.com/terraform/language/expressions/types)). The shipped block keeps only `name`.
+   Expected result: `generated.tf` holds one `okta_group` block named `app_zoom_users` with `name = "app_zoom_users"`, plus attributes set to `null`. `null` means the argument is left out, so its default applies ([types and values](https://developer.hashicorp.com/terraform/language/expressions/types)). The tidied block keeps only `name`.
 
-5. **Copy in the shipped `groups.tf` and delete `generated.tf`.** Keeping both declares the group twice.
+5. **Open the `groups.tf` starter, paste in the block, and delete `generated.tf`.** Keeping both declares the group twice.
 
    ```
-   cp ../labs/import/answer/groups.tf .
+   cp ../labs/import/groups.tf .
+   ```
+
+   The copy replaces your version of that file. Open it in a text editor. At the TODO, paste the block from `generated.tf` and delete every line set to `null`. Delete each TODO comment, then run `terraform fmt`. Then:
+
+   ```
    rm generated.tf
    ls
    ```
+
+   Short on time or stuck? Copy the answer instead: `cp ../labs/import/answer/groups.tf .`
 
    Expected result: `ls` lists `imports.tf` and no `generated.tf`.
 
@@ -101,10 +97,12 @@ These labs do not import policy rules. A rule's ID is not in the Admin Console U
 
 In the Admin Console, open **Directory > Groups > app_zoom_users**. The group is unchanged, with the same ID as in `imports.tf`. `terraform state list` now includes `okta_group.app_zoom_users`.
 
+Compare your file with `answer/` if `plan` differs from the expected result.
+
 ## What you learned
 
 - An `import` block brings an existing object under Terraform without recreating it.
-- `-generate-config-out` drafts the resource block. You copy in the shipped `groups.tf` and delete the draft.
+- `-generate-config-out` drafts the resource block. You paste the tidied block into `groups.tf` and delete the draft.
 - Run `plan` until it shows only the import, before you `apply`.
 
 ## At work
