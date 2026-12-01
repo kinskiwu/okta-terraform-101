@@ -104,7 +104,7 @@ In the Admin Console, open **Directory > Groups > Console Group**. The group is 
 ## What you learned
 
 - An `import` block brings an existing object under Terraform without recreating it.
-- `-generate-config-out` drafts the resource block. You copy in a clean block and delete the draft.
+- `-generate-config-out` drafts the resource block. You copy in the shipped `groups.tf` and delete the draft.
 - Run `plan` until it shows only the import, before you `apply`.
 
 ## Tested

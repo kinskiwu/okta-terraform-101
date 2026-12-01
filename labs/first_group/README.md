@@ -37,7 +37,7 @@ resource "okta_group" "lab_admins" {
 
    Expected result: `ls` lists `groups.tf`.
 
-   `terraform init` already ran in setup. Run it again only when `providers.tf` or the lock file changes. It reads both files and downloads the provider ([init](../../docs/glossary.md#init)).
+   `terraform init` already ran in setup. Run it again only when `providers.tf` or the lock file changes. It reads both files and downloads the [provider](../../docs/glossary.md#provider) ([init](../../docs/glossary.md#init)).
 
 2. **Format the files.**
 
@@ -91,7 +91,7 @@ resource "okta_group" "lab_admins" {
 
    Expected result: the group's `id`, `name` and `description`. The `id` matches the one in the group's Admin Console URL.
 
-`apply` wrote `terraform.tfstate`, the state file: Terraform's record of which Okta object each resource is. Without it, Terraform would try to create the group again. `.terraform.lock.hcl` records the exact provider version, 8.0.0, so every learner runs the same provider.
+`apply` wrote `terraform.tfstate`, the state file: Terraform's record of which Okta object each resource is. Without it, Terraform would try to create the group again. `.terraform.lock.hcl` records the exact provider version, 8.0.0, so your run uses the same provider as everyone else's.
 
 ## Check
 

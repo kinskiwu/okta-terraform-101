@@ -109,7 +109,11 @@ Terraform ignores `priority` when it decides what to create first ([Okta syntax 
 
 ## Check
 
-In the Admin Console, open **Security > Global Session Policy**. Engineering Sessions is at priority 1, above Default Policy. Its rules read, top to bottom: Engineering off network, Engineering anywhere, Default Rule. **Assigned to groups** shows Engineering only.
+In the Admin Console, open **Security > Global Session Policy**.
+
+- Engineering Sessions is at priority 1, above Default Policy.
+- Its rules read, top to bottom: Engineering off network, Engineering anywhere, Default Rule.
+- **Assigned to groups** shows Engineering only.
 
 ## What you learned
 

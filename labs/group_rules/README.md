@@ -59,7 +59,10 @@ resource "okta_group_rule" "engineering" {
 
 ## Check
 
-In the Admin Console, open **Directory > Groups > Engineering > People**. Alex Rivera is a member, managed by the rule Engineering by department. The rule also works for staged users, so nobody is activated. Sam Patel and Jordan Lee are not members.
+In the Admin Console, open **Directory > Groups > Engineering > People**.
+
+- Alex Rivera is a member, managed by the rule Engineering by department. The rule adds staged users without activating them.
+- Sam Patel and Jordan Lee are not members.
 
 ## What you learned
 
