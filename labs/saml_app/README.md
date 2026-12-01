@@ -11,37 +11,13 @@ Goal: a SAML app named Zendesk exists in the Admin Console and is assigned to a 
 - [group_attribute](../group_attribute/README.md) done.
 - `test-tenant/` holds the setup files and `groups.tf`, `variables.tf`, `outputs.tf`, `users.tf`, `group_rules.tf`, `apps.tf`, `policies.tf`, `moves.tf` and `schemas.tf`.
 
-## What changes
+## What to build
 
 Most apps in a company sign users in with SAML. This lab builds a custom SAML app with placeholder service provider addresses on `example.com`, the same way the app lab built an OIDC app on `localhost`. It signs no one in to Zendesk, and it is not the Zendesk integration from the Okta Integration Network.
 
-`groups.tf` gets one group for the app's users, app_zendesk_users, with the same `custom_profile_attributes` and `depends_on` as the other groups.
+`groups.tf`: add one group for the app's users, app_zendesk_users, at the end, with the same `custom_profile_attributes` and `depends_on` as the other groups.
 
-`apps.tf` gets the SAML app and its assignment:
-
-```hcl
-resource "okta_app_saml" "zendesk" {
-  label                    = "Zendesk"
-  sso_url                  = "https://zendesk.example.com/saml/acs"
-  recipient                = "https://zendesk.example.com/saml/acs"
-  destination              = "https://zendesk.example.com/saml/acs"
-  audience                 = "https://zendesk.example.com/saml/metadata"
-  subject_name_id_template = "$${user.userName}"
-  subject_name_id_format   = "urn:oasis:names:tc:SAML:1.1:nameid-format:emailAddress"
-  response_signed          = true
-  signature_algorithm      = "RSA_SHA256"
-  digest_algorithm         = "SHA256"
-  authn_context_class_ref  = "urn:oasis:names:tc:SAML:2.0:ac:classes:PasswordProtectedTransport"
-}
-
-resource "okta_app_group_assignments" "zendesk" {
-  app_id = okta_app_saml.zendesk.id
-
-  group {
-    id = okta_group.app_zendesk_users.id
-  }
-}
-```
+`apps.tf`: add the SAML app and its group assignment above the `everyone` data source.
 
 - `$${user.userName}` reaches Okta as `${user.userName}`, an Okta template for the user's username. The extra `$` stops Terraform from reading it as its own template ([strings](https://developer.hashicorp.com/terraform/language/expressions/strings)).
 - The three URLs and the audience normally come from the vendor's SAML setup page. Here they are placeholders.
@@ -62,15 +38,19 @@ A catalog app sets `preconfigured_app` instead of the fields marked "for a custo
 
 ## Steps
 
-1. **Copy the two files in.** In `test-tenant/`:
+1. **Open the starters.** In `test-tenant/`, copy them in, open each file in a text editor and write the code at each TODO. Delete each TODO comment once its code is written, then run `terraform fmt`. Each copy replaces your version of that file.
 
    ```
+   cp ../labs/saml_app/groups.tf .
+   cp ../labs/saml_app/apps.tf .
+   ```
+
+   Short on time or stuck? Copy the answers instead:
+
+   ```bash
    cp ../labs/saml_app/answer/groups.tf .
    cp ../labs/saml_app/answer/apps.tf .
-   ls
    ```
-
-   Expected result: `ls` lists `apps.tf` and `groups.tf`.
 
 2. **Preview the change.**
 
@@ -96,6 +76,8 @@ In the Admin Console, open **Applications > Applications > Zendesk**.
 
 - **Sign On** shows SAML 2.0.
 - **Assignments** lists app_zendesk_users as the only group.
+
+Compare your files with `answer/` if `plan` differs from the expected result.
 
 ## What you learned
 
