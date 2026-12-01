@@ -52,7 +52,7 @@ resource "okta_policy_rule_signon" "engineering_second" {
   network_connection = "ANYWHERE"
   session_lifetime   = 480
 
-  # Terraform ignores priority when ordering creates, so Okta must get rule 1 first.
+  # Terraform ignores priority when ordering creates, so this creates rule 1 first.
   depends_on = [okta_policy_rule_signon.engineering_first]
 }
 ```
