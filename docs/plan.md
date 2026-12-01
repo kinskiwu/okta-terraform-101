@@ -109,7 +109,7 @@ Expected: `fmt` prints nothing; every lab up to `LAB` prints `Success! The confi
 
 - [ ] **`.gitignore`** holds exactly the design's list: `*.tfvars`, `!*.tfvars.example`, `*.pem`, `*.tfstate`, `*.tfstate.*`, `.terraform/`, `*.tfplan`, `crash.log`.
 - [ ] **`LICENSE`** is the MIT text, copyright line `Copyright (c) 2026 okta-terraform-101 contributors`.
-- [ ] **`providers.tf`** has the `terraform` block with both pins, and the `okta` provider block with the four credential variables, `private_key` from Shared names and the four scopes.
+- [ ] **`providers.tf`** has the `terraform` block with both version constraints, and the `okta` provider block with the four credential variables, `private_key` from Shared names and the four scopes.
 - [ ] **`variables.tf`** declares the four credential variables with one-line descriptions.
 - [ ] **`terraform.tfvars.example`** sets `org_name = "integrator-1234567"`, `base_url = "okta.com"`, and placeholder strings `"paste-client-id-here"` and `"paste-key-id-here"`.
 - [ ] **Lock file:** in `test-tenant/`, run `terraform init -backend=false` then `terraform providers lock -platform=darwin_arm64 -platform=darwin_amd64 -platform=linux_amd64 -platform=linux_arm64 -platform=windows_amd64`. Commit `.terraform.lock.hcl` only.
