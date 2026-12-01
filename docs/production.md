@@ -92,9 +92,9 @@ Four tools reduce the risk:
 
 ## What belongs in Terraform at work
 
-- Okta recommends managing each type of object with either Terraform or the Admin Console, not both. Mixing them causes sync issues and errors ([Okta Terraform overview](https://developer.okta.com/docs/guides/terraform-overview/main/)).
+- Okta recommends managing each type of object with either Terraform or the Admin Console, not both. Mixing them can cause synchronization issues and increases the risk of errors ([Okta Terraform overview](https://developer.okta.com/docs/guides/terraform-overview/main/)).
 - A console edit to an object that Terraform manages is [drift](../labs/drift/README.md), and the next `apply` undoes it. Send every change to a managed object through code review and the pipeline. Admins can still view those objects in the console, and manage objects Terraform does not manage.
-- Okta recommends managing objects such as apps through groups rather than users. It runs faster and is less likely to hit a rate limit ([Okta syntax tips](https://developer.okta.com/docs/guides/terraform-syntax-tips/main/)).
+- To avoid rate limit errors, Okta recommends managing objects such as apps through groups rather than users ([Okta syntax tips](https://developer.okta.com/docs/guides/terraform-syntax-tips/main/)).
 - In most orgs an HR system or directory is the profile source for users. Okta calls a profile source "the source of truth for user identities": it creates, updates and deactivates them ([profile sources](https://help.okta.com/oie/en-us/content/topics/users-groups-profiles/usgp-about-profile-sourcing.htm)). Okta's Terraform guide says drift usually comes from more than one tool changing the same objects ([Organize your configuration](https://developer.okta.com/docs/guides/terraform-organize-configuration/main/)). So when a profile source owns your users, leave them to it, and manage groups, group rules, apps and policies in Terraform.
 - If Terraform manages some user fields while a profile source owns others, `custom_profile_attributes_to_ignore` on `okta_user` leaves the named custom fields alone ([`okta_user`](https://github.com/okta/terraform-provider-okta/blob/v8.0.0/docs/resources/user.md)).
 - The labs create three users so the group rule has someone to place. That is a teaching choice. Okta's guides do not forbid managing users in Terraform; they create test users with it, as these labs do ([Manage user access](https://developer.okta.com/docs/guides/terraform-manage-user-access/main/)).
@@ -109,7 +109,7 @@ If you manage users in Terraform, set `status = "DEPROVISIONED"` and apply first
 
 ## Roll back by changing the code back
 
-Terraform has no undo, and it does not roll back a failed apply ([HashiCorp apply tutorial](https://developer.hashicorp.com/terraform/tutorials/cli/apply)). Revert the commit, then plan and apply through the pipeline. Objects that were deleted and created again get new IDs. Deleted users are gone.
+Terraform has no undo, and it does not roll back a failed apply ([HashiCorp apply tutorial](https://developer.hashicorp.com/terraform/tutorials/cli/apply)). Revert the commit, then plan and apply through the pipeline. Objects that were deleted and created again get new IDs, and deleted users can't come back ([what deletes a real object](concepts.md#what-deletes-a-real-object)).
 
 ## Adopt an existing tenant
 
