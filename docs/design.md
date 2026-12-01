@@ -10,13 +10,13 @@ A public repo that teaches Okta administrators who have never used Terraform to 
 
 ## Goals
 
-- A learner finishes with a working Terraform project for one Okta tenant, built one lab at a time and laid out the way real projects are.
+- A learner finishes with a working Terraform project for one Okta tenant, built one lab at a time and laid out like a real project.
 - Each lab ties the Terraform change to the Admin Console page the learner already knows.
 - Every lab runs as written on a fresh free tenant with the versions in [Versions](#versions).
 
 ## Non-goals
 
-- Building a production setup. Remote state, CI, secrets managers, modules and rate-limit tuning are explained in `docs/production.md`, not built.
+- Building a production setup. Environments, remote state, CI and secrets managers are explained in `docs/production.md`, not built.
 - Resources that need paid Okta features, outside accounts or DNS: device assurance, Identity Governance, Identity Threat Protection, custom domains, multibrand, external identity providers, custom authorization servers.
 - A catalog of every provider resource. A new resource becomes a new lab only when it teaches something and runs on a free tenant.
 
@@ -139,7 +139,7 @@ okta-terraform-101/
 ```
 
 - Lab folders are not numbered. The order lives in the lab list, `labs/README.md`, and each lab page links to the next. A new lab adds a folder and a row; no folder is renamed.
-- `test-tenant/` follows the real-project pattern of one folder per Okta org. `production.md` shows it next to a `prod-tenant/`.
+- `test-tenant/` plays the part of a development environment. `production.md` shows one common layout with development and production.
 - `.gitignore`: `*.tfvars` with `!*.tfvars.example`, `*.pem`, `*.tfstate`, `*.tfstate.*`, `.terraform/`, `*.tfplan`, `crash.log`, `.claude/worktrees/`, `.claude/settings.local.json`.
 - `AGENTS.md` applies when someone is learning the labs. Its one hard rule: never read, ask for or repeat `okta.pem`, `terraform.tfvars` or the service app's client ID. Codex reads it directly ([Codex](https://learn.chatgpt.com/docs/agent-configuration/agents-md)); Claude Code reads it through the `@AGENTS.md` import in `CLAUDE.md` ([memory](https://code.claude.com/docs/en/memory)). It holds no lab values; those stay on the lab pages and in the starters.
 - `.claude/settings.json` denies Claude Code's `Read` of `**/*.tfvars` and `**/*.pem`, which also stops `cat`, `head`, `tail`, `sed` and `tee` on them, but not a script or `grep -r` ([permissions](https://code.claude.com/docs/en/permissions)). `terraform.tfvars.example` stays readable. Codex gets the rule only as text in `AGENTS.md`.
@@ -311,7 +311,7 @@ Lab details:
 | `glossary.md` | Each term the labs use, in admin words, with the lab that introduces it; also `api_token`, which the labs do not use |
 | `tenant_setup.md` | What Okta's guide leaves out (see Authentication), plus the error table |
 | `concepts.md` | The ideas the labs rely on: desired state, reading a plan, what deletes a real object, recovering from a failed apply or lost state, and which Okta policy applies. Labs link to the section they need |
-| `production.md` | What changes for real use: remote state with locking, a secrets manager, CI that applies after review, custom least-privilege roles, one folder per org, rate limits (`max_api_capacity`, saved plans with `-out`, when `-refresh=false` is safe), a pinned shared module, what belongs in Terraform at work, deprovisioning users, provider upgrades, rollback, and adopting an existing tenant |
+| `production.md` | One common production pattern, linking out for detail: development and production environments, how a change moves between them, remote state, secrets, custom least-privilege roles, rate limits, what belongs in Terraform at work, deprovisioning users, adopting an existing tenant, and other tools (OpenTofu, Pulumi) |
 
 ## Coverage of Okta's Terraform guides
 

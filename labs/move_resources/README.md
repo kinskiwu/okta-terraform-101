@@ -97,7 +97,7 @@ Compare your files with `answer/` if `plan` differs from the expected result.
 
 ## At work
 
-- A `moved` block in a module that several folders call stays until every folder has applied it. Removing it early makes a folder that has not applied it delete and recreate the object ([refactoring](https://developer.hashicorp.com/terraform/language/modules/develop/refactoring), [production](../../docs/production.md#keep-moved-blocks-across-folders)).
+- A `moved` block in a module that several environments call stays until every environment has applied it. Removing it early makes an environment that has not applied it delete and recreate the object ([refactoring](https://developer.hashicorp.com/terraform/language/modules/develop/refactoring), [production](../../docs/production.md#environments)).
 
 ## Tested
 
