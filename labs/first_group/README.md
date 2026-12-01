@@ -13,16 +13,9 @@ Goal: one group, okta_admins, appears in the Admin Console.
 - [setup](../setup/README.md) done.
 - `test-tenant/` holds `providers.tf`, `variables.tf`, `terraform.tfvars`, `okta.pem` and `.terraform.lock.hcl`.
 
-## What changes
+## What to build
 
-`groups.tf` is new:
-
-```hcl
-resource "okta_group" "okta_admins" {
-  name        = "okta_admins"
-  description = "People who administer this Okta org"
-}
-```
+`groups.tf` is new: add the okta_admins group at its TODO.
 
 `okta_group` is the resource type. `okta_admins` is the name Terraform uses for it. `name` is the name Okta shows. `description` says what the group is for.
 
@@ -38,14 +31,18 @@ See [`okta_group`](https://github.com/okta/terraform-provider-okta/blob/v8.0.0/d
 
 ## Steps
 
-1. **Copy the file in.** In `test-tenant/`:
+1. **Open the starter.** In `test-tenant/`:
 
    ```
-   cp ../labs/first_group/answer/groups.tf .
+   cp ../labs/first_group/groups.tf .
    ls
    ```
 
    Expected result: `ls` lists `groups.tf`.
+
+   Open `groups.tf` in a text editor and write the code at each TODO. Delete each TODO comment once its code is written.
+
+   Short on time or stuck? Copy the answer instead: `cp ../labs/first_group/answer/groups.tf .`
 
    `terraform init` already ran in setup. Run it again only when `providers.tf` or the lock file changes. It reads both files and downloads the [provider](../../docs/glossary.md#provider) ([init](../../docs/glossary.md#init)).
 
@@ -116,6 +113,8 @@ See [`okta_group`](https://github.com/okta/terraform-provider-okta/blob/v8.0.0/d
 ## Check
 
 In the Admin Console, open **Directory > Groups**. okta_admins is listed with the description People who administer this Okta org.
+
+Compare your file with `answer/` if `plan` differs from the expected result.
 
 ## What you learned
 
