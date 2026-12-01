@@ -15,7 +15,11 @@ Goal: `terraform plan` in `test-tenant/` reads your configuration and reports no
 
 ## Steps
 
-1. **Fork this repo on GitHub, install [git](https://git-scm.com/downloads), and clone your fork.** Replace `your-github-user` with your GitHub user name.
+1. **Fork this repo on GitHub.** Then install [git](https://git-scm.com/downloads) and clone your fork. Replace `your-github-user` with your GitHub user name.
+
+   A fork of a public repo is always public ([GitHub docs](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/working-with-forks/about-permissions-and-visibility-of-forks)). To keep your work private, download the ZIP instead (Code > Download ZIP) and skip the fork.
+
+   New to Git? GitHub's [Set up Git](https://docs.github.com/en/get-started/git-basics/set-up-git) guide shows how to install it.
 
    ```
    git clone https://github.com/your-github-user/okta-terraform-101.git
@@ -23,9 +27,7 @@ Goal: `terraform plan` in `test-tenant/` reads your configuration and reports no
 
    Expected result: a new `okta-terraform-101` folder.
 
-   New to Git? GitHub's [Set up Git](https://docs.github.com/en/get-started/git-basics/set-up-git) guide shows how to install it.
-
-   A fork of a public repo is always public ([GitHub docs](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/working-with-forks/about-permissions-and-visibility-of-forks)). Push only what `.gitignore` allows, never run `git add -f`, and keep the key file named `okta.pem`. To keep your work private, download the ZIP instead (Code > Download ZIP) and skip the fork. The ZIP unpacks to `okta-terraform-101-main`.
+   If you fork, push only what `.gitignore` allows. Never run `git add -f`, and keep the key file named `okta.pem`.
 
 2. **Install Terraform** from HashiCorp's [install page](https://developer.hashicorp.com/terraform/install).
 
@@ -35,19 +37,21 @@ Goal: `terraform plan` in `test-tenant/` reads your configuration and reports no
 
    Expected result: `Terraform v1.` followed by a version of 1.8.5 or later.
 
-3. **Create your free tenant** at [developer.okta.com/signup](https://developer.okta.com/signup/). I recommend a new Integrator Free Plan tenant. A [30-day free trial](https://www.okta.com/free-trial/) also works, but it expires. Use a browser profile that has never signed in to a work Okta account.
+3. **Create your free tenant** at [developer.okta.com/signup](https://developer.okta.com/signup/). I recommend a new Integrator Free Plan tenant. A [30-day free trial](https://www.okta.com/free-trial/) also works, but it expires.
+
+   Use a browser profile that has never signed in to a work Okta account.
 
    Expected result: an Admin Console at a URL like `https://integrator-1234567-admin.okta.com`.
 
-4. **Create the Terraform service app** by following Okta's [Enable Terraform access](https://developer.okta.com/docs/guides/terraform-enable-org-access/main/) guide, with the scopes and admin role in [tenant setup](../../docs/tenant_setup.md). Generate the key in the Admin Console. The key shows as a JSON Web Key (JWK). Click **PEM** to switch.
+4. **Create the Terraform service app** by following Okta's [Enable Terraform access](https://developer.okta.com/docs/guides/terraform-enable-org-access/main/) guide, with the scopes and admin role in [tenant setup](../../docs/tenant_setup.md). Generate the key in the Admin Console. The key shows as a JSON Web Key (JWK). Click **PEM** to switch to Privacy-Enhanced Mail (PEM) format. Okta shows the private key only once, so keep the dialog open until step 5 is done.
 
    Expected result: the app's **Public Keys** list shows one active key with a key ID (KID).
 
-5. **Save the private key in `test-tenant/` as `okta.pem`, not `okta.pem.txt`.** Create the file in a text editor. Paste the whole PEM key, from the `-----BEGIN` line to the `-----END` line. Okta shows the private key only once.
+5. **Save the private key in `test-tenant/` as `okta.pem`, not `okta.pem.txt`.** Create the file in a text editor. Paste the whole PEM key, from the `-----BEGIN` line to the `-----END` line.
 
    Expected result: the file's first line starts with `-----BEGIN` and its last line starts with `-----END`.
 
-   No `openssl` conversion is needed: provider 8.0.0 reads both `BEGIN RSA PRIVATE KEY` (PKCS#1) and `BEGIN PRIVATE KEY` (PKCS#8) keys ([provider source](https://github.com/okta/terraform-provider-okta/blob/v8.0.0/sdk/v2_requestExecutor.go)). Okta's guide still says to convert to PKCS#1. That step is older than PKCS#8 support.
+   No `openssl` conversion is needed. Provider 8.0.0 reads both Public-Key Cryptography Standards (PKCS) key formats: `BEGIN RSA PRIVATE KEY` (PKCS#1) and `BEGIN PRIVATE KEY` (PKCS#8) ([provider source](https://github.com/okta/terraform-provider-okta/blob/v8.0.0/sdk/v2_requestExecutor.go)). Okta's guide still says to convert to PKCS#1. That step is older than PKCS#8 support.
 
 6. **Open a terminal in `test-tenant/` and copy the example variables file.** Use `okta-terraform-101-main` in the `cd` command if you downloaded the ZIP.
 

@@ -43,13 +43,14 @@ resource "okta_app_signon_policy_rules" "lab_web_app" {
 ```
 
 - `okta_app_signon_policy_rules` applies every rule in order, as one unit. It needs [provider](../../docs/glossary.md#provider) 6.6.0 or later ([Okta guide](https://developer.okta.com/docs/guides/terraform-migrate-consolidated-app-sign-on-policy-rules/main/)).
-- Every rule sets an explicit priority, and rule names are unique within the policy.
-- The policy's built-in Catch-all Rule sits at priority 99 ([provider docs](https://github.com/okta/terraform-provider-okta/blob/v8.0.0/docs/resources/app_signon_policy_rules.md)). It is a system rule, so it is not declared here and no rule takes its priority.
+- Every rule sets an explicit priority.
+- Rule names are unique within the policy.
+- The policy's built-in Catch-all Rule sits at priority 99 ([provider docs](https://github.com/okta/terraform-provider-okta/blob/v8.0.0/docs/resources/app_signon_policy_rules.md)). It is a system rule, so this lab does not declare it. No rule takes its priority.
 - `policies.tf` will hold every policy type later labs add.
 
 A block is a section of code that starts with a name and is wrapped in braces, `{ }`.
 
-`apps.tf` gains one line in the app block, which attaches the policy to Lab Web App only:
+`apps.tf` gets one line in the app block, which attaches the policy to Lab Web App only:
 
 ```hcl
   authentication_policy = okta_app_signon_policy.lab_web_app.id
@@ -89,13 +90,16 @@ A block is a section of code that starts with a name and is wrapped in braces, `
 
 ## Check
 
-The Admin Console lists app sign-on policies under **Authentication Policies**. In the Admin Console, open **Security > Authentication Policies > Lab Web App Policy**. The rules read, top to bottom: Engineering two factors, Sales one factor, Catch-all Rule. **Applications** on the same page lists only Lab Web App.
+In the Admin Console, open **Security > Authentication Policies > Lab Web App Policy**.
+
+- The rules read, top to bottom: Engineering two factors, Sales one factor, Catch-all Rule.
+- **Applications** on the same page lists only Lab Web App.
 
 ## What you learned
 
 - An app sign-on policy controls sign-in to every app it is attached to. This lab attaches it to Lab Web App only.
 - Okta checks rules from priority 1 down, so set every priority explicitly.
-- The consolidated rules [resource](../../docs/glossary.md#resource) keeps every rule's order in one block.
+- The `okta_app_signon_policy_rules` [resource](../../docs/glossary.md#resource) keeps every rule's order in one block.
 
 ## Tested
 

@@ -43,7 +43,7 @@ A block is a section of code that starts with a name and is wrapped in braces, `
 
 A `data` block only reads. Terraform never changes or deletes the Everyone group.
 
-`outputs.tf` gains one output:
+`outputs.tf` gets one output:
 
 ```hcl
 output "everyone_group_id" {

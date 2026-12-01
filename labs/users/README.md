@@ -26,7 +26,11 @@ resource "okta_user" "alex" {
 }
 ```
 
-Sam Patel (Sales) and Jordan Lee (Support) follow the same pattern. `example.com` is reserved for documentation, so no email reaches a real person. Staged users get no activation email. Three users stay below the free plan's limit of 10 active users ([org defaults](https://developer.okta.com/docs/reference/org-defaults/)).
+Sam Patel (Sales) and Jordan Lee (Support) follow the same pattern.
+
+- `example.com` is reserved for documentation, so no email reaches a real person.
+- Staged users get no activation email.
+- Three users stay below the free plan's limit of 10 active users ([org defaults](https://developer.okta.com/docs/reference/org-defaults/)).
 
 ## Steps
 
