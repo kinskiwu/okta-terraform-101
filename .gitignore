@@ -6,3 +6,5 @@
 .terraform/
 *.tfplan
 crash.log
+.claude/worktrees/
+.claude/settings.local.json

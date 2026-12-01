@@ -37,6 +37,13 @@ Hands-on labs that teach Okta administrators to manage Okta with Terraform. You 
 
 Run every Terraform command in `test-tenant/`.
 
+## How you learn
+
+Each lab gives you a starter file to finish. The finished file is in the lab's `answer/` folder.
+- Write it yourself, using the lab page and the linked docs.
+- Use Claude Code or Codex as a tutor: open the repo and say "teach me the next lab".
+- Short on time: copy the answer and read it.
+
 ## Before you paste an error anywhere
 
 Remove the org URL, client ID and email addresses from it.
