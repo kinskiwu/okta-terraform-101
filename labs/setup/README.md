@@ -23,6 +23,8 @@ Goal: `terraform plan` in `test-tenant/` reads your configuration and reports no
 
    Expected result: a new `okta-terraform-101` folder.
 
+   New to Git? GitHub's [Set up Git](https://docs.github.com/en/get-started/git-basics/set-up-git) guide shows how to install it.
+
    A fork of a public repo is always public ([GitHub docs](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/working-with-forks/about-permissions-and-visibility-of-forks)). Push only what `.gitignore` allows, never run `git add -f`, and keep the key file named `okta.pem`. To keep your work private, download the ZIP instead (Code > Download ZIP) and skip the fork. The ZIP unpacks to `okta-terraform-101-main`.
 
 2. **Install Terraform** from HashiCorp's [install page](https://developer.hashicorp.com/terraform/install).
@@ -33,9 +35,9 @@ Goal: `terraform plan` in `test-tenant/` reads your configuration and reports no
 
    Expected result: `Terraform v1.` followed by a version of 1.8.5 or later.
 
-3. **Create your free tenant** at [developer.okta.com/signup](https://developer.okta.com/signup/). Choose the Integrator Free Plan. Use a browser profile that has never signed in to a work Okta account.
+3. **Create your free tenant** at [developer.okta.com/signup](https://developer.okta.com/signup/). I recommend the Integrator Free Plan. A [30-day free trial](https://www.okta.com/free-trial/) also works, but it expires. Use a browser profile that has never signed in to a work Okta account.
 
-   Expected result: an Admin Console at a URL like `https://integrator-1234567-admin.okta.com`.
+   Expected result: an Admin Console at a URL like `https://integrator-1234567-admin.okta.com`. A trial tenant's URL starts with a different name.
 
 4. **Create the Terraform service app** by following Okta's [Enable Terraform access](https://developer.okta.com/docs/guides/terraform-enable-org-access/main/) guide, with the scopes and admin role in [tenant setup](../../docs/tenant_setup.md). Generate the key in the Admin Console. The key shows as JWK; click **PEM** to switch.
 
@@ -65,9 +67,9 @@ Goal: `terraform plan` in `test-tenant/` reads your configuration and reports no
 
    Expected result: `pwd` ends in `test-tenant`, and `ls` lists `okta.pem`, `providers.tf`, `terraform.tfvars`, `terraform.tfvars.example` and `variables.tf`.
 
-8. **Check the org name.** `org_name` in `terraform.tfvars` must match your tenant URL without `-admin`: for `https://integrator-1234567-admin.okta.com`, it is `integrator-1234567`, and `base_url` is `okta.com`.
+8. **Check the org name.** `org_name` in `terraform.tfvars` is the part of your tenant URL before the first dot, without `-admin`. For `https://integrator-1234567-admin.okta.com`, it is `integrator-1234567`, and `base_url` is `okta.com`.
 
-   Expected result: `org_name` reads `integrator-` followed by your tenant's number.
+   Expected result: `org_name` matches the first part of your tenant URL. On the Integrator Free Plan, it reads `integrator-` followed by your tenant's number.
 
 9. **Download the provider.**
 
