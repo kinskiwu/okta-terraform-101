@@ -37,23 +37,9 @@ Hands-on labs that teach Okta administrators to manage Okta with Terraform. You 
 ## Get started
 
 1. Start with [setup](labs/setup/README.md).
-2. Work through the labs in the order of this table.
+2. Work through the labs in the order of the [lab list](labs/README.md). It also shows what you see when each lab works.
 
 Run every Terraform command in `test-tenant/`.
-
-| Lab | What you see when it works |
-|---|---|
-| [setup](labs/setup/README.md) | `terraform plan` in `test-tenant/` reads your configuration and reports no changes. |
-| [first_group](labs/first_group/README.md) | One group, Lab Admins, appears in the Admin Console. |
-| [many_groups](labs/many_groups/README.md) | One block creates three team groups. An output prints their IDs. |
-| [users](labs/users/README.md) | Three staged test users with a department appear under Directory > People. |
-| [group_rules](labs/group_rules/README.md) | A group rule places users into a team group by department. |
-| [import](labs/import/README.md) | A group made by hand in the Admin Console comes under Terraform. `plan` then shows no changes. |
-| [app](labs/app/README.md) | An OIDC web app exists and is assigned to a team group. A [data source](docs/glossary.md#data-source) reads a group that Terraform does not manage. |
-| [app_sign_on_policy](labs/app_sign_on_policy/README.md) | The lab app uses its own app sign-on policy. The policy's page shows its rules in the order you set. |
-| [global_session_policy](labs/global_session_policy/README.md) | A global session policy for one team group sits at priority 1, with two rules in order. |
-| [move_resources](labs/move_resources/README.md) | Lab Admins moves into the team groups and keeps its ID. The imported group leaves Terraform and stays in Okta. |
-| [drift](labs/drift/README.md) | A console edit to a group that Terraform manages shows in `plan`. `apply` puts it back. |
 
 ## Before you paste an error anywhere
 
@@ -65,7 +51,7 @@ Remove the org URL, client ID and email addresses from it.
 - **"Already exists":** delete the object in the Admin Console, or bring it under Terraform as in [import](labs/import/README.md).
 - **Start over:** run `terraform destroy`, then begin again at [first_group](labs/first_group/README.md).
 - **Jump to a lab:** follow these steps.
-  1. Copy each earlier lab's files into `test-tenant/`, one lab at a time, in lab order.
+  1. Copy each earlier lab's files into `test-tenant/`, one lab at a time, in the order of the [lab list](labs/README.md).
   2. When you reach import, create Console Group in the Admin Console and paste its ID into `imports.tf`.
   3. When you reach move_resources, delete `imports.tf`.
   4. Run `terraform apply`.

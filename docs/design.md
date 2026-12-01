@@ -53,7 +53,7 @@ A public repo that teaches Okta administrators who have never used Terraform to 
 
 ```
 okta-terraform-101/
-├── README.md                       # what, who, get started, lab table, stuck?, when you're finished
+├── README.md                       # what, who, get started, link to the lab list, stuck?, when you're finished
 ├── LICENSE                         # MIT
 ├── .gitignore
 ├── docs/
@@ -62,6 +62,7 @@ okta-terraform-101/
 │   ├── tenant_setup.md             # what Okta's setup guide misses, error table
 │   └── production.md               # how real projects differ
 ├── labs/
+│   ├── README.md                   # lab list: order and what each lab shows
 │   ├── setup/
 │   │   └── README.md
 │   ├── first_group/
@@ -107,7 +108,7 @@ okta-terraform-101/
     └── .terraform.lock.hcl         # provider checksums
 ```
 
-- Lab folders are not numbered. The order lives in the README lab table, and each lab page links to the next.
+- Lab folders are not numbered. The order lives in the lab table in `labs/README.md`, and each lab page links to the next. A new lab adds a folder and a row; no folder is renamed.
 - `test-tenant/` follows the real-project pattern of one folder per Okta org. `production.md` shows it next to a `prod-tenant/`.
 - `.gitignore`: `*.tfvars` with `!*.tfvars.example`, `*.pem`, `*.tfstate`, `*.tfstate.*`, `.terraform/`, `*.tfplan`, `crash.log`.
 
@@ -218,7 +219,7 @@ Lab details:
   - The Console Group block leaves `groups.tf`, and a `removed` block with `destroy = false` in `moves.tf` stops Terraform from tracking it. The group stays in the Admin Console. The learner deletes `imports.tf`, because an import block whose target is gone from the configuration is an error.
 - **drift.** Ends with the rule: a Terraform-managed object is changed only through Terraform.
 
-## README sections beyond the lab table
+## README sections
 
 - **Before you start:** use a test tenant, recommending a new Integrator Free Plan tenant or the 30-day free trial (bold), state what the labs change, and leave the choice to the learner's judgment; for learners new to git, a link to GitHub's [Set up Git](https://docs.github.com/en/get-started/git-basics/set-up-git) guide and the ZIP option; use a separate browser profile; your fork is public, so `terraform.tfvars`, `okta.pem` and state files never leave your machine.
 - **Before you paste an error anywhere:** remove the org URL, client ID and email addresses from it.
