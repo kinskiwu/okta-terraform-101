@@ -56,7 +56,7 @@ Goal: a group made by hand in the Admin Console comes under Terraform, and `plan
    cp ../labs/import/groups.tf .
    ```
 
-   The copy replaces your version of that file. Open it in a text editor. At the TODO, paste the block from `generated.tf` and delete every line set to `null`. Then: Delete each TODO comment once its code is written, then run `terraform fmt`.
+   The copy replaces your version of that file. Open it in a text editor. At the TODO, paste the block from `generated.tf` and delete every line set to `null`. Delete each TODO comment, then run `terraform fmt`. Then:
 
    ```
    rm generated.tf
