@@ -48,7 +48,7 @@ See [`okta_user`](https://github.com/okta/terraform-provider-okta/blob/v8.0.0/do
 1. **Copy the file in.** In `test-tenant/`:
 
    ```
-   cp ../labs/users/users.tf .
+   cp ../labs/users/answer/users.tf .
    ls
    ```
 

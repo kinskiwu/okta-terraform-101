@@ -87,7 +87,7 @@ See [`okta_policy_signon`](https://github.com/okta/terraform-provider-okta/blob/
 1. **Copy the file in.** In `test-tenant/`:
 
    ```
-   cp ../labs/global_session_policy/policies.tf .
+   cp ../labs/global_session_policy/answer/policies.tf .
    ls
    ```
 

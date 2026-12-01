@@ -4,7 +4,7 @@ Do the labs in this order. Each lab builds on the one before. GitHub lists the f
 
 Run every Terraform command in `test-tenant/`.
 
-The lab folders are the answer key, and `test-tenant/` is your workspace. Each file in a lab folder is the complete file as it stands after that lab, so copying it into `test-tenant/` is safe. A later copy overwrites any edit you made to that file in `test-tenant/`.
+Each lab's `answer/` folder is the answer key, and `test-tenant/` is your workspace. Each file in `answer/` is the complete file as it stands after that lab, so copying it into `test-tenant/` is safe. A later copy overwrites any edit you made to that file in `test-tenant/`.
 
 | Lab | What you see when it works |
 |---|---|

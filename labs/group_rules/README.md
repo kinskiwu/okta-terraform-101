@@ -47,7 +47,7 @@ See [`okta_group_rule`](https://github.com/okta/terraform-provider-okta/blob/v8.
 1. **Copy the file in.** In `test-tenant/`:
 
    ```
-   cp ../labs/group_rules/group_rules.tf .
+   cp ../labs/group_rules/answer/group_rules.tf .
    ls
    ```
 

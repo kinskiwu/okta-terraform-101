@@ -61,8 +61,8 @@ The app_salesforce_users block gets the same two lines.
 1. **Copy the two files in.** In `test-tenant/`:
 
    ```
-   cp ../labs/group_attribute/schemas.tf .
-   cp ../labs/group_attribute/groups.tf .
+   cp ../labs/group_attribute/answer/schemas.tf .
+   cp ../labs/group_attribute/answer/groups.tf .
    ls
    ```
 
