@@ -85,7 +85,15 @@ See [`okta_group`](https://github.com/okta/terraform-provider-okta/blob/v8.0.0/d
 
    If you see this instead: `invalid_client`, `invalid_scope` or a 403. The credentials, scopes or admin role do not match. See [errors](../../docs/tenant_setup.md#errors).
 
-6. **List what Terraform manages.**
+6. **Preview again.** Okta now matches the configuration, so nothing is left to change.
+
+   ```
+   terraform plan
+   ```
+
+   Expected result: `No changes. Your infrastructure matches the configuration.` Running `plan` and `apply` again changes nothing until the code or Okta changes.
+
+7. **List what Terraform manages.**
 
    ```
    terraform state list
@@ -93,7 +101,7 @@ See [`okta_group`](https://github.com/okta/terraform-provider-okta/blob/v8.0.0/d
 
    Expected result: `okta_group.okta_admins`.
 
-7. **Show what Terraform knows about the group.**
+8. **Show what Terraform knows about the group.**
 
    ```
    terraform state show okta_group.okta_admins
