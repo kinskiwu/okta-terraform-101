@@ -10,6 +10,10 @@ The admin role you assign to the [service app](#service-app). These are the same
 
 An older way for the [provider](#provider) to sign in to Okta: an [API token](https://developer.okta.com/docs/guides/create-an-api-token/main/) that an admin creates in the Admin Console. The token acts with the rights of the admin who created it. The labs use a [service app](#service-app) with a [private key](#private-key) instead, as the [provider docs](https://github.com/okta/terraform-provider-okta/blob/v8.0.0/docs/index.md) recommend. Not used in any lab.
 
+### App sign-on policy
+
+An Okta policy that sets the checks a user passes before opening an app, such as how many factors. The Admin Console calls it an authentication policy, under Security > Authentication Policies. In Terraform it is `okta_app_signon_policy` ([provider docs](https://github.com/okta/terraform-provider-okta/blob/v8.0.0/docs/resources/app_signon_policy.md)). Introduced in [app_sign_on_policy](../labs/app_sign_on_policy/README.md). See [which Okta policy applies](concepts.md#which-okta-policy-applies).
+
 ### apply
 
 `terraform apply` shows the [plan](#plan) and asks you to type `yes`. It then makes the changes in Okta and records them in the [state file](#state-file). Introduced in [first_group](../labs/first_group/README.md). See [apply](https://developer.hashicorp.com/terraform/cli/commands/apply).
@@ -21,6 +25,10 @@ A setting inside a [block](#block), written `name = value`, such as `status = "S
 ### Block
 
 A section of a `.tf` file. It starts with a keyword, such as `resource`, and holds [arguments](#argument) inside braces `{ }`. Introduced in [first_group](../labs/first_group/README.md). See [Configuration syntax](https://developer.hashicorp.com/terraform/language/syntax/configuration).
+
+### Clone
+
+A copy of a repository on your computer, made with `git clone` ([GitHub docs](https://docs.github.com/en/repositories/creating-and-managing-repositories/cloning-a-repository)). Introduced in [setup](../labs/setup/README.md).
 
 ### Data source
 
@@ -46,13 +54,29 @@ A `\"` inside a Terraform string. A Terraform string starts and ends with `"`. A
 
 `terraform fmt` rewrites the `.tf` files in the folder in Terraform's standard layout. It changes how the files look, never what they do. Introduced in [first_group](../labs/first_group/README.md). See [fmt](https://developer.hashicorp.com/terraform/cli/commands/fmt).
 
+### for expression
+
+An expression that builds a new collection from another one, such as `{ for name, group in okta_group.managed : name => group.id }`. Braces make the result a map of key to value ([for expressions](https://developer.hashicorp.com/terraform/language/expressions/for)). Introduced in [many_groups](../labs/many_groups/README.md).
+
 ### for_each
 
-A setting that makes one block create one object for each item in a [map](#map). Adding an item to the map adds an object. Removing an item deletes its object. Introduced in [many_groups](../labs/many_groups/README.md). See [for_each](https://developer.hashicorp.com/terraform/language/meta-arguments/for_each).
+A setting that makes one block create one object for each item in a [map](#map). Adding an item to the map adds an object. Removing an item deletes its object. Inside the block, `each.key` is the item's key and `each.value` its value. In the labs the key is the group name and the value its description. Introduced in [many_groups](../labs/many_groups/README.md). See [for_each](https://developer.hashicorp.com/terraform/language/meta-arguments/for_each).
+
+### Fork
+
+Your own copy of a repository on GitHub ([GitHub docs](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/working-with-forks/fork-a-repo)). A fork of a public repository is public. Introduced in [setup](../labs/setup/README.md).
 
 ### Generated config
 
 The `.tf` file that `terraform plan -generate-config-out=generated.tf` writes. It holds a block for each [import block](#import-block) that has no matching resource block yet. The file is a draft: tidy it, move it into the right file, then delete it. Introduced in [import](../labs/import/README.md). See [Generating configuration](https://developer.hashicorp.com/terraform/language/import/generating-configuration).
+
+### Global session policy
+
+An Okta policy that controls how a user signs in to Okta and how long the session lasts ([Okta policies](https://developer.okta.com/docs/concepts/policies/)). In Terraform it is `okta_policy_signon`. Introduced in [global_session_policy](../labs/global_session_policy/README.md). See [which Okta policy applies](concepts.md#which-okta-policy-applies).
+
+### Group type
+
+Okta sorts groups into three types ([Okta API](https://developer.okta.com/docs/api/openapi/okta-management/management/tags/group/other/listgroups)). `OKTA_GROUP` is managed in Okta, by hand or by group rules. `APP_GROUP` is imported from an app and managed there. `BUILT_IN` is managed by Okta and can't be changed. The app lab reads the built-in Everyone group with `type = "BUILT_IN"`. Introduced in [app](../labs/app/README.md).
 
 ### HCL
 
@@ -86,9 +110,17 @@ The expression syntax the Admin Console uses in group rules and profile mappings
 
 An open-source project started from a copy of Terraform's code ([OpenTofu FAQ](https://opentofu.org/faq/)). Most Terraform code runs on it unchanged, with the `tofu` command in place of `terraform` ([migration guide](https://opentofu.org/docs/intro/migration/)). The labs use Terraform.
 
+### Org
+
+Okta's word for a tenant. The docs use both words for the same thing.
+
 ### Output
 
 An `output` block prints a value after `apply`, such as group IDs. `terraform output` prints the values again. Introduced in [many_groups](../labs/many_groups/README.md). See [Output values](https://developer.hashicorp.com/terraform/language/values/outputs).
+
+### path.module
+
+The folder of the module the expression is in. `providers.tf` uses `"${path.module}/okta.pem"` to find the key file next to the `.tf` files ([references](https://developer.hashicorp.com/terraform/language/expressions/references)). Introduced in [setup](../labs/setup/README.md).
 
 ### plan
 
