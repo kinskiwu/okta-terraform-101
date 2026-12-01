@@ -24,7 +24,6 @@ resource "okta_group_schema_property" "managed_by_terraform" {
   title       = "Managed by Terraform"
   type        = "boolean"
   description = "True when Terraform manages this group"
-  master      = "OKTA"
 }
 ```
 
@@ -34,7 +33,6 @@ resource "okta_group_schema_property" "managed_by_terraform" {
 | `title` | yes | Display name |
 | `type` | yes | Data type: `string`, `boolean`, `number`, `integer`, `array` or `object` |
 | `description` | no | Description |
-| `master` | no | Which source sets the value. `OKTA` means Okta itself. Default `PROFILE_MASTER` |
 
 See [`okta_group_schema_property`](https://github.com/okta/terraform-provider-okta/blob/v8.0.0/docs/resources/group_schema_property.md) for every argument.
 
@@ -78,6 +76,8 @@ The app_salesforce_users block gets the same two lines.
 
    Expected result: `Plan: 1 to add, 5 to change, 0 to destroy.` The new object is the schema property. The five groups change in place: each gains `custom_profile_attributes`.
 
+   If you see this instead: `invalid_scope`. The service app was not granted `okta.schemas.manage`. Grant it as in [tenant setup](../../docs/tenant_setup.md#scopes), then run `plan` again.
+
 3. **Add the attribute and set it.**
 
    ```
@@ -86,7 +86,6 @@ The app_salesforce_users block gets the same two lines.
 
    Type `yes` when asked. Expected result: `Apply complete! Resources: 1 added, 5 changed, 0 destroyed.`
 
-   If you see this instead: `invalid_scope`. The service app was not granted `okta.schemas.manage`. See [errors](../../docs/tenant_setup.md#errors).
 
 4. **Confirm Terraform and Okta agree.**
 
@@ -98,7 +97,7 @@ The app_salesforce_users block gets the same two lines.
 
 ## Check
 
-- In the Admin Console, open **Directory > Profile Editor** and select the Okta group profile. Managed by Terraform is listed as an attribute.
+- In the Admin Console, open **Directory > Profile Editor > Groups > Okta group**. Managed by Terraform is listed as an attribute.
 - Open **Directory > Groups > dept_sales** and its **Profile** tab. Managed by Terraform reads true.
 
 ## What you learned
@@ -118,4 +117,4 @@ Tested: Not yet run on a live tenant.
 
 ## Next lab
 
-[saml_app](../saml_app/README.md)
+You have finished the labs. See [When you're finished](../../README.md#when-youre-finished).
