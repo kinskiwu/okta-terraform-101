@@ -107,6 +107,11 @@ In the Admin Console, open **Directory > Groups > app_zoom_users**. The group is
 - `-generate-config-out` drafts the resource block. You copy in the shipped `groups.tf` and delete the draft.
 - Run `plan` until it shows only the import, before you `apply`.
 
+## At work
+
+- Use `import` and `removed` blocks rather than the `terraform import` and `terraform state rm` commands. Blocks go through a plan that someone can review ([state rm](https://developer.hashicorp.com/terraform/cli/commands/state/rm)).
+- `-generate-config-out` is experimental, so treat its file as a draft ([generating configuration](https://developer.hashicorp.com/terraform/language/import/generating-configuration)). Importing a whole tenant is in [production](../../docs/production.md#adopt-an-existing-tenant).
+
 ## Tested
 
 Tested: Not yet run on a live tenant.

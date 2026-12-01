@@ -115,6 +115,11 @@ In the Admin Console, open **Security > Authentication Policies > Salesforce pol
 - Okta checks rules from priority 1 down, so set every priority explicitly.
 - The `okta_app_signon_policy_rules` [resource](../../docs/glossary.md#resource) keeps every rule's order in one block.
 
+## At work
+
+- `okta_app_signon_policy` works only on Identity Engine orgs ([`okta_app_signon_policy`](https://github.com/okta/terraform-provider-okta/blob/v8.0.0/docs/resources/app_signon_policy.md)).
+- A new policy at a priority already in use moves existing policies down ([which Okta policy applies](../../docs/concepts.md#which-okta-policy-applies)).
+
 ## Tested
 
 Tested: Not yet run on a live tenant.

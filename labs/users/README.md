@@ -82,6 +82,11 @@ In the Admin Console, open **Directory > People**. Alex Rivera, Sam Patel and Jo
 - `status = "STAGED"` creates users without activating them.
 - One file holds every object of one type, here users.
 
+## At work
+
+- The labs create users so the group rule has someone to place. At work an HR system or directory usually owns users ([what belongs in Terraform](../../docs/production.md#what-belongs-in-terraform-at-work)).
+- If your org does manage users in Terraform, deprovision a user before you delete it ([deprovision first](../../docs/production.md#deprovision-users-before-you-delete-them)).
+
 ## Tested
 
 Tested: Not yet run on a live tenant.
