@@ -1,15 +1,8 @@
 # okta-terraform-101
 
-Hands-on labs that teach Okta administrators to manage Okta with Terraform. You work in your own free Okta tenant.
+For Okta administrators who want to learn how to use Terraform to manage Okta. You work through hands-on labs in your own free Okta tenant.
 
 [Terraform](docs/glossary.md#terraform) is a tool that reads text files describing how Okta should look, then changes Okta to match. Each lab ties a Terraform change to the Admin Console page you already know.
-
-## Who it is for
-
-- Okta administrators, IT system administrators and system engineers who use the Okta Admin Console.
-- People who are new to Terraform and to infrastructure as code: managing settings through text files instead of console clicks.
-- You need no Terraform, coding or git experience. Each lab gives you the exact commands to run.
-- The commands are the same on macOS, Windows and Linux.
 
 ## What you will have at the end
 
