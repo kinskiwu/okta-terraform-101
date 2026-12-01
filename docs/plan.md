@@ -20,7 +20,7 @@
 - Each lab file is the complete file as it stands after that lab.
 - No lab policy targets Everyone, the learner's admin account, or the Dashboard or Admin Console apps.
 - House style: terse; each step is a bold lead sentence, the exact command, then the expected result; no repetition; no check or cross marks; no authoring narration; no closing summaries.
-- Okta's examples contain known errors. Read the "Gotchas and limits" section of each note in `/Users/kinskiwu/Documents/okta/guides/*.md` (read-only) before using an example. The provider schema is the truth: `terraform providers schema -json`.
+- Okta's examples contain known errors. The provider schema is the truth: `terraform providers schema -json`.
 - Never create a tenant or service app. Never read, request or commit a private key, client ID or `terraform.tfvars`.
 - Each lab's Tested line reads `Tested: Not yet run on a live tenant.` until a live run.
 - No attribution lines in commits or PR bodies. Never enable auto-merge.
