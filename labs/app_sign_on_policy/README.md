@@ -75,8 +75,8 @@ The shipped `apps.tf` is the app lab's file with one new line in the app block. 
 1. **Copy the two files in.** In `test-tenant/`:
 
    ```
-   cp ../labs/app_sign_on_policy/policies.tf .
-   cp ../labs/app_sign_on_policy/apps.tf .
+   cp ../labs/app_sign_on_policy/answer/policies.tf .
+   cp ../labs/app_sign_on_policy/answer/apps.tf .
    ls
    ```
 

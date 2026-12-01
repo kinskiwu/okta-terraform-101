@@ -56,9 +56,9 @@ output "managed_group_ids" {
 1. **Copy the three files in.** In `test-tenant/`:
 
    ```
-   cp ../labs/many_groups/groups.tf .
-   cp ../labs/many_groups/variables.tf .
-   cp ../labs/many_groups/outputs.tf .
+   cp ../labs/many_groups/answer/groups.tf .
+   cp ../labs/many_groups/answer/variables.tf .
+   cp ../labs/many_groups/answer/outputs.tf .
    ls
    ```
 

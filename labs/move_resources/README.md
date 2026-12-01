@@ -64,9 +64,9 @@ removed {
 1. **Copy the three files in.** In `test-tenant/`:
 
    ```
-   cp ../labs/move_resources/groups.tf .
-   cp ../labs/move_resources/variables.tf .
-   cp ../labs/move_resources/moves.tf .
+   cp ../labs/move_resources/answer/groups.tf .
+   cp ../labs/move_resources/answer/variables.tf .
+   cp ../labs/move_resources/answer/moves.tf .
    ls
    ```
 

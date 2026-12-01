@@ -94,9 +94,9 @@ output "everyone_group_id" {
 1. **Copy the three files in.** In `test-tenant/`:
 
    ```
-   cp ../labs/app/groups.tf .
-   cp ../labs/app/apps.tf .
-   cp ../labs/app/outputs.tf .
+   cp ../labs/app/answer/groups.tf .
+   cp ../labs/app/answer/apps.tf .
+   cp ../labs/app/answer/outputs.tf .
    ls
    ```
 

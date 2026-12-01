@@ -65,8 +65,8 @@ A catalog app sets `preconfigured_app` instead of the fields marked "for a custo
 1. **Copy the two files in.** In `test-tenant/`:
 
    ```
-   cp ../labs/saml_app/groups.tf .
-   cp ../labs/saml_app/apps.tf .
+   cp ../labs/saml_app/answer/groups.tf .
+   cp ../labs/saml_app/answer/apps.tf .
    ls
    ```
 

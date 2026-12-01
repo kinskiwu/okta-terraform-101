@@ -40,7 +40,7 @@ resource "okta_group" "app_zoom_users" {
 2. **Copy `imports.tf` in.** In `test-tenant/`:
 
    ```
-   cp ../labs/import/imports.tf .
+   cp ../labs/import/answer/imports.tf .
    ```
 
    Open `imports.tf` in a text editor and replace `paste-group-id-here` with the group ID. Keep the quotes.
@@ -64,7 +64,7 @@ resource "okta_group" "app_zoom_users" {
 5. **Copy in the shipped `groups.tf` and delete `generated.tf`.** Keeping both declares the group twice.
 
    ```
-   cp ../labs/import/groups.tf .
+   cp ../labs/import/answer/groups.tf .
    rm generated.tf
    ls
    ```

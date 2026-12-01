@@ -41,7 +41,7 @@ See [`okta_group`](https://github.com/okta/terraform-provider-okta/blob/v8.0.0/d
 1. **Copy the file in.** In `test-tenant/`:
 
    ```
-   cp ../labs/first_group/groups.tf .
+   cp ../labs/first_group/answer/groups.tf .
    ls
    ```
 
