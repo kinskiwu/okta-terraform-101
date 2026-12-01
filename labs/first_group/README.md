@@ -24,7 +24,7 @@ resource "okta_group" "lab_admins" {
 }
 ```
 
-`okta_group` is the resource type. `lab_admins` is the name Terraform uses for it; `name` is the name Okta shows.
+`okta_group` is the resource type. `lab_admins` is the name Terraform uses for it. `name` is the name Okta shows.
 
 ## Steps
 
@@ -37,7 +37,7 @@ resource "okta_group" "lab_admins" {
 
    Expected result: `ls` lists `groups.tf`.
 
-   `terraform init` already ran in setup. Run it again only when `providers.tf` or the lock file changes; it reads them and downloads the provider ([init](../../docs/glossary.md#init)).
+   `terraform init` already ran in setup. Run it again only when `providers.tf` or the lock file changes. It reads both files and downloads the provider ([init](../../docs/glossary.md#init)).
 
 2. **Format the files.**
 
@@ -73,7 +73,7 @@ resource "okta_group" "lab_admins" {
 
    This is the first time Terraform signs in to your tenant.
 
-   If you see this instead: `invalid_client`, `invalid_scope` or a 403. The credentials, scopes or admin role do not match; see [errors](../../docs/tenant_setup.md#errors).
+   If you see this instead: `invalid_client`, `invalid_scope` or a 403. The credentials, scopes or admin role do not match. See [errors](../../docs/tenant_setup.md#errors).
 
 6. **List what Terraform manages.**
 
@@ -91,7 +91,7 @@ resource "okta_group" "lab_admins" {
 
    Expected result: the group's `id`, `name` and `description`. The `id` matches the one in the group's Admin Console URL.
 
-`apply` wrote `terraform.tfstate`, the state file: Terraform's record of which Okta object each resource is. Without it, Terraform would try to create the group again. `.terraform.lock.hcl` pins the exact provider build, so every learner runs the same code.
+`apply` wrote `terraform.tfstate`, the state file: Terraform's record of which Okta object each resource is. Without it, Terraform would try to create the group again. `.terraform.lock.hcl` records the exact provider version, 8.0.0, so every learner runs the same provider.
 
 ## Check
 
@@ -99,7 +99,8 @@ In the Admin Console, open **Directory > Groups**. Lab Admins is listed with the
 
 ## What you learned
 
-- A resource block describes one Okta object; `plan` previews and `apply` makes it so.
+- A resource block describes one Okta object.
+- `plan` previews the change. `apply` makes it.
 - The state file maps each resource to its Okta object.
 - `fmt` and `validate` catch layout and syntax mistakes before Okta sees anything.
 

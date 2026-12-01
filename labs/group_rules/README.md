@@ -26,7 +26,7 @@ resource "okta_group_rule" "engineering" {
 }
 ```
 
-`expression_value` is an Okta Expression Language condition inside an HCL string. The inner quotes around `Engineering` are written `\"` so HCL does not end the string early. `okta_group.team["engineering"].id` reads the ID of the group many_groups created.
+`expression_value` is an Okta Expression Language condition inside an [HCL](../../docs/glossary.md#hcl) string. The inner quotes around `Engineering` are written `\"` so HCL does not end the string early. `okta_group.team["engineering"].id` reads the ID of the group many_groups created.
 
 ## Steps
 
@@ -55,7 +55,7 @@ resource "okta_group_rule" "engineering" {
 
    Type `yes` when asked. Expected result: `Apply complete! Resources: 1 added, 0 changed, 0 destroyed.`
 
-   If you see this instead: a 403 error. The service app lacks the Super Administrator role; see [errors](../../docs/tenant_setup.md#errors).
+   If you see this instead: a 403 error. The service app does not have the Super Administrator role. See [errors](../../docs/tenant_setup.md#errors).
 
 ## Check
 
@@ -63,7 +63,7 @@ In the Admin Console, open **Directory > Groups > Engineering > People**. Alex R
 
 ## What you learned
 
-- A group rule assigns users by profile attribute, so membership follows the data.
+- A group rule assigns users by a profile attribute. When the attribute changes, the membership changes.
 - Okta Expression Language goes inside an HCL string, with inner quotes escaped as `\"`.
 - One resource can read another's ID by its address.
 

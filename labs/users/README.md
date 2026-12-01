@@ -13,7 +13,7 @@ Goal: three staged test users with a `department` attribute appear under Directo
 
 ## What changes
 
-`users.tf` is new. It holds three users; this is the first of them:
+`users.tf` is new. It holds three users. This is the first of them:
 
 ```hcl
 resource "okta_user" "alex" {
@@ -26,7 +26,7 @@ resource "okta_user" "alex" {
 }
 ```
 
-Sam Patel (Sales) and Jordan Lee (Support) follow the same pattern. `example.com` is reserved for documentation, so no email reaches a real person. Staged users get no activation email. Three users keep the tenant well inside the free plan's 10-active-user limit ([org defaults](https://developer.okta.com/docs/reference/org-defaults/)).
+Sam Patel (Sales) and Jordan Lee (Support) follow the same pattern. `example.com` is reserved for documentation, so no email reaches a real person. Staged users get no activation email. Three users stay below the free plan's limit of 10 active users ([org defaults](https://developer.okta.com/docs/reference/org-defaults/)).
 
 ## Steps
 
@@ -55,7 +55,7 @@ Sam Patel (Sales) and Jordan Lee (Support) follow the same pattern. `example.com
 
    Type `yes` when asked. Expected result: `Apply complete! Resources: 3 added, 0 changed, 0 destroyed.`
 
-   If you see this instead: a 403 error. The service app does not have the Super Administrator role; see [errors](../../docs/tenant_setup.md#errors).
+   If you see this instead: a 403 error. The service app does not have the Super Administrator role. See [errors](../../docs/tenant_setup.md#errors).
 
 ## Check
 

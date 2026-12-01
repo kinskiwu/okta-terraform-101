@@ -23,7 +23,7 @@ import {
 }
 ```
 
-`groups.tf` gains a block for that group:
+`groups.tf` gets a block for that group:
 
 ```hcl
 resource "okta_group" "console_group" {
@@ -33,7 +33,7 @@ resource "okta_group" "console_group" {
 
 ## Steps
 
-1. **Create the group by hand.** In the Admin Console, open **Directory > Groups**, click **Add group**, name it `Console Group`, leave the description empty and save.
+1. **Create the group by hand.** In the Admin Console, open **Directory > Groups** and click **Add group**. Name it `Console Group`, leave the description empty, and save.
 
    Expected result: the group's page opens. Its URL ends in the group ID, which starts with `00g`.
 
@@ -55,7 +55,7 @@ resource "okta_group" "console_group" {
 
    Expected result: `Plan: 1 to import, 0 to add, 0 to change, 0 to destroy.` and a new file, `generated.tf`.
 
-   If you see this instead: `Cannot import non-existent remote object`. The ID in `imports.tf` is wrong; copy it from the group's URL again. Other errors are in [errors](../../docs/tenant_setup.md#errors).
+   If you see this instead: `Cannot import non-existent remote object`. The ID in `imports.tf` is wrong. Copy it from the group's URL again. Other errors are in [errors](../../docs/tenant_setup.md#errors).
 
 4. **Compare `generated.tf` with the shipped `groups.tf`.** Open both.
 
@@ -77,7 +77,7 @@ resource "okta_group" "console_group" {
    terraform plan
    ```
 
-   Expected result: `Plan: 1 to import, 0 to add, 0 to change, 0 to destroy.` If the plan also shows a change, the block differs from the group in Okta: edit `groups.tf` to match and run `plan` again.
+   Expected result: `Plan: 1 to import, 0 to add, 0 to change, 0 to destroy.` If the plan also shows a change, the block differs from the group in Okta. Edit `groups.tf` to match, then run `plan` again.
 
 7. **Import the group.**
 
@@ -95,7 +95,7 @@ resource "okta_group" "console_group" {
 
    Expected result: `No changes. Your infrastructure matches the configuration.`
 
-Policy rules are not imported in these labs: a rule's ID is not in the console URL, which shows the policy's ID instead.
+These labs do not import policy rules. A rule's ID is not in the Admin Console URL. The URL shows the policy's ID instead.
 
 ## Check
 
@@ -104,7 +104,7 @@ In the Admin Console, open **Directory > Groups > Console Group**. The group is 
 ## What you learned
 
 - An `import` block brings an existing object under Terraform without recreating it.
-- `-generate-config-out` drafts the resource block; you tidy it and delete the draft.
+- `-generate-config-out` drafts the resource block. You copy in a clean block and delete the draft.
 - Run `plan` until it shows only the import, before you `apply`.
 
 ## Tested

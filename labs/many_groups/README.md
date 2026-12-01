@@ -1,6 +1,6 @@
 # many_groups
 
-Goal: three team groups are created from one block with `for_each`, and an output prints their IDs.
+Goal: one block with `for_each` creates three team groups. An output prints their IDs.
 
 ## New words
 
@@ -15,7 +15,7 @@ Goal: three team groups are created from one block with `for_each`, and an outpu
 
 ## What changes
 
-`variables.tf` gains your first own variable, `team_groups`, below the credential variables. Its default lists the teams:
+`variables.tf` gets your first variable of your own, `team_groups`, below the credential variables. Its default lists the teams:
 
 ```hcl
 variable "team_groups" {
@@ -70,7 +70,7 @@ output "team_group_ids" {
 
    Expected result: `Plan: 3 to add, 0 to change, 0 to destroy.` The new addresses are `okta_group.team["engineering"]`, `okta_group.team["sales"]` and `okta_group.team["support"]`. Lab Admins is not in the plan.
 
-   If you see this instead: `No configuration files`. The terminal is not in `test-tenant/`; see [errors](../../docs/tenant_setup.md#errors).
+   If you see this instead: `No configuration files`. The terminal is not in `test-tenant/`. See [errors](../../docs/tenant_setup.md#errors).
 
 3. **Create the groups.**
 
@@ -94,7 +94,8 @@ In the Admin Console, open **Directory > Groups**. Engineering, Sales and Suppor
 
 ## What you learned
 
-- A variable holds data; `for_each` makes one resource per entry, addressed by key.
+- A variable holds data.
+- `for_each` makes one resource per entry. Each resource's address ends in its key.
 - Adding to a file leaves existing resources untouched.
 - An output prints values Terraform learned from Okta.
 
