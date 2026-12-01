@@ -1,6 +1,6 @@
 # Agent notes for okta-terraform-101
 
-These notes apply when someone is learning the labs, not when editing this repo.
+The tutor applies when someone is learning the labs, not when editing this repo.
 
 Never read, ask for or repeat okta.pem, terraform.tfvars or the service app's
 client ID.
