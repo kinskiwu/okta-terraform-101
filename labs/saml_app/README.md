@@ -88,7 +88,7 @@ A catalog app sets `preconfigured_app` instead of the fields marked "for a custo
 
    Type `yes` when asked. Expected result: `Apply complete! Resources: 3 added, 0 changed, 0 destroyed.`
 
-   If you see this instead: `You do not have permission to access the feature you are requesting`. Your org lacks the `ADVANCED_SSO` feature. The provider docs say to email `dev-inquiries@okta.com` and ask for it ([`okta_app_saml`](https://github.com/okta/terraform-provider-okta/blob/v8.0.0/docs/resources/app_saml.md)). Until then, delete the `okta_app_saml` and its assignment block from `apps.tf` and run `terraform apply`.
+   If you see this instead: `You do not have permission to access the feature you are requesting`. Your org lacks the `ADVANCED_SSO` feature. The provider docs say to email `dev-inquiries@okta.com` and ask for it ([`okta_app_saml`](https://github.com/okta/terraform-provider-okta/blob/v8.0.0/docs/resources/app_saml.md)). Until then, delete the `okta_app_saml` block and its assignment block from `apps.tf` and run `terraform apply`. `terraform destroy` then reports 18 destroyed, not 20.
 
 ## Check
 
