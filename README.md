@@ -59,7 +59,13 @@ Okta deactivates an Integrator Free Plan org after 90 days with no sign-in ([org
 
 ## When you're finished
 
-**Delete what the labs made, if you no longer need it.** In `test-tenant/`:
+**Delete what the labs made, if you no longer need it.** In `test-tenant/`, first preview what goes:
+
+```
+terraform plan -destroy
+```
+
+The plan lists every object `destroy` would delete, and changes nothing ([destroy](https://developer.hashicorp.com/terraform/cli/commands/destroy)). Then delete them:
 
 ```
 terraform destroy

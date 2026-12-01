@@ -55,6 +55,8 @@ See [`okta_group`](https://github.com/okta/terraform-provider-okta/blob/v8.0.0/d
    terraform fmt
    ```
 
+   `fmt` keeps every file in one style. A CI pipeline checks the same with `terraform fmt -check` ([production](../../docs/production.md#ci-that-applies-after-review)).
+
    Expected result: no output. `fmt` prints the name of any file it reformats.
 
 3. **Check the configuration.**

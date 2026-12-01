@@ -15,7 +15,7 @@ Goal: okta_admins moves into the `okta_group.managed` block and keeps its ID. ap
 
 ## What changes
 
-This lab changes what Terraform tracks, not what exists in Okta.
+This lab changes what Terraform tracks, not what exists in Okta. Teams reorganize their code over time, and each Okta object must keep its ID through the change.
 
 `groups.tf` keeps the `managed` block and the app_salesforce_users block. The `okta_admins` and `app_zoom_users` blocks leave:
 

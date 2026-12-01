@@ -50,6 +50,10 @@ data "okta_group" "everyone" {
 
 The app is a generic OIDC web app named Salesforce, so the names look like a real tenant's. It is not the Salesforce integration from the Okta Integration Network, and it signs no one in to Salesforce.
 
+- `type = "web"` is a web app with a back end that can keep a secret.
+- Okta recommends the authorization code flow for such apps ([Okta guide](https://developer.okta.com/docs/guides/implement-grant-type/authcode/main/)), so `grant_types = ["authorization_code"]` and `response_types = ["code"]`.
+- `redirect_uris` is where Okta sends the user back with the code. A `localhost` address works because the lab runs no real app.
+
 An app's Terraform name mirrors its label, with no suffix: `salesforce`. The assignment block shares the app's name, because it belongs to that app.
 
 Each nested `group {}` block assigns one group. The app is not assigned to Everyone.
@@ -74,7 +78,7 @@ Okta generates a client secret for the app. By default the provider stores it in
 
 See [`okta_app_oauth`](https://github.com/okta/terraform-provider-okta/blob/v8.0.0/docs/resources/app_oauth.md) and [`okta_app_group_assignments`](https://github.com/okta/terraform-provider-okta/blob/v8.0.0/docs/resources/app_group_assignments.md) for every argument.
 
-`outputs.tf` gets one output:
+`outputs.tf` gets one output. It shows that the data source read an object Terraform does not manage. Nothing else uses it:
 
 ```hcl
 output "everyone_group_id" {

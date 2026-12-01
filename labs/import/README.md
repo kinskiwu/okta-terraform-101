@@ -59,7 +59,7 @@ resource "okta_group" "app_zoom_users" {
 
 4. **Compare `generated.tf` with the shipped `groups.tf`.** Open both.
 
-   Expected result: `generated.tf` holds one `okta_group` block named `app_zoom_users` with `name = "app_zoom_users"`, plus attributes set to `null`. The shipped block keeps only `name`.
+   Expected result: `generated.tf` holds one `okta_group` block named `app_zoom_users` with `name = "app_zoom_users"`, plus attributes set to `null`. `null` means the argument is left out, so its default applies ([types and values](https://developer.hashicorp.com/terraform/language/expressions/types)). The shipped block keeps only `name`.
 
 5. **Copy in the shipped `groups.tf` and delete `generated.tf`.** Keeping both declares the group twice.
 

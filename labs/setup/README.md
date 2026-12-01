@@ -10,8 +10,8 @@ Goal: `terraform plan` in `test-tenant/` reads your configuration and reports no
 
 ## You need
 
-- A computer with macOS, Windows or Linux, and a terminal (Terminal on macOS, PowerShell on Windows).
-- A GitHub account if you fork. No Okta account yet.
+- A computer with macOS, Windows or Linux, and a terminal (Terminal on macOS, PowerShell on Windows). On macOS, search for Terminal in Spotlight, or open it from Applications > Utilities ([Apple guide](https://support.apple.com/guide/terminal/open-or-quit-terminal-apd5265185d-f365-44cb-8b09-71a064a42125/mac)). On Windows, open the Start menu and type PowerShell ([Microsoft guide](https://learn.microsoft.com/en-us/powershell/scripting/getting-started/starting-windows-powershell)).
+- A GitHub account if you fork. No Okta tenant yet: step 3 creates one.
 
 ## Steps
 
@@ -53,16 +53,16 @@ Goal: `terraform plan` in `test-tenant/` reads your configuration and reports no
 
    Expected result: the file's first line starts with `-----BEGIN` and its last line starts with `-----END`.
 
-   No `openssl` conversion is needed, because provider 8.0.0 reads both Public-Key Cryptography Standards (PKCS) key formats: `BEGIN RSA PRIVATE KEY` (PKCS#1) and `BEGIN PRIVATE KEY` (PKCS#8) ([provider source](https://github.com/okta/terraform-provider-okta/blob/v8.0.0/sdk/v2_requestExecutor.go)). Okta's guide still says to convert to PKCS#1. That step is older than PKCS#8 support.
+   No key conversion is needed: provider 8.0.0 reads both key formats Okta offers ([provider source](https://github.com/okta/terraform-provider-okta/blob/v8.0.0/sdk/v2_requestExecutor.go)).
 
-6. **Open a terminal in `test-tenant/` and copy the example variables file.** Use `okta-terraform-101-main` in the `cd` command if you downloaded the ZIP.
+6. **Open a terminal in `test-tenant/` and copy the example variables file.** Run the `cd` from the folder that holds the clone or the unzipped folder. Use `okta-terraform-101-main` in the `cd` command if you downloaded the ZIP.
 
    ```
    cd okta-terraform-101/test-tenant
    cp terraform.tfvars.example terraform.tfvars
    ```
 
-   Expected result: a new `terraform.tfvars`. Open it in a text editor and set `client_id` (from the app's General tab) and `private_key_id` (the KID from step 4).
+   Expected result: a new `terraform.tfvars`. Open it in a text editor and set `client_id` (from the app's General tab) and `private_key_id` (the KID from step 4). The [terraform.tfvars values](../../docs/tenant_setup.md#terraformtfvars-values) table shows where to find each value.
 
 7. **Check where you are.**
 
