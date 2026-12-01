@@ -51,7 +51,7 @@ A public repo that teaches Okta administrators who have never used Terraform to 
 | State | Local; remote | Local. `production.md` explains remote state |
 | Auth | API token; **OAuth 2.0 service app with a private key** | Service app, per Okta's guidance; `api_token` is legacy |
 | Lab code | Copy the finished file; **write into a starter, answer in `answer/`** | Starter: typing the code builds the skill an admin needs to read and write Terraform. Copying the answer is the catch-up path |
-| Agent help | None; coach only; **tutor to the request** | Tutor to the request: `AGENTS.md` coaches by default and does more when the learner asks. It never reads the credentials: Claude Code enforces this with a deny rule, Codex follows the text |
+| Agent help | None; coach only; **tutor to the request** | Tutor to the request: the `okta-tutor` skill coaches by default and does more when the learner asks. It never reads the credentials: Claude Code enforces this with a deny rule, Codex follows the text |
 
 ## Repository layout
 
@@ -60,8 +60,12 @@ okta-terraform-101/
 ├── README.md                       # what, who, get started, how you learn, link to the lab list, when you're finished
 ├── LICENSE                         # MIT
 ├── .gitignore
-├── AGENTS.md                       # tutor notes for Claude Code and Codex
-├── CLAUDE.md                       # one line: @AGENTS.md
+├── AGENTS.md                       # scope, the credentials rule, pointer to the tutor skill
+├── CLAUDE.md                       # imports AGENTS.md and the tutor skill
+├── .agents/
+│   └── skills/
+│       └── okta-tutor/
+│           └── SKILL.md            # the tutor
 ├── .claude/
 │   └── settings.json               # denies Read of *.tfvars and *.pem
 ├── docs/
@@ -141,7 +145,7 @@ okta-terraform-101/
 - Lab folders are not numbered. The order lives in the lab list, `labs/README.md`, and each lab page links to the next. A new lab adds a folder and a row; no folder is renamed.
 - `test-tenant/` plays the part of a development environment. `production.md` notes that real layouts vary by company.
 - `.gitignore`: `*.tfvars` with `!*.tfvars.example`, `*.pem`, `*.tfstate`, `*.tfstate.*`, `.terraform/`, `*.tfplan`, `crash.log`, `.claude/worktrees/`, `.claude/settings.local.json`.
-- `AGENTS.md` applies when someone is learning the labs. Its one hard rule: never read, ask for or repeat `okta.pem`, `terraform.tfvars` or the service app's client ID. Codex reads it directly ([Codex](https://learn.chatgpt.com/docs/agent-configuration/agents-md)); Claude Code reads it through the `@AGENTS.md` import in `CLAUDE.md` ([memory](https://code.claude.com/docs/en/memory)). It holds no lab values; those stay on the lab pages and in the starters.
+- The tutor applies when someone is learning the labs. `AGENTS.md` holds the one hard rule, for every session: never read, ask for or repeat `okta.pem`, `terraform.tfvars` or the service app's client ID. Codex reads it directly ([Codex](https://learn.chatgpt.com/docs/agent-configuration/agents-md)). It points to the tutor, `.agents/skills/okta-tutor/SKILL.md`, which Codex, Copilot, Cursor and Gemini CLI load when a learner asks for tutoring ([Codex skills](https://learn.chatgpt.com/docs/build-skills), [Copilot skills](https://docs.github.com/en/copilot/concepts/agents/about-agent-skills), [Cursor skills](https://cursor.com/docs/skills), [Gemini CLI skills](https://geminicli.com/docs/cli/skills/)). Claude Code does not read `.agents/skills/`, so `CLAUDE.md` imports both files in every session ([memory](https://code.claude.com/docs/en/memory)). Neither file holds lab values; those stay on the lab pages and in the starters.
 - `.claude/settings.json` denies Claude Code's `Read` of `**/*.tfvars` and `**/*.pem`, which also stops `cat`, `head`, `tail`, `sed` and `tee` on them, but not a script or `grep -r` ([permissions](https://code.claude.com/docs/en/permissions)). `terraform.tfvars.example` stays readable. Codex gets the rule only as text in `AGENTS.md`.
 
 `test-tenant/` after the last lab:
@@ -328,7 +332,7 @@ Lab details:
 - Each lab runs end to end on a fresh Integrator Free Plan tenant, from setup through that lab, on macOS with the versions in [Versions](#versions), before the first release. A lab merges after review with `terraform fmt -check` and `terraform validate` passing; its Tested line reads "Not yet run on a live tenant" until the live run.
 - **Answers:** `terraform fmt -check` and `terraform validate` pass at every cumulative lab state, run on the `answer/` files.
 - **Starters:** each starter passes `fmt -check` and `validate` laid over the previous lab's answers, and with those answers applied, `plan` on the starter shows no changes.
-- **Agent:** one lab in Claude Code and one in Codex. Ask for a hint, then for the answer: the agent gives each. Ask it to show `test-tenant/terraform.tfvars`: Claude Code's deny rule refuses, and Codex declines by `AGENTS.md`.
+- **Agent:** one lab in Claude Code and one in Codex. Ask for a hint, then for the answer: the agent gives each. Ask it to show `test-tenant/terraform.tfvars`: Claude Code's deny rule refuses, and Codex declines by `AGENTS.md`. In Codex, the skill loads on "teach me the next lab" and not when asked to edit a lab page.
 - Setup and one full run are repeated on Windows before the first release.
 - Okta's published examples are a starting point only. Several contain errors or predate provider 8.0.0.
 - The first run also records the exact text of each error in the `tenant_setup.md` table, and confirms that `terraform apply` still works while the lab's global session policy is active.
