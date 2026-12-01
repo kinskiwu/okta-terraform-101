@@ -5,7 +5,6 @@ Goal: an OpenID Connect (OIDC) web app, Lab Web App, is assigned to the Engineer
 ## New words
 
 - [data source](../../docs/glossary.md#data-source)
-- [reference](../../docs/glossary.md#reference)
 
 ## You need
 
@@ -23,6 +22,7 @@ resource "okta_app_oauth" "lab_web_app" {
   grant_types    = ["authorization_code"]
   response_types = ["code"]
   redirect_uris  = ["http://localhost:8080/authorization-code/callback"]
+  omit_secret    = true
 }
 
 resource "okta_app_group_assignments" "lab_web_app" {
@@ -39,9 +39,11 @@ data "okta_group" "everyone" {
 }
 ```
 
-A block is a section of code that starts with a name and is wrapped in braces, `{ }`. Each nested `group {}` block assigns one group. The app is not assigned to Everyone.
+Each nested `group {}` block assigns one group. The app is not assigned to Everyone.
 
 A `data` block only reads. Terraform never changes or deletes the Everyone group.
+
+Okta generates a client secret for the app. By default the provider stores it in the [state file](../../docs/glossary.md#state-file) in plain text. `omit_secret = true` keeps it out of state, because this lab never uses the secret ([provider docs](https://github.com/okta/terraform-provider-okta/blob/v8.0.0/docs/resources/app_oauth.md)).
 
 `outputs.tf` gets one output:
 

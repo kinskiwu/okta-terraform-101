@@ -201,7 +201,7 @@ Lab details:
   6. Run `plan` again; it shows no changes.
 
   Policy rules are not imported here: their IDs are not in the console URL.
-- **app.** `okta_app_oauth` plus `okta_app_group_assignments` with nested `group {}` blocks, assigning the app to a team group. A data source reads the built-in Everyone group and an output in `outputs.tf` prints its ID, to show reading an object Terraform does not manage. The app is not assigned to Everyone.
+- **app.** `okta_app_oauth` plus `okta_app_group_assignments` with nested `group {}` blocks, assigning the app to a team group. A data source reads the built-in Everyone group and an output in `outputs.tf` prints its ID, to show reading an object Terraform does not manage. The app is not assigned to Everyone. `omit_secret = true` keeps the client secret out of state, because no lab uses it ([provider docs](https://github.com/okta/terraform-provider-okta/blob/v8.0.0/docs/resources/app_oauth.md)).
 - **app_sign_on_policy.** Uses `okta_app_signon_policy` plus the consolidated `okta_app_signon_policy_rules`, which applies all rules in order as one unit (provider 6.6.0 and later). The rules:
   - Every rule sets an explicit priority.
   - The policy's built-in catch-all rule (priority 99) is a system rule: it is not declared in the configuration, and no lab rule takes its priority.

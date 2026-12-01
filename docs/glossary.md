@@ -32,7 +32,7 @@ A setting that makes Terraform create one block's object only after another bloc
 
 ### destroy
 
-`terraform destroy` deletes everything the configuration manages in Okta, after you type `yes`. Objects that Terraform does not manage stay. The README uses it to [start over](../README.md#stuck) and [when you're finished](../README.md#when-youre-finished). See [destroy](https://developer.hashicorp.com/terraform/cli/commands/destroy).
+`terraform destroy` deletes everything the configuration manages in Okta, after you type `yes`. Objects that Terraform does not manage stay. For a user, Terraform deactivates the account and then deletes it, and Okta can't undo a deletion ([Okta docs](https://help.okta.com/oie/en-us/content/topics/users-groups-profiles/usgp-deactivate-user-account.htm)). Deleting an `okta_user` block does the same on the next `apply`. In the labs this removes three staged test users. On a real org it deletes real people. The README uses it to [start over](../README.md#stuck) and [when you're finished](../README.md#when-youre-finished). See [destroy](https://developer.hashicorp.com/terraform/cli/commands/destroy).
 
 ### Drift
 
@@ -60,11 +60,11 @@ HashiCorp Configuration Language, the language of `.tf` files. A file is made of
 
 ### Import block
 
-An `import` block brings an object made in the Admin Console under Terraform, without changing the object. It names the object's Okta ID and the [resource address](#resource-address) the object gets. Introduced in [import](../labs/import/README.md). See [Import](https://developer.hashicorp.com/terraform/language/import).
+An `import` block brings an object made in the Admin Console under Terraform. It names the object's Okta ID and the [resource address](#resource-address) the object gets. The object stays as it is only when the resource block matches it. If the block differs, the plan shows an update, and the next `apply` makes that change in Okta ([Import a single resource](https://developer.hashicorp.com/terraform/language/import/single-resource)). Introduced in [import](../labs/import/README.md). See [Import](https://developer.hashicorp.com/terraform/language/import).
 
 ### init
 
-`terraform init` prepares the folder. It downloads the [provider](#provider) version that the [lock file](#lock-file) records, 8.0.0, into `.terraform/`. That version is inside the range `~> 8.0` that `providers.tf` allows. Run it once per folder. The labs never change the provider version. Introduced in [setup](../labs/setup/README.md). See [init](https://developer.hashicorp.com/terraform/cli/commands/init).
+`terraform init` prepares the folder. It downloads the [provider](#provider) version that the [lock file](#lock-file) records, 8.0.0, into `.terraform/`. That version is inside the range `~> 8.0` that `providers.tf` allows. Run it again only when `providers.tf` or the lock file changes. It is safe to rerun. The labs never change the provider version. Introduced in [setup](../labs/setup/README.md). See [init](https://developer.hashicorp.com/terraform/cli/commands/init).
 
 ### Lock file
 
@@ -92,7 +92,7 @@ An `output` block prints a value after `apply`, such as group IDs. `terraform ou
 
 ### plan
 
-`terraform plan` compares the configuration with Okta. It lists what `apply` would add, change or destroy. It changes nothing. Introduced in [setup](../labs/setup/README.md). See [plan](https://developer.hashicorp.com/terraform/cli/commands/plan).
+`terraform plan` compares the configuration with Okta. It lists what `apply` would add, change or destroy. It changes nothing in Okta. Introduced in [setup](../labs/setup/README.md). See [plan](https://developer.hashicorp.com/terraform/cli/commands/plan).
 
 ### Priority
 
@@ -108,7 +108,7 @@ A plugin that lets Terraform work with one product's API. These labs use `okta/o
 
 ### Reference
 
-A way for one block to use a value from another block, such as `okta_group.team["engineering"].id`. Terraform reads references to decide the order in which it creates objects. Introduced in [app](../labs/app/README.md). See [References to values](https://developer.hashicorp.com/terraform/language/expressions/references).
+A way for one block to use a value from another block, such as `okta_group.team["engineering"].id`. Terraform reads references to decide the order in which it creates objects. Introduced in [group_rules](../labs/group_rules/README.md). See [References to values](https://developer.hashicorp.com/terraform/language/expressions/references).
 
 ### Removed block
 
@@ -132,7 +132,7 @@ An API Services app integration that Terraform signs in as. It uses the OAuth 2.
 
 ### State file
 
-`terraform.tfstate`, Terraform's record of which Okta object belongs to each [resource address](#resource-address). Terraform writes it on `apply`. It holds object details, so `.gitignore` keeps it out of git. Introduced in [first_group](../labs/first_group/README.md). See [State](https://developer.hashicorp.com/terraform/language/state).
+`terraform.tfstate`, Terraform's record of which Okta object belongs to each [resource address](#resource-address). Terraform writes it on `apply`. It holds object details in plain text, including secrets such as an app's client secret, so `.gitignore` keeps it out of git. Marking a value `sensitive` hides it in command output only. The state file still stores it ([Sensitive data](https://developer.hashicorp.com/terraform/language/state/sensitive-data)). Introduced in [first_group](../labs/first_group/README.md). See [State](https://developer.hashicorp.com/terraform/language/state).
 
 ### Terraform
 

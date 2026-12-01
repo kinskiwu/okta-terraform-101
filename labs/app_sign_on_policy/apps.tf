@@ -4,6 +4,7 @@ resource "okta_app_oauth" "lab_web_app" {
   grant_types           = ["authorization_code"]
   response_types        = ["code"]
   redirect_uris         = ["http://localhost:8080/authorization-code/callback"]
+  omit_secret           = true
   authentication_policy = okta_app_signon_policy.lab_web_app.id
 }
 

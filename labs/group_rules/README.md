@@ -6,6 +6,7 @@ Goal: a group rule places users whose department is Engineering into the Enginee
 
 - [Okta Expression Language](../../docs/glossary.md#okta-expression-language)
 - [escaped quotes](../../docs/glossary.md#escaped-quotes)
+- [reference](../../docs/glossary.md#reference)
 
 ## You need
 
@@ -26,7 +27,7 @@ resource "okta_group_rule" "engineering" {
 }
 ```
 
-`expression_value` is an Okta Expression Language condition inside an [HCL](../../docs/glossary.md#hcl) string. The inner quotes around `Engineering` are written `\"` so HCL does not end the string early. `okta_group.team["engineering"].id` reads the ID of the group many_groups created.
+`expression_value` is an Okta Expression Language condition inside an [HCL](../../docs/glossary.md#hcl) string. The inner quotes around `Engineering` are written `\"` so HCL does not end the string early. `okta_group.team["engineering"].id` is a [reference](../../docs/glossary.md#reference): it reads the ID of the group many_groups created.
 
 ## Steps
 
