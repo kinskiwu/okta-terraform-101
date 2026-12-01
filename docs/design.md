@@ -105,9 +105,13 @@ okta-terraform-101/
 │   │   └── variables.tf
 │   ├── drift/
 │   │   └── README.md               # no file: console edit, then plan
-│   └── group_attribute/
+│   ├── group_attribute/
+│   │   ├── README.md
+│   │   ├── schemas.tf
+│   │   └── groups.tf
+│   └── saml_app/
 │       ├── README.md
-│       ├── schemas.tf
+│       ├── apps.tf
 │       └── groups.tf
 └── test-tenant/                    # the only folder Terraform runs in
     ├── providers.tf                # version constraints, provider block, scopes
@@ -187,6 +191,7 @@ Each lab page has these sections, in order:
 | move_resources | `moves.tf`, `groups.tf`, `variables.tf` | okta_admins moves into the `managed` block with a `moved` block and keeps its ID; the imported group leaves Terraform with a `removed` block and stays in Okta |
 | drift | nothing | A console edit to a managed group shows in `plan`, and `apply` puts it back |
 | group_attribute | `schemas.tf`, `groups.tf` | A custom Managed by Terraform attribute on the group profile, set to true on every group Terraform manages |
+| saml_app | `apps.tf`, `groups.tf` | A custom SAML app, Zendesk, with placeholder service provider URLs on `example.com`, assigned to its own group, app_zendesk_users |
 
 Lab details:
 
@@ -231,6 +236,7 @@ Lab details:
   - The app_zoom_users block leaves `groups.tf`, and a `removed` block with `destroy = false` in `moves.tf` stops Terraform from tracking it. The group stays in the Admin Console. The learner deletes `imports.tf`, because an import block whose target is gone from the configuration is an error.
 - **drift.** Ends with the rule: a Terraform-managed object is changed only through Terraform.
 - **group_attribute.** An `okta_group_schema_property` adds a boolean attribute, `managedByTerraform`, to the Okta group profile, and every `okta_group` sets it through `custom_profile_attributes = jsonencode(...)`. The description stays free for the group's purpose. Okta needs the property in the schema before a group references it, and no reference links the blocks, so each group block has `depends_on` on the property. The profile change needs the fifth scope, `okta.schemas.manage`, granted in setup.
+- **saml_app.** A custom `okta_app_saml`: no `preconfigured_app`, no vendor account, no service provider to run. Placeholder URLs on `example.com` match the app lab's `localhost` pattern and the fewest-tools rule. It teaches the custom app's required arguments, `$${user.userName}` and group assignment. A real end-to-end sign-in would need a later lab. On an org without the `ADVANCED_SSO` feature, the provider docs give the error text and the request to Okta.
 
 ## README sections
 
