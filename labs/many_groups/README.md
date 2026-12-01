@@ -40,7 +40,7 @@ resource "okta_group" "managed" {
 }
 ```
 
-`each.key` is the entry's key, the group name. `each.value` is its value, the description.
+`each.key` is the entry's key, the group name. `each.value` is its value, the description. Removing or renaming a key deletes that group in Okta; see [what deletes a real object](../../docs/concepts.md#what-deletes-a-real-object).
 
 `outputs.tf` is new and prints each group's ID:
 

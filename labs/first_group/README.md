@@ -73,7 +73,7 @@ See [`okta_group`](https://github.com/okta/terraform-provider-okta/blob/v8.0.0/d
    terraform plan
    ```
 
-   Expected result: `Plan: 1 to add, 0 to change, 0 to destroy.` with `okta_group.okta_admins will be created`.
+   Expected result: `Plan: 1 to add, 0 to change, 0 to destroy.` with `okta_group.okta_admins will be created`. [Read a plan before you apply](../../docs/concepts.md#read-a-plan-before-you-apply) explains the symbols.
 
 5. **Create the group.**
 

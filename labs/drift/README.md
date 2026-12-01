@@ -11,7 +11,7 @@ Goal: a console edit to a group Terraform manages shows in `plan`, and `apply` p
 - [move_resources](../move_resources/README.md) done.
 - `test-tenant/` holds the setup files and `groups.tf`, `variables.tf`, `outputs.tf`, `users.tf`, `group_rules.tf`, `apps.tf`, `policies.tf` and `moves.tf`.
 
-This lab ships no files.
+This lab ships no files. [Desired state, not a script](../../docs/concepts.md#desired-state-not-a-script) explains why `apply` undoes a console edit.
 
 ## Steps
 

@@ -93,7 +93,7 @@ removed {
    - `okta_group.app_zoom_users will no longer be managed by Terraform`
    - a summary that starts `Plan: 0 to add, 0 to change, 0 to destroy`
 
-   If you see this instead: a plan that shows `to destroy`. A file was not copied. Repeat steps 1 and 2. Other errors are in [errors](../../docs/tenant_setup.md#errors).
+   If you see this instead: a plan that shows `to destroy`, which would delete a group ([what deletes a real object](../../docs/concepts.md#what-deletes-a-real-object)). A file was not copied. Repeat steps 1 and 2. Other errors are in [errors](../../docs/tenant_setup.md#errors).
 
 4. **Apply the change.**
 

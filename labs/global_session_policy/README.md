@@ -19,7 +19,7 @@ Goal: a global session policy for the dept_engineering group appears at priority
 
 ## What changes
 
-`policies.tf` keeps the app sign-on policy and adds a global session policy with two rules.
+`policies.tf` keeps the app sign-on policy and adds a global session policy with two rules. [Which Okta policy applies](../../docs/concepts.md#which-okta-policy-applies) explains how the two policy types and their priorities work.
 
 ```hcl
 resource "okta_policy_signon" "engineering_session_policy" {

@@ -13,7 +13,7 @@ Goal: Salesforce uses its own app sign-on policy with two ordered rules. The pol
 
 ## What changes
 
-`policies.tf` is new. It creates the policy and all its rules as one unit:
+`policies.tf` is new. It creates the policy and all its rules as one unit. [Which Okta policy applies](../../docs/concepts.md#which-okta-policy-applies) explains how app sign-on policies relate to the default policy:
 
 ```hcl
 resource "okta_app_signon_policy" "salesforce_policy" {

@@ -58,6 +58,8 @@ An app's Terraform name mirrors its label, with no suffix: `salesforce`. The ass
 
 Each nested `group {}` block assigns one group. The app is not assigned to Everyone.
 
+Until the next lab, the app uses Okta's shared default app sign-on policy ([which Okta policy applies](../../docs/concepts.md#which-okta-policy-applies)).
+
 A `data` block only reads. Terraform never changes or deletes the Everyone group.
 
 Okta generates a client secret for the app. By default the provider stores it in the [state file](../../docs/glossary.md#state-file) in plain text. `omit_secret = true` keeps it out of state, because this lab never uses the secret ([provider docs](https://github.com/okta/terraform-provider-okta/blob/v8.0.0/docs/resources/app_oauth.md)).
