@@ -162,7 +162,7 @@ Each lab page has these sections, in order:
 - **Steps:** bold lead sentence, exact command, expected result, and one "If you see this instead" line for a likely error, linked to the error table.
 - **Check:** the Admin Console path and what to see there.
 - **What you learned:** three bullets at most.
-- **At work:** two bullets at most on what changes in a real org, each linking to `concepts.md`, `production.md` or the glossary instead of repeating them.
+- **At work:** in every lab after setup, two bullets at most on what changes in a real org, each linking to `concepts.md`, `production.md` or the glossary instead of repeating them.
 - **Tested:** Terraform version, provider version, date.
 - **Next lab:** link.
 
