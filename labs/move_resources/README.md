@@ -13,64 +13,34 @@ Goal: okta_admins moves into the `okta_group.managed` block and keeps its ID. ap
 - [global_session_policy](../global_session_policy/README.md) done.
 - `test-tenant/` holds the setup files and `groups.tf`, `variables.tf`, `outputs.tf`, `users.tf`, `group_rules.tf`, `imports.tf`, `apps.tf` and `policies.tf`.
 
-## What changes
+## What to build
 
 This lab changes what Terraform tracks, not what exists in Okta. Teams reorganize their code over time, and each Okta object must keep its ID through the change.
 
-`groups.tf` keeps the `managed` block and the app_salesforce_users block. The `okta_admins` and `app_zoom_users` blocks leave:
+`groups.tf`: delete the `okta_admins` and `app_zoom_users` blocks, and keep the `managed` and app_salesforce_users blocks.
 
-```hcl
-resource "okta_group" "managed" {
-  for_each = var.groups
+`variables.tf`: add okta_admins to the `groups` default, with the description it already has in Okta.
 
-  name        = each.key
-  description = each.value
-}
-
-resource "okta_group" "app_salesforce_users" {
-  name        = "app_salesforce_users"
-  description = "People assigned the Salesforce app"
-}
-```
-
-`variables.tf` adds okta_admins to the `groups` default, with the description it already has in Okta:
-
-```hcl
-    okta_admins      = "People who administer this Okta org"
-```
-
-`moves.tf` is new:
-
-```hcl
-moved {
-  from = okta_group.okta_admins
-  to   = okta_group.managed["okta_admins"]
-}
-
-removed {
-  from = okta_group.app_zoom_users
-
-  lifecycle {
-    destroy = false
-  }
-}
-```
+`moves.tf` (new): add a `moved` block for okta_admins and a `removed` block for app_zoom_users.
 
 - `moved` tells Terraform that the old address and the new address are the same group. Terraform moves its record and keeps the group ([moved block](https://developer.hashicorp.com/terraform/language/block/moved)).
 - `removed` with `destroy = false` tells Terraform to stop tracking app_zoom_users and leave it in Okta ([removed block](https://developer.hashicorp.com/terraform/language/block/removed)).
 
 ## Steps
 
-1. **Copy the three files in.** In `test-tenant/`:
+1. **Open the starters.** In `test-tenant/`, copy them in, open each file in a text editor and write the code at each TODO. The copies replace your versions of `groups.tf` and `variables.tf`.
 
    ```
-   cp ../labs/move_resources/answer/groups.tf .
-   cp ../labs/move_resources/answer/variables.tf .
-   cp ../labs/move_resources/answer/moves.tf .
-   ls
+   cp ../labs/move_resources/groups.tf .
+   cp ../labs/move_resources/variables.tf .
+   cp ../labs/move_resources/moves.tf .
    ```
 
-   Expected result: `ls` lists `groups.tf`, `moves.tf` and `variables.tf`.
+   Short on time or stuck? Copy the answers instead:
+
+   - `cp ../labs/move_resources/answer/groups.tf .`
+   - `cp ../labs/move_resources/answer/variables.tf .`
+   - `cp ../labs/move_resources/answer/moves.tf .`
 
 2. **Delete `imports.tf`.** Its target, `okta_group.app_zoom_users`, is gone from the configuration. An import block without its target is an error.
 
@@ -114,6 +84,8 @@ removed {
 ## Check
 
 In the Admin Console, open **Directory > Groups**. okta_admins and app_zoom_users are both still there, with the same IDs at the end of their page addresses as before.
+
+Compare your files with `answer/` if `plan` differs from the expected result.
 
 ## What you learned
 

@@ -12,20 +12,11 @@ Goal: every group Terraform manages shows a custom attribute, Managed by Terrafo
 - `test-tenant/` holds the setup files and `groups.tf`, `variables.tf`, `outputs.tf`, `users.tf`, `group_rules.tf`, `apps.tf`, `policies.tf` and `moves.tf`.
 - The service app has the `okta.schemas.manage` scope from setup, as [tenant setup](../../docs/tenant_setup.md#scopes) lists.
 
-## What changes
+## What to build
 
 A group's description says what the group is for. To mark which groups Terraform manages, this lab adds a separate attribute to the Okta group profile, so the console shows it on every group's profile.
 
-`schemas.tf` is new. It adds the attribute to the group profile:
-
-```hcl
-resource "okta_group_schema_property" "managed_by_terraform" {
-  index       = "managedByTerraform"
-  title       = "Managed by Terraform"
-  type        = "boolean"
-  description = "True when Terraform manages this group"
-}
-```
+`schemas.tf` (new): add the attribute to the group profile.
 
 | `okta_group_schema_property` argument | Required | In the Admin Console |
 |---|---|---|
@@ -36,37 +27,24 @@ resource "okta_group_schema_property" "managed_by_terraform" {
 
 See [`okta_group_schema_property`](https://github.com/okta/terraform-provider-okta/blob/v8.0.0/docs/resources/group_schema_property.md) for every argument.
 
-`groups.tf` sets the attribute on both group blocks:
-
-```hcl
-resource "okta_group" "managed" {
-  for_each = var.groups
-
-  name                      = each.key
-  description               = each.value
-  custom_profile_attributes = jsonencode({ managedByTerraform = true })
-
-  # Okta needs the attribute in the group profile before a group can set it.
-  depends_on = [okta_group_schema_property.managed_by_terraform]
-}
-```
-
-The app_salesforce_users block gets the same two lines.
+`groups.tf`: set the attribute inside both group blocks, `managed` and app_salesforce_users.
 
 - `custom_profile_attributes` takes JSON ([`okta_group`](https://github.com/okta/terraform-provider-okta/blob/v8.0.0/docs/resources/group.md)). `jsonencode` turns the Terraform map into that JSON.
 - Okta accepts a custom attribute on a group only after it exists in the group profile ([Okta API](https://developer.okta.com/docs/api/openapi/okta-management/management/tags/group/other/listgroups)). No reference links the group blocks to the schema block, so `depends_on` sets the order.
 
 ## Steps
 
-1. **Copy the two files in.** In `test-tenant/`:
+1. **Open the starters.** In `test-tenant/`, copy them in, open each file in a text editor and write the code at each TODO. The copy replaces your version of `groups.tf`.
 
    ```
-   cp ../labs/group_attribute/answer/schemas.tf .
-   cp ../labs/group_attribute/answer/groups.tf .
-   ls
+   cp ../labs/group_attribute/schemas.tf .
+   cp ../labs/group_attribute/groups.tf .
    ```
 
-   Expected result: `ls` lists `groups.tf` and `schemas.tf`.
+   Short on time or stuck? Copy the answers instead:
+
+   - `cp ../labs/group_attribute/answer/schemas.tf .`
+   - `cp ../labs/group_attribute/answer/groups.tf .`
 
 2. **Preview the change.**
 
@@ -99,6 +77,8 @@ The app_salesforce_users block gets the same two lines.
 
 - In the Admin Console, open **Directory > Profile Editor > Groups > Okta group**. Managed by Terraform is listed as an attribute.
 - Open **Directory > Groups > dept_sales** and its **Profile** tab. Managed by Terraform reads true.
+
+Compare your files with `answer/` if `plan` differs from the expected result.
 
 ## What you learned
 

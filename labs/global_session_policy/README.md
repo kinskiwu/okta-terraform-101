@@ -17,45 +17,9 @@ Goal: a global session policy for the dept_engineering group appears at priority
 - [app_sign_on_policy](../app_sign_on_policy/README.md) done.
 - `test-tenant/` holds the setup files and `groups.tf`, `variables.tf`, `outputs.tf`, `users.tf`, `group_rules.tf`, `imports.tf`, `apps.tf` and `policies.tf`.
 
-## What changes
+## What to build
 
-`policies.tf` keeps the app sign-on policy and adds a global session policy with two rules. [Which Okta policy applies](../../docs/concepts.md#which-okta-policy-applies) explains how the two policy types and their priorities work.
-
-```hcl
-resource "okta_policy_signon" "engineering_session_policy" {
-  name            = "Engineering session policy"
-  description     = "Global session rules for dept_engineering only"
-  status          = "ACTIVE"
-  priority        = 1
-  groups_included = [okta_group.managed["dept_engineering"].id]
-}
-
-resource "okta_policy_rule_signon" "engineering_off_network_rule" {
-  policy_id          = okta_policy_signon.engineering_session_policy.id
-  name               = "Engineering off network rule"
-  priority           = 1
-  status             = "ACTIVE"
-  access             = "ALLOW"
-  network_connection = "OFF_NETWORK"
-  mfa_required       = true
-  mfa_prompt         = "SESSION"
-  mfa_lifetime       = 15
-  session_lifetime   = 240
-}
-
-resource "okta_policy_rule_signon" "engineering_anywhere_rule" {
-  policy_id          = okta_policy_signon.engineering_session_policy.id
-  name               = "Engineering anywhere rule"
-  priority           = 2
-  status             = "ACTIVE"
-  access             = "ALLOW"
-  network_connection = "ANYWHERE"
-  session_lifetime   = 480
-
-  # Terraform ignores priority when ordering creates, so this creates rule 1 first.
-  depends_on = [okta_policy_rule_signon.engineering_off_network_rule]
-}
-```
+`policies.tf`: add a global session policy and its two rules below the app sign-on policy. [Which Okta policy applies](../../docs/concepts.md#which-okta-policy-applies) explains how the two policy types and their priorities work.
 
 The first rule asks for multifactor authentication (MFA) when `network_connection` is `OFF_NETWORK`, and asks again once `mfa_lifetime` has passed ([provider docs](https://github.com/okta/terraform-provider-okta/blob/v8.0.0/docs/resources/policy_rule_signon.md)). The second rule covers every other sign-in.
 
@@ -84,14 +48,13 @@ See [`okta_policy_signon`](https://github.com/okta/terraform-provider-okta/blob/
 
 ## Steps
 
-1. **Copy the file in.** In `test-tenant/`:
+1. **Open the starter.** In `test-tenant/`, copy it in, open `policies.tf` in a text editor and write the code at each TODO. The copy replaces your version of `policies.tf`.
 
    ```
-   cp ../labs/global_session_policy/answer/policies.tf .
-   ls
+   cp ../labs/global_session_policy/policies.tf .
    ```
 
-   Expected result: `ls` lists `policies.tf`.
+   Short on time or stuck? Copy the answer instead: `cp ../labs/global_session_policy/answer/policies.tf .`
 
 2. **Check the scope before you apply.**
 
@@ -136,6 +99,8 @@ In the Admin Console, open **Security > Global Session Policy**.
 - Engineering session policy is at priority 1, above Default Policy.
 - Its rules read, top to bottom: Engineering off network rule, Engineering anywhere rule, Default Rule.
 - **Assigned to groups** shows dept_engineering only.
+
+Compare your file with `answer/` if `plan` differs from the expected result.
 
 ## What you learned
 
