@@ -16,7 +16,7 @@ Goal: three staged test users with a `department` attribute appear under Directo
 `users.tf` is new. It holds three users. This is the first of them:
 
 ```hcl
-resource "okta_user" "alex" {
+resource "okta_user" "alex_rivera" {
   first_name = "Alex"
   last_name  = "Rivera"
   login      = "alex.rivera@example.com"
@@ -26,7 +26,17 @@ resource "okta_user" "alex" {
 }
 ```
 
-Sam Patel (Sales) and Jordan Lee (Support) follow the same pattern.
+Sam Patel (Sales) and Jordan Lee (Support) follow the same pattern. Each user's Terraform name, such as `alex_rivera`, mirrors the login.
+
+| Argument | Required | Admin Console field |
+|---|---|---|
+| `first_name`, `last_name` | yes | First name, Last name |
+| `login` | yes | Username |
+| `email` | yes | Primary email |
+| `department` | no | Department, on the user's profile |
+| `status` | no | Status. One of `ACTIVE` (the default), `STAGED`, `SUSPENDED` or `DEPROVISIONED` |
+
+See [`okta_user`](https://github.com/okta/terraform-provider-okta/blob/v8.0.0/docs/resources/user.md) for every argument.
 
 - `example.com` is reserved for documentation, so no email reaches a real person.
 - Staged users get no activation email.

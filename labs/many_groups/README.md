@@ -1,6 +1,6 @@
 # many_groups
 
-Goal: one block with `for_each` creates three team groups. An output prints their IDs.
+Goal: one block with `for_each` creates three department groups. An output prints their IDs.
 
 ## New words
 
@@ -15,37 +15,39 @@ Goal: one block with `for_each` creates three team groups. An output prints thei
 
 ## What changes
 
-`variables.tf` gets your first variable of your own, `team_groups`, below the credential variables. Its default lists the teams:
+`variables.tf` gets your first variable of your own, `groups`, below the credential variables. Its default lists one group per department. Each key is the group's name in Okta, and each value says what the group is for:
 
 ```hcl
-variable "team_groups" {
-  description = "Team groups to create: key used in Terraform, value is the group name in Okta"
+variable "groups" {
+  description = "Groups to create: key is the group name in Okta, value is what the group is for"
   type        = map(string)
   default = {
-    engineering = "Engineering"
-    sales       = "Sales"
-    support     = "Support"
+    dept_engineering = "Engineering department members"
+    dept_sales       = "Sales department members"
+    dept_support     = "Support department members"
   }
 }
 ```
 
-`groups.tf` keeps `okta_group.lab_admins` as it is and adds one block that makes a group per entry:
+`groups.tf` keeps `okta_group.okta_admins` as it is and adds one block that makes a group per entry:
 
 ```hcl
-resource "okta_group" "team" {
-  for_each = var.team_groups
+resource "okta_group" "managed" {
+  for_each = var.groups
 
-  name        = each.value
-  description = "Managed by Terraform"
+  name        = each.key
+  description = each.value
 }
 ```
 
-`outputs.tf` is new and prints each team group's ID:
+`each.key` is the entry's key, the group name. `each.value` is its value, the description.
+
+`outputs.tf` is new and prints each group's ID:
 
 ```hcl
-output "team_group_ids" {
-  description = "Okta ID of each team group"
-  value       = { for key, group in okta_group.team : key => group.id }
+output "managed_group_ids" {
+  description = "Okta ID of each group in the groups variable"
+  value       = { for name, group in okta_group.managed : name => group.id }
 }
 ```
 
@@ -68,7 +70,7 @@ output "team_group_ids" {
    terraform plan
    ```
 
-   Expected result: `Plan: 3 to add, 0 to change, 0 to destroy.` The new addresses are `okta_group.team["engineering"]`, `okta_group.team["sales"]` and `okta_group.team["support"]`. Lab Admins is not in the plan.
+   Expected result: `Plan: 3 to add, 0 to change, 0 to destroy.` The new addresses are `okta_group.managed["dept_engineering"]`, `okta_group.managed["dept_sales"]` and `okta_group.managed["dept_support"]`. okta_admins is not in the plan.
 
    If you see this instead: `No configuration files`. The terminal is not in `test-tenant/`. See [errors](../../docs/tenant_setup.md#errors).
 
@@ -78,19 +80,19 @@ output "team_group_ids" {
    terraform apply
    ```
 
-   Type `yes` when asked. Expected result: `Apply complete! Resources: 3 added, 0 changed, 0 destroyed.` and `team_group_ids` with three IDs.
+   Type `yes` when asked. Expected result: `Apply complete! Resources: 3 added, 0 changed, 0 destroyed.` and `managed_group_ids` with three IDs.
 
 4. **Print the output again.**
 
    ```
-   terraform output team_group_ids
+   terraform output managed_group_ids
    ```
 
    Expected result: the same three keys and IDs.
 
 ## Check
 
-In the Admin Console, open **Directory > Groups**. Engineering, Sales and Support are listed next to Lab Admins.
+In the Admin Console, open **Directory > Groups**. dept_engineering, dept_sales and dept_support are listed next to okta_admins.
 
 ## What you learned
 

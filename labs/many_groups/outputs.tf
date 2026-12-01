@@ -1,4 +1,4 @@
-output "team_group_ids" {
-  description = "Okta ID of each team group"
-  value       = { for key, group in okta_group.team : key => group.id }
+output "managed_group_ids" {
+  description = "Okta ID of each group in the groups variable"
+  value       = { for name, group in okta_group.managed : name => group.id }
 }

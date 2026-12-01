@@ -1,6 +1,6 @@
 # group_rules
 
-Goal: a group rule places users whose department is Engineering into the Engineering group.
+Goal: a group rule places users whose department is Engineering into the dept_engineering group.
 
 ## New words
 
@@ -18,16 +18,29 @@ Goal: a group rule places users whose department is Engineering into the Enginee
 `group_rules.tf` is new:
 
 ```hcl
-resource "okta_group_rule" "engineering" {
-  name              = "Engineering by department"
+resource "okta_group_rule" "dept_engineering_rule" {
+  name              = "dept_engineering_rule"
   status            = "ACTIVE"
-  group_assignments = [okta_group.team["engineering"].id]
+  group_assignments = [okta_group.managed["dept_engineering"].id]
   expression_type   = "urn:okta:expression:1.0"
   expression_value  = "user.department == \"Engineering\""
 }
 ```
 
-`expression_value` is an Okta Expression Language condition inside an [HCL](../../docs/glossary.md#hcl) string. The inner quotes around `Engineering` are written `\"` so HCL does not end the string early. `okta_group.team["engineering"].id` is a [reference](../../docs/glossary.md#reference): it reads the ID of the group many_groups created.
+`expression_value` is an Okta Expression Language condition inside an [HCL](../../docs/glossary.md#hcl) string. The inner quotes around `Engineering` are written `\"` so HCL does not end the string early. `okta_group.managed["dept_engineering"].id` is a [reference](../../docs/glossary.md#reference): it reads the ID of the group many_groups created.
+
+A rule's Terraform name mirrors its Okta name and ends in `_rule`, so it reads apart from the group it fills.
+
+| Argument | Required | Admin Console field |
+|---|---|---|
+| `name` | yes | Name, at most 50 characters |
+| `group_assignments` | yes | Assign to, the groups the rule adds users to |
+| `expression_value` | yes | The condition, under Use Okta Expression Language |
+| `expression_type` | no | Always `urn:okta:expression:1.0`, the default |
+| `status` | no | `ACTIVE` (the default) or `INACTIVE` |
+| `remove_assigned_users` | no | Whether deleting the rule also removes the users it added. Default `false` |
+
+See [`okta_group_rule`](https://github.com/okta/terraform-provider-okta/blob/v8.0.0/docs/resources/group_rule.md) for every argument.
 
 ## Steps
 
@@ -60,9 +73,9 @@ resource "okta_group_rule" "engineering" {
 
 ## Check
 
-In the Admin Console, open **Directory > Groups > Engineering > People**.
+In the Admin Console, open **Directory > Groups > dept_engineering > People**.
 
-- Alex Rivera is a member, managed by the rule Engineering by department. The rule adds staged users without activating them.
+- Alex Rivera is a member, managed by the rule dept_engineering_rule. The rule adds staged users without activating them.
 - Sam Patel and Jordan Lee are not members.
 
 ## What you learned

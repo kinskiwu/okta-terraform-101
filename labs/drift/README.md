@@ -15,9 +15,9 @@ This lab ships no files.
 
 ## Steps
 
-1. **Edit a managed group in the Admin Console.** Open **Directory > Groups > Sales**. Change the description to `Edited in the console` and save.
+1. **Edit a managed group in the Admin Console.** Open **Directory > Groups > dept_sales**. Change the description to `Edited in the console` and save.
 
-   Expected result: the Sales page shows the new description.
+   Expected result: the dept_sales page shows the new description.
 
 2. **Let Terraform find the difference.** In `test-tenant/`:
 
@@ -25,7 +25,7 @@ This lab ships no files.
    terraform plan
    ```
 
-   Expected result: `Plan: 0 to add, 1 to change, 0 to destroy.` The change is on `okta_group.team["sales"]`. Its `description` goes from `"Edited in the console"` back to `"Managed by Terraform"`.
+   Expected result: `Plan: 0 to add, 1 to change, 0 to destroy.` The change is on `okta_group.managed["dept_sales"]`. Its `description` goes from `"Edited in the console"` back to `"Sales department members"`.
 
    `No changes.` means the edit was not saved. Repeat step 1.
 
@@ -49,7 +49,7 @@ This lab ships no files.
 
 ## Check
 
-In the Admin Console, open **Directory > Groups > Sales**. The description reads Managed by Terraform again.
+In the Admin Console, open **Directory > Groups > dept_sales**. The description reads Sales department members again.
 
 ## What you learned
 

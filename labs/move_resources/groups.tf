@@ -1,6 +1,11 @@
-resource "okta_group" "team" {
-  for_each = var.team_groups
+resource "okta_group" "managed" {
+  for_each = var.groups
 
-  name        = each.value
-  description = "Managed by Terraform"
+  name        = each.key
+  description = each.value
+}
+
+resource "okta_group" "app_salesforce_users" {
+  name        = "app_salesforce_users"
+  description = "People assigned the Salesforce app"
 }

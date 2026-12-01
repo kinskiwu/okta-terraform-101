@@ -1,6 +1,6 @@
 # app_sign_on_policy
 
-Goal: Lab Web App uses its own app sign-on policy with two ordered rules. The policy's page shows them in that order.
+Goal: Salesforce uses its own app sign-on policy with two ordered rules. The policy's page shows them in that order.
 
 ## New words
 
@@ -16,28 +16,28 @@ Goal: Lab Web App uses its own app sign-on policy with two ordered rules. The po
 `policies.tf` is new. It creates the policy and all its rules as one unit:
 
 ```hcl
-resource "okta_app_signon_policy" "lab_web_app" {
-  name        = "Lab Web App Policy"
-  description = "Sign-on rules for Lab Web App"
+resource "okta_app_signon_policy" "salesforce_policy" {
+  name        = "Salesforce policy"
+  description = "Sign-on rules for the Salesforce app"
 }
 
-resource "okta_app_signon_policy_rules" "lab_web_app" {
-  policy_id = okta_app_signon_policy.lab_web_app.id
+resource "okta_app_signon_policy_rules" "salesforce_policy_rules" {
+  policy_id = okta_app_signon_policy.salesforce_policy.id
 
   rule {
-    name            = "Engineering two factors"
+    name            = "Engineering two factor rule"
     priority        = 1
     access          = "ALLOW"
     factor_mode     = "2FA"
-    groups_included = [okta_group.team["engineering"].id]
+    groups_included = [okta_group.managed["dept_engineering"].id]
   }
 
   rule {
-    name            = "Sales one factor"
+    name            = "Sales one factor rule"
     priority        = 2
     access          = "ALLOW"
     factor_mode     = "1FA"
-    groups_included = [okta_group.team["sales"].id]
+    groups_included = [okta_group.managed["dept_sales"].id]
   }
 }
 ```
@@ -47,11 +47,27 @@ resource "okta_app_signon_policy_rules" "lab_web_app" {
 - Rule names are unique within the policy.
 - The policy's built-in Catch-all Rule sits at priority 99 ([provider docs](https://github.com/okta/terraform-provider-okta/blob/v8.0.0/docs/resources/app_signon_policy_rules.md)). It is a system rule, so this lab does not declare it. No rule takes its priority.
 - `policies.tf` will hold every policy type later labs add.
+- A policy's Terraform name mirrors its Okta name and ends in `_policy`. The rules block ends in `_rules`.
 
-The shipped `apps.tf` is the app lab's file with one new line in the app block. The line attaches the policy to Lab Web App only:
+| `okta_app_signon_policy` argument | Required | Admin Console field |
+|---|---|---|
+| `name` | yes | Policy name, under Security > Authentication Policies |
+| `description` | yes | Description |
+
+| `rule` block argument | Required | Admin Console field |
+|---|---|---|
+| `name` | yes | Rule name, unique within the policy |
+| `priority` | no | The rule's place in the list. Set it, so the order is yours |
+| `access` | no | Access is: `ALLOW` (the default) or `DENY` |
+| `factor_mode` | no | User must authenticate with: `1FA`, `2FA` (the default) or `2FA_If_Possible` |
+| `groups_included` | no | Users in these groups |
+
+See [`okta_app_signon_policy`](https://github.com/okta/terraform-provider-okta/blob/v8.0.0/docs/resources/app_signon_policy.md) and [`okta_app_signon_policy_rules`](https://github.com/okta/terraform-provider-okta/blob/v8.0.0/docs/resources/app_signon_policy_rules.md) for every argument.
+
+The shipped `apps.tf` is the app lab's file with one new line in the app block. The line attaches the policy to Salesforce only:
 
 ```hcl
-  authentication_policy = okta_app_signon_policy.lab_web_app.id
+  authentication_policy = okta_app_signon_policy.salesforce_policy.id
 ```
 
 ## Steps
@@ -72,7 +88,7 @@ The shipped `apps.tf` is the app lab's file with one new line in the app block. 
    terraform plan
    ```
 
-   Expected result: `Plan: 2 to add, 1 to change, 0 to destroy.` The change is `authentication_policy` on `okta_app_oauth.lab_web_app`.
+   Expected result: `Plan: 2 to add, 1 to change, 0 to destroy.` The change is `authentication_policy` on `okta_app_oauth.salesforce`.
 
 3. **Create the policy and attach it.**
 
@@ -88,14 +104,14 @@ The shipped `apps.tf` is the app lab's file with one new line in the app block. 
 
 ## Check
 
-In the Admin Console, open **Security > Authentication Policies > Lab Web App Policy**.
+In the Admin Console, open **Security > Authentication Policies > Salesforce policy**.
 
-- The rules read, top to bottom: Engineering two factors, Sales one factor, Catch-all Rule.
-- **Applications** on the same page lists only Lab Web App.
+- The rules read, top to bottom: Engineering two factor rule, Sales one factor rule, Catch-all Rule.
+- **Applications** on the same page lists only Salesforce.
 
 ## What you learned
 
-- An app sign-on policy controls sign-in to every app it is attached to. This lab attaches it to Lab Web App only.
+- An app sign-on policy controls sign-in to every app it is attached to. This lab attaches it to Salesforce only.
 - Okta checks rules from priority 1 down, so set every priority explicitly.
 - The `okta_app_signon_policy_rules` [resource](../../docs/glossary.md#resource) keeps every rule's order in one block.
 

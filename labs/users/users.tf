@@ -1,4 +1,4 @@
-resource "okta_user" "alex" {
+resource "okta_user" "alex_rivera" {
   first_name = "Alex"
   last_name  = "Rivera"
   login      = "alex.rivera@example.com"
@@ -7,7 +7,7 @@ resource "okta_user" "alex" {
   status     = "STAGED"
 }
 
-resource "okta_user" "sam" {
+resource "okta_user" "sam_patel" {
   first_name = "Sam"
   last_name  = "Patel"
   login      = "sam.patel@example.com"
@@ -16,7 +16,7 @@ resource "okta_user" "sam" {
   status     = "STAGED"
 }
 
-resource "okta_user" "jordan" {
+resource "okta_user" "jordan_lee" {
   first_name = "Jordan"
   last_name  = "Lee"
   login      = "jordan.lee@example.com"

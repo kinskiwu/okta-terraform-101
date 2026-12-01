@@ -1,6 +1,6 @@
 # app
 
-Goal: an OpenID Connect (OIDC) web app, Lab Web App, is assigned to the Engineering group. An [output](../../docs/glossary.md#output) prints the ID of a group Terraform does not manage.
+Goal: an OpenID Connect (OIDC) web app named Salesforce is assigned to a new group, app_salesforce_users. An [output](../../docs/glossary.md#output) prints the ID of a group Terraform does not manage.
 
 ## New words
 
@@ -13,11 +13,20 @@ Goal: an OpenID Connect (OIDC) web app, Lab Web App, is assigned to the Engineer
 
 ## What changes
 
-`apps.tf` is new. It creates the app, assigns it to Engineering, and reads the built-in Everyone group:
+`groups.tf` gets one group for the app's users:
 
 ```hcl
-resource "okta_app_oauth" "lab_web_app" {
-  label          = "Lab Web App"
+resource "okta_group" "app_salesforce_users" {
+  name        = "app_salesforce_users"
+  description = "People assigned the Salesforce app"
+}
+```
+
+`apps.tf` is new. It creates the app, assigns it to app_salesforce_users, and reads the built-in Everyone group:
+
+```hcl
+resource "okta_app_oauth" "salesforce" {
+  label          = "Salesforce"
   type           = "web"
   grant_types    = ["authorization_code"]
   response_types = ["code"]
@@ -25,11 +34,11 @@ resource "okta_app_oauth" "lab_web_app" {
   omit_secret    = true
 }
 
-resource "okta_app_group_assignments" "lab_web_app" {
-  app_id = okta_app_oauth.lab_web_app.id
+resource "okta_app_group_assignments" "salesforce" {
+  app_id = okta_app_oauth.salesforce.id
 
   group {
-    id = okta_group.team["engineering"].id
+    id = okta_group.app_salesforce_users.id
   }
 }
 
@@ -39,11 +48,31 @@ data "okta_group" "everyone" {
 }
 ```
 
+The app is a generic OIDC web app named Salesforce, so the names look like a real tenant's. It is not the Salesforce integration from the Okta Integration Network, and it signs no one in to Salesforce.
+
+An app's Terraform name mirrors its label, with no suffix: `salesforce`. The assignment block shares the app's name, because it belongs to that app.
+
 Each nested `group {}` block assigns one group. The app is not assigned to Everyone.
 
 A `data` block only reads. Terraform never changes or deletes the Everyone group.
 
 Okta generates a client secret for the app. By default the provider stores it in the [state file](../../docs/glossary.md#state-file) in plain text. `omit_secret = true` keeps it out of state, because this lab never uses the secret ([provider docs](https://github.com/okta/terraform-provider-okta/blob/v8.0.0/docs/resources/app_oauth.md)).
+
+| `okta_app_oauth` argument | Required | Admin Console field |
+|---|---|---|
+| `label` | yes | App integration name |
+| `type` | yes, unless the app comes from the catalog | The application type you pick when you create the app, here Web Application |
+| `grant_types` | no | Grant type, on the General tab |
+| `response_types` | no | No console field. Set to `code` for the authorization code grant |
+| `redirect_uris` | yes, for every type except a service app | Sign-in redirect URIs |
+| `omit_secret` | no | No console field. `true` keeps the client secret out of state. Default `false` |
+
+| `okta_app_group_assignments` argument | Required | Admin Console field |
+|---|---|---|
+| `app_id` | yes | The app whose Assignments tab this fills |
+| `group` | no | One block per group on the Assignments tab |
+
+See [`okta_app_oauth`](https://github.com/okta/terraform-provider-okta/blob/v8.0.0/docs/resources/app_oauth.md) and [`okta_app_group_assignments`](https://github.com/okta/terraform-provider-okta/blob/v8.0.0/docs/resources/app_group_assignments.md) for every argument.
 
 `outputs.tf` gets one output:
 
@@ -56,15 +85,16 @@ output "everyone_group_id" {
 
 ## Steps
 
-1. **Copy the two files in.** In `test-tenant/`:
+1. **Copy the three files in.** In `test-tenant/`:
 
    ```
+   cp ../labs/app/groups.tf .
    cp ../labs/app/apps.tf .
    cp ../labs/app/outputs.tf .
    ls
    ```
 
-   Expected result: `ls` lists `apps.tf` and `outputs.tf`.
+   Expected result: `ls` lists `apps.tf`, `groups.tf` and `outputs.tf`.
 
 2. **Preview the change.**
 
@@ -72,25 +102,25 @@ output "everyone_group_id" {
    terraform plan
    ```
 
-   Expected result: `Plan: 2 to add, 0 to change, 0 to destroy.` The plan reads `data.okta_group.everyone`. It does not list it as a change.
+   Expected result: `Plan: 3 to add, 0 to change, 0 to destroy.` The plan reads `data.okta_group.everyone`. It does not list it as a change.
 
-3. **Create the app and its assignment.**
+3. **Create the group, the app and its assignment.**
 
    ```
    terraform apply
    ```
 
-   Type `yes` when asked. Expected result: `Apply complete! Resources: 2 added, 0 changed, 0 destroyed.` and `everyone_group_id` with an ID starting `00g`.
+   Type `yes` when asked. Expected result: `Apply complete! Resources: 3 added, 0 changed, 0 destroyed.` and `everyone_group_id` with an ID starting `00g`.
 
    If you see this instead: a 403 error. The service app lacks the Super Administrator role. See [errors](../../docs/tenant_setup.md#errors).
 
 ## Check
 
-In the Admin Console, open **Applications > Applications > Lab Web App > Assignments**. Engineering is the only assigned group. Under **Directory > Groups > Everyone**, the ID at the end of the page address matches `everyone_group_id`.
+In the Admin Console, open **Applications > Applications > Salesforce > Assignments**. app_salesforce_users is the only assigned group. Under **Directory > Groups > Everyone**, the ID at the end of the page address matches `everyone_group_id`.
 
 ## What you learned
 
-- A reference such as `okta_app_oauth.lab_web_app.id` connects [resources](../../docs/glossary.md#resource) and sets the order Terraform creates them in.
+- A reference such as `okta_app_oauth.salesforce.id` connects [resources](../../docs/glossary.md#resource) and sets the order Terraform creates them in.
 - `okta_app_group_assignments` assigns groups through nested `group {}` blocks.
 - A data source reads an object Terraform does not manage.
 
