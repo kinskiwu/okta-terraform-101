@@ -133,7 +133,6 @@ In the Admin Console, open **Applications > Applications > Salesforce > Assignme
 ## At work
 
 - `okta_app_group_assignments` owns every group assigned to the app. A group someone adds in the console shows in `plan`, and `apply` removes it. Never use `for_each` on it over groups for one app ([`okta_app_group_assignments`](https://github.com/okta/terraform-provider-okta/blob/v8.0.0/docs/resources/app_group_assignments.md)).
-- Without `omit_secret`, the app's client secret sits in the [state file](../../docs/glossary.md#state-file) in plain text.
 
 ## Tested
 
