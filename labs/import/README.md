@@ -36,6 +36,8 @@ Goal: a group made by hand in the Admin Console comes under Terraform, and `plan
 
    Expected result: `imports.tf` reads `id = "00g..."`, with your group ID inside the quotes.
 
+   Delete each TODO comment once its code is written, then run `terraform fmt`.
+
 3. **Let Terraform write the block for you.** The file name must not exist yet.
 
    ```
@@ -56,7 +58,7 @@ Goal: a group made by hand in the Admin Console comes under Terraform, and `plan
    cp ../labs/import/groups.tf .
    ```
 
-   The copy replaces your `groups.tf`. Open it in a text editor. At the TODO, paste the block from `generated.tf` and delete every line set to `null`. Then:
+   The copy replaces your version of that file. Open it in a text editor. At the TODO, paste the block from `generated.tf` and delete every line set to `null`. Then:
 
    ```
    rm generated.tf
@@ -66,6 +68,8 @@ Goal: a group made by hand in the Admin Console comes under Terraform, and `plan
    Short on time or stuck? Copy the answer instead: `cp ../labs/import/answer/groups.tf .`
 
    Expected result: `ls` lists `imports.tf` and no `generated.tf`.
+
+   Delete each TODO comment once its code is written, then run `terraform fmt`.
 
 6. **Preview until only the import is left.**
 

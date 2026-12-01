@@ -51,14 +51,16 @@ See [`okta_app_signon_policy`](https://github.com/okta/terraform-provider-okta/b
 
    Expected result: `ls` lists `apps.tf` and `policies.tf`.
 
-   The copy replaces your `apps.tf`. Open each file in a text editor and write the code at each TODO.
+   The copy of `apps.tf` replaces your version of that file. Open each file in a text editor and write the code at each TODO.
 
-   Short on time or stuck? Copy the answer instead:
+   Short on time or stuck? Copy the answers instead:
 
    ```
    cp ../labs/app_sign_on_policy/answer/policies.tf .
    cp ../labs/app_sign_on_policy/answer/apps.tf .
    ```
+
+   Delete each TODO comment once its code is written, then run `terraform fmt`.
 
 2. **Preview the change.**
 

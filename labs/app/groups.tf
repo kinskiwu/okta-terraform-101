@@ -13,5 +13,6 @@ resource "okta_group" "managed" {
 resource "okta_group" "app_zoom_users" {
   name = "app_zoom_users"
 }
+
 # TODO: an okta_group resource named app_salesforce_users,
 #   with name "app_salesforce_users" and description "People assigned the Salesforce app".

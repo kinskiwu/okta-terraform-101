@@ -64,15 +64,17 @@ See [`okta_app_oauth`](https://github.com/okta/terraform-provider-okta/blob/v8.0
 
    Expected result: `ls` lists `apps.tf`, `groups.tf` and `outputs.tf`.
 
-   The copies replace your `groups.tf` and `outputs.tf`. Open each file in a text editor and write the code at each TODO.
+   The copies of `groups.tf` and `outputs.tf` replace your versions of those files. Open each file in a text editor and write the code at each TODO.
 
-   Short on time or stuck? Copy the answer instead:
+   Short on time or stuck? Copy the answers instead:
 
    ```
    cp ../labs/app/answer/groups.tf .
    cp ../labs/app/answer/apps.tf .
    cp ../labs/app/answer/outputs.tf .
    ```
+
+   Delete each TODO comment once its code is written, then run `terraform fmt`.
 
 2. **Preview the change.**
 
