@@ -108,7 +108,7 @@ okta-terraform-101/
     └── .terraform.lock.hcl         # provider checksums
 ```
 
-- Lab folders are not numbered. The order lives in the lab table in `labs/README.md`, and each lab page links to the next. A new lab adds a folder and a row; no folder is renamed.
+- Lab folders are not numbered. The order lives in the lab list, `labs/README.md`, and each lab page links to the next. A new lab adds a folder and a row; no folder is renamed.
 - `test-tenant/` follows the real-project pattern of one folder per Okta org. `production.md` shows it next to a `prod-tenant/`.
 - `.gitignore`: `*.tfvars` with `!*.tfvars.example`, `*.pem`, `*.tfstate`, `*.tfstate.*`, `.terraform/`, `*.tfplan`, `crash.log`.
 
