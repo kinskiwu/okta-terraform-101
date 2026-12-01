@@ -1,11 +1,11 @@
-resource "okta_group" "lab_admins" {
-  name        = "Lab Admins"
-  description = "Managed by Terraform"
+resource "okta_group" "okta_admins" {
+  name        = "okta_admins"
+  description = "People who administer this Okta org"
 }
 
-resource "okta_group" "team" {
-  for_each = var.team_groups
+resource "okta_group" "managed" {
+  for_each = var.groups
 
-  name        = each.value
-  description = "Managed by Terraform"
+  name        = each.key
+  description = each.value
 }

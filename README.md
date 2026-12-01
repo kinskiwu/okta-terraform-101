@@ -14,7 +14,7 @@ Hands-on labs that teach Okta administrators to manage Okta with Terraform. You 
 ## What you will have at the end
 
 - One Terraform project in `test-tenant/`, laid out the way real projects are.
-- In your tenant: four groups, three staged test users, a group rule, an OpenID Connect (OIDC) web app, an app sign-on policy and a global session policy. Terraform creates and changes all of them.
+- In your tenant: five groups, three staged test users, a group rule, an OpenID Connect (OIDC) web app, an app sign-on policy and a global session policy. Terraform creates and changes all of them.
 - Practice with everyday Terraform tasks:
   - preview a change, then make it
   - bring an object made in the Admin Console under Terraform
@@ -47,7 +47,7 @@ Remove the org URL, client ID and email addresses from it.
 - **Start over:** run `terraform destroy`, then begin again at [first_group](labs/first_group/README.md).
 - **Jump to a lab:** follow these steps.
   1. Copy each earlier lab's files into `test-tenant/`, one lab at a time, in the order of the [lab list](labs/README.md).
-  2. When you reach import, create Console Group in the Admin Console and paste its ID into `imports.tf`.
+  2. When you reach import, create app_zoom_users in the Admin Console and paste its ID into `imports.tf`.
   3. When you reach move_resources, delete `imports.tf`.
   4. Run `terraform apply`.
 
@@ -65,9 +65,9 @@ Okta deactivates an Integrator Free Plan org after 90 days with no sign-in ([org
 terraform destroy
 ```
 
-Type `yes` when asked. Expected result: `Destroy complete! Resources: 15 destroyed.`
+Type `yes` when asked. Expected result: `Destroy complete! Resources: 16 destroyed.`
 
-This deletes every object the labs created except Console Group, which Terraform stopped tracking in move_resources. Delete Console Group by hand under **Directory > Groups**.
+This deletes every object the labs created except app_zoom_users, which Terraform stopped tracking in move_resources. Delete app_zoom_users by hand under **Directory > Groups**.
 
 Terraform deactivates the three test users and then deletes them. Okta can't undo a user deletion ([Okta docs](https://help.okta.com/oie/en-us/content/topics/users-groups-profiles/usgp-deactivate-user-account.htm)). Never run `terraform destroy` in a folder that manages real users.
 

@@ -7,13 +7,13 @@ Run every Terraform command in `test-tenant/`.
 | Lab | What you see when it works |
 |---|---|
 | [setup](setup/README.md) | `terraform plan` in `test-tenant/` reads your configuration and reports no changes. |
-| [first_group](first_group/README.md) | One group, Lab Admins, appears in the Admin Console. |
-| [many_groups](many_groups/README.md) | One block creates three team groups. An output prints their IDs. |
+| [first_group](first_group/README.md) | One group, okta_admins, appears in the Admin Console. |
+| [many_groups](many_groups/README.md) | One block creates three department groups. An output prints their IDs. |
 | [users](users/README.md) | Three staged test users with a department appear under Directory > People. |
-| [group_rules](group_rules/README.md) | A group rule places users into a team group by department. |
+| [group_rules](group_rules/README.md) | A group rule places users into a department group by department. |
 | [import](import/README.md) | A group made by hand in the Admin Console comes under Terraform. `plan` then shows no changes. |
-| [app](app/README.md) | An OpenID Connect (OIDC) web app exists and is assigned to a team group. A [data source](../docs/glossary.md#data-source) reads a group that Terraform does not manage. |
+| [app](app/README.md) | An OpenID Connect (OIDC) web app named Salesforce exists and is assigned to its own group. A [data source](../docs/glossary.md#data-source) reads a group that Terraform does not manage. |
 | [app_sign_on_policy](app_sign_on_policy/README.md) | The lab app uses its own app sign-on policy. The policy's page shows its rules in the order you set. |
-| [global_session_policy](global_session_policy/README.md) | A global session policy for one team group sits at priority 1, with two rules in order. |
-| [move_resources](move_resources/README.md) | Lab Admins moves into the team groups and keeps its ID. The imported group leaves Terraform and stays in Okta. |
+| [global_session_policy](global_session_policy/README.md) | A global session policy for one department group sits at priority 1, with two rules in order. |
+| [move_resources](move_resources/README.md) | okta_admins moves into the `for_each` block and keeps its ID. The imported group leaves Terraform and stays in Okta. |
 | [drift](drift/README.md) | A console edit to a group that Terraform manages shows in `plan`. `apply` puts it back. |

@@ -72,7 +72,7 @@ An `import` block brings an object made in the Admin Console under Terraform. It
 
 ### Map
 
-A list of `key = value` pairs inside braces, such as `{ engineering = "Engineering" }`. The key names each object inside Terraform. In the labs, the value is the group name in Okta. Introduced in [many_groups](../labs/many_groups/README.md). See [Types and values](https://developer.hashicorp.com/terraform/language/expressions/types).
+A list of `key = value` pairs inside braces, such as `{ dept_sales = "Sales department members" }`. The key names each object inside Terraform. In the labs, the key is also the group name in Okta, and the value is the group's description. Introduced in [many_groups](../labs/many_groups/README.md). See [Types and values](https://developer.hashicorp.com/terraform/language/expressions/types).
 
 ### Moved block
 
@@ -108,7 +108,7 @@ A plugin that lets Terraform work with one product's API. These labs use `okta/o
 
 ### Reference
 
-A way for one block to use a value from another block, such as `okta_group.team["engineering"].id`. Terraform reads references to decide the order in which it creates objects. Introduced in [group_rules](../labs/group_rules/README.md). See [References to values](https://developer.hashicorp.com/terraform/language/expressions/references).
+A way for one block to use a value from another block, such as `okta_group.managed["dept_engineering"].id`. Terraform reads references to decide the order in which it creates objects. Introduced in [group_rules](../labs/group_rules/README.md). See [References to values](https://developer.hashicorp.com/terraform/language/expressions/references).
 
 ### Removed block
 
@@ -116,11 +116,11 @@ A `removed` block stops Terraform from managing an object. With `destroy = false
 
 ### Resource
 
-A `resource` block describes one Okta object that Terraform manages, such as a group. Its first label is the type, `okta_group`. Its second label is your name for it, `lab_admins`. Introduced in [first_group](../labs/first_group/README.md). See [Resources](https://developer.hashicorp.com/terraform/language/resources).
+A `resource` block describes one Okta object that Terraform manages, such as a group. Its first label is the type, `okta_group`. Its second label is your name for it, `okta_admins`. Introduced in [first_group](../labs/first_group/README.md). See [Resources](https://developer.hashicorp.com/terraform/language/resources).
 
 ### Resource address
 
-The name Terraform tracks an object by. It is the type and name, such as `okta_group.lab_admins`. A [for_each](#for_each) block adds a key, such as `okta_group.team["sales"]`. `terraform state list` prints the addresses. Introduced in [move_resources](../labs/move_resources/README.md). See [Resource addressing](https://developer.hashicorp.com/terraform/cli/state/resource-addressing).
+The name Terraform tracks an object by. It is the type and name, such as `okta_group.okta_admins`. A [for_each](#for_each) block adds a key, such as `okta_group.managed["dept_sales"]`. `terraform state list` prints the addresses. In the labs, the name mirrors the Okta object's name. A group's name equals its Okta name, policies end in `_policy` and rules in `_rule`. That is a house convention. HashiCorp's [style guide](https://developer.hashicorp.com/terraform/language/style) uses a descriptive noun without the type, such as `okta_group.admins`, so expect both styles in other code. Introduced in [move_resources](../labs/move_resources/README.md). See [Resource addressing](https://developer.hashicorp.com/terraform/cli/state/resource-addressing).
 
 ### Scope
 
@@ -148,4 +148,4 @@ The file that holds your tenant's values for the credential [variables](#variabl
 
 ### Variable
 
-A `variable` block names a value that is set outside the block that uses it, such as `team_groups`. The default value applies unless `terraform.tfvars` sets another. Introduced in [many_groups](../labs/many_groups/README.md). See [Input variables](https://developer.hashicorp.com/terraform/language/values/variables).
+A `variable` block names a value that is set outside the block that uses it, such as `groups`. The default value applies unless `terraform.tfvars` sets another. Introduced in [many_groups](../labs/many_groups/README.md). See [Input variables](https://developer.hashicorp.com/terraform/language/values/variables).

@@ -18,7 +18,7 @@ Goal: a group made by hand in the Admin Console comes under Terraform, and `plan
 
 ```hcl
 import {
-  to = okta_group.console_group
+  to = okta_group.app_zoom_users
   id = "paste-group-id-here"
 }
 ```
@@ -26,14 +26,14 @@ import {
 `groups.tf` gets a block for that group:
 
 ```hcl
-resource "okta_group" "console_group" {
-  name = "Console Group"
+resource "okta_group" "app_zoom_users" {
+  name = "app_zoom_users"
 }
 ```
 
 ## Steps
 
-1. **Create the group by hand.** In the Admin Console, open **Directory > Groups** and click **Add group**. Name it `Console Group`, leave the description empty, and save.
+1. **Create the group by hand.** In the Admin Console, open **Directory > Groups** and click **Add group**. Name it `app_zoom_users`, leave the description empty, and save.
 
    Expected result: the group's page opens. Its URL ends in the group ID, which starts with `00g`.
 
@@ -59,7 +59,7 @@ resource "okta_group" "console_group" {
 
 4. **Compare `generated.tf` with the shipped `groups.tf`.** Open both.
 
-   Expected result: `generated.tf` holds one `okta_group` block named `console_group` with `name = "Console Group"`, plus attributes set to `null`. The shipped block keeps only `name`.
+   Expected result: `generated.tf` holds one `okta_group` block named `app_zoom_users` with `name = "app_zoom_users"`, plus attributes set to `null`. The shipped block keeps only `name`.
 
 5. **Copy in the shipped `groups.tf` and delete `generated.tf`.** Keeping both declares the group twice.
 
@@ -99,7 +99,7 @@ These labs do not import policy rules. A rule's ID is not in the Admin Console U
 
 ## Check
 
-In the Admin Console, open **Directory > Groups > Console Group**. The group is unchanged, with the same ID as in `imports.tf`. `terraform state list` now includes `okta_group.console_group`.
+In the Admin Console, open **Directory > Groups > app_zoom_users**. The group is unchanged, with the same ID as in `imports.tf`. `terraform state list` now includes `okta_group.app_zoom_users`.
 
 ## What you learned
 

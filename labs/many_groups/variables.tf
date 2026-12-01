@@ -18,12 +18,12 @@ variable "private_key_id" {
   type        = string
 }
 
-variable "team_groups" {
-  description = "Team groups to create: key used in Terraform, value is the group name in Okta"
+variable "groups" {
+  description = "Groups to create: key is the group name in Okta, value is what the group is for"
   type        = map(string)
   default = {
-    engineering = "Engineering"
-    sales       = "Sales"
-    support     = "Support"
+    dept_engineering = "Engineering department members"
+    dept_sales       = "Sales department members"
+    dept_support     = "Support department members"
   }
 }

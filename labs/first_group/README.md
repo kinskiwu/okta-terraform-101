@@ -1,6 +1,6 @@
 # first_group
 
-Goal: one group, Lab Admins, appears in the Admin Console.
+Goal: one group, okta_admins, appears in the Admin Console.
 
 ## New words
 
@@ -18,13 +18,23 @@ Goal: one group, Lab Admins, appears in the Admin Console.
 `groups.tf` is new:
 
 ```hcl
-resource "okta_group" "lab_admins" {
-  name        = "Lab Admins"
-  description = "Managed by Terraform"
+resource "okta_group" "okta_admins" {
+  name        = "okta_admins"
+  description = "People who administer this Okta org"
 }
 ```
 
-`okta_group` is the resource type. `lab_admins` is the name Terraform uses for it. `name` is the name Okta shows.
+`okta_group` is the resource type. `okta_admins` is the name Terraform uses for it. `name` is the name Okta shows. `description` says what the group is for.
+
+In these labs a group's Terraform name and its Okta name are the same, written in lowercase with underscores, such as `okta_admins`. That is one team's convention, not an Okta rule. Okta publishes no naming standard. Its [support article on group names](https://support.okta.com/help/s/article/what-s-in-a-name-how-to-use-group-friendly-names-and-descriptions?language=en_US) advises picking one convention and holding to it.
+
+| Argument | Required | Admin Console field |
+|---|---|---|
+| `name` | yes | Name |
+| `description` | no | Description |
+| `custom_profile_attributes` | no | Extra attributes on the group's profile, written as JSON |
+
+See [`okta_group`](https://github.com/okta/terraform-provider-okta/blob/v8.0.0/docs/resources/group.md) for every argument.
 
 ## Steps
 
@@ -61,7 +71,7 @@ resource "okta_group" "lab_admins" {
    terraform plan
    ```
 
-   Expected result: `Plan: 1 to add, 0 to change, 0 to destroy.` with `okta_group.lab_admins will be created`.
+   Expected result: `Plan: 1 to add, 0 to change, 0 to destroy.` with `okta_group.okta_admins will be created`.
 
 5. **Create the group.**
 
@@ -81,12 +91,12 @@ resource "okta_group" "lab_admins" {
    terraform state list
    ```
 
-   Expected result: `okta_group.lab_admins`.
+   Expected result: `okta_group.okta_admins`.
 
 7. **Show what Terraform knows about the group.**
 
    ```
-   terraform state show okta_group.lab_admins
+   terraform state show okta_group.okta_admins
    ```
 
    Expected result: the group's `id`, `name` and `description`. The `id` matches the one in the group's Admin Console URL.
@@ -95,7 +105,7 @@ resource "okta_group" "lab_admins" {
 
 ## Check
 
-In the Admin Console, open **Directory > Groups**. Lab Admins is listed with the description Managed by Terraform.
+In the Admin Console, open **Directory > Groups**. okta_admins is listed with the description People who administer this Okta org.
 
 ## What you learned
 

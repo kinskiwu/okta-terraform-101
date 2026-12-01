@@ -1,6 +1,6 @@
 # move_resources
 
-Goal: Lab Admins moves into the team groups and keeps its ID. Console Group leaves Terraform and stays in Okta.
+Goal: okta_admins moves into the `okta_group.managed` block and keeps its ID. app_zoom_users leaves Terraform and stays in Okta.
 
 ## New words
 
@@ -17,33 +17,38 @@ Goal: Lab Admins moves into the team groups and keeps its ID. Console Group leav
 
 This lab changes what Terraform tracks, not what exists in Okta.
 
-`groups.tf` keeps only the team groups block. The `lab_admins` and `console_group` blocks leave:
+`groups.tf` keeps the `managed` block and the app_salesforce_users block. The `okta_admins` and `app_zoom_users` blocks leave:
 
 ```hcl
-resource "okta_group" "team" {
-  for_each = var.team_groups
+resource "okta_group" "managed" {
+  for_each = var.groups
 
-  name        = each.value
-  description = "Managed by Terraform"
+  name        = each.key
+  description = each.value
+}
+
+resource "okta_group" "app_salesforce_users" {
+  name        = "app_salesforce_users"
+  description = "People assigned the Salesforce app"
 }
 ```
 
-`variables.tf` adds Lab Admins to the `team_groups` default:
+`variables.tf` adds okta_admins to the `groups` default, with the description it already has in Okta:
 
 ```hcl
-    lab_admins  = "Lab Admins"
+    okta_admins      = "People who administer this Okta org"
 ```
 
 `moves.tf` is new:
 
 ```hcl
 moved {
-  from = okta_group.lab_admins
-  to   = okta_group.team["lab_admins"]
+  from = okta_group.okta_admins
+  to   = okta_group.managed["okta_admins"]
 }
 
 removed {
-  from = okta_group.console_group
+  from = okta_group.app_zoom_users
 
   lifecycle {
     destroy = false
@@ -52,7 +57,7 @@ removed {
 ```
 
 - `moved` tells Terraform that the old address and the new address are the same group. Terraform moves its record and keeps the group ([moved block](https://developer.hashicorp.com/terraform/language/block/moved)).
-- `removed` with `destroy = false` tells Terraform to stop tracking Console Group and leave it in Okta ([removed block](https://developer.hashicorp.com/terraform/language/block/removed)).
+- `removed` with `destroy = false` tells Terraform to stop tracking app_zoom_users and leave it in Okta ([removed block](https://developer.hashicorp.com/terraform/language/block/removed)).
 
 ## Steps
 
@@ -67,7 +72,7 @@ removed {
 
    Expected result: `ls` lists `groups.tf`, `moves.tf` and `variables.tf`.
 
-2. **Delete `imports.tf`.** Its target, `okta_group.console_group`, is gone from the configuration. An import block without its target is an error.
+2. **Delete `imports.tf`.** Its target, `okta_group.app_zoom_users`, is gone from the configuration. An import block without its target is an error.
 
    ```
    rm imports.tf
@@ -84,8 +89,8 @@ removed {
 
    Expected result:
 
-   - `okta_group.lab_admins has moved to okta_group.team["lab_admins"]`
-   - `okta_group.console_group will no longer be managed by Terraform`
+   - `okta_group.okta_admins has moved to okta_group.managed["okta_admins"]`
+   - `okta_group.app_zoom_users will no longer be managed by Terraform`
    - a summary that starts `Plan: 0 to add, 0 to change, 0 to destroy`
 
    If you see this instead: a plan that shows `to destroy`. A file was not copied. Repeat steps 1 and 2. Other errors are in [errors](../../docs/tenant_setup.md#errors).
@@ -104,11 +109,11 @@ removed {
    terraform state list
    ```
 
-   Expected result: `okta_group.team["lab_admins"]` is listed. `okta_group.lab_admins` and `okta_group.console_group` are not.
+   Expected result: `okta_group.managed["okta_admins"]` is listed. `okta_group.okta_admins` and `okta_group.app_zoom_users` are not.
 
 ## Check
 
-In the Admin Console, open **Directory > Groups**. Lab Admins and Console Group are both still there, with the same IDs at the end of their page addresses as before.
+In the Admin Console, open **Directory > Groups**. okta_admins and app_zoom_users are both still there, with the same IDs at the end of their page addresses as before.
 
 ## What you learned
 
