@@ -31,11 +31,11 @@ resource "okta_group_rule" "dept_engineering_rule" {
 
 A rule's Terraform name mirrors its Okta name and ends in `_rule`, so it reads apart from the group it fills.
 
-| Argument | Required | Admin Console field |
+| Argument | Required | In the Admin Console |
 |---|---|---|
 | `name` | yes | Name, at most 50 characters |
 | `group_assignments` | yes | Assign to, the groups the rule adds users to |
-| `expression_value` | yes | The condition, under Use Okta Expression Language |
+| `expression_value` | yes | The rule's condition, written in Okta Expression Language |
 | `expression_type` | no | Always `urn:okta:expression:1.0`, the default |
 | `status` | no | `ACTIVE` (the default) or `INACTIVE` |
 | `remove_assigned_users` | no | Whether deleting the rule also removes the users it added. Default `false` |

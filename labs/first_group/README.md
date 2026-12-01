@@ -26,13 +26,13 @@ resource "okta_group" "okta_admins" {
 
 `okta_group` is the resource type. `okta_admins` is the name Terraform uses for it. `name` is the name Okta shows. `description` says what the group is for.
 
-In these labs a group's Terraform name and its Okta name are the same, written in lowercase with underscores, such as `okta_admins`. That is one team's convention, not an Okta rule. Okta publishes no naming standard. Its [support article on group names](https://support.okta.com/help/s/article/what-s-in-a-name-how-to-use-group-friendly-names-and-descriptions?language=en_US) advises picking one convention and holding to it.
+In these labs a group's Terraform name and its Okta name are the same, written in lowercase with underscores, such as `okta_admins`. That is this course's convention, not an Okta rule. Okta publishes no naming standard. Its [support article on group names](https://support.okta.com/help/s/article/what-s-in-a-name-how-to-use-group-friendly-names-and-descriptions?language=en_US) advises picking one convention and holding to it.
 
-| Argument | Required | Admin Console field |
+| Argument | Required | In the Admin Console |
 |---|---|---|
 | `name` | yes | Name |
 | `description` | no | Description |
-| `custom_profile_attributes` | no | Extra attributes on the group's profile, written as JSON |
+| `custom_profile_attributes` | no | Custom attributes on the group's profile, written as JSON |
 
 See [`okta_group`](https://github.com/okta/terraform-provider-okta/blob/v8.0.0/docs/resources/group.md) for every argument.
 

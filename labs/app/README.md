@@ -58,7 +58,7 @@ A `data` block only reads. Terraform never changes or deletes the Everyone group
 
 Okta generates a client secret for the app. By default the provider stores it in the [state file](../../docs/glossary.md#state-file) in plain text. `omit_secret = true` keeps it out of state, because this lab never uses the secret ([provider docs](https://github.com/okta/terraform-provider-okta/blob/v8.0.0/docs/resources/app_oauth.md)).
 
-| `okta_app_oauth` argument | Required | Admin Console field |
+| `okta_app_oauth` argument | Required | In the Admin Console |
 |---|---|---|
 | `label` | yes | App integration name |
 | `type` | yes, unless the app comes from the catalog | The application type you pick when you create the app, here Web Application |
@@ -67,7 +67,7 @@ Okta generates a client secret for the app. By default the provider stores it in
 | `redirect_uris` | yes, for every type except a service app | Sign-in redirect URIs |
 | `omit_secret` | no | No console field. `true` keeps the client secret out of state. Default `false` |
 
-| `okta_app_group_assignments` argument | Required | Admin Console field |
+| `okta_app_group_assignments` argument | Required | In the Admin Console |
 |---|---|---|
 | `app_id` | yes | The app whose Assignments tab this fills |
 | `group` | no | One block per group on the Assignments tab |

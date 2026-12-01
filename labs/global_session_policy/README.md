@@ -63,7 +63,7 @@ Terraform ignores `priority` when it decides what to create first ([Okta syntax 
 
 The policy's Terraform name ends in `_policy` and each rule's in `_rule`, as in app_sign_on_policy.
 
-| `okta_policy_signon` argument | Required | Admin Console field |
+| `okta_policy_signon` argument | Required | In the Admin Console |
 |---|---|---|
 | `name` | yes | Policy name |
 | `description` | no | Policy description |
@@ -71,7 +71,7 @@ The policy's Terraform name ends in `_policy` and each rule's in `_rule`, as in 
 | `priority` | no | The policy's place in the list. Without it, Okta puts the policy last |
 | `groups_included` | no | Assign to groups |
 
-| `okta_policy_rule_signon` argument | Required | Admin Console field |
+| `okta_policy_rule_signon` argument | Required | In the Admin Console |
 |---|---|---|
 | `name` | yes | Rule name |
 | `policy_id` | no | The policy the rule belongs to |

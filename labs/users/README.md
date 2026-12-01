@@ -26,9 +26,9 @@ resource "okta_user" "alex_rivera" {
 }
 ```
 
-Sam Patel (Sales) and Jordan Lee (Support) follow the same pattern. Each user's Terraform name, such as `alex_rivera`, mirrors the login.
+Sam Patel (Sales) and Jordan Lee (Support) follow the same pattern. Each user's Terraform name, such as `alex_rivera`, mirrors the user's first and last name.
 
-| Argument | Required | Admin Console field |
+| Argument | Required | In the Admin Console |
 |---|---|---|
 | `first_name`, `last_name` | yes | First name, Last name |
 | `login` | yes | Username |

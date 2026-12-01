@@ -49,12 +49,12 @@ resource "okta_app_signon_policy_rules" "salesforce_policy_rules" {
 - `policies.tf` will hold every policy type later labs add.
 - A policy's Terraform name mirrors its Okta name and ends in `_policy`. The rules block ends in `_rules`.
 
-| `okta_app_signon_policy` argument | Required | Admin Console field |
+| `okta_app_signon_policy` argument | Required | In the Admin Console |
 |---|---|---|
 | `name` | yes | Policy name, under Security > Authentication Policies |
 | `description` | yes | Description |
 
-| `rule` block argument | Required | Admin Console field |
+| `rule` block argument | Required | In the Admin Console |
 |---|---|---|
 | `name` | yes | Rule name, unique within the policy |
 | `priority` | no | The rule's place in the list. Set it, so the order is yours |
