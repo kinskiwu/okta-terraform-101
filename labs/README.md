@@ -20,3 +20,4 @@ The lab folders are the answer key, and `test-tenant/` is your workspace. Each f
 | [move_resources](move_resources/README.md) | okta_admins moves into the `for_each` block and keeps its ID. The imported group leaves Terraform and stays in Okta. |
 | [drift](drift/README.md) | A console edit to a group that Terraform manages shows in `plan`. `apply` puts it back. |
 | [group_attribute](group_attribute/README.md) | Every group Terraform manages carries a custom Managed by Terraform attribute on its profile. |
+| [saml_app](saml_app/README.md) | A SAML app, Zendesk, exists with placeholder service provider addresses and is assigned to its own group. |

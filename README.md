@@ -14,7 +14,7 @@ Hands-on labs that teach Okta administrators to manage Okta with Terraform. You 
 ## What you will have at the end
 
 - One Terraform project in `test-tenant/`, laid out the way real projects are.
-- In your tenant: five groups with a custom Managed by Terraform attribute, three staged test users, a group rule, an OpenID Connect (OIDC) web app, an app sign-on policy and a global session policy. Terraform creates and changes all of them.
+- In your tenant: six groups with a custom Managed by Terraform attribute, three staged test users, a group rule, an OpenID Connect (OIDC) web app, a SAML app, an app sign-on policy and a global session policy. Terraform creates and changes all of them.
 - Practice with everyday Terraform tasks:
   - preview a change, then make it
   - bring an object made in the Admin Console under Terraform
@@ -72,7 +72,7 @@ The plan lists every object `destroy` would delete, and changes nothing ([destro
 terraform destroy
 ```
 
-Type `yes` when asked. Expected result: `Destroy complete! Resources: 17 destroyed.`
+Type `yes` when asked. Expected result: `Destroy complete! Resources: 20 destroyed.`
 
 This deletes every object the labs created except app_zoom_users, which Terraform stopped tracking in move_resources. Delete app_zoom_users by hand under **Directory > Groups**.
 

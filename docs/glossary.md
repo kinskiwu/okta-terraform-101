@@ -158,6 +158,10 @@ A `resource` block describes one Okta object that Terraform manages, such as a g
 
 The name Terraform tracks an object by. It is the type and name, such as `okta_group.okta_admins`. A [for_each](#for_each) block adds a key, such as `okta_group.managed["dept_sales"]`. `terraform state list` prints the addresses. In the labs, the name mirrors the Okta object's name. A group's name equals its Okta name, policies end in `_policy` and rules in `_rule`. That is a house convention. HashiCorp's [style guide](https://developer.hashicorp.com/terraform/language/style) uses a descriptive noun without the type, such as `okta_group.admins`, so expect both styles in other code. Introduced in [move_resources](../labs/move_resources/README.md). See [Resource addressing](https://developer.hashicorp.com/terraform/cli/state/resource-addressing).
 
+### SAML
+
+Security Assertion Markup Language, a standard for single sign-on. Okta sends the app a signed message, an assertion, that says who the user is ([Okta SAML overview](https://developer.okta.com/docs/concepts/saml/)). Introduced in [saml_app](../labs/saml_app/README.md).
+
 ### Scope
 
 An Okta API permission granted to the [service app](#service-app) on its Okta API Scopes tab, such as `okta.groups.manage`. `providers.tf` asks for the same list. Introduced in [setup](../labs/setup/README.md).
