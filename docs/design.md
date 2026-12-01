@@ -103,8 +103,12 @@ okta-terraform-101/
 │   │   ├── moves.tf
 │   │   ├── groups.tf
 │   │   └── variables.tf
-│   └── drift/
-│       └── README.md               # no file: console edit, then plan
+│   ├── drift/
+│   │   └── README.md               # no file: console edit, then plan
+│   └── group_attribute/
+│       ├── README.md
+│       ├── schemas.tf
+│       └── groups.tf
 └── test-tenant/                    # the only folder Terraform runs in
     ├── providers.tf                # version constraints, provider block, scopes
     ├── variables.tf                # credential variables
@@ -129,6 +133,7 @@ test-tenant/
 ├── apps.tf
 ├── policies.tf
 ├── moves.tf
+├── schemas.tf
 ├── terraform.tfvars.example
 ├── .terraform.lock.hcl
 ├── terraform.tfvars                # gitignored
@@ -181,6 +186,7 @@ Each lab page has these sections, in order:
 | global_session_policy | `policies.tf` | A global session policy scoped to one department group appears at priority 1 with two rules in the intended order, created in that order through `depends_on` |
 | move_resources | `moves.tf`, `groups.tf`, `variables.tf` | okta_admins moves into the `managed` block with a `moved` block and keeps its ID; the imported group leaves Terraform with a `removed` block and stays in Okta |
 | drift | nothing | A console edit to a managed group shows in `plan`, and `apply` puts it back |
+| group_attribute | `schemas.tf`, `groups.tf` | A custom Managed by Terraform attribute on the group profile, set to true on every group Terraform manages |
 
 Lab details:
 
@@ -224,6 +230,7 @@ Lab details:
   - The okta_admins block leaves `groups.tf`, `okta_admins` joins the `groups` default in `variables.tf`, and a `moved` block in `moves.tf` maps the old address to the new one. `plan` shows a move, not a destroy and create.
   - The app_zoom_users block leaves `groups.tf`, and a `removed` block with `destroy = false` in `moves.tf` stops Terraform from tracking it. The group stays in the Admin Console. The learner deletes `imports.tf`, because an import block whose target is gone from the configuration is an error.
 - **drift.** Ends with the rule: a Terraform-managed object is changed only through Terraform.
+- **group_attribute.** An `okta_group_schema_property` adds a boolean attribute, `managedByTerraform`, to the Okta group profile, and every `okta_group` sets it through `custom_profile_attributes = jsonencode(...)`. The description stays free for the group's purpose. Okta needs the property in the schema before a group references it, and no reference links the blocks, so each group block has `depends_on` on the property. The profile change needs the fifth scope, `okta.schemas.manage`, granted in setup.
 
 ## README sections
 
@@ -246,7 +253,7 @@ Lab details:
 
 - An **API Services** app using OAuth 2.0 client credentials with a private key, created through Okta's [Enable Terraform access](https://developer.okta.com/docs/guides/terraform-enable-org-access/main/) guide. The provider docs recommend OAuth 2.0 ([docs/index.md](https://github.com/okta/terraform-provider-okta/blob/master/docs/index.md)).
 - `api_token` appears once, in the glossary, as legacy.
-- **Scopes,** granted once in setup and listed once in `providers.tf`: `okta.groups.manage`, `okta.users.manage`, `okta.apps.manage`, `okta.policies.manage`. The scopes in `providers.tf` must match the scopes granted to the app. The `.manage` scopes include read access.
+- **Scopes,** granted once in setup and listed once in `providers.tf`: `okta.groups.manage`, `okta.users.manage`, `okta.apps.manage`, `okta.policies.manage`, `okta.schemas.manage`. The scopes in `providers.tf` must match the scopes granted to the app. The `.manage` scopes include read access.
 - **Roles.** The tenant owner, who is a Super Administrator, grants the scopes; Okta requires that role for granting scopes. The service app gets **Super Administrator** for the labs: Organization Administrator cannot manage app sign-on policies ([admin role comparison](https://help.okta.com/oie/en-us/content/topics/security/administrators-admin-comparison.htm)). `production.md` covers custom least-privilege roles.
 - **What `docs/tenant_setup.md` adds to Okta's guide:**
   - the exact scope list
