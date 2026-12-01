@@ -46,6 +46,8 @@ See [`okta_group`](https://github.com/okta/terraform-provider-okta/blob/v8.0.0/d
 
    `terraform init` already ran in setup. Run it again only when `providers.tf` or the lock file changes. It reads both files and downloads the [provider](../../docs/glossary.md#provider) ([init](../../docs/glossary.md#init)).
 
+   Delete each TODO comment once its code is written, then run `terraform fmt`.
+
 2. **Format the files.**
 
    ```

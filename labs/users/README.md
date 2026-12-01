@@ -45,6 +45,8 @@ See [`okta_user`](https://github.com/okta/terraform-provider-okta/blob/v8.0.0/do
 
    Short on time or stuck? Copy the answer instead: `cp ../labs/users/answer/users.tf .`
 
+   Delete each TODO comment once its code is written, then run `terraform fmt`.
+
 2. **Preview the change.**
 
    ```

@@ -15,7 +15,7 @@ Goal: one block with `for_each` creates three department groups. An output print
 
 ## What to build
 
-`variables.tf` gets your first variable of your own, `groups`, at the TODO below the credential variables. Its default lists one group per department. Each key is the group's name in Okta, and each value says what the group is for.
+`variables.tf` gets your first variable of your own, `groups`, at the TODO below the credential variables, with a default that lists one group per department, keyed by the group's name in Okta, with a value that says what the group is for.
 
 `groups.tf` keeps `okta_group.okta_admins` as it is and adds one block at the TODO, `okta_group.managed`, that makes a group per entry.
 
@@ -36,7 +36,7 @@ Goal: one block with `for_each` creates three department groups. An output print
 
    Expected result: `ls` lists `groups.tf`, `outputs.tf` and `variables.tf`.
 
-   Each copy replaces your version of that file. Open the three files in a text editor and write the code at each TODO.
+   The `groups.tf` and `variables.tf` copies replace your versions of those files. `outputs.tf` is new. Open the three files in a text editor and write the code at each TODO.
 
    Short on time or stuck? Copy the answers instead:
 
@@ -45,6 +45,8 @@ Goal: one block with `for_each` creates three department groups. An output print
    cp ../labs/many_groups/answer/variables.tf .
    cp ../labs/many_groups/answer/outputs.tf .
    ```
+
+   Delete each TODO comment once its code is written, then run `terraform fmt`.
 
 2. **Preview the change.**
 
