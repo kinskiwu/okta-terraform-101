@@ -57,7 +57,7 @@ A public repo that teaches Okta administrators who have never used Terraform to 
 
 ```
 okta-terraform-101/
-├── README.md                       # what, who, get started, how you learn, link to the lab list, stuck?, when you're finished
+├── README.md                       # what, who, get started, how you learn, link to the lab list, when you're finished
 ├── LICENSE                         # MIT
 ├── .gitignore
 ├── AGENTS.md                       # tutor notes for Claude Code and Codex
@@ -266,11 +266,6 @@ Lab details:
 - **Before you start:** use a test tenant, recommending a new Integrator Free Plan tenant or the 30-day free trial (bold), state what the labs change, and leave the choice to the learner's judgment; for learners new to git, a link to GitHub's [Set up Git](https://docs.github.com/en/get-started/git-basics/set-up-git) guide and the ZIP option; use a separate browser profile; your fork is public, so `terraform.tfvars`, `okta.pem` and state files never leave your machine.
 - **How you learn:** after Get started, five lines at most: each lab that adds code gives a starter to finish and keeps the finished file in `answer/`; write it yourself, use Claude Code or Codex as a tutor, or copy the answer and read it.
 - **Before you paste an error anywhere:** remove the org URL, client ID and email addresses from it.
-- **Stuck?**
-  - An apply failed partway: run `plan` again and apply what it shows.
-  - "Already exists": delete the object in the console, or import it.
-  - Jump to a lab: copy every earlier lab's `answer/` files into `test-tenant/` in lab order, handle the import and move_resources exceptions, then run `apply`.
-  - Start over: run `terraform destroy`, then begin again at first_group.
 - **Keep your tenant:** an Integrator Free Plan org is deactivated after 90 days with no sign-in, so sign in at least once every 90 days.
 - **When you're finished:** the optional `terraform destroy`, one sentence on what it deletes, and that app_zoom_users stays until deleted by hand.
 

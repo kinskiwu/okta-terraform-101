@@ -43,19 +43,6 @@ Each lab that adds code gives you a starter file to finish. The finished file is
 
 Remove the org URL, client ID and email addresses from it.
 
-## Stuck?
-
-- **An apply failed partway:** run `terraform plan` again, then apply what it shows.
-- **"Already exists":** delete the object in the Admin Console, or bring it under Terraform as in [import](labs/import/README.md).
-- **Start over:** run `terraform destroy`, then begin again at [first_group](labs/first_group/README.md).
-- **Jump to a lab:** follow these steps.
-  1. Copy each earlier lab's `answer/` files into `test-tenant/`, one lab at a time, in the order of the [lab list](labs/README.md).
-  2. When you reach import, create app_zoom_users in the Admin Console and paste its ID into `imports.tf`.
-  3. When you reach move_resources, delete `imports.tf`.
-  4. Run `terraform apply`.
-
-To match an error message to its fix, see the [error table](docs/tenant_setup.md#errors).
-
 ## Keep your tenant
 
 Okta deactivates an Integrator Free Plan org after 90 days with no sign-in ([org defaults](https://developer.okta.com/docs/reference/org-defaults/)). Sign in at least once every 90 days.
