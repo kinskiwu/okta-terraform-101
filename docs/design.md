@@ -12,7 +12,7 @@ A public repo that teaches Okta administrators who have never used Terraform to 
 
 - A learner finishes with a working Terraform project for one Okta tenant, built one lab at a time and laid out the way real projects are.
 - Each lab ties the Terraform change to the Admin Console page the learner already knows.
-- Every lab runs as written on a fresh free tenant with the pinned versions.
+- Every lab runs as written on a fresh free tenant with the versions in [Versions](#versions).
 
 ## Non-goals
 
@@ -25,7 +25,7 @@ A public repo that teaches Okta administrators who have never used Terraform to 
 - A learner runs a lab against a work tenant.
 - A private key, client ID, `terraform.tfvars` or state file leaves the learner's machine.
 - The repo contains any real company, person or tenant identifier.
-- Okta's published examples are copied without being run on the pinned provider.
+- Okta's published examples are copied without being run on the provider version in [Versions](#versions).
 - A lab policy applies to the Everyone group, to the learner's own admin account, or to the Dashboard or Admin Console apps. Any of these can lock the learner out.
 
 ## Constraints
@@ -34,7 +34,7 @@ A public repo that teaches Okta administrators who have never used Terraform to 
 - **No repetition.** Installing Terraform and creating the service app link to the official guides; the repo adds only what those guides miss. Each fact lives in one place.
 - **Writing style.** Short and plain. Each step is a bold lead sentence, the exact command, then the result to expect. No closing summaries, no padding.
 - **Naming.** Multi-word file and folder names use underscores (`group_rules.tf`, `first_group/`), matching Terraform's snake_case resource names. Terraform files are named for the Okta object type they hold, in the plural, as in real projects.
-- **Original content.** Okta's docs repo has no license, so prose is written fresh, code is new and tested on the pinned versions, and pages link to Okta's guides.
+- **Original content.** Okta's docs repo has no license, so prose is written fresh, code is new and tested on the versions in [Versions](#versions), and pages link to Okta's guides.
 - **No company information.** Names are fictional and generic (`Lab Admins`, `Engineering`). Test users use `@example.com`, a domain reserved for documentation (RFC 2606), so no email reaches a real person. Example tenant names use the Integrator Free Plan form with a fake number, `integrator-1234567`.
 - **License.** MIT for the whole repo.
 
@@ -102,7 +102,7 @@ okta-terraform-101/
 │   └── drift/
 │       └── README.md               # no file: console edit, then plan
 └── test-tenant/                    # the only folder Terraform runs in
-    ├── providers.tf                # version pins, provider block, scopes
+    ├── providers.tf                # version constraints, provider block, scopes
     ├── variables.tf                # credential variables
     ├── terraform.tfvars.example    # copy to terraform.tfvars
     └── .terraform.lock.hcl         # provider checksums
@@ -252,7 +252,7 @@ Lab details:
 
 ## Versions
 
-| Tool | Pin | Why |
+| Tool | Version | Why |
 |---|---|---|
 | Terraform | `required_version = ">= 1.8.5"`; labs tested on 1.17.2 | 1.8.5 is the floor Okta's import guide states, and covers `moved` and `removed` blocks; 1.17.2 was the latest release on 2026-11-30 ([install](https://developer.hashicorp.com/terraform/install)) |
 | `okta/okta` provider | `version = "~> 8.0"`; the lock file holds 8.0.0 | 8.0.0 is the latest, released 2026-11-24 ([releases](https://github.com/okta/terraform-provider-okta/releases)). `~> 8.0` allows 8.x and blocks 9.0, since major releases such as 7.0.0 and 8.0.0 have breaking changes. HashiCorp recommends a `~>` constraint for each provider of a root module ([version constraints](https://developer.hashicorp.com/terraform/language/expressions/version-constraints)) |
@@ -286,7 +286,7 @@ Lab details:
 
 ## Testing
 
-- Each lab runs end to end on a fresh Integrator Free Plan tenant, from setup through that lab, on macOS with the pinned versions, before the first release. A lab merges after review with `terraform fmt -check` and `terraform validate` passing; its Tested line reads "Not yet run on a live tenant" until the live run.
+- Each lab runs end to end on a fresh Integrator Free Plan tenant, from setup through that lab, on macOS with the versions in [Versions](#versions), before the first release. A lab merges after review with `terraform fmt -check` and `terraform validate` passing; its Tested line reads "Not yet run on a live tenant" until the live run.
 - Setup and one full run are repeated on Windows before the first release.
 - Okta's published examples are a starting point only. Several contain errors or predate provider 8.0.0.
 - The first run also records the exact text of each error in the `tenant_setup.md` table, and confirms that `terraform apply` still works while the lab's global session policy is active.
