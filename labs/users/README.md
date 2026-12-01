@@ -40,6 +40,7 @@ See [`okta_user`](https://github.com/okta/terraform-provider-okta/blob/v8.0.0/do
 
 - `example.com` is reserved for documentation, so no email reaches a real person.
 - Staged users get no activation email.
+- These users are never activated, so no one can sign in as them. The policy labs are therefore checked in the Admin Console only ([user states](https://help.okta.com/oie/en-us/content/topics/users-groups-profiles/usgp-end-user-states.htm)).
 - Three users stay below the free plan's limit of 10 active users ([org defaults](https://developer.okta.com/docs/reference/org-defaults/)).
 
 ## Steps
