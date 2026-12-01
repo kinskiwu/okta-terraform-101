@@ -39,7 +39,7 @@ Run every Terraform command in `test-tenant/`.
 
 ## How you learn
 
-Each lab gives you a starter file to finish. The finished file is in the lab's `answer/` folder.
+Each lab that adds code gives you a starter file to finish. The finished file is in the lab's `answer/` folder.
 - Write it yourself, using the lab page and the linked docs.
 - Use Claude Code or Codex as a tutor: open the repo and say "teach me the next lab".
 - Short on time: copy the answer and read it.
