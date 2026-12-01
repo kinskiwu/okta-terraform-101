@@ -10,14 +10,15 @@ Granting scopes also needs Super Administrator. The account that created the ten
 
 ## Scopes
 
-Grant exactly these four [scopes](glossary.md#scope) on the service app's **Okta API Scopes** tab:
+Grant exactly these five [scopes](glossary.md#scope) on the service app's **Okta API Scopes** tab:
 
 - `okta.groups.manage`
 - `okta.users.manage`
 - `okta.apps.manage`
 - `okta.policies.manage`
+- `okta.schemas.manage`, for the custom group attribute in [group_attribute](../labs/group_attribute/README.md)
 
-`test-tenant/providers.tf` requests the same four. Each `.manage` scope includes read access, so you need no `.read` scope. If `providers.tf` requests a scope that the app was not granted, every run fails with `invalid_scope`.
+`test-tenant/providers.tf` requests the same five. Each `.manage` scope includes read access, so you need no `.read` scope. If `providers.tf` requests a scope that the app was not granted, every run fails with `invalid_scope`.
 
 ## Private key
 
@@ -41,7 +42,7 @@ Find the row whose first column matches your error text. Before you share an err
 | Error contains | Cause | Fix |
 |---|---|---|
 | `401` or `invalid_client` | Wrong client ID, key ID or private key. | Compare `client_id` and `private_key_id` in `terraform.tfvars` with the app's General tab. Check that `okta.pem` holds the key for that key ID. |
-| `invalid_scope` | `providers.tf` requests a scope that the app was not granted ([RFC 6749 section 5.2](https://www.rfc-editor.org/rfc/rfc6749#section-5.2)). | Grant the four [scopes](#scopes) on the app's Okta API Scopes tab. |
+| `invalid_scope` | `providers.tf` requests a scope that the app was not granted ([RFC 6749 section 5.2](https://www.rfc-editor.org/rfc/rfc6749#section-5.2)). | Grant the five [scopes](#scopes) on the app's Okta API Scopes tab. |
 | `403` | The app does not have an admin role that can change the object. | Assign the app Super Administrator, as in [Admin role](#admin-role). |
 | `429` | You reached Okta's [rate limit](https://developer.okta.com/docs/reference/rate-limits/) for that API. Most limits count requests per minute. | Wait one minute, then run the command again. [production.md](production.md) covers rate limits for large configurations. |
 | `No configuration files` | Terraform ran outside `test-tenant/`. | Open the terminal in `test-tenant/`. Check the folder with `pwd`, then run the command again. |

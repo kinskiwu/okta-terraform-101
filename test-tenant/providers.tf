@@ -22,5 +22,6 @@ provider "okta" {
     "okta.users.manage",
     "okta.apps.manage",
     "okta.policies.manage",
+    "okta.schemas.manage",
   ]
 }

@@ -99,7 +99,7 @@ Goal: `terraform plan` in `test-tenant/` reads your configuration and reports no
 
 ## Check
 
-In the Admin Console, open **Applications > Applications** and select your service app. **Okta API Scopes** shows the four scopes in `providers.tf` as granted, and **Admin roles** shows Super Administrator.
+In the Admin Console, open **Applications > Applications** and select your service app. **Okta API Scopes** shows the five scopes in `providers.tf` as granted, and **Admin roles** shows Super Administrator.
 
 ## What you learned
 

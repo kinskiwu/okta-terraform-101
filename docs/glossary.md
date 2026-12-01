@@ -30,6 +30,10 @@ A section of a `.tf` file. It starts with a keyword, such as `resource`, and hol
 
 A copy of a repository on your computer, made with `git clone` ([GitHub docs](https://docs.github.com/en/repositories/creating-and-managing-repositories/cloning-a-repository)). Introduced in [setup](../labs/setup/README.md).
 
+### Custom attribute
+
+An attribute you add to a profile, beyond the ones Okta ships, under **Directory > Profile Editor** ([Okta docs](https://help.okta.com/oie/en-us/content/topics/users-groups-profiles/usgp-add-custom-group-attributes.htm)). In Terraform a group's custom attribute is an `okta_group_schema_property`, and each group sets its value in `custom_profile_attributes`. Introduced in [group_attribute](../labs/group_attribute/README.md).
+
 ### Data source
 
 A `data` block that reads an object Terraform does not manage, such as the built-in Everyone group. Other blocks can then use the object's ID. Terraform never changes or deletes the object. Introduced in [app](../labs/app/README.md). See [Data sources](https://developer.hashicorp.com/terraform/language/data-sources).
