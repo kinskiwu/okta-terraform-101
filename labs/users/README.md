@@ -11,22 +11,9 @@ Goal: three staged test users with a `department` attribute appear under Directo
 - [many_groups](../many_groups/README.md) done.
 - `test-tenant/` holds the setup files and `groups.tf`, `variables.tf` and `outputs.tf` from many_groups.
 
-## What changes
+## What to build
 
-`users.tf` is new. It holds three users. This is the first of them:
-
-```hcl
-resource "okta_user" "alex_rivera" {
-  first_name = "Alex"
-  last_name  = "Rivera"
-  login      = "alex.rivera@example.com"
-  email      = "alex.rivera@example.com"
-  department = "Engineering"
-  status     = "STAGED"
-}
-```
-
-Sam Patel (Sales) and Jordan Lee (Support) follow the same pattern. Each user's Terraform name, such as `alex_rivera`, mirrors the user's first and last name.
+`users.tf` is new: add three staged users at its TODO, Alex Rivera (Engineering), Sam Patel (Sales) and Jordan Lee (Support). Each user's Terraform name, such as `alex_rivera`, mirrors the user's first and last name.
 
 | Argument | Required | In the Admin Console |
 |---|---|---|
@@ -45,14 +32,18 @@ See [`okta_user`](https://github.com/okta/terraform-provider-okta/blob/v8.0.0/do
 
 ## Steps
 
-1. **Copy the file in.** In `test-tenant/`:
+1. **Open the starter.** In `test-tenant/`:
 
    ```
-   cp ../labs/users/answer/users.tf .
+   cp ../labs/users/users.tf .
    ls
    ```
 
    Expected result: `ls` lists `users.tf`.
+
+   Open `users.tf` in a text editor and write the code at each TODO.
+
+   Short on time or stuck? Copy the answer instead: `cp ../labs/users/answer/users.tf .`
 
 2. **Preview the change.**
 
@@ -75,6 +66,8 @@ See [`okta_user`](https://github.com/okta/terraform-provider-okta/blob/v8.0.0/do
 ## Check
 
 In the Admin Console, open **Directory > People**. Alex Rivera, Sam Patel and Jordan Lee are listed with status Staged. Each profile shows its department.
+
+Compare your file with `answer/` if `plan` differs from the expected result.
 
 ## What you learned
 

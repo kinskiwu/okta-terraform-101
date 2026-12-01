@@ -13,56 +13,38 @@ Goal: one block with `for_each` creates three department groups. An output print
 - [first_group](../first_group/README.md) done.
 - `test-tenant/` holds the setup files and `groups.tf` from first_group.
 
-## What changes
+## What to build
 
-`variables.tf` gets your first variable of your own, `groups`, below the credential variables. Its default lists one group per department. Each key is the group's name in Okta, and each value says what the group is for:
+`variables.tf` gets your first variable of your own, `groups`, at the TODO below the credential variables. Its default lists one group per department. Each key is the group's name in Okta, and each value says what the group is for.
 
-```hcl
-variable "groups" {
-  description = "Groups to create: key is the group name in Okta, value is what the group is for"
-  type        = map(string)
-  default = {
-    dept_engineering = "Engineering department members"
-    dept_sales       = "Sales department members"
-    dept_support     = "Support department members"
-  }
-}
-```
-
-`groups.tf` keeps `okta_group.okta_admins` as it is and adds one block that makes a group per entry:
-
-```hcl
-resource "okta_group" "managed" {
-  for_each = var.groups
-
-  name        = each.key
-  description = each.value
-}
-```
+`groups.tf` keeps `okta_group.okta_admins` as it is and adds one block at the TODO, `okta_group.managed`, that makes a group per entry.
 
 `each.key` is the entry's key, the group name. `each.value` is its value, the description. Removing or renaming a key deletes that group in Okta; see [what deletes a real object](../../docs/concepts.md#what-deletes-a-real-object).
 
-`outputs.tf` is new and prints each group's ID:
-
-```hcl
-output "managed_group_ids" {
-  description = "Okta ID of each group in the groups variable"
-  value       = { for name, group in okta_group.managed : name => group.id }
-}
-```
+`outputs.tf` is new: add the `managed_group_ids` output at its TODO, which prints each group's ID.
 
 ## Steps
 
-1. **Copy the three files in.** In `test-tenant/`:
+1. **Open the starters.** In `test-tenant/`:
+
+   ```
+   cp ../labs/many_groups/groups.tf .
+   cp ../labs/many_groups/variables.tf .
+   cp ../labs/many_groups/outputs.tf .
+   ls
+   ```
+
+   Expected result: `ls` lists `groups.tf`, `outputs.tf` and `variables.tf`.
+
+   Each copy replaces your version of that file. Open the three files in a text editor and write the code at each TODO.
+
+   Short on time or stuck? Copy the answers instead:
 
    ```
    cp ../labs/many_groups/answer/groups.tf .
    cp ../labs/many_groups/answer/variables.tf .
    cp ../labs/many_groups/answer/outputs.tf .
-   ls
    ```
-
-   Expected result: `ls` lists `groups.tf`, `outputs.tf` and `variables.tf`.
 
 2. **Preview the change.**
 
@@ -93,6 +75,8 @@ output "managed_group_ids" {
 ## Check
 
 In the Admin Console, open **Directory > Groups**. dept_engineering, dept_sales and dept_support are listed next to okta_admins.
+
+Compare your file with `answer/` if `plan` differs from the expected result.
 
 ## What you learned
 

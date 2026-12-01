@@ -13,19 +13,9 @@ Goal: a group rule places users whose department is Engineering into the dept_en
 - [users](../users/README.md) done.
 - `test-tenant/` holds the setup files and `groups.tf`, `variables.tf`, `outputs.tf` and `users.tf`.
 
-## What changes
+## What to build
 
-`group_rules.tf` is new:
-
-```hcl
-resource "okta_group_rule" "dept_engineering_rule" {
-  name              = "dept_engineering_rule"
-  status            = "ACTIVE"
-  group_assignments = [okta_group.managed["dept_engineering"].id]
-  expression_type   = "urn:okta:expression:1.0"
-  expression_value  = "user.department == \"Engineering\""
-}
-```
+`group_rules.tf` is new: add the dept_engineering_rule group rule at its TODO.
 
 `expression_value` is an Okta Expression Language condition inside an [HCL](../../docs/glossary.md#hcl) string. The inner quotes around `Engineering` are written `\"` so HCL does not end the string early. `okta_group.managed["dept_engineering"].id` is a [reference](../../docs/glossary.md#reference): it reads the ID of the group many_groups created. For other `user.` attributes, see the [Okta Expression Language reference](https://developer.okta.com/docs/reference/okta-expression-language/).
 
@@ -44,14 +34,18 @@ See [`okta_group_rule`](https://github.com/okta/terraform-provider-okta/blob/v8.
 
 ## Steps
 
-1. **Copy the file in.** In `test-tenant/`:
+1. **Open the starter.** In `test-tenant/`:
 
    ```
-   cp ../labs/group_rules/answer/group_rules.tf .
+   cp ../labs/group_rules/group_rules.tf .
    ls
    ```
 
    Expected result: `ls` lists `group_rules.tf`.
+
+   Open `group_rules.tf` in a text editor and write the code at each TODO.
+
+   Short on time or stuck? Copy the answer instead: `cp ../labs/group_rules/answer/group_rules.tf .`
 
 2. **Preview the change.**
 
@@ -79,6 +73,8 @@ In the Admin Console, open **Directory > Groups > dept_engineering > People**.
 - Sam Patel and Jordan Lee are not members.
 
 Under **Directory > Groups**, the **Rules** tab lists dept_engineering_rule.
+
+Compare your file with `answer/` if `plan` differs from the expected result.
 
 ## What you learned
 
