@@ -121,6 +121,10 @@ In the Admin Console, open **Directory > Groups**. okta_admins and app_zoom_user
 - `moved` renames an address and keeps the Okta object and its ID.
 - `removed` with `destroy = false` stops tracking an object and leaves it in Okta.
 
+## At work
+
+- A `moved` block in a module that several folders call stays until every folder has applied it. Removing it early makes a folder that has not applied it delete and recreate the object ([refactoring](https://developer.hashicorp.com/terraform/language/modules/develop/refactoring), [production](../../docs/production.md#keep-moved-blocks-across-folders)).
+
 ## Tested
 
 Tested: Not yet run on a live tenant.

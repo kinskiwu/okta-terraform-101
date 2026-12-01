@@ -86,6 +86,11 @@ Under **Directory > Groups**, the **Rules** tab lists dept_engineering_rule.
 - Okta Expression Language goes inside an HCL string, with inner quotes escaped as `\"`.
 - One resource can read another's ID by its address.
 
+## At work
+
+- Members stay when a rule changes. Deleting a rule, or changing its target group, leaves existing members in the old group: `remove_assigned_users` defaults to `false`, and a new `group_assignments` replaces the rule ([`okta_group_rule`](https://github.com/okta/terraform-provider-okta/blob/v8.0.0/docs/resources/group_rule.md)). Removing a rule-managed user from the group by hand adds them to the rule's exceptions ([Okta docs](https://help.okta.com/oie/en-us/content/topics/users-groups-profiles/usgp-create-group-rules.htm)).
+- An Okta template such as `${user.login}` is written `$${user.login}` inside a Terraform string. Otherwise Terraform reads it as its own template ([strings](https://developer.hashicorp.com/terraform/language/expressions/strings)).
+
 ## Tested
 
 Tested: Not yet run on a live tenant.

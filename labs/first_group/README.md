@@ -124,6 +124,10 @@ In the Admin Console, open **Directory > Groups**. okta_admins is listed with th
 - The state file maps each resource to its Okta object.
 - `fmt` and `validate` catch layout and syntax mistakes before Okta sees anything.
 
+## At work
+
+- Read every plan for `-` and `-/+` before you type `yes`. A destroy or replacement you did not expect is a reason to stop ([read a plan](../../docs/concepts.md#read-a-plan-before-you-apply)).
+
 ## Tested
 
 Tested: Not yet run on a live tenant.

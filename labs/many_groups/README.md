@@ -101,6 +101,10 @@ In the Admin Console, open **Directory > Groups**. dept_engineering, dept_sales 
 - Adding to a file leaves existing resources untouched.
 - An output prints values Terraform learned from Okta.
 
+## At work
+
+- Renaming a map key deletes the group and creates a new one with a new ID, unless you add a `moved` block ([what deletes a real object](../../docs/concepts.md#what-deletes-a-real-object)).
+
 ## Tested
 
 Tested: Not yet run on a live tenant.
