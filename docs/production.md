@@ -4,7 +4,7 @@ The labs use one tenant, local files and a broad admin role, so you can start fa
 
 ## Environments
 
-Most teams test a change in a separate Okta org before it reaches the production org. That org is often called development, test or preview. Okta customers can get a [preview (sandbox) org](https://developer.okta.com/docs/concepts/okta-organizations/) for this. The labs' `test-tenant/` plays that role.
+Many teams test a change in a separate Okta org before it reaches the production org. That org is often called development, test or preview. Okta customers can get a [preview (sandbox) org](https://developer.okta.com/docs/concepts/okta-organizations/) for this. The labs' `test-tenant/` plays that role.
 
 Each environment has its own state and its own service app credentials, so a mistake in development can't reach production. The code is shared: every environment runs the same configuration, and only values such as the org name differ. One layout:
 
@@ -19,7 +19,7 @@ Other layouts work too. Okta's [Organize your Terraform configuration](https://d
 
 When environments share a module:
 
-- A change to a local module reaches every environment at its next plan. To make production wait, pin a module version, such as a Git tag with `?ref=` ([module sources](https://developer.hashicorp.com/terraform/language/modules/sources)).
+- A change to a local module reaches every environment at its next plan. To make production wait, point it at a fixed module version, such as a Git tag with `?ref=` ([module sources](https://developer.hashicorp.com/terraform/language/modules/sources)).
 - A `moved` block in the module stays until every environment has applied it. An environment that has not applied it would delete the object and create a new one ([refactoring](https://developer.hashicorp.com/terraform/language/modules/develop/refactoring)).
 
 ## How a change moves
@@ -44,15 +44,15 @@ The labs keep `terraform.tfstate` on one laptop. A shared project keeps state in
 
 The labs keep the private key in `okta.pem` and the client ID in `terraform.tfvars`. In production, keep the key in a secrets manager or your CI system's secret store. The pipeline passes it to the provider in environment variables such as `OKTA_API_PRIVATE_KEY` ([provider docs](https://github.com/okta/terraform-provider-okta/blob/v8.0.0/docs/index.md)).
 
-Anyone with the key, its key ID and the client ID can call the Okta API as the service app, with its admin role and scopes ([Enable Terraform access](https://developer.okta.com/docs/guides/terraform-enable-org-access/main/)). To replace a key, see [private key](tenant_setup.md#private-key). `sensitive = true` on a variable hides its value in output, not in state ([sensitive values](https://developer.hashicorp.com/terraform/language/values/variables#sensitive-values-in-variables)).
+Anyone with the key, its key ID and the client ID can call the Okta API as the service app. They get its admin role and scopes ([Enable Terraform access](https://developer.okta.com/docs/guides/terraform-enable-org-access/main/)). To replace a key, see [private key](tenant_setup.md#private-key). `sensitive = true` on a variable hides its value in output, not in state ([sensitive values](https://developer.hashicorp.com/terraform/language/values/variables#sensitive-values-in-variables)).
 
 ## Custom least-privilege roles
 
-The labs give the service app Super Administrator ([why](tenant_setup.md#admin-role)). In production, give it a [custom admin role](https://help.okta.com/oie/en-us/content/topics/security/custom-admin-role/custom-admin-roles.htm) with only the permissions your configuration needs, on a resource set that holds only the groups and apps Terraform manages. Grant only the scopes those resources need. A new resource type then needs a new scope on the app, the same scope in `providers.tf` and the permission in the role ([Enable Terraform access](https://developer.okta.com/docs/guides/terraform-enable-org-access/main/)).
+The labs give the service app Super Administrator ([why](tenant_setup.md#admin-role)). In production, give it a [custom admin role](https://help.okta.com/oie/en-us/content/topics/security/custom-admin-role/custom-admin-roles.htm) with only the permissions your configuration needs, on a resource set that holds only the groups and apps Terraform manages. Grant only the scopes those resources need. A new resource type then needs three changes: a new scope on the app, the same scope in `providers.tf`, and the permission in the role ([Enable Terraform access](https://developer.okta.com/docs/guides/terraform-enable-org-access/main/)).
 
 ## Rate limits
 
-Every `plan` and `apply` reads each managed object from Okta. A large configuration can reach a rate limit, which also slows other calls to that API, such as user sign-in. `max_api_capacity` in the provider block caps the share of the limit Terraform uses ([provider docs](https://github.com/okta/terraform-provider-okta/blob/v8.0.0/docs/index.md)). Okta's [rate limit guide](https://developer.okta.com/docs/guides/terraform-design-rate-limits/main/) covers the rest. It prints the refresh flag as `-refresh-false`; the correct flag is `-refresh=false` ([plan](https://developer.hashicorp.com/terraform/cli/commands/plan)).
+Every `plan` and `apply` reads each managed object from Okta. A large configuration can reach a rate limit, which also slows other calls to that API, such as user sign-in. `max_api_capacity` in the provider block caps the share of the limit Terraform uses ([provider docs](https://github.com/okta/terraform-provider-okta/blob/v8.0.0/docs/index.md)). Okta's [rate limit guide](https://developer.okta.com/docs/guides/terraform-design-rate-limits/main/) covers the rest. Skip the refresh only when no admins or other apps change the objects Terraform manages. The guide prints that flag as `-refresh-false`; the correct flag is `-refresh=false` ([plan](https://developer.hashicorp.com/terraform/cli/commands/plan)).
 
 ## What belongs in Terraform at work
 
@@ -67,10 +67,10 @@ If Terraform manages users, set `status = "DEPROVISIONED"` and apply before you 
 
 ## Adopt an existing tenant
 
-Write `import` blocks for the objects you want to manage, as in the [import lab](../labs/import/README.md). Draft the code with `-generate-config-out` ([generating configuration](https://developer.hashicorp.com/terraform/language/import/generating-configuration)) and read each plan before you apply: a block that differs from the object changes it. Okta's guide advises against importing users in most cases ([Okta import guide](https://developer.okta.com/docs/guides/terraform-import-existing-resources/main/)).
+Write `import` blocks for the objects you want to manage, as in the [import lab](../labs/import/README.md). Draft the code with `-generate-config-out` ([generating configuration](https://developer.hashicorp.com/terraform/language/import/generating-configuration)) and read each plan before you apply: a block that differs from the object changes it. Okta's guide advises against importing users ([Okta import guide](https://developer.okta.com/docs/guides/terraform-import-existing-resources/main/)).
 
 ## Other tools
 
-Terraform is one way to manage Okta as code. [OpenTofu](https://opentofu.org/) is a drop-in replacement for Terraform, and its registry carries the same `okta/okta` provider. [Pulumi](https://www.pulumi.com/registry/packages/okta/) has an Okta provider for code in general-purpose languages. Environments, reviewed changes and least privilege apply whichever tool you use.
+Terraform is one way to manage Okta as code. [OpenTofu](https://opentofu.org/) aims to stay compatible with Terraform configurations, and its [registry](https://search.opentofu.org/provider/okta/okta/latest) carries the same `okta/okta` provider. [Pulumi](https://www.pulumi.com/registry/packages/okta/) has an Okta provider for code in general-purpose languages. Environments, reviewed changes and least privilege apply whichever tool you use.
 
 **TL;DR: test each change in a development org, then apply the same reviewed code to production, with state and secrets kept off laptops.**

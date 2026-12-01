@@ -1,6 +1,6 @@
 # okta-terraform-101
 
-When I was learning to manage Okta with Terraform, I couldn't find much written for beginners. That was my biggest pain point, so I made the labs I wish I'd had.
+When I was learning to manage Okta with Terraform, I couldn't find much written for beginners. That gap was my pain point, so I made the labs I wish I'd had.
 
 These labs are for Okta administrators who want to learn how to use Terraform to manage Okta. You work through hands-on labs in your own free Okta tenant.
 
