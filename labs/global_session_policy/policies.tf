@@ -22,6 +22,7 @@ resource "okta_app_signon_policy_rules" "salesforce_policy_rules" {
     groups_included = [okta_group.managed["dept_sales"].id]
   }
 }
+
 # TODO: okta_policy_signon.engineering_session_policy, named "Engineering session policy",
 #   description "Global session rules for dept_engineering only", status "ACTIVE",
 #   priority 1, groups_included the dept_engineering group from okta_group.managed.

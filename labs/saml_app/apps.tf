@@ -24,6 +24,7 @@ resource "okta_app_group_assignments" "salesforce" {
 #   response_signed true, signature_algorithm "RSA_SHA256", digest_algorithm "SHA256",
 #   authn_context_class_ref "urn:oasis:names:tc:SAML:2.0:ac:classes:PasswordProtectedTransport".
 # TODO: okta_app_group_assignments.zendesk, assigning okta_app_saml.zendesk to okta_group.app_zendesk_users.
+
 data "okta_group" "everyone" {
   name = "Everyone"
   type = "BUILT_IN"

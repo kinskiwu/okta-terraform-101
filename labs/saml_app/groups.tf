@@ -17,6 +17,7 @@ resource "okta_group" "app_salesforce_users" {
   # Okta needs the attribute in the group profile before a group can set it.
   depends_on = [okta_group_schema_property.managed_by_terraform]
 }
+
 # TODO: okta_group.app_zendesk_users, named "app_zendesk_users",
 #   description "People assigned the Zendesk app", with the same
 #   custom_profile_attributes and depends_on as the groups above.

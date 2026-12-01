@@ -28,7 +28,7 @@ This lab changes what Terraform tracks, not what exists in Okta. Teams reorganiz
 
 ## Steps
 
-1. **Open the starters.** In `test-tenant/`, copy them in, open each file in a text editor and write the code at each TODO. The copies replace your versions of `groups.tf` and `variables.tf`.
+1. **Open the starters.** In `test-tenant/`, copy them in, open each file in a text editor and write the code at each TODO. The copies of `groups.tf` and `variables.tf` replace your versions of those files. `moves.tf` is new.
 
    ```
    cp ../labs/move_resources/groups.tf .
@@ -38,9 +38,13 @@ This lab changes what Terraform tracks, not what exists in Okta. Teams reorganiz
 
    Short on time or stuck? Copy the answers instead:
 
-   - `cp ../labs/move_resources/answer/groups.tf .`
-   - `cp ../labs/move_resources/answer/variables.tf .`
-   - `cp ../labs/move_resources/answer/moves.tf .`
+   ```bash
+   cp ../labs/move_resources/answer/groups.tf .
+   cp ../labs/move_resources/answer/variables.tf .
+   cp ../labs/move_resources/answer/moves.tf .
+   ```
+
+   Delete each TODO comment once its code is written, then run `terraform fmt`.
 
 2. **Delete `imports.tf`.** Its target, `okta_group.app_zoom_users`, is gone from the configuration. An import block without its target is an error.
 
@@ -63,7 +67,7 @@ This lab changes what Terraform tracks, not what exists in Okta. Teams reorganiz
    - `okta_group.app_zoom_users will no longer be managed by Terraform`
    - a summary that starts `Plan: 0 to add, 0 to change, 0 to destroy`
 
-   If you see this instead: a plan that shows `to destroy`, which would delete a group ([what deletes a real object](../../docs/concepts.md#what-deletes-a-real-object)). A file was not copied. Repeat steps 1 and 2. Other errors are in [errors](../../docs/tenant_setup.md#errors).
+   If you see this instead: a plan that shows `to destroy`, which would delete a group ([what deletes a real object](../../docs/concepts.md#what-deletes-a-real-object)). A TODO is unfinished, or a file is missing. Finish the TODO, or copy the missing starter from step 1. Other errors are in [errors](../../docs/tenant_setup.md#errors).
 
 4. **Apply the change.**
 

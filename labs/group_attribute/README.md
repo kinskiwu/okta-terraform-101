@@ -34,7 +34,7 @@ See [`okta_group_schema_property`](https://github.com/okta/terraform-provider-ok
 
 ## Steps
 
-1. **Open the starters.** In `test-tenant/`, copy them in, open each file in a text editor and write the code at each TODO. The copy replaces your version of `groups.tf`.
+1. **Open the starters.** In `test-tenant/`, copy them in, open each file in a text editor and write the code at each TODO. The copy of `groups.tf` replaces your version of that file. `schemas.tf` is new.
 
    ```
    cp ../labs/group_attribute/schemas.tf .
@@ -43,8 +43,12 @@ See [`okta_group_schema_property`](https://github.com/okta/terraform-provider-ok
 
    Short on time or stuck? Copy the answers instead:
 
-   - `cp ../labs/group_attribute/answer/schemas.tf .`
-   - `cp ../labs/group_attribute/answer/groups.tf .`
+   ```bash
+   cp ../labs/group_attribute/answer/schemas.tf .
+   cp ../labs/group_attribute/answer/groups.tf .
+   ```
+
+   Delete each TODO comment once its code is written, then run `terraform fmt`.
 
 2. **Preview the change.**
 

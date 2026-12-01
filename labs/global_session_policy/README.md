@@ -56,6 +56,8 @@ See [`okta_policy_signon`](https://github.com/okta/terraform-provider-okta/blob/
 
    Short on time or stuck? Copy the answer instead: `cp ../labs/global_session_policy/answer/policies.tf .`
 
+   Delete each TODO comment once its code is written, then run `terraform fmt`.
+
 2. **Check the scope before you apply.**
 
    ```
