@@ -56,7 +56,7 @@ See [`okta_group_schema_property`](https://github.com/okta/terraform-provider-ok
 
    Expected result: `Plan: 1 to add, 5 to change, 0 to destroy.` The new object is the schema property. The five groups change in place: each gains `custom_profile_attributes`.
 
-   If you see this instead: `invalid_scope`. The service app was not granted `okta.schemas.manage`. Grant it as in [tenant setup](../../docs/tenant_setup.md#scopes), then run `plan` again.
+   If you see this instead: a 403 error. The service app lacks the Super Administrator role. See [errors](../../docs/tenant_setup.md#errors).
 
 3. **Add the attribute and set it.**
 

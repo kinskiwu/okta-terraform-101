@@ -84,7 +84,7 @@ See [`okta_policy_signon`](https://github.com/okta/terraform-provider-okta/blob/
    terraform apply
    ```
 
-   Type `yes` when asked. Expected result: `Apply complete! Resources: 0 added, 0 changed, 3 destroyed.`
+   Type `yes` when asked. Expected result: `Apply complete! Resources: 0 added, 0 changed, 3 destroyed.` `terraform destroy` at the end then reports 17 destroyed, not 20.
 
    This works even while you are locked out:
 

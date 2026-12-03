@@ -156,7 +156,7 @@ A `resource` block describes one Okta object that Terraform manages, such as a g
 
 ### Resource address
 
-The name Terraform tracks an object by. It is the type and name, such as `okta_group.okta_admins`. A [for_each](#for_each) block adds a key, such as `okta_group.managed["dept_sales"]`. `terraform state list` prints the addresses. In the labs, the name mirrors the Okta object's name. A group's name equals its Okta name, policies end in `_policy` and rules in `_rule`. That is a house convention. HashiCorp's [style guide](https://developer.hashicorp.com/terraform/language/style) uses a descriptive noun without the type, such as `okta_group.admins`, so expect both styles in other code. Introduced in [move_resources](../labs/move_resources/README.md). See [Resource addressing](https://developer.hashicorp.com/terraform/cli/state/resource-addressing).
+The name Terraform tracks an object by. It is the type and name, such as `okta_group.okta_admins`. A [for_each](#for_each) block adds a key, such as `okta_group.managed["dept_sales"]`. `terraform state list` prints the addresses. In the labs, the name mirrors the Okta object's name. A group's name equals its Okta name, policies end in `_policy`, a single rule in `_rule`, and a block that holds several rules in `_rules`. That is a house convention. HashiCorp's [style guide](https://developer.hashicorp.com/terraform/language/style) uses a descriptive noun without the type, such as `okta_group.admins`, so expect both styles in other code. Introduced in [move_resources](../labs/move_resources/README.md). See [Resource addressing](https://developer.hashicorp.com/terraform/cli/state/resource-addressing).
 
 ### SAML
 
