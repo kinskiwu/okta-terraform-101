@@ -1,4 +1,4 @@
-# Security > API > Authorization Servers. Filled in lab 13.
+# Security > API, Authorization Servers tab. Lab that fills it: Authorization server.
 
 resource "okta_auth_server" "expense_api" {
   name        = "Expense API"

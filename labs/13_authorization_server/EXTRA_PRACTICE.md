@@ -19,7 +19,7 @@ Provider page: [`okta_resource_set`](https://github.com/okta/terraform-provider-
 
 Guard: the role is never assigned to anyone, so it grants nothing. This course never assigns an admin role.
 
-`resources` takes API URLs, such as `https://<org>.<base_url>/api/v1/groups/<group ID>`. Build the URL with `${}` from `var.org_name`, `var.base_url` and the group's ID.
+`resources` takes API URLs, such as `https://<org>.<base_url>/api/v1/groups/<group ID>`. Build the URL with `${}` from `var.org_name`, `var.base_url` and the group's ID: `${...}` in a string inserts a Terraform value, as `"${path.module}/okta.pem"` does in `providers.tf`.
 
 Expected plan: `2 to add`. Check: **Security > Administrators** lists group_reader on the **Roles** tab and practice_users_set on the **Resources** tab. Teardown: `2 to destroy`.
 

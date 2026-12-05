@@ -1,4 +1,4 @@
-# Security > Identity Providers. Filled in lab 14.
+# Security > Identity Providers. Lab that fills it: Identity providers.
 
 # Throwaway key and certificate for the placeholder SAML IdP. They sign nothing.
 resource "tls_private_key" "partner_saml_idp" {

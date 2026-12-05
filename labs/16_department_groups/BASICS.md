@@ -17,7 +17,7 @@ Goal: one block makes all four department groups, and `plan` shows only moves.
 
 ## What to build
 
-The four department groups differ only in name and description. A `locals` block names a map of those two values, and `for_each` makes one group per map entry. Each group's address becomes `okta_group.departments["<key>"]`, so `moved` blocks tell Terraform the old and new addresses are the same groups.
+The four department groups differ only in name and description. A map holds `key = value` pairs inside `{ }`, like the `dept_group_ids` output. A `locals` block names a map of those two values, and `for_each` makes one group per map entry. Each group's address becomes `okta_group.departments["<key>"]`, so `moved` blocks tell Terraform the old and new addresses are the same groups.
 
 `directory_groups.tf`: replace the four department blocks, `dept_it`, `dept_engineering`, `dept_sales` and `dept_growth`, with this. Put it after the file's comments, above `practice_users`:
 
@@ -66,7 +66,21 @@ Four references still name the old addresses. Change each one:
 
 ## Steps
 
-1. **Write the changes.** Before you edit, run `terraform output dept_group_ids` and keep the four IDs it prints; the Check compares them. Then, in a text editor, make the changes above in `test-tenant/directory_groups.tf`, `directory_group_rules.tf`, `security_policies.tf` and `outputs.tf`, and create `moves.tf` in `test-tenant/`. Then run `terraform fmt`.
+1. **Record the IDs.** The Check compares the groups' IDs before and after, so print them first. In `test-tenant/`:
+
+   ```
+   terraform output dept_group_ids
+   ```
+
+   Expected result: four lines such as `"dept_it" = "00g..."`, one per department group. Keep them in a note.
+
+2. **Write the changes.** In a text editor, make the changes above in `test-tenant/directory_groups.tf`, `directory_group_rules.tf`, `security_policies.tf` and `outputs.tf`, and create `moves.tf` in `test-tenant/`. Then, in `test-tenant/`:
+
+   ```
+   terraform fmt
+   ```
+
+   Expected result: `fmt` prints the name of each file it reformatted, or nothing if every file was already formatted.
 
    Short on time or stuck? Copy the answers instead:
 
@@ -78,7 +92,7 @@ Four references still name the old addresses. Change each one:
    cp ../labs/16_department_groups/answer/moves.tf .
    ```
 
-2. **Check every reference.**
+3. **Check every reference.** `terraform validate` checks the files for mistakes, such as a reference to a block that does not exist, without contacting Okta.
 
    ```
    terraform validate
@@ -88,7 +102,7 @@ Four references still name the old addresses. Change each one:
 
    If you see this instead: `Reference to undeclared resource`, naming `okta_group.dept_...`. A reference from the table above still names the old address. Change it and run `validate` again.
 
-3. **Preview the change.**
+4. **Preview the change.**
 
    ```
    terraform plan
@@ -96,9 +110,9 @@ Four references still name the old addresses. Change each one:
 
    Expected result: one line per group, such as `okta_group.dept_it has moved to okta_group.departments["dept_it"]`, and `Plan: 0 to add, 0 to change, 0 to destroy.`
 
-   If you see this instead: `4 to add` and `4 to destroy`. `moves.tf` is missing, so Terraform would delete the four groups and create new ones. Do not apply. Create `moves.tf` and run `plan` again.
+   If you see this instead: anything `to destroy`. `moves.tf` is missing, so Terraform would delete the four groups and create new ones. Do not apply. Create `moves.tf` and run `plan` again.
 
-4. **Record the moves.**
+5. **Record the moves.**
 
    ```
    terraform apply
@@ -106,7 +120,7 @@ Four references still name the old addresses. Change each one:
 
    Type `yes` when asked. Expected result: `Apply complete! Resources: 0 added, 0 changed, 0 destroyed.`
 
-5. **See the new addresses.**
+6. **See the new addresses.**
 
    ```
    terraform state list
@@ -114,7 +128,7 @@ Four references still name the old addresses. Change each one:
 
    Expected result: `okta_group.departments["dept_it"]` and the other three department groups, with no `okta_group.dept_it`.
 
-6. **Delete `moves.tf`.** State now holds the new addresses, so the `moved` blocks have done their job.
+7. **Delete `moves.tf`.** State now holds the new addresses, so the `moved` blocks have done their job.
 
    ```
    rm moves.tf
@@ -125,7 +139,7 @@ Four references still name the old addresses. Change each one:
 
 ## Check
 
-In the Admin Console, **Directory > Groups** still lists the four department groups. Run `terraform output dept_group_ids`: it prints the same four IDs as before step 1, so Okta kept every group.
+In the Admin Console, **Directory > Groups** still lists the four department groups. Run `terraform output dept_group_ids`: it prints the same four IDs you kept in step 1, so Okta kept every group.
 
 Compare your files with `answer/` if `plan` differs from the expected result.
 

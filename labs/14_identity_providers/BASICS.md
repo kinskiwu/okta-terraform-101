@@ -19,13 +19,19 @@ Goal: a SAML identity provider, Partner SAML IdP, signed by a test certificate t
 
 A SAML IdP in Okta needs the partner's signing certificate. This lab has no partner, so Terraform makes a throwaway key and certificate with a second provider, `hashicorp/tls`. A provider is a plugin for one product's API. `tls` makes keys and certificates on your machine and calls no service.
 
-`providers.tf`: under `required_providers`, after the `okta` entry, add:
+`providers.tf`: in `required_providers`, after the `okta` entry, add the `tls` entry. The block then reads:
 
 ```hcl
+  required_providers {
+    okta = {
+      source  = "okta/okta"
+      version = "~> 8.0"
+    }
     tls = {
       source  = "hashicorp/tls"
       version = "~> 4.0"
     }
+  }
 ```
 
 `security_identity_providers.tf`: below the first line, add:
@@ -73,11 +79,19 @@ resource "okta_idp_saml" "partner_saml_idp" {
 | [`okta_idp_saml`](https://github.com/okta/terraform-provider-okta/blob/v8.0.0/docs/resources/idp_saml.md) | `issuer`, `kid`, `name`, `sso_url` |
 | [`okta_idp_saml_key`](https://github.com/okta/terraform-provider-okta/blob/v8.0.0/docs/resources/idp_saml_key.md) | `x5c` |
 
+In the Admin Console, the IdP's `name` shows as **Name**, `issuer` as **IdP Issuer URI**, `sso_url` as **IdP Single Sign-On URL**, `kid` as **IdP Signature Certificate** and `username_template` as **IdP username**.
+
 The tls resources are on HashiCorp's pages: [`tls_private_key`](https://registry.terraform.io/providers/hashicorp/tls/latest/docs/resources/private_key) and [`tls_self_signed_cert`](https://registry.terraform.io/providers/hashicorp/tls/latest/docs/resources/self_signed_cert).
 
 ## Steps
 
-1. **Write the code.** In a text editor, add the `tls` entry to `test-tenant/providers.tf` and the four blocks to `security_identity_providers.tf`. Then run `terraform fmt`.
+1. **Write the code.** In a text editor, add the `tls` entry to `test-tenant/providers.tf` and the four blocks to `security_identity_providers.tf`. Then, in `test-tenant/`:
+
+   ```
+   terraform fmt
+   ```
+
+   Expected result: `fmt` prints the name of each file it reformatted, or nothing if every file was already formatted.
 
    Short on time or stuck? Copy the answers instead:
 
@@ -92,7 +106,7 @@ The tls resources are on HashiCorp's pages: [`tls_private_key`](https://registry
    terraform plan
    ```
 
-   Expected result: an error that asks you to run `terraform init`, such as `Error: Inconsistent dependency lock file` or `Error: Missing required provider`. Terraform has not downloaded the new provider yet. Nothing changes.
+   Expected result: `Error: Inconsistent dependency lock file`, saying `hashicorp/tls` is `required by this configuration but no version is selected`, and asking you to run `terraform init`. Terraform has not downloaded the new provider yet. Nothing changes.
 
 3. **Download the new provider.**
 
@@ -102,7 +116,7 @@ The tls resources are on HashiCorp's pages: [`tls_private_key`](https://registry
 
    Expected result: a line that it installed `hashicorp/tls`, then `Terraform has been successfully initialized!`
 
-   Open `.terraform.lock.hcl` in a text editor. It now has a `provider "registry.terraform.io/hashicorp/tls"` block next to okta's.
+   Open `.terraform.lock.hcl` in a text editor. It is a hidden file in `test-tenant/`, because its name starts with a dot; open it from your editor's file list. It now has a `provider "registry.terraform.io/hashicorp/tls"` block next to okta's.
 
 4. **Preview the change again.**
 
@@ -134,7 +148,7 @@ Compare your files with `answer/` if `plan` differs from the expected result.
 
 ## At work
 
-- Keys Terraform generates are in state; at work they usually come from a secrets manager instead ([state and secrets](../../docs/production.md#state-and-secrets)).
+- At work, keys usually come from a secrets manager, not from Terraform ([state and secrets](../../docs/production.md#state-and-secrets)).
 - An IdP takes effect only through a routing rule; test one on a test group first.
 
 ## Extra practice

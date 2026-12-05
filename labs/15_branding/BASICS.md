@@ -49,11 +49,25 @@ resource "okta_theme" "partner_portal" {
 }
 ```
 
+| Argument | Required | In the Admin Console |
+|---|---|---|
+| `okta_brand` `name` | yes | Brand name |
+| `okta_theme` `brand_id` | yes | The brand whose **Theme** tab you edit |
+| `okta_theme` `theme_id` | in practice | None: Okta made the theme with the brand |
+| `okta_theme` `primary_color_hex`, `secondary_color_hex` | no | Primary color, Secondary color |
+| `okta_theme` `*_touch_point_variant` | no | How the sign-in page, dashboard, error page and emails use the theme |
+
 See [`okta_brand`](https://github.com/okta/terraform-provider-okta/blob/v8.0.0/docs/resources/brand.md), [`okta_theme`](https://github.com/okta/terraform-provider-okta/blob/v8.0.0/docs/resources/theme.md) and the data source [`okta_themes`](https://github.com/okta/terraform-provider-okta/blob/v8.0.0/docs/data-sources/themes.md) for every argument.
 
 ## Steps
 
-1. **Write the code.** In a text editor, add the three blocks to `test-tenant/customizations_brands.tf`. Then run `terraform fmt`.
+1. **Write the code.** In a text editor, add the three blocks to `test-tenant/customizations_brands.tf`. Then, in `test-tenant/`:
+
+   ```
+   terraform fmt
+   ```
+
+   Expected result: `fmt` prints the name of each file it reformatted, or nothing if every file was already formatted.
 
    Short on time or stuck? Copy the answer instead:
 
@@ -67,7 +81,7 @@ See [`okta_brand`](https://github.com/okta/terraform-provider-okta/blob/v8.0.0/d
    terraform plan
    ```
 
-   Expected result: `Plan: 2 to add, 0 to change, 0 to destroy.` The data source shows `(known after apply)` because the brand does not exist yet.
+   Expected result: `Plan: 2 to add, 0 to change, 0 to destroy.` The plan says `data.okta_themes.partner_portal will be read during apply`, and its values show `(known after apply)`, because the brand does not exist yet.
 
 3. **Create the brand.**
 
@@ -91,7 +105,7 @@ See [`okta_brand`](https://github.com/okta/terraform-provider-okta/blob/v8.0.0/d
    exit
    ```
 
-   Expected result: the first line prints a set of one theme, the second prints the theme's ID, and `exit` leaves the prompt.
+   Expected result: the first line prints a set of one theme, which starts with `toset([`. The second prints one quoted ID, and `exit` leaves the prompt.
 
 5. **Confirm nothing is left to do.**
 
@@ -103,7 +117,7 @@ See [`okta_brand`](https://github.com/okta/terraform-provider-okta/blob/v8.0.0/d
 
 ## Check
 
-In the Admin Console, **Customizations > Brands** lists Partner portal with no domain. Its theme shows the primary color #1662dd.
+In the Admin Console, **Customizations > Brands** lists Partner portal with no domain. Open it: the **Theme** tab shows the primary color #1662dd.
 
 Compare your files with `answer/` if `plan` differs from the expected result.
 

@@ -55,13 +55,19 @@ resource "okta_network_zone" "office_zone" {
 | `name` | yes | Zone name |
 | `type` | yes | IP Zone or Dynamic Zone |
 | `usage` | no | `POLICY` (the default) or `BLOCKLIST`. Never use `BLOCKLIST` here: it blocks sign-in from the zone |
-| `gateways` | no | Gateway IPs |
+| `gateways` | no | Gateway IPs (ranges in CIDR form, as here) |
 
 See [`okta_network_zone`](https://github.com/okta/terraform-provider-okta/blob/v8.0.0/docs/resources/network_zone.md) for every argument.
 
 ## Steps
 
-1. **Write the code.** In a text editor, add the variable to `test-tenant/variables.tf` and the zone to `security_networks.tf`. Then run `terraform fmt`.
+1. **Write the code.** In a text editor, add the variable to `test-tenant/variables.tf` and the zone to `security_networks.tf`. Then, in `test-tenant/`:
+
+   ```
+   terraform fmt
+   ```
+
+   Expected result: `fmt` prints the name of each file it reformatted, or nothing if every file was already formatted.
 
    Short on time or stuck? Copy the answers instead:
 

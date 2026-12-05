@@ -15,7 +15,7 @@ Ticket: design wants to try a custom sign-in page on a test brand.
 
 Build `okta_brand.signin_practice` (name `Sign-in practice`), `okta_preview_signin_page.signin_practice` and `okta_customized_signin_page.signin_practice`, both on that brand. Both pages take the same HTML, the one in the answer.
 
-The answer keeps the HTML once, in a local value `signin_page_html` written as a heredoc string, so both pages share one copy. That is optional: you may put the HTML in each `page_content` instead.
+The answer keeps the HTML once, in a local value `signin_page_html` written as a heredoc string, so both pages share one copy. A `locals` block names a value once; [Department groups](../16_department_groups/BASICS.md) covers it. The local is optional: you may put the HTML in each `page_content` instead.
 
 Provider page: [`okta_preview_signin_page`](https://github.com/okta/terraform-provider-okta/blob/v8.0.0/docs/resources/preview_signin_page.md), [`okta_customized_signin_page`](https://github.com/okta/terraform-provider-okta/blob/v8.0.0/docs/resources/customized_signin_page.md), [heredoc strings](https://developer.hashicorp.com/terraform/language/expressions/strings#heredoc-strings), [locals](https://developer.hashicorp.com/terraform/language/values/locals).
 

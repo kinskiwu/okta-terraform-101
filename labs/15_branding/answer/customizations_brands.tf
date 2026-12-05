@@ -1,4 +1,4 @@
-# Customizations > Brands. Filled in lab 15.
+# Customizations > Brands. Lab that fills it: Branding.
 
 # No domain uses this brand, so its theme reaches no user.
 resource "okta_brand" "partner_portal" {
