@@ -112,7 +112,7 @@ See [`okta_group`](https://github.com/okta/terraform-provider-okta/blob/v8.0.0/d
 
    Expected result: the group's `id`, `name` and `description`. The `id` matches the one in the group's Admin Console URL.
 
-`apply` wrote `terraform.tfstate`, the state file: Terraform's record of which Okta object each resource is. Without it, Terraform would try to create the group again. `.terraform.lock.hcl`, written by `init` in setup, records the exact provider version, 8.0.0, and its checksums, so every later run uses the same provider build.
+`apply` wrote `terraform.tfstate`, the state file: Terraform's record of which Okta object each resource is. Without it, Terraform would try to create the group again. `.terraform.lock.hcl` records the exact provider version, 8.0.0, so your run uses the same provider as everyone else's.
 
 ## Check
 

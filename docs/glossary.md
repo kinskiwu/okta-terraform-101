@@ -84,11 +84,11 @@ An `import` block brings an object made in the Admin Console under Terraform. It
 
 ### init
 
-`terraform init` prepares the folder. It downloads the [provider](#provider) version that `providers.tf` pins, 8.0.0, into `.terraform/`, and records it in the [lock file](#lock-file). Run it again only when `providers.tf` or the lock file changes. It is safe to rerun. The labs never change the provider version. Introduced in [setup](../labs/setup/README.md). See [init](https://developer.hashicorp.com/terraform/cli/commands/init).
+`terraform init` prepares the folder. It downloads the [provider](#provider) version that the [lock file](#lock-file) records, 8.0.0, into `.terraform/`. That version is inside the range `~> 8.0` that `providers.tf` allows. Run it again only when `providers.tf` or the lock file changes. It is safe to rerun. The labs never change the provider version. Introduced in [setup](../labs/setup/README.md). See [init](https://developer.hashicorp.com/terraform/cli/commands/init).
 
 ### Lock file
 
-`.terraform.lock.hcl` records the exact provider version and its checksums. `terraform init` writes it the first time it runs, and later runs reuse the recorded version. A checksum proves that a download is the expected file. Introduced in [first_group](../labs/first_group/README.md). See [Dependency lock file](https://developer.hashicorp.com/terraform/language/files/dependency-lock).
+`.terraform.lock.hcl` records the exact provider version and its checksums. `providers.tf` allows any 8.x version with `~> 8.0`. The lock file fixes the exact one, 8.0.0. A checksum proves that a download is the expected file. The repo includes this file in `test-tenant/`, so every learner downloads the same provider version. Introduced in [first_group](../labs/first_group/README.md). See [Dependency lock file](https://developer.hashicorp.com/terraform/language/files/dependency-lock).
 
 ### Moved block
 
@@ -128,7 +128,7 @@ The secret half of the key pair that the [service app](#service-app) signs in wi
 
 ### Provider
 
-A plugin that lets Terraform work with one product's API. These labs use `okta/okta`. `providers.tf` pins version 8.0.0, the version the labs were tested on, and the [lock file](#lock-file) records it. Introduced in [setup](../labs/setup/README.md). See [Providers](https://developer.hashicorp.com/terraform/language/providers).
+A plugin that lets Terraform work with one product's API. These labs use `okta/okta`. `providers.tf` allows any 8.x version with `~> 8.0`. The [lock file](#lock-file) holds the exact version, 8.0.0. Introduced in [setup](../labs/setup/README.md). See [Providers](https://developer.hashicorp.com/terraform/language/providers).
 
 ### Reference
 

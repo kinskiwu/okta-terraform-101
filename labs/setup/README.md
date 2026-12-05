@@ -75,7 +75,7 @@ Goal: `terraform plan` in `test-tenant/` reads your configuration and reports no
      required_providers {
        okta = {
          source  = "okta/okta"
-         version = "8.0.0"
+         version = "~> 8.0"
        }
      }
    }
@@ -99,7 +99,7 @@ Goal: `terraform plan` in `test-tenant/` reads your configuration and reports no
    ```
 
    - `required_version` is the oldest Terraform these labs run on.
-   - `required_providers` names the provider Terraform downloads: `okta/okta` from the Terraform Registry, version `8.0.0` exactly, the version these labs were tested on. A shared project usually allows a range instead ([production](../../docs/production.md#provider-versions)).
+   - `required_providers` names the provider Terraform downloads: `okta/okta` from the Terraform Registry. `~> 8.0` allows any 8.x release and blocks 9.0, whose breaking changes could stop the labs working. The [lock file](../../docs/glossary.md#lock-file) already in `test-tenant/` records the exact version, 8.0.0, the one these labs were tested on.
    - The `provider "okta"` block says how to sign in: your org, its domain, the service app's client ID and key ID, and the key file. `var.` reads a value from a [variable](../../docs/glossary.md#variable). [`path.module`](../../docs/glossary.md#pathmodule) is this folder, so the provider finds `okta.pem` next to this file.
    - `scopes` must match the scopes granted to the service app in step 4.
 
@@ -160,7 +160,7 @@ Goal: `terraform plan` in `test-tenant/` reads your configuration and reports no
     ls
     ```
 
-    Expected result: `ls` lists `okta.pem`, `providers.tf`, `terraform.tfvars` and `variables.tf`.
+    Expected result: `ls` lists `okta.pem`, `providers.tf`, `README.md`, `terraform.tfvars` and `variables.tf`.
 
 11. **Download the provider.**
 
@@ -168,7 +168,7 @@ Goal: `terraform plan` in `test-tenant/` reads your configuration and reports no
     terraform init
     ```
 
-    Expected result: `Terraform has been successfully initialized!` `init` also writes `.terraform.lock.hcl`, which records provider 8.0.0 and its checksums.
+    Expected result: `Terraform has been successfully initialized!` `init` installs the exact version that `.terraform.lock.hcl` records, 8.0.0, and checks its checksums.
 
 12. **Read the configuration.**
 
