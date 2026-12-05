@@ -1,21 +1,32 @@
 # Labs
 
-Do the labs in this order: each builds on the one before. The folders are numbered in the same order.
+Do the labs in this order: each builds on the one before. Each folder holds `BASICS.md`, the lab; most also hold `EXTRA_PRACTICE.md`, optional exercises with less help. Run every Terraform command in `test-tenant/`. Labs that change files keep the finished files in `answer/`; copying one in is safe but replaces your version.
 
-Run every Terraform command in `test-tenant/`, your project. Each lab page says what to write in which file. Each lab except drift has an `answer/` folder that holds the complete files as they stand after that lab; copying one in is safe but replaces your version. The import lab's `imports.tf` answer still needs your group ID.
+Copying every lab's `answer/` in order does not do these steps for you:
+
+- Setup and Drift have no `answer/`.
+- In Import, create app_zoom_users in the Admin Console and paste its ID into `imports.tf`, then delete `imports.tf` after `apply`.
+- In Move and remove, Department groups and Organize by console menu, delete `moves.tf` after `apply`.
+- In Network zones, add the `office_cidr` line to `terraform.tfvars`.
+- In Identity providers, run `terraform init`.
+- In Organize by console menu, run `mkdir directory`, copy `answer/directory/` into it, delete the three moved root files, and run `terraform init`.
 
 | Lab | What you see when it works |
 |---|---|
-| [setup](01_setup/README.md) | `terraform plan` in `test-tenant/` reads your configuration and reports no changes. |
-| [first_group](02_first_group/README.md) | One group, dept_it, appears in the Admin Console. |
-| [many_groups](03_many_groups/README.md) | Three more department groups, one block each, appear in the Admin Console. An output prints all four department IDs. |
-| [users](04_users/README.md) | Three staged test users with a department appear under Directory > People. |
-| [group_rules](05_group_rules/README.md) | A group rule places users into a department group by department. |
-| [import](06_import/README.md) | A group made by hand in the Admin Console comes under Terraform. `plan` then shows no changes. |
-| [app](07_app/README.md) | An OpenID Connect (OIDC) web app named Salesforce is assigned to its own group. A [data source](../docs/glossary.md#data-source) reads a group that Terraform does not manage. |
-| [app_sign_on_policy](08_app_sign_on_policy/README.md) | The lab app uses its own app sign-on policy. The policy's page shows its rules in the order you set. |
-| [global_session_policy](09_global_session_policy/README.md) | A global session policy for one department group sits at priority 1, with two rules in order. |
-| [move_resources](10_move_resources/README.md) | dept_marketing is renamed dept_growth and keeps its ID. The imported group leaves Terraform and stays in Okta. |
-| [drift](11_drift/README.md) | A console edit to a group that Terraform manages shows in `plan`. `apply` puts it back. |
-| [group_attribute](12_group_attribute/README.md) | Every group Terraform manages carries a custom Managed by Terraform attribute on its profile. |
-| [saml_app](13_saml_app/README.md) | A SAML app, Zendesk, with placeholder service provider addresses is assigned to its own group. |
+| [Setup](01_setup/BASICS.md) | `terraform plan` in `test-tenant/` reads your configuration and reports no changes. |
+| [Groups](02_groups/BASICS.md) | Four department groups appear in the Admin Console, and an output prints their IDs. |
+| [Change and delete](03_change_and_delete/BASICS.md) | You change, replace and delete a group, and practice_users is ready for extra practice. |
+| [People](04_people/BASICS.md) | Three staged test users appear under Directory > People, and a group rule places one in dept_engineering. |
+| [Group attribute](05_group_attribute/BASICS.md) | Every group Terraform manages shows Managed by Terraform on its profile. |
+| [Import](06_import/BASICS.md) | A group made in the Admin Console comes under Terraform, and `plan` shows no changes. |
+| [Move and remove](07_move_and_remove/BASICS.md) | dept_marketing is renamed dept_growth and keeps its ID; the imported group leaves Terraform and stays in Okta. |
+| [Drift](08_drift/BASICS.md) | A console edit to a managed group shows in `plan`, and `apply` puts it back. |
+| [Apps](09_apps/BASICS.md) | An OIDC web app named Salesforce is assigned to its own group; a data source reads the Everyone group. |
+| [Console-owned settings](10_console_owned_settings/BASICS.md) | A redirect URI added in the console stays, and `plan` shows no changes. |
+| [Sign-on policies](11_sign_on_policies/BASICS.md) | Salesforce uses its own app sign-on policy, with rules in the order you set. |
+| [Network zones](12_network_zones/BASICS.md) | An IP zone takes its range from a variable, and a bad value fails before any change. |
+| [Authorization server](13_authorization_server/BASICS.md) | Expense API has a scope, a claim, a policy and a rule, and Terraform refuses to delete it. |
+| [Identity providers](14_identity_providers/BASICS.md) | A SAML IdP with a test certificate exists, and no routing rule uses it. |
+| [Branding](15_branding/BASICS.md) | A new brand has its own theme colors, and no domain uses it. |
+| [Department groups](16_department_groups/BASICS.md) | One block makes the four department groups, and `plan` shows only moves. |
+| [Organize by console menu](17_organize_by_console_menu/BASICS.md) (optional) | The Directory files move into a `directory/` module, and `plan` shows only moves. |
