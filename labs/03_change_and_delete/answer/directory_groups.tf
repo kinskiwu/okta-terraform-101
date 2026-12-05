@@ -1,3 +1,5 @@
+# Directory > Groups. Filled in labs 02, 03, 05, 06, 07, 09, 16 and 17.
+
 resource "okta_group" "dept_it" {
   name        = "dept_it"
   description = "IT department members"
@@ -13,12 +15,12 @@ resource "okta_group" "dept_sales" {
   description = "Sales department members"
 }
 
-resource "okta_group" "dept_growth" {
-  name        = "dept_growth"
-  description = "Growth department members"
+resource "okta_group" "dept_marketing" {
+  name        = "dept_marketing"
+  description = "Marketing department members"
 }
 
-resource "okta_group" "app_salesforce_users" {
-  name        = "app_salesforce_users"
-  description = "People assigned the Salesforce app"
+resource "okta_group" "practice_users" {
+  name        = "practice_users"
+  description = "Empty group that extra practice objects are scoped to"
 }
