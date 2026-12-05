@@ -1,4 +1,4 @@
-# group_attribute
+# Group attribute
 
 Goal: every group Terraform manages shows a custom attribute, Managed by Terraform, set to true on its profile.
 
@@ -8,7 +8,7 @@ Goal: every group Terraform manages shows a custom attribute, Managed by Terrafo
 
 ## You need
 
-- [drift](../11_drift/README.md) done.
+- [Drift](../11_drift/README.md) done.
 - `test-tenant/` holds the setup files and `groups.tf`, `outputs.tf`, `users.tf`, `group_rules.tf`, `apps.tf`, `policies.tf` and `moves.tf`.
 - The service app has the `okta.schemas.manage` [scope](../../docs/tenant_setup.md#scopes).
 
@@ -84,8 +84,8 @@ Compare your files with `answer/` if `plan` differs from the expected result.
 ## At work
 
 - A least-privilege custom role needs permission to change the group profile, as well as the `okta.schemas.manage` scope ([production](../../docs/production.md#custom-least-privilege-roles)).
-- The attribute is a label, not a lock. Admins can still edit a managed group in the console; [drift](../11_drift/README.md) shows it.
+- The attribute is a label, not a lock. Admins can still edit a managed group in the console; [Drift](../11_drift/README.md) shows it.
 
 ## Next lab
 
-[saml_app](../13_saml_app/README.md)
+[SAML app](../13_saml_app/README.md)

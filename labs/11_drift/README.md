@@ -1,4 +1,4 @@
-# drift
+# Drift
 
 Goal: a console edit to a group Terraform manages shows in `plan`, and `apply` puts it back.
 
@@ -8,7 +8,7 @@ Goal: a console edit to a group Terraform manages shows in `plan`, and `apply` p
 
 ## You need
 
-- [move_resources](../10_move_resources/README.md) done.
+- [Move and remove resources](../10_move_resources/README.md) done.
 - `test-tenant/` holds the setup files and `groups.tf`, `outputs.tf`, `users.tf`, `group_rules.tf`, `apps.tf`, `policies.tf` and `moves.tf`.
 
 This lab ships no files. [Desired state, not a script](../../docs/concepts.md#desired-state-not-a-script) explains why `apply` undoes a console edit.
@@ -64,4 +64,4 @@ In the Admin Console, open **Directory > Groups > dept_sales**. The description 
 
 ## Next lab
 
-[group_attribute](../12_group_attribute/README.md)
+[Group attribute](../12_group_attribute/README.md)
