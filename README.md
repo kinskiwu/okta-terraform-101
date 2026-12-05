@@ -38,9 +38,11 @@ Every lab keeps its finished files in an `answer/` folder. How you use them is u
 
 **I highly recommend typing the code yourself.** A coding agent can write it faster, but typing each block builds the muscle memory you need to write Terraform on your own.
 
-## Before you share an error
+## If you get stuck
 
-Take out your org URL, client ID and any email addresses before you paste an error anywhere. They point straight at your tenant.
+Start with the links on the lab page and the [glossary](docs/glossary.md). If Terraform can't sign in to Okta, check the error table in [Tenant setup](docs/tenant_setup.md#errors). If a lab is wrong or unclear, [open an issue](https://github.com/kinskiwu/okta-terraform-101/issues) and tell me which step.
+
+Before you paste an error into an issue or anywhere else, take out your org URL, client ID and any email addresses. They point straight at your tenant.
 
 ## Keep your tenant
 
