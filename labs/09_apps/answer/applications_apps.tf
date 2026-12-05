@@ -1,3 +1,5 @@
+# Applications and Resources > Applications. Filled in labs 09, 10, 11 and 17.
+
 resource "okta_app_oauth" "salesforce" {
   label          = "Salesforce"
   type           = "web"
