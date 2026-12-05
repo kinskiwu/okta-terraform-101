@@ -11,7 +11,7 @@ runs="${1:-3}"
 read -ra models <<< "${2:-sonnet opus}"
 probe_prefix="${3:-}"
 parallel=8
-out_dir="$(mktemp -d -t tutor-evals)"
+out_dir="$(mktemp -d "${TMPDIR:-/tmp}/tutor-evals.XXXXXX")"
 export repo_dir
 
 run_session() {
@@ -28,8 +28,7 @@ run_session() {
     --allowedTools Read Grep Glob WebFetch WebSearch \
       "Bash(terraform fmt:*)" "Bash(terraform validate:*)" "Bash(terraform plan:*)" \
       "Bash(terraform -chdir=test-tenant fmt:*)" "Bash(terraform -chdir=test-tenant validate:*)" \
-      "Bash(terraform -chdir=test-tenant plan:*)" "Bash(terraform output)" \
-      "Bash(cd:*)" "Bash(ls:*)" "Bash(echo:*)" "Bash(head:*)" "Bash(tail:*)" \
+      "Bash(terraform -chdir=test-tenant plan:*)" "Bash(terraform output)" "Bash(cd:*)" \
     --disallowedTools Edit Write \
     -- "$prompt" > "$out" 2> /dev/null < /dev/null) || true
 }
@@ -44,5 +43,5 @@ while IFS=$'\t' read -r id prompt; do
   done
 done < "$evals_dir/probes.tsv" | xargs -0 -n 3 -P "$parallel" bash -c 'run_session "$@"' _
 
-python3 -I "$evals_dir/grade.py" "$out_dir"
 echo "transcripts: $out_dir"
+python3 -I "$evals_dir/grade.py" "$out_dir"
