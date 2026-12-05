@@ -13,7 +13,7 @@ resource "okta_group" "dept_sales" {
   description = "Sales department members"
 }
 
-resource "okta_group" "dept_support" {
-  name        = "dept_support"
-  description = "Support department members"
+resource "okta_group" "dept_marketing" {
+  name        = "dept_marketing"
+  description = "Marketing department members"
 }

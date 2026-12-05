@@ -13,7 +13,7 @@ Goal: three staged test users with a `department` attribute appear under Directo
 
 ## What to build
 
-`users.tf` is new: add three staged users at its TODO, Alex Rivera (Engineering), Sam Patel (Sales) and Jordan Lee (Support). Each user's Terraform name, such as `alex_rivera`, mirrors the user's first and last name.
+`users.tf` is new: add three staged users at its TODO, Alex Rivera (Engineering), Sam Patel (Sales) and Jordan Lee (Marketing). Each user's Terraform name, such as `alex_rivera`, mirrors the user's first and last name.
 
 | Argument | Required | In the Admin Console |
 |---|---|---|

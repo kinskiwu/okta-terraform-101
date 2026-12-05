@@ -22,9 +22,9 @@ resource "okta_group" "dept_sales" {
   depends_on                = [okta_group_schema_property.managed_by_terraform]
 }
 
-resource "okta_group" "dept_customer_support" {
-  name                      = "dept_customer_support"
-  description               = "Customer Support department members"
+resource "okta_group" "dept_growth" {
+  name                      = "dept_growth"
+  description               = "Growth department members"
   custom_profile_attributes = jsonencode({ managedByTerraform = true })
   depends_on                = [okta_group_schema_property.managed_by_terraform]
 }

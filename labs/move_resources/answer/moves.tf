@@ -1,6 +1,6 @@
 moved {
-  from = okta_group.dept_support
-  to   = okta_group.dept_customer_support
+  from = okta_group.dept_marketing
+  to   = okta_group.dept_growth
 }
 
 removed {

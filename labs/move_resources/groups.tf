@@ -13,11 +13,11 @@ resource "okta_group" "dept_sales" {
   description = "Sales department members"
 }
 
-# TODO: rename this group to dept_customer_support. Change the block name and name to
-#   dept_customer_support, and the description to "Customer Support department members".
-resource "okta_group" "dept_support" {
-  name        = "dept_support"
-  description = "Support department members"
+# TODO: rename this group to dept_growth. Change the block name and name to
+#   dept_growth, and the description to "Growth department members".
+resource "okta_group" "dept_marketing" {
+  name        = "dept_marketing"
+  description = "Marketing department members"
 }
 
 # TODO: delete this app_zoom_users block. The removed block in moves.tf keeps the group in Okta.

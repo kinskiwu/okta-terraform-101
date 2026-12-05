@@ -13,9 +13,9 @@ resource "okta_group" "dept_sales" {
   description = "Sales department members"
 }
 
-resource "okta_group" "dept_customer_support" {
-  name        = "dept_customer_support"
-  description = "Customer Support department members"
+resource "okta_group" "dept_growth" {
+  name        = "dept_growth"
+  description = "Growth department members"
 }
 
 resource "okta_group" "app_salesforce_users" {

@@ -1,10 +1,10 @@
-# TODO: in this output, change dept_support to dept_customer_support on both sides of the =.
+# TODO: in this output, change dept_marketing to dept_growth on both sides of the =.
 output "dept_group_ids" {
   description = "Okta ID of each department group"
   value = {
     dept_engineering = okta_group.dept_engineering.id
     dept_sales       = okta_group.dept_sales.id
-    dept_support     = okta_group.dept_support.id
+    dept_marketing   = okta_group.dept_marketing.id
   }
 }
 

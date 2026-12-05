@@ -14,7 +14,7 @@ Goal: three department groups appear in the Admin Console. An output prints thei
 
 ## What to build
 
-`groups.tf` keeps `okta_group.okta_admins` as it is and adds three blocks at the TODO: `okta_group.dept_engineering`, `okta_group.dept_sales` and `okta_group.dept_support`. Each block is one group, written the same way as okta_admins.
+`groups.tf` keeps `okta_group.okta_admins` as it is and adds three blocks at the TODO: `okta_group.dept_engineering`, `okta_group.dept_sales` and `okta_group.dept_marketing`. Each block is one group, written the same way as okta_admins.
 
 `outputs.tf` is new: add the `dept_group_ids` output at its TODO, which prints each department group's ID. `okta_group.dept_engineering.id` is a reference: it reads the ID Okta gave that group.
 
@@ -45,7 +45,7 @@ Goal: three department groups appear in the Admin Console. An output prints thei
    terraform plan
    ```
 
-   Expected result: `Plan: 3 to add, 0 to change, 0 to destroy.` The new addresses are `okta_group.dept_engineering`, `okta_group.dept_sales` and `okta_group.dept_support`. okta_admins is not in the plan.
+   Expected result: `Plan: 3 to add, 0 to change, 0 to destroy.` The new addresses are `okta_group.dept_engineering`, `okta_group.dept_sales` and `okta_group.dept_marketing`. okta_admins is not in the plan.
 
    If you see this instead: `No configuration files`. The terminal is not in `test-tenant/`. See [errors](../../docs/tenant_setup.md#errors).
 
@@ -67,7 +67,7 @@ Goal: three department groups appear in the Admin Console. An output prints thei
 
 ## Check
 
-In the Admin Console, open **Directory > Groups**. dept_engineering, dept_sales and dept_support are listed next to okta_admins.
+In the Admin Console, open **Directory > Groups**. dept_engineering, dept_sales and dept_marketing are listed next to okta_admins.
 
 Compare your file with `answer/` if `plan` differs from the expected result.
 

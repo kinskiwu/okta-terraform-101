@@ -1,6 +1,6 @@
 # move_resources
 
-Goal: dept_support is renamed dept_customer_support and keeps its ID. app_zoom_users leaves Terraform and stays in Okta.
+Goal: dept_marketing is renamed dept_growth and keeps its ID. app_zoom_users leaves Terraform and stays in Okta.
 
 ## New words
 
@@ -17,13 +17,13 @@ Goal: dept_support is renamed dept_customer_support and keeps its ID. app_zoom_u
 
 This lab changes what Terraform tracks, and renames one group, without deleting anything in Okta. Teams rename groups and reorganize their code over time, and each Okta object must keep its ID through the change.
 
-The support team is now called Customer Support.
+The marketing team is now called Growth.
 
-`groups.tf`: rename the dept_support block to `dept_customer_support`, with name `dept_customer_support` and description `Customer Support department members`. Delete the `app_zoom_users` block.
+`groups.tf`: rename the dept_marketing block to `dept_growth`, with name `dept_growth` and description `Growth department members`. Delete the `app_zoom_users` block.
 
-`outputs.tf`: change `dept_support` to `dept_customer_support` in `dept_group_ids`.
+`outputs.tf`: change `dept_marketing` to `dept_growth` in `dept_group_ids`.
 
-`moves.tf` (new): add a `moved` block from `okta_group.dept_support` to `okta_group.dept_customer_support`, and a `removed` block for app_zoom_users.
+`moves.tf` (new): add a `moved` block from `okta_group.dept_marketing` to `okta_group.dept_growth`, and a `removed` block for app_zoom_users.
 
 - `moved` tells Terraform that the old address and the new address are the same group. Terraform moves its record and keeps the group ([moved block](https://developer.hashicorp.com/terraform/language/block/moved)). The new `name` and `description` then update that same group in place.
 - `removed` with `destroy = false` tells Terraform to stop tracking app_zoom_users and leave it in Okta ([removed block](https://developer.hashicorp.com/terraform/language/block/removed)).
@@ -63,7 +63,7 @@ The support team is now called Customer Support.
 
    Expected result:
 
-   - `okta_group.dept_customer_support` will be updated in place, with the note `(moved from okta_group.dept_support)`. Its `name` and `description` change.
+   - `okta_group.dept_growth` will be updated in place, with the note `(moved from okta_group.dept_marketing)`. Its `name` and `description` change.
    - `okta_group.app_zoom_users will no longer be managed by Terraform`
    - a summary that starts `Plan: 0 to add, 1 to change, 0 to destroy`
 
@@ -83,11 +83,11 @@ The support team is now called Customer Support.
    terraform state list
    ```
 
-   Expected result: `okta_group.dept_customer_support` is listed. `okta_group.dept_support` and `okta_group.app_zoom_users` are not.
+   Expected result: `okta_group.dept_growth` is listed. `okta_group.dept_marketing` and `okta_group.app_zoom_users` are not.
 
 ## Check
 
-In the Admin Console, open **Directory > Groups**. dept_customer_support is listed where dept_support was, and app_zoom_users is still there. Both have the same IDs at the end of their page addresses as before.
+In the Admin Console, open **Directory > Groups**. dept_growth is listed where dept_marketing was, and app_zoom_users is still there. Both have the same IDs at the end of their page addresses as before.
 
 Compare your files with `answer/` if `plan` differs from the expected result.
 

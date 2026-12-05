@@ -17,7 +17,7 @@ Run every Terraform command in `test-tenant/`.
 | [app](app/README.md) | An OpenID Connect (OIDC) web app named Salesforce exists and is assigned to its own group. A [data source](../docs/glossary.md#data-source) reads a group that Terraform does not manage. |
 | [app_sign_on_policy](app_sign_on_policy/README.md) | The lab app uses its own app sign-on policy. The policy's page shows its rules in the order you set. |
 | [global_session_policy](global_session_policy/README.md) | A global session policy for one department group sits at priority 1, with two rules in order. |
-| [move_resources](move_resources/README.md) | dept_support is renamed dept_customer_support and keeps its ID. The imported group leaves Terraform and stays in Okta. |
+| [move_resources](move_resources/README.md) | dept_marketing is renamed dept_growth and keeps its ID. The imported group leaves Terraform and stays in Okta. |
 | [drift](drift/README.md) | A console edit to a group that Terraform manages shows in `plan`. `apply` puts it back. |
 | [group_attribute](group_attribute/README.md) | Every group Terraform manages carries a custom Managed by Terraform attribute on its profile. |
 | [saml_app](saml_app/README.md) | A SAML app, Zendesk, exists with placeholder service provider addresses and is assigned to its own group. |
