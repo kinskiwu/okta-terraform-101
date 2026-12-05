@@ -1,26 +1,30 @@
-# OIDC app
+# Apps
 
-Goal: an OpenID Connect (OIDC) web app named Salesforce is assigned to a new group, app_salesforce_users. An [output](../../docs/glossary.md#output) prints the ID of a group Terraform does not manage.
+Start here. This page is the lab: do every step. [EXTRA_PRACTICE.md](EXTRA_PRACTICE.md) is optional and comes after.
+
+Goal: an OpenID Connect (OIDC) web app named Salesforce is assigned to a new group, app_salesforce_users, and an output prints the ID of a group Terraform does not manage.
 
 ## New words
 
 - [data source](../../docs/glossary.md#data-source)
+- [block](../../docs/glossary.md#block)
+- [terraform console](../../docs/glossary.md#terraform-console)
 
 ## You need
 
-- [import](../06_import/README.md) done.
-- `test-tenant/` holds the setup files and `groups.tf`, `outputs.tf`, `users.tf`, `group_rules.tf` and `imports.tf`.
+- [Drift](../08_drift/BASICS.md) done.
+- `test-tenant/` holds the files from the earlier labs.
 
 ## What to build
 
-`groups.tf`: at the end, add `okta_group.app_salesforce_users`, with name `app_salesforce_users` and description `People assigned the Salesforce app`.
+`directory_groups.tf`: at the end, add `okta_group.app_salesforce_users`, with name `app_salesforce_users`, description `People assigned the Salesforce app`, and the same `custom_profile_attributes` and `depends_on` lines as the other groups.
 
-`apps.tf` (new): create the app, assign it to app_salesforce_users, and read the built-in Everyone group.
+`applications_apps.tf`: below its first line, create the app, assign it to app_salesforce_users, and read the built-in Everyone group.
 
 - `okta_app_oauth.salesforce`, with `label = "Salesforce"`, `type = "web"`, `grant_types = ["authorization_code"]`, `response_types = ["code"]`, `redirect_uris = ["http://localhost:8080/authorization-code/callback"]` and `omit_secret = true`.
-- `okta_app_group_assignments.salesforce`, which assigns the app to app_salesforce_users through a [nested block](../../docs/glossary.md#block), and a `data` block that reads the Everyone group:
+- `okta_app_group_assignments.salesforce`, which assigns the app to app_salesforce_users through a nested block, and a `data` block that reads the Everyone group:
 
-  ```
+  ```hcl
   resource "okta_app_group_assignments" "salesforce" {
     app_id = okta_app_oauth.salesforce.id
 
@@ -34,6 +38,8 @@ Goal: an OpenID Connect (OIDC) web app named Salesforce is assigned to a new gro
     type = "BUILT_IN"
   }
   ```
+
+`app_id = ...` is an argument: it has `=` and sets one value. `group { ... }` is a nested block: it has no `=`, and you repeat it once per group. Provider pages list nested blocks under "Nested Schema".
 
 The app is a generic OIDC web app named Salesforce. It is not the Okta Integration Network's Salesforce integration and signs no one in to Salesforce.
 
@@ -64,21 +70,20 @@ See [`okta_app_oauth`](https://github.com/okta/terraform-provider-okta/blob/v8.0
 
 ## Steps
 
-1. **Write the code.** In a text editor, add the group to `test-tenant/groups.tf`, create `apps.tf` in `test-tenant/`, and add the output to `outputs.tf`. Then, in `test-tenant/`:
+1. **Write the code.** In a text editor, add the group to `test-tenant/directory_groups.tf`, the app, assignment and data source to `applications_apps.tf`, and the output to `outputs.tf`. Then, in `test-tenant/`:
 
    ```
    terraform fmt
-   ls
    ```
 
-   Expected result: `ls` lists `apps.tf`, `groups.tf` and `outputs.tf`.
+   Expected result: `fmt` prints the name of each file it reformatted, or nothing if every file was already formatted.
 
    Short on time or stuck? Copy the answers instead:
 
    ```
-   cp ../labs/07_app/answer/groups.tf .
-   cp ../labs/07_app/answer/apps.tf .
-   cp ../labs/07_app/answer/outputs.tf .
+   cp ../labs/09_apps/answer/directory_groups.tf .
+   cp ../labs/09_apps/answer/applications_apps.tf .
+   cp ../labs/09_apps/answer/outputs.tf .
    ```
 
 2. **Preview the change.**
@@ -97,24 +102,38 @@ See [`okta_app_oauth`](https://github.com/okta/terraform-provider-okta/blob/v8.0
 
    Type `yes` when asked. Expected result: `Apply complete! Resources: 3 added, 0 changed, 0 destroyed.` and `everyone_group_id` with an ID starting `00g`.
 
-   If you see this instead: a 403 error. The service app lacks the Super Administrator role. See [errors](../../docs/tenant_setup.md#errors).
+   If you see this instead: a 403 error. See [If Terraform can't sign in](../01_setup/BASICS.md#if-terraform-cant-sign-in).
+
+4. **Ask Terraform a question.**
+
+   ```
+   terraform console
+   ```
+
+   At the `>` prompt, type `data.okta_group.everyone.id` and press Enter. Then type `okta_app_oauth.salesforce.label` and press Enter. Type `exit` to leave.
+
+   Expected result: the Everyone group's ID in quotes, the same value as `everyone_group_id`, then `"Salesforce"`. The console evaluates any expression against your files and state, and changes nothing.
 
 ## Check
 
 In the Admin Console, open **Applications and Resources > Applications > Salesforce > Assignments**. app_salesforce_users is the only assigned group. Under **Directory > Groups > Everyone**, the ID at the end of the page address matches `everyone_group_id`.
 
-Compare your file with `answer/` if `plan` differs from the expected result.
+Compare your files with `answer/` if `plan` differs from the expected result.
 
 ## What you learned
 
-- A reference such as `okta_app_oauth.salesforce.id` connects [resources](../../docs/glossary.md#resource) and sets the order Terraform creates them in.
-- `okta_app_group_assignments` assigns groups through nested `group {}` blocks.
+- A [reference](../../docs/glossary.md#reference) such as `okta_app_oauth.salesforce.id` connects resources and sets the order Terraform creates them in.
+- Nested blocks such as `group {}` repeat once per item; arguments take `=`.
 - A data source reads an object Terraform does not manage.
 
 ## At work
 
-- `okta_app_group_assignments` owns every group assigned to the app. A group someone adds in the console shows in `plan`, and `apply` removes it ([`okta_app_group_assignments`](https://github.com/okta/terraform-provider-okta/blob/v8.0.0/docs/resources/app_group_assignments.md)).
+- `okta_app_group_assignments` owns every group assigned to the app. A group someone adds in the console shows in `plan`, and `apply` removes it ([`okta_app_group_assignments`](https://github.com/okta/terraform-provider-okta/blob/v8.0.0/docs/resources/app_group_assignments.md)). Assign the app in Terraform or in the console, not both ([what belongs in Terraform](../../docs/production.md#what-belongs-in-terraform-at-work)).
+
+## Extra practice
+
+Optional: [EXTRA_PRACTICE.md](EXTRA_PRACTICE.md) has SAML, bookmark, SWA and other app types, an AWS app from the Okta Integration Network, and a service app. Skip it if you like; the next lab does not need it.
 
 ## Next lab
 
-[app_sign_on_policy](../08_app_sign_on_policy/README.md)
+[Console-owned settings](../10_console_owned_settings/BASICS.md)
