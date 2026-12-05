@@ -27,7 +27,11 @@ Goal: a global session policy for dept_engineering sits at priority 1, and `depe
 
 [Which Okta policy applies](../../docs/concepts.md#which-okta-policy-applies) explains how the two policy types and their priorities work.
 
-The first rule asks for multifactor authentication (MFA) off network, and again once `mfa_lifetime` has passed. The second rule covers every other sign-in. Terraform ignores `priority` when it orders creates ([Okta syntax tips](https://developer.okta.com/docs/guides/terraform-syntax-tips/main/)), so `depends_on` makes the second rule wait for the first.
+The first rule asks for multifactor authentication (MFA) off network, and again once `mfa_lifetime` has passed. The second rule covers every other sign-in. Terraform ignores `priority` when it orders creates ([Okta syntax tips](https://developer.okta.com/docs/guides/terraform-syntax-tips/main/)), so `depends_on` makes the second rule wait for the first. It takes a list of resource addresses, with no `.id`:
+
+```
+depends_on = [okta_policy_rule_signon.engineering_off_network_rule]
+```
 
 | `okta_policy_signon` argument | Required | In the Admin Console |
 |---|---|---|
@@ -86,7 +90,7 @@ See [`okta_policy_signon`](https://github.com/okta/terraform-provider-okta/blob/
    terraform apply
    ```
 
-   Type `yes` when asked. Expected result: `Apply complete! Resources: 0 added, 0 changed, 3 destroyed.` `terraform destroy` at the end then reports 17 destroyed, not 20.
+   Type `yes` when asked. Expected result: `Apply complete! Resources: 0 added, 0 changed, 3 destroyed.` `terraform destroy` at the end then reports 3 fewer than [When you're finished](../../README.md#when-youre-finished) says.
 
    This works while you are locked out. The policy governs how a user signs in to Okta ([Okta policies](https://developer.okta.com/docs/concepts/policies/)), and Terraform signs in with the client credentials flow, which has no user ([Okta service app guide](https://developer.okta.com/docs/guides/implement-oauth-for-okta-serviceapp/main/)).
 

@@ -24,7 +24,9 @@ resource "okta_group" "dept_it" {
 }
 ```
 
-`okta_group` is the resource type. `dept_it` is the name Terraform uses for it. `name` is the name Okta shows. In these labs the two names are the same. That is this course's convention, not an Okta rule.
+The whole `resource` section is a [block](../../docs/glossary.md#block). Each `name = value` line inside its braces is an [argument](../../docs/glossary.md#argument).
+
+`okta_group` is the resource type. `dept_it` is the name Terraform uses for it. `name` is the name Okta shows. For every group in these labs, the two names are the same. That is this course's convention, not an Okta rule.
 
 | Argument | Required | In the Admin Console |
 |---|---|---|

@@ -19,7 +19,21 @@ This lab builds a custom SAML app with placeholder service provider addresses on
 
 `apps.tf`: add the SAML app and its group assignment above the `everyone` data source.
 
-- `okta_app_saml.zendesk`, with `label = "Zendesk"`; `sso_url`, `recipient` and `destination` all `"https://zendesk.example.com/saml/acs"`; `audience = "https://zendesk.example.com/saml/metadata"`; `subject_name_id_template = "$${user.userName}"`; `subject_name_id_format = "urn:oasis:names:tc:SAML:1.1:nameid-format:emailAddress"`; `response_signed = true`; `signature_algorithm = "RSA_SHA256"`; `digest_algorithm = "SHA256"`; and `authn_context_class_ref = "urn:oasis:names:tc:SAML:2.0:ac:classes:PasswordProtectedTransport"`.
+- `okta_app_saml.zendesk`, with these arguments:
+
+  ```
+  label                    = "Zendesk"
+  sso_url                  = "https://zendesk.example.com/saml/acs"
+  recipient                = "https://zendesk.example.com/saml/acs"
+  destination              = "https://zendesk.example.com/saml/acs"
+  audience                 = "https://zendesk.example.com/saml/metadata"
+  subject_name_id_template = "$${user.userName}"
+  subject_name_id_format   = "urn:oasis:names:tc:SAML:1.1:nameid-format:emailAddress"
+  response_signed          = true
+  signature_algorithm      = "RSA_SHA256"
+  digest_algorithm         = "SHA256"
+  authn_context_class_ref  = "urn:oasis:names:tc:SAML:2.0:ac:classes:PasswordProtectedTransport"
+  ```
 - `okta_app_group_assignments.zendesk`, assigning `okta_app_saml.zendesk` to `okta_group.app_zendesk_users`, the same way as the Salesforce assignment.
 
 - `$${user.userName}` reaches Okta as `${user.userName}`, an Okta template for the user's username. The extra `$` stops Terraform from reading it as its own template ([strings](https://developer.hashicorp.com/terraform/language/expressions/strings)).
@@ -65,7 +79,7 @@ This lab builds a custom SAML app with placeholder service provider addresses on
 
    Type `yes` when asked. Expected result: `Apply complete! Resources: 3 added, 0 changed, 0 destroyed.`
 
-   If you see this instead: `You do not have permission to access the feature you are requesting`. Your org lacks the `ADVANCED_SSO` feature flag. Email `dev-inquiries@okta.com` to request it ([`okta_app_saml`](https://github.com/okta/terraform-provider-okta/blob/v8.0.0/docs/resources/app_saml.md)). Until then, delete the `okta_app_saml` block and its assignment block from `apps.tf` and run `terraform apply`. `terraform destroy` then reports 18 destroyed, not 20.
+   If you see this instead: `You do not have permission to access the feature you are requesting`. Your org lacks the `ADVANCED_SSO` feature flag. Email `dev-inquiries@okta.com` to request it ([`okta_app_saml`](https://github.com/okta/terraform-provider-okta/blob/v8.0.0/docs/resources/app_saml.md)). Until then, delete the `okta_app_saml` block and its assignment block from `apps.tf` and run `terraform apply`. `terraform destroy` then reports 2 fewer than [When you're finished](../../README.md#when-youre-finished) says.
 
 ## Check
 

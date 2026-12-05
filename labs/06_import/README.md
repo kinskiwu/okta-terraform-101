@@ -14,7 +14,7 @@ Goal: a group made by hand in the Admin Console comes under Terraform, and `plan
 
 ## What to build
 
-`imports.tf` (new): an `import` block with the group's ID. It tells Terraform which existing Okta object a resource address should take over:
+`imports.tf` (new): an `import` block with the group's ID. It tells Terraform which existing Okta object a [resource address](../../docs/glossary.md#resource-address) should take over:
 
 ```
 import {
@@ -53,7 +53,15 @@ import {
 
 5. **Paste the block into `groups.tf`, and delete `generated.tf`.** Keeping both declares the group twice.
 
-   Open `groups.tf` in a text editor. At the end, paste the block from `generated.tf` and delete every line except `name = "app_zoom_users"`. Then run `terraform fmt`, and:
+   Open `groups.tf` in a text editor. At the end, paste the block from `generated.tf`. Inside its braces, delete every line except `name = "app_zoom_users"`, so the block reads:
+
+   ```
+   resource "okta_group" "app_zoom_users" {
+     name = "app_zoom_users"
+   }
+   ```
+
+   Then run `terraform fmt`, and:
 
    ```
    rm generated.tf
