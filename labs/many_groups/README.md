@@ -91,7 +91,7 @@ output "dept_group_ids" {
    terraform output dept_group_ids
    ```
 
-   Expected result: the same three names and IDs.
+   Expected result: the same four names and IDs.
 
 ## Check
 
