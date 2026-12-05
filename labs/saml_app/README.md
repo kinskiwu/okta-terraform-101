@@ -90,10 +90,6 @@ Compare your files with `answer/` if `plan` differs from the expected result.
 - Most SAML apps come from the Okta Integration Network. Set `preconfigured_app` and the app's own settings instead of the SAML fields ([`okta_app_saml`](https://github.com/okta/terraform-provider-okta/blob/v8.0.0/docs/resources/app_saml.md)).
 - The vendor needs Okta's side of the setup. The app's `metadata_url` attribute holds the address of Okta's SAML metadata for it.
 
-## Tested
-
-Tested: Not yet run on a live tenant.
-
 ## Next lab
 
 You have finished the labs. See [When you're finished](../../README.md#when-youre-finished).

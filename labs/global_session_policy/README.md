@@ -113,10 +113,6 @@ Compare your file with `answer/` if `plan` differs from the expected result.
 - The two labs use two patterns on purpose. Okta's consolidated `okta_app_signon_policy_rules` keeps app sign-on rules in one block to stop priority drift ([Okta guide](https://developer.okta.com/docs/guides/terraform-migrate-consolidated-app-sign-on-policy-rules/main/)). Global session rules are separate resources, so `depends_on` sets their order ([Okta syntax tips](https://developer.okta.com/docs/guides/terraform-syntax-tips/main/)).
 - Set `priority` on every policy and rule, so the order lives in code. Okta still shifts other policies when a priority is taken, and the next `plan` shows the change ([which Okta policy applies](../../docs/concepts.md#which-okta-policy-applies)).
 
-## Tested
-
-Tested: Not yet run on a live tenant.
-
 ## Next lab
 
 [move_resources](../move_resources/README.md)

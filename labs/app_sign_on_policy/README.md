@@ -100,10 +100,6 @@ Compare your file with `answer/` if `plan` differs from the expected result.
 - `okta_app_signon_policy` works only on Identity Engine orgs ([`okta_app_signon_policy`](https://github.com/okta/terraform-provider-okta/blob/v8.0.0/docs/resources/app_signon_policy.md)).
 - A new policy at a priority already in use moves existing policies down ([which Okta policy applies](../../docs/concepts.md#which-okta-policy-applies)).
 
-## Tested
-
-Tested: Not yet run on a live tenant.
-
 ## Next lab
 
 [global_session_policy](../global_session_policy/README.md)

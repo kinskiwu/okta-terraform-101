@@ -89,10 +89,6 @@ Compare your file with `answer/` if `plan` differs from the expected result.
 
 - Renaming a map key deletes the group and creates a new one with a new ID, unless you add a `moved` block ([what deletes a real object](../../docs/concepts.md#what-deletes-a-real-object)).
 
-## Tested
-
-Tested: Not yet run on a live tenant.
-
 ## Next lab
 
 [users](../users/README.md)

@@ -99,10 +99,6 @@ Compare your files with `answer/` if `plan` differs from the expected result.
 
 - A `moved` block in a module that several environments call stays until every environment has applied it. Removing it early makes an environment that has not applied it delete and recreate the object ([refactoring](https://developer.hashicorp.com/terraform/language/modules/develop/refactoring), [production](../../docs/production.md#environments)).
 
-## Tested
-
-Tested: Not yet run on a live tenant.
-
 ## Next lab
 
 [drift](../drift/README.md)

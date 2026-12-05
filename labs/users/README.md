@@ -80,10 +80,6 @@ Compare your file with `answer/` if `plan` differs from the expected result.
 - The labs create users so the group rule has someone to place. At work an HR system or directory usually owns users ([what belongs in Terraform](../../docs/production.md#what-belongs-in-terraform-at-work)).
 - If your org does manage users in Terraform, deprovision a user before you delete it ([deprovision first](../../docs/production.md#deprovision-users-before-you-delete-them)).
 
-## Tested
-
-Tested: Not yet run on a live tenant.
-
 ## Next lab
 
 [group_rules](../group_rules/README.md)

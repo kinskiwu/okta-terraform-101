@@ -127,10 +127,6 @@ Compare your file with `answer/` if `plan` differs from the expected result.
 
 - Read every plan for `-` and `-/+` before you type `yes`. A destroy or replacement you did not expect is a reason to stop ([read a plan](../../docs/concepts.md#read-a-plan-before-you-apply)).
 
-## Tested
-
-Tested: Not yet run on a live tenant.
-
 ## Next lab
 
 [many_groups](../many_groups/README.md)
