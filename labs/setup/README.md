@@ -10,16 +10,14 @@ Goal: `terraform plan` in `test-tenant/` reads your configuration and reports no
 
 ## You need
 
-- A computer with macOS, Windows or Linux, and a terminal (Terminal on macOS, PowerShell on Windows). On macOS, search for Terminal in Spotlight, or open it from Applications > Utilities ([Apple guide](https://support.apple.com/guide/terminal/open-or-quit-terminal-apd5265185d-f365-44cb-8b09-71a064a42125/mac)). On Windows, open the Start menu and type PowerShell ([Microsoft guide](https://learn.microsoft.com/en-us/powershell/scripting/getting-started/starting-windows-powershell)).
+- A computer with macOS, Windows or Linux, and a terminal: Terminal on macOS ([how to open it](https://support.apple.com/guide/terminal/open-or-quit-terminal-apd5265185d-f365-44cb-8b09-71a064a42125/mac)), PowerShell on Windows ([how to open it](https://learn.microsoft.com/en-us/powershell/scripting/windows-powershell/starting-windows-powershell)).
 - A GitHub account if you fork. No Okta tenant yet: step 3 creates one.
 
 ## Steps
 
 1. **Fork this repo on GitHub.** Then install [git](https://git-scm.com/downloads) and clone your fork. Replace `your-github-user` with your GitHub user name.
 
-   A fork of a public repo is always public ([GitHub docs](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/working-with-forks/about-permissions-and-visibility-of-forks)). To keep your work private, download the ZIP instead (Code > Download ZIP) and skip the fork.
-
-   New to Git? GitHub's [Set up Git](https://docs.github.com/en/get-started/git-basics/set-up-git) guide shows how to install it.
+   A fork of a public repo is always public ([GitHub docs](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/working-with-forks/about-permissions-and-visibility-of-forks)). To keep your work private, skip the fork and download the ZIP (Code > Download ZIP).
 
    ```
    git clone https://github.com/your-github-user/okta-terraform-101.git
@@ -27,7 +25,7 @@ Goal: `terraform plan` in `test-tenant/` reads your configuration and reports no
 
    Expected result: a new `okta-terraform-101` folder.
 
-   No lab needs a push. If you fork and push, push only what `.gitignore` allows. Never run `git add -f`, and keep the key file named `okta.pem`.
+   No lab needs a push. If you push, push only what `.gitignore` allows. Never run `git add -f`, and keep the key file named `okta.pem`.
 
 2. **Install Terraform** from HashiCorp's [install page](https://developer.hashicorp.com/terraform/install).
 
@@ -35,27 +33,23 @@ Goal: `terraform plan` in `test-tenant/` reads your configuration and reports no
    terraform version
    ```
 
-   Expected result: `Terraform v1.` followed by a version of 1.8.5 or later.
+   Expected result: `Terraform v1.8.5` or a later version.
 
-3. **Create your free tenant** at [developer.okta.com/signup](https://developer.okta.com/signup/). I recommend a new Integrator Free Plan tenant. A [30-day free trial](https://www.okta.com/free-trial/) also works, but it expires.
+3. **Create an Integrator Free Plan tenant** at [developer.okta.com/signup](https://developer.okta.com/signup/). A [30-day free trial](https://www.okta.com/free-trial/) also works, but it expires. Use a browser profile that has never signed in to a work Okta account.
 
    Sign up with a business email, such as a work address or an address on your own domain. Okta rejects personal email domains such as Gmail, and each email can create only one Integrator Free Plan org ([org defaults](https://developer.okta.com/docs/reference/org-defaults/)).
 
-   Use a browser profile that has never signed in to a work Okta account.
-
    Expected result: an Admin Console at a URL like `https://integrator-1234567-admin.okta.com`.
 
-4. **Create the Terraform service app** by following Okta's [Enable Terraform access](https://developer.okta.com/docs/guides/terraform-enable-org-access/main/) guide, with the scopes and admin role in [tenant setup](../../docs/tenant_setup.md). Generate the key in the Admin Console. Okta shows the private key only once, so keep the dialog open until step 5 is done.
-
-   The key shows as a JSON Web Key (JWK). Click **PEM** (Privacy-Enhanced Mail) to switch.
+4. **Create the Terraform service app** by following Okta's [Enable Terraform access](https://developer.okta.com/docs/guides/terraform-enable-org-access/main/) guide, with the scopes and admin role in [tenant setup](../../docs/tenant_setup.md). Generate the key in the Admin Console and click **PEM** to show it in PEM format. Okta shows the private key only once, so keep the dialog open until step 5 is done.
 
    Expected result: the app's **Public Keys** list shows one active key with a key ID (KID).
 
-5. **Save the private key in `test-tenant/` as `okta.pem`, not `okta.pem.txt`.** Create the file in a text editor. Paste the whole PEM key, from the `-----BEGIN` line to the `-----END` line.
+5. **Save the private key in `test-tenant/` as `okta.pem`, not `okta.pem.txt`.** In a text editor, paste the whole key, from the `-----BEGIN` line to the `-----END` line.
 
    Expected result: the file's first line starts with `-----BEGIN` and its last line starts with `-----END`.
 
-   No key conversion is needed: provider 8.0.0 reads both PKCS#1 (`BEGIN RSA PRIVATE KEY`) and PKCS#8 (`BEGIN PRIVATE KEY`) keys ([provider source](https://github.com/okta/terraform-provider-okta/blob/v8.0.0/sdk/v2_requestExecutor.go)).
+   Skip the PKCS#1 conversion in Okta's guide. Provider 8.0.0 reads both `BEGIN RSA PRIVATE KEY` and `BEGIN PRIVATE KEY` keys ([provider docs](https://github.com/okta/terraform-provider-okta/blob/v8.0.0/docs/index.md)).
 
 6. **Open a terminal in `test-tenant/`.** Run the `cd` from the folder that holds the clone or the unzipped folder. Use `okta-terraform-101-main` in the `cd` command if you downloaded the ZIP.
 
@@ -142,7 +136,7 @@ Goal: `terraform plan` in `test-tenant/` reads your configuration and reports no
 
    `org_name` is the part of your tenant URL before the first dot, without `-admin`. For `https://integrator-1234567-admin.okta.com`, it is `integrator-1234567`, and `base_url` is `okta.com`. Set `client_id` from the app's General tab and `private_key_id` to the KID from step 4. The [terraform.tfvars values](../../docs/tenant_setup.md#terraformtfvars-values) table shows where to find each value.
 
-   Expected result: `org_name` matches the first part of your tenant URL. On the Integrator Free Plan, it reads `integrator-` followed by your tenant's number.
+   Expected result: `org_name` reads `integrator-` followed by your tenant's number.
 
 10. **Check your files.**
 
@@ -180,11 +174,11 @@ Goal: `terraform plan` in `test-tenant/` reads your configuration and reports no
 
     If you see this instead: `No configuration files`. You are not in `test-tenant/`. See [errors](../../docs/tenant_setup.md#errors).
 
-    This `plan` does not sign in to your tenant yet: with nothing to manage, Terraform skips the provider. The first sign-in happens at the `apply` in [first_group](../first_group/README.md).
+    This `plan` does not sign in to your tenant: with nothing to manage, Terraform skips the provider, so wrong credentials still show no changes. The first sign-in is the `apply` in [first_group](../first_group/README.md).
 
 ## Check
 
-In the Admin Console, open **Applications > Applications** and select your service app. **Okta API Scopes** shows the five scopes in `providers.tf` as granted, and **Admin roles** shows Super Administrator.
+In the Admin Console, open **Applications and Resources > Applications** and select your service app. **Okta API Scopes** shows the five scopes in `providers.tf` as granted, and **Admin roles** shows Super Administrator.
 
 ## What you learned
 
