@@ -22,8 +22,7 @@ Goal: an OpenID Connect (OIDC) web app named Salesforce is assigned to a new gro
 `apps.tf`: below its first line, create the app, assign it to app_salesforce_users, and read the built-in Everyone group.
 
 - `okta_app_oauth.salesforce`, with `label = "Salesforce"`, `type = "web"`, `grant_types = ["authorization_code"]`, `response_types = ["code"]`, `redirect_uris = ["http://localhost:8080/authorization-code/callback"]` and `omit_secret = true`.
-- `okta_app_group_assignments.salesforce`, which assigns the app to app_salesforce_users through a nested block.
-- A `data` block that reads the Everyone group:
+- `okta_app_group_assignments.salesforce`, which assigns the app to app_salesforce_users through a nested block:
 
   ```hcl
   resource "okta_app_group_assignments" "salesforce" {
@@ -33,7 +32,11 @@ Goal: an OpenID Connect (OIDC) web app named Salesforce is assigned to a new gro
       id = okta_group.app_salesforce_users.id
     }
   }
+  ```
 
+- A `data` block that reads the Everyone group:
+
+  ```hcl
   data "okta_group" "everyone" {
     name = "Everyone"
     type = "BUILT_IN"
