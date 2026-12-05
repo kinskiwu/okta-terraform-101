@@ -23,13 +23,13 @@ import {
 }
 ```
 
-`groups.tf` gets a block for that group at the end, tidied from the block Terraform writes for you in step 3.
+`groups.tf` gets a block for that group at the end, tidied from the block Terraform writes in step 3.
 
 ## Steps
 
 1. **Create the group by hand.** In the Admin Console, open **Directory > Groups** and click **Add group**. Name it `app_zoom_users`, leave the description empty, and save.
 
-   Expected result: the group's page opens. Its URL ends in the group ID, which starts with `00g`.
+   Expected result: `app_zoom_users` is in the group list. Click it. The page URL ends in the group ID, which starts with `00g`.
 
 2. **Write `imports.tf`.** In a text editor, create `imports.tf` in `test-tenant/` with the block from What to build. Replace `paste-group-id-here` with the group ID, and keep the quotes. Then run `terraform fmt`.
 
@@ -49,11 +49,11 @@ import {
 
 4. **Read `generated.tf`.** Open it in a text editor.
 
-   Expected result: `generated.tf` holds one `okta_group` block named `app_zoom_users` with `name = "app_zoom_users"`, plus attributes set to `null`. `null` means the argument is left out, so its default applies ([types and values](https://developer.hashicorp.com/terraform/language/expressions/types)). The tidied block keeps only `name`.
+   Expected result: one `okta_group` block named `app_zoom_users` with `name = "app_zoom_users"`, plus attributes set to `null`. `null` means the argument is left out, so its default applies ([types and values](https://developer.hashicorp.com/terraform/language/expressions/types)).
 
 5. **Paste the block into `groups.tf`, and delete `generated.tf`.** Keeping both declares the group twice.
 
-   Open `groups.tf` in a text editor. At the end, paste the block from `generated.tf` and delete every line set to `null`, so only `name = "app_zoom_users"` is left. Then run `terraform fmt`, and:
+   Open `groups.tf` in a text editor. At the end, paste the block from `generated.tf` and delete every line except `name = "app_zoom_users"`. Then run `terraform fmt`, and:
 
    ```
    rm generated.tf
@@ -70,7 +70,7 @@ import {
    terraform plan
    ```
 
-   Expected result: `Plan: 1 to import, 0 to add, 0 to change, 0 to destroy.` If the plan also shows a change, the block differs from the group in Okta. Edit `groups.tf` to match, then run `plan` again. If you skip the edit, the next `apply` changes the group in Okta to match the block.
+   Expected result: `Plan: 1 to import, 0 to add, 0 to change, 0 to destroy.` If the plan also shows a change, the block differs from the group in Okta. Edit `groups.tf` to match and run `plan` again. Otherwise `apply` changes the group in Okta to match the block.
 
 7. **Import the group.**
 
@@ -88,8 +88,6 @@ import {
 
    Expected result: `No changes. Your infrastructure matches the configuration.`
 
-These labs do not import policy rules. A rule's ID is not in the Admin Console URL. The URL shows the policy's ID instead.
-
 ## Check
 
 In the Admin Console, open **Directory > Groups > app_zoom_users**. The group is unchanged, with the same ID as in `imports.tf`. `terraform state list` now includes `okta_group.app_zoom_users`.
@@ -104,7 +102,7 @@ Compare your file with `answer/` if `plan` differs from the expected result.
 
 ## At work
 
-- Use `import` and `removed` blocks rather than the `terraform import` and `terraform state rm` commands. Blocks go through a plan that someone can review ([state rm](https://developer.hashicorp.com/terraform/cli/commands/state/rm)).
+- Use `import` blocks rather than the `terraform import` command, so each import shows in a plan someone can review ([terraform import](https://developer.hashicorp.com/terraform/cli/commands/import)).
 - `-generate-config-out` is experimental, so treat its file as a draft ([generating configuration](https://developer.hashicorp.com/terraform/language/import/generating-configuration)). Importing a whole tenant is in [production](../../docs/production.md#adopt-an-existing-tenant).
 
 ## Next lab
