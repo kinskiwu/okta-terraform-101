@@ -2,7 +2,7 @@
 
 Do the labs in this order: each builds on the one before. The folders are numbered in the same order.
 
-Run every Terraform command in `test-tenant/`, your project. Each lab page says what to write in which file. Each lab's `answer/` folder holds the complete files as they stand after that lab; copying one in is safe but replaces your version. The import lab's `imports.tf` answer still needs your group ID.
+Run every Terraform command in `test-tenant/`, your project. Each lab page says what to write in which file. Each lab except drift has an `answer/` folder that holds the complete files as they stand after that lab; copying one in is safe but replaces your version. The import lab's `imports.tf` answer still needs your group ID.
 
 | Lab | What you see when it works |
 |---|---|

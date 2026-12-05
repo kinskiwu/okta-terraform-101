@@ -1,6 +1,6 @@
 # Glossary
 
-Terms the labs use, in Admin Console words, in alphabetical order. Each entry names the lab that introduces it.
+Terms the labs use, in Admin Console words, in alphabetical order. Each entry names the lab that introduces it. An earlier page that uses the term links here.
 
 ### Argument
 
@@ -8,7 +8,7 @@ A setting inside a [block](#block), written `name = value`, such as `status = "S
 
 ### Block
 
-A section of a `.tf` file that starts with a keyword, such as `resource`, and holds [arguments](#argument) inside braces `{ }`. Introduced in [first_group](../labs/02_first_group/README.md). See [Configuration syntax](https://developer.hashicorp.com/terraform/language/syntax/configuration).
+A section of a `.tf` file that starts with a keyword, such as `resource`, and holds [arguments](#argument) inside braces `{ }`. A block can hold a nested block, such as `group { }`, which has no `=` before its braces and repeats once per item. Introduced in [first_group](../labs/02_first_group/README.md). See [Configuration syntax](https://developer.hashicorp.com/terraform/language/syntax/configuration).
 
 ### Custom attribute
 
@@ -16,7 +16,7 @@ An attribute you add to a profile under **Directory > Profile Editor** ([Okta do
 
 ### Data source
 
-A `data` block that reads an object Terraform does not manage, such as the built-in Everyone group, so other blocks can use its ID. Terraform never changes the object. Introduced in [app](../labs/07_app/README.md). See [Data sources](https://developer.hashicorp.com/terraform/language/data-sources).
+A `data` block that reads an object Terraform does not manage, such as the built-in Everyone group, so other blocks can use its ID. Other blocks read it with a `data.` prefix, such as `data.okta_group.everyone.id`. Terraform never changes the object. Introduced in [app](../labs/07_app/README.md). See [Data sources](https://developer.hashicorp.com/terraform/language/data-sources).
 
 ### depends_on
 
@@ -40,7 +40,7 @@ The `.tf` file that `terraform plan -generate-config-out=generated.tf` writes, w
 
 ### HCL
 
-HashiCorp Configuration Language, the language of `.tf` files, made of [blocks](#block) and [arguments](#argument). Introduced in [first_group](../labs/02_first_group/README.md). See [Configuration syntax](https://developer.hashicorp.com/terraform/language/syntax/configuration).
+HashiCorp Configuration Language, the language of `.tf` files, made of [blocks](#block) and [arguments](#argument). Introduced in [group_rules](../labs/05_group_rules/README.md). See [Configuration syntax](https://developer.hashicorp.com/terraform/language/syntax/configuration).
 
 ### Import block
 
@@ -68,7 +68,7 @@ An `output` block prints a value after `apply`, such as group IDs. `terraform ou
 
 ### path.module
 
-The folder of the module the expression is in. `providers.tf` uses `"${path.module}/okta.pem"` to find the key file next to the `.tf` files ([references](https://developer.hashicorp.com/terraform/language/expressions/references)). You write `providers.tf` in [setup](../labs/01_setup/README.md) and never change it.
+The folder that holds the `.tf` file the expression is in. `providers.tf` uses `"${path.module}/okta.pem"` to find the key file next to the `.tf` files ([references](https://developer.hashicorp.com/terraform/language/expressions/references)). You write `providers.tf` in [setup](../labs/01_setup/README.md) and never change it.
 
 ### Priority
 

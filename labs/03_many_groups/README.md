@@ -73,7 +73,7 @@ output "dept_group_ids" {
    terraform plan
    ```
 
-   Expected result: `Plan: 3 to add, 0 to change, 0 to destroy.` The new addresses are `okta_group.dept_engineering`, `okta_group.dept_sales` and `okta_group.dept_marketing`. dept_it is not in the plan.
+   Expected result: `Plan: 3 to add, 0 to change, 0 to destroy.` The new [addresses](../../docs/glossary.md#resource-address) are `okta_group.dept_engineering`, `okta_group.dept_sales` and `okta_group.dept_marketing`. dept_it is not in the plan.
 
    If you see this instead: `No configuration files`. The terminal is not in `test-tenant/`. See [errors](../../docs/tenant_setup.md#errors).
 

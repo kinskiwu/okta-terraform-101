@@ -18,8 +18,22 @@ Goal: an OpenID Connect (OIDC) web app named Salesforce is assigned to a new gro
 `apps.tf` (new): create the app, assign it to app_salesforce_users, and read the built-in Everyone group.
 
 - `okta_app_oauth.salesforce`, with `label = "Salesforce"`, `type = "web"`, `grant_types = ["authorization_code"]`, `response_types = ["code"]`, `redirect_uris = ["http://localhost:8080/authorization-code/callback"]` and `omit_secret = true`.
-- `okta_app_group_assignments.salesforce`. Its `app_id` is the id of `okta_app_oauth.salesforce`. One nested `group` block, with `id` set to the id of `okta_group.app_salesforce_users`.
-- A `data "okta_group" "everyone"` block that reads the group with `name = "Everyone"` and `type = "BUILT_IN"`.
+- `okta_app_group_assignments.salesforce`, which assigns the app to app_salesforce_users through a [nested block](../../docs/glossary.md#block), and a `data` block that reads the Everyone group:
+
+  ```
+  resource "okta_app_group_assignments" "salesforce" {
+    app_id = okta_app_oauth.salesforce.id
+
+    group {
+      id = okta_group.app_salesforce_users.id
+    }
+  }
+
+  data "okta_group" "everyone" {
+    name = "Everyone"
+    type = "BUILT_IN"
+  }
+  ```
 
 The app is a generic OIDC web app named Salesforce. It is not the Okta Integration Network's Salesforce integration and signs no one in to Salesforce.
 

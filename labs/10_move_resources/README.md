@@ -91,7 +91,7 @@ Compare your files with `answer/` if `plan` differs from the expected result.
 
 ## At work
 
-- In a module that several environments share, keep a `moved` block until every environment has applied it ([environments](../../docs/production.md#environments)).
+- In code that several environments share, keep a `moved` block until every environment has applied it ([environments](../../docs/production.md#environments)).
 
 ## Next lab
 
