@@ -1,3 +1,5 @@
+# Security > Authentication Policies. Filled in labs 11, 16 and 17.
+
 resource "okta_app_signon_policy" "salesforce_policy" {
   name        = "Salesforce policy"
   description = "Sign-on rules for the Salesforce app"
