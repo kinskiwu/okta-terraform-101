@@ -1,4 +1,4 @@
-# users
+# Test users
 
 Goal: three staged test users with a `department` attribute appear under Directory > People.
 
@@ -8,8 +8,8 @@ Goal: three staged test users with a `department` attribute appear under Directo
 
 ## You need
 
-- [many_groups](../03_many_groups/README.md) done.
-- `test-tenant/` holds the setup files and `groups.tf` and `outputs.tf` from many_groups.
+- [More groups](../03_many_groups/README.md) done.
+- `test-tenant/` holds the setup files and `groups.tf` and `outputs.tf` from the previous lab.
 
 ## What to build
 
@@ -95,4 +95,4 @@ Compare your file with `answer/` if `plan` differs from the expected result.
 
 ## Next lab
 
-[group_rules](../05_group_rules/README.md)
+[Group rules](../05_group_rules/README.md)

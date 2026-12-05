@@ -1,4 +1,4 @@
-# global_session_policy
+# Global session policy
 
 Goal: a global session policy for dept_engineering sits at priority 1, and `depends_on` creates its two rules in order.
 
@@ -14,7 +14,7 @@ Goal: a global session policy for dept_engineering sits at priority 1, and `depe
 
 ## You need
 
-- [app_sign_on_policy](../08_app_sign_on_policy/README.md) done.
+- [App sign-on policy](../08_app_sign_on_policy/README.md) done.
 - `test-tenant/` holds the setup files and `groups.tf`, `outputs.tf`, `users.tf`, `group_rules.tf`, `imports.tf`, `apps.tf` and `policies.tf`.
 
 ## What to build
@@ -117,4 +117,4 @@ Compare your file with `answer/` if `plan` differs from the expected result.
 
 ## Next lab
 
-[move_resources](../10_move_resources/README.md)
+[Move and remove resources](../10_move_resources/README.md)

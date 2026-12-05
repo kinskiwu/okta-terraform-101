@@ -1,4 +1,4 @@
-# import
+# Import a group
 
 Goal: a group made by hand in the Admin Console comes under Terraform, and `plan` then shows no changes.
 
@@ -9,7 +9,7 @@ Goal: a group made by hand in the Admin Console comes under Terraform, and `plan
 
 ## You need
 
-- [group_rules](../05_group_rules/README.md) done.
+- [Group rules](../05_group_rules/README.md) done.
 - `test-tenant/` holds the setup files and `groups.tf`, `outputs.tf`, `users.tf` and `group_rules.tf`.
 
 ## What to build
@@ -115,4 +115,4 @@ Compare your file with `answer/` if `plan` differs from the expected result.
 
 ## Next lab
 
-[app](../07_app/README.md)
+[OIDC app](../07_app/README.md)

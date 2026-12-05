@@ -1,4 +1,4 @@
-# okta-terraform-101 design
+# Okta Terraform 101 design
 
 A public repo that teaches Okta administrators who have never used Terraform to manage Okta with Terraform, through hands-on labs in their own free Okta tenant.
 

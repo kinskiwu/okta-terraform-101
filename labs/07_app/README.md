@@ -1,4 +1,4 @@
-# app
+# OIDC app
 
 Goal: an OpenID Connect (OIDC) web app named Salesforce is assigned to a new group, app_salesforce_users. An [output](../../docs/glossary.md#output) prints the ID of a group Terraform does not manage.
 
@@ -8,7 +8,7 @@ Goal: an OpenID Connect (OIDC) web app named Salesforce is assigned to a new gro
 
 ## You need
 
-- [import](../06_import/README.md) done.
+- [Import a group](../06_import/README.md) done.
 - `test-tenant/` holds the setup files and `groups.tf`, `outputs.tf`, `users.tf`, `group_rules.tf` and `imports.tf`.
 
 ## What to build
@@ -117,4 +117,4 @@ Compare your file with `answer/` if `plan` differs from the expected result.
 
 ## Next lab
 
-[app_sign_on_policy](../08_app_sign_on_policy/README.md)
+[App sign-on policy](../08_app_sign_on_policy/README.md)

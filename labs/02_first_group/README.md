@@ -1,4 +1,4 @@
-# first_group
+# Your first group
 
 Goal: one group, dept_it, appears in the Admin Console.
 
@@ -10,7 +10,7 @@ Goal: one group, dept_it, appears in the Admin Console.
 
 ## You need
 
-- [setup](../01_setup/README.md) done.
+- [Setup](../01_setup/README.md) done.
 - `test-tenant/` holds `providers.tf`, `variables.tf`, `terraform.tfvars`, `okta.pem` and `.terraform.lock.hcl`.
 
 ## What to build
@@ -129,4 +129,4 @@ Compare your file with `answer/` if `plan` differs from the expected result.
 
 ## Next lab
 
-[many_groups](../03_many_groups/README.md)
+[More groups](../03_many_groups/README.md)
