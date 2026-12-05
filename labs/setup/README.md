@@ -109,7 +109,7 @@ In the Admin Console, open **Applications > Applications** and select your servi
 
 ## Tested
 
-Tested: Not yet run on a live tenant.
+Tested: 2026-12-02 on a live tenant, with Terraform v1.17.2 and okta/okta v8.0.0.
 
 ## Next lab
 

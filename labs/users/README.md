@@ -82,7 +82,7 @@ Compare your file with `answer/` if `plan` differs from the expected result.
 
 ## Tested
 
-Tested: Not yet run on a live tenant.
+Tested: 2026-12-02 on a live tenant, with Terraform v1.17.2 and okta/okta v8.0.0.
 
 ## Next lab
 
