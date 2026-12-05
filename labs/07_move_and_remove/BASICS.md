@@ -19,13 +19,22 @@ Goal: dept_marketing is renamed dept_growth and keeps its ID, and app_zoom_users
 
 The marketing team is now called Growth. This lab renames its group and stops managing app_zoom_users, without deleting anything in Okta.
 
-`directory_groups.tf`: rename the dept_marketing block to `dept_growth`, with name `dept_growth` and description `Growth department members`. Keep its `custom_profile_attributes` and `depends_on` lines. Delete the `app_zoom_users` block.
+`directory_groups.tf`: change the dept_marketing block so it reads as below. The block name after `"okta_group"`, the `name` and the `description` change; the other two lines stay. Delete the `app_zoom_users` block.
+
+```hcl
+resource "okta_group" "dept_growth" {
+  name                      = "dept_growth"
+  description               = "Growth department members"
+  custom_profile_attributes = jsonencode({ managedByTerraform = true })
+  depends_on                = [okta_group_schema_property.managed_by_terraform]
+}
+```
 
 `outputs.tf`: change `dept_marketing` to `dept_growth` in `dept_group_ids`, on both sides of the `=`.
 
 `moves.tf` (new): a `moved` block from `okta_group.dept_marketing` to `okta_group.dept_growth`, and a `removed` block for `okta_group.app_zoom_users` with `destroy = false` in its `lifecycle` block:
 
-```
+```hcl
 moved {
   from = okta_group.dept_marketing
   to   = okta_group.dept_growth
@@ -45,7 +54,7 @@ removed {
 
 ## Steps
 
-1. **Write the changes.** In a text editor, make the changes above in `test-tenant/directory_groups.tf` and `outputs.tf`, and create `moves.tf` in `test-tenant/`. Then run:
+1. **Note dept_marketing's ID, then write the changes.** In `test-tenant/`, run `terraform output dept_group_ids` and note the ID next to `dept_marketing`. In a text editor, make the changes above in `test-tenant/directory_groups.tf` and `outputs.tf`, and create `moves.tf` in `test-tenant/`. Then run:
 
    ```
    terraform fmt
@@ -72,8 +81,13 @@ removed {
    - `okta_group.dept_growth will be updated in place`, with `(moved from okta_group.dept_marketing)` under it. Its `name` and `description` change.
    - `okta_group.app_zoom_users will no longer be managed by Terraform, but will not be destroyed`
    - `Plan: 0 to add, 1 to change, 0 to destroy.`
+   - `Warning: Some objects will no longer be managed by Terraform`, naming `okta_group.app_zoom_users`. The `removed` block causes it, and it is expected.
 
-   If you see this instead: a `to destroy` count above 0, which would delete a group ([what deletes a real object](../../docs/concepts.md#what-deletes-a-real-object)). A change from step 1 is missing: the `moved` block, the new block name, or the `removed` block for app_zoom_users. Compare your files with `answer/`.
+   If you see this instead:
+
+   - A `to destroy` count above 0, which would delete a group ([what deletes a real object](../../docs/concepts.md#what-deletes-a-real-object)). A change from step 1 is missing: the `moved` block, the new block name, or the `removed` block for app_zoom_users. Compare your files with `answer/`.
+   - `Reference to undeclared resource` in `outputs.tf`. It still names `okta_group.dept_marketing`: change it to `dept_growth`.
+   - `Removed resource still exists`. The app_zoom_users block is still in `directory_groups.tf`: delete it.
 
 3. **Apply the change.**
 
@@ -91,6 +105,12 @@ removed {
 
    Expected result: `okta_group.dept_growth` is listed. `okta_group.dept_marketing` and `okta_group.app_zoom_users` are not.
 
+   ```
+   terraform output dept_group_ids
+   ```
+
+   Expected result: `dept_growth` has the ID you noted for dept_marketing in step 1.
+
 5. **Delete `moves.tf`.** In this one project, both blocks have done their job once applied.
 
    ```
@@ -102,13 +122,13 @@ removed {
 
 ## Check
 
-In the Admin Console, open **Directory > Groups**. dept_growth is listed and dept_marketing is gone. app_zoom_users is still there. Each keeps its old ID, shown at the end of its page address.
+In the Admin Console, open **Directory > Groups**. dept_growth is listed and dept_marketing is gone. app_zoom_users is still there. Each keeps its old ID, shown at the end of its page URL.
 
 Compare your files with `answer/` if `plan` differs from the expected result.
 
 ## What you learned
 
-- A resource address is how Terraform names an object. Changing it without `moved` deletes and recreates the object.
+- A resource address is how Terraform names an object. Changing it without `moved` is one of the [changes that delete a real object](../../docs/concepts.md#what-deletes-a-real-object).
 - `moved` changes an address and keeps the Okta object and its ID.
 - `removed` with `destroy = false` stops tracking an object and leaves it in Okta.
 

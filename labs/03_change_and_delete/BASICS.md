@@ -22,7 +22,7 @@ practice_users is an empty group that every extra practice exercise is scoped to
 
 1. **Add practice_users, name only.** In `test-tenant/directory_groups.tf`, add this block after dept_marketing:
 
-   ```
+   ```hcl
    resource "okta_group" "practice_users" {
      name = "practice_users"
    }
@@ -52,7 +52,7 @@ practice_users is an empty group that every extra practice exercise is scoped to
 
 3. **Change it (`~`).** Add a description, so the block reads:
 
-   ```
+   ```hcl
    resource "okta_group" "practice_users" {
      name        = "practice_users"
      description = "Empty group that extra practice objects are scoped to"
@@ -61,11 +61,13 @@ practice_users is an empty group that every extra practice exercise is scoped to
 
    Short on time or stuck? Copy the answer instead: `cp ../labs/03_change_and_delete/answer/directory_groups.tf .`
 
+   Then run:
+
    ```
    terraform plan
    ```
 
-   Expected result: `okta_group.practice_users will be updated in place`, with `~ description`, and `Plan: 0 to add, 1 to change, 0 to destroy.`
+   Expected result: `okta_group.practice_users will be updated in place`, with `+ description = "Empty group that extra practice objects are scoped to"` inside it, and `Plan: 0 to add, 1 to change, 0 to destroy.` A `+` inside a `~` block adds an argument that had no value. The group is still updated in place.
 
    ```
    terraform apply
@@ -78,8 +80,10 @@ practice_users is an empty group that every extra practice exercise is scoped to
 4. **Preview a replacement (`-/+`).**
 
    ```
-   terraform plan -replace=okta_group.practice_users
+   terraform plan "-replace=okta_group.practice_users"
    ```
+
+   The quotes keep PowerShell from splitting the argument at the dot. Other terminals accept them too.
 
    Expected result: `okta_group.practice_users will be replaced, as requested`, marked `-/+`, and `Plan: 1 to add, 0 to change, 1 to destroy.`
 
@@ -88,10 +92,10 @@ practice_users is an empty group that every extra practice exercise is scoped to
 5. **Replace it.**
 
    ```
-   terraform apply -replace=okta_group.practice_users
+   terraform apply "-replace=okta_group.practice_users"
    ```
 
-   Type `yes` when asked. Expected result: `Apply complete! Resources: 1 added, 0 changed, 1 destroyed.` The practice_users page URL now ends in a different ID.
+   Type `yes` when asked. Expected result: `Apply complete! Resources: 1 added, 0 changed, 1 destroyed.` Open **Directory > Groups > practice_users** again: the page URL ends in a different ID.
 
 6. **Check the plan is clean.**
 
@@ -103,7 +107,7 @@ practice_users is an empty group that every extra practice exercise is scoped to
 
 7. **Practice the teardown: create a throwaway group.** In `test-tenant/practice.tf`, below its first line, add:
 
-   ```
+   ```hcl
    resource "okta_group" "practice_teardown" {
      name        = "practice_teardown"
      description = "Throwaway group that the teardown step deletes"

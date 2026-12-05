@@ -1,4 +1,4 @@
-# Directory > People. Filled in lab 04.
+# Directory > People. Lab that fills it: People.
 
 resource "okta_user" "alex_rivera" {
   first_name = "Alex"

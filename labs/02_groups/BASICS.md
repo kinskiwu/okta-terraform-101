@@ -19,7 +19,7 @@ Goal: four department groups appear in the Admin Console, and an output prints t
 
 `directory_groups.tf`: four department groups, below the file's first line. The first one, dept_it:
 
-```
+```hcl
 resource "okta_group" "dept_it" {
   name        = "dept_it"
   description = "IT department members"
@@ -43,8 +43,6 @@ Step 7 adds the other three groups, dept_engineering, dept_sales and dept_market
 
 1. **Write dept_it.** In a text editor, open `test-tenant/directory_groups.tf`. Below its first line, type the dept_it block from What to build.
 
-   You ran [`terraform init`](../../docs/glossary.md#init) in setup. It downloads the [provider](../../docs/glossary.md#provider). Run it again only when `providers.tf` or the lock file changes.
-
    Expected result: `directory_groups.tf` holds its first line, a blank line and the dept_it block.
 
 2. **Format the files.** In `test-tenant/`:
@@ -62,6 +60,8 @@ Step 7 adds the other three groups, dept_engineering, dept_sales and dept_market
    ```
 
    Expected result: `Success! The configuration is valid.`
+
+   If you see this instead: `Unclosed configuration block` or `Invalid character`. A quote or brace is missing or extra. Compare the block with What to build.
 
 4. **Preview the change.**
 
@@ -81,7 +81,7 @@ Step 7 adds the other three groups, dept_engineering, dept_sales and dept_market
 
    This is the first time Terraform signs in to your tenant.
 
-   If you see this instead: `invalid_client`, `invalid_scope` or a 403. The credentials, scopes or admin role do not match. See [If Terraform can't sign in](../01_setup/BASICS.md#if-terraform-cant-sign-in).
+   If you see this instead: `invalid_client`, `invalid_scope` or a 403. See [If Terraform can't sign in](../01_setup/BASICS.md#if-terraform-cant-sign-in).
 
 6. **List what Terraform manages, and show the group.**
 
@@ -90,13 +90,13 @@ Step 7 adds the other three groups, dept_engineering, dept_sales and dept_market
    terraform state show okta_group.dept_it
    ```
 
-   Expected result: `state list` prints `okta_group.dept_it`. `state show` prints the group's `id`, `name` and `description`. The `id` matches the one in the group's Admin Console URL.
+   Expected result: `state list` prints `okta_group.dept_it`. `state show` prints the group's `id`, `name` and `description`. To see that ID in the Admin Console, open **Directory > Groups > dept_it**: the page URL ends in the same `id`.
 
-   `apply` wrote `terraform.tfstate`, the state file: Terraform's record of which Okta object each resource is. Without it, Terraform would create the group again. `providers.tf` allows any 8.x provider with `~> 8.0`. `.terraform.lock.hcl` records the version `init` installed, so every learner runs the same one.
+   `apply` wrote `terraform.tfstate`, the state file: Terraform's record of which Okta object each resource is. Without it, Terraform would create the group again. The provider version comes from the lock file, as in [Setup](../01_setup/BASICS.md) step 7.
 
 7. **Write three more groups and the output.** In `directory_groups.tf`, keep dept_it as it is and add three blocks below it:
 
-   ```
+   ```hcl
    resource "okta_group" "dept_engineering" {
      name        = "dept_engineering"
      description = "Engineering department members"
@@ -115,7 +115,7 @@ Step 7 adds the other three groups, dept_engineering, dept_sales and dept_market
 
    In `outputs.tf`, below its first line, add an output that prints each department group's ID:
 
-   ```
+   ```hcl
    output "dept_group_ids" {
      description = "Okta ID of each department group"
      value = {
@@ -148,7 +148,7 @@ Step 7 adds the other three groups, dept_engineering, dept_sales and dept_market
    terraform plan
    ```
 
-   Expected result: `Plan: 3 to add, 0 to change, 0 to destroy.` The new addresses are `okta_group.dept_engineering`, `okta_group.dept_sales` and `okta_group.dept_marketing`. dept_it is not in the plan. `Changes to Outputs:` lists `dept_group_ids`.
+   Expected result: `Plan: 3 to add, 0 to change, 0 to destroy.` The new groups are `okta_group.dept_engineering`, `okta_group.dept_sales` and `okta_group.dept_marketing`. dept_it is not in the plan. `Changes to Outputs:` lists `dept_group_ids`.
 
 9. **Create the groups.**
 

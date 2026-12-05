@@ -1,1 +1,1 @@
-# Extra practice: one exercise at a time. To tear one down, delete every line below this one.
+# Extra practice: one exercise at a time. Tear each one down, as its page says, before the next.
