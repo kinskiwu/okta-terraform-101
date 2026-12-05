@@ -14,12 +14,12 @@ A common flow: a pull request runs `terraform fmt -check`, `terraform validate` 
 
 ## State and secrets
 
-- Shared projects keep state in a [remote backend](https://developer.hashicorp.com/terraform/language/backend) with [state locking](https://developer.hashicorp.com/terraform/language/state/locking). State holds secrets in plain text ([sensitive data](https://developer.hashicorp.com/terraform/language/state/sensitive-data)).
+- Shared projects keep state in a [remote backend](https://developer.hashicorp.com/terraform/language/backend) with [state locking](https://developer.hashicorp.com/terraform/language/state/locking). State holds secrets in plain text ([sensitive data](https://developer.hashicorp.com/terraform/language/state/sensitive-data)). Keys Terraform generates, such as the tls key in the Identity providers lab, are in state too.
 - The service app's private key goes in a secrets manager or the CI system's secret store, not a file. The provider reads it from environment variables such as `OKTA_API_PRIVATE_KEY` ([provider docs](https://github.com/okta/terraform-provider-okta/blob/v8.0.0/docs/index.md)).
 
 ## Custom least-privilege roles
 
-The labs give the service app Super Administrator ([why](tenant_setup.md#admin-role)). At work, look up [custom admin roles](https://help.okta.com/oie/en-us/content/topics/security/custom-admin-role/custom-admin-roles.htm) and resource sets, so the app can change only what Terraform manages. Each new resource type then needs a scope on the app, the same scope in `providers.tf`, and the matching role permission.
+The labs grant every scope in `providers.tf` at once so no lab stops for a scope step. At work, grant only the scopes a project uses. The labs give the service app Super Administrator ([why](../labs/01_setup/BASICS.md), step 4). At work, look up [custom admin roles](https://help.okta.com/oie/en-us/content/topics/security/custom-admin-role/custom-admin-roles.htm) and resource sets, so the app can change only what Terraform manages. Each new resource type then needs a scope on the app, the same scope in `providers.tf`, and the matching role permission.
 
 ## Rate limits
 
@@ -27,7 +27,7 @@ Every `plan` and `apply` reads each managed object from Okta, so a large configu
 
 ## What belongs in Terraform at work
 
-- Okta recommends managing each type of object with Terraform or the Admin Console, not both ([Okta Terraform overview](https://developer.okta.com/docs/guides/terraform-overview/main/)). A console edit to a managed object is [drift](../labs/11_drift/README.md).
+- Okta recommends managing each type of object with Terraform or the Admin Console, not both ([Okta Terraform overview](https://developer.okta.com/docs/guides/terraform-overview/main/)). A console edit to a managed object is [drift](../labs/08_drift/BASICS.md).
 - Users often come from an HR system or directory, the [profile source](https://help.okta.com/oie/en-us/content/topics/users-groups-profiles/usgp-about-profile-sourcing.htm). Terraform then manages groups, group rules, apps and policies.
 - Okta recommends assigning apps to groups rather than users ([Okta syntax tips](https://developer.okta.com/docs/guides/terraform-syntax-tips/main/)).
 
@@ -37,7 +37,7 @@ If Terraform manages users, set `status = "DEPROVISIONED"` and apply before you 
 
 ## Adopt an existing tenant
 
-Look up `import` blocks, as in the [import lab](../labs/06_import/README.md), and `-generate-config-out` ([generating configuration](https://developer.hashicorp.com/terraform/language/import/generating-configuration)). Okta's guide advises against importing users ([Okta import guide](https://developer.okta.com/docs/guides/terraform-import-existing-resources/main/)).
+Look up `import` blocks, as in the [import lab](../labs/06_import/BASICS.md), and `-generate-config-out` ([generating configuration](https://developer.hashicorp.com/terraform/language/import/generating-configuration)). Import many objects with one `import` block and `for_each`, as in the [Department groups extra practice](../labs/16_department_groups/EXTRA_PRACTICE.md). Okta's guide advises against importing users ([Okta import guide](https://developer.okta.com/docs/guides/terraform-import-existing-resources/main/)).
 
 ## Tools
 
