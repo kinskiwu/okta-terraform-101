@@ -1,3 +1,5 @@
+# Directory > Groups > Rules. Filled in labs 04 and 16.
+
 resource "okta_group_rule" "dept_engineering_rule" {
   name              = "dept_engineering_rule"
   status            = "ACTIVE"

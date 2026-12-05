@@ -1,3 +1,5 @@
+# Directory > People. Filled in lab 04.
+
 resource "okta_user" "alex_rivera" {
   first_name = "Alex"
   last_name  = "Rivera"
