@@ -24,15 +24,12 @@ resource "okta_group" "okta_admins" {
 }
 ```
 
-`okta_group` is the resource type. `okta_admins` is the name Terraform uses for it. `name` is the name Okta shows. `description` says what the group is for.
-
-In these labs a group's Terraform name and its Okta name are the same, written in lowercase with underscores, such as `okta_admins`. That is this course's convention, not an Okta rule. Okta publishes no naming standard. Its [support article on group names](https://support.okta.com/help/s/article/what-s-in-a-name-how-to-use-group-friendly-names-and-descriptions?language=en_US) advises picking one convention and holding to it.
+`okta_group` is the resource type. `okta_admins` is the name Terraform uses for it. `name` is the name Okta shows. In these labs the two names are the same. That is this course's convention, not an Okta rule.
 
 | Argument | Required | In the Admin Console |
 |---|---|---|
 | `name` | yes | Name |
 | `description` | no | Description |
-| `custom_profile_attributes` | no | Custom attributes on the group's profile, written as JSON |
 
 See [`okta_group`](https://github.com/okta/terraform-provider-okta/blob/v8.0.0/docs/resources/group.md) for every argument.
 
@@ -48,7 +45,7 @@ See [`okta_group`](https://github.com/okta/terraform-provider-okta/blob/v8.0.0/d
 
    Short on time or stuck? Copy the answer instead: `cp ../labs/first_group/answer/groups.tf .`
 
-   `terraform init` already ran in setup. Run it again only when `providers.tf` or the lock file changes. It reads both files and downloads the [provider](../../docs/glossary.md#provider) ([init](../../docs/glossary.md#init)).
+   You ran [`terraform init`](../../docs/glossary.md#init) in setup. It downloads the [provider](../../docs/glossary.md#provider). Run it again only when `providers.tf` or the lock file changes.
 
 2. **Format the files.**
 
@@ -56,9 +53,7 @@ See [`okta_group`](https://github.com/okta/terraform-provider-okta/blob/v8.0.0/d
    terraform fmt
    ```
 
-   `fmt` keeps every file in one style. A CI pipeline checks the same with `terraform fmt -check` ([production](../../docs/production.md#how-a-change-moves)).
-
-   Expected result: no output. `fmt` prints the name of any file it reformats.
+   Expected result: no output, or `groups.tf` if `fmt` changed its layout.
 
 3. **Check the configuration.**
 
@@ -94,7 +89,7 @@ See [`okta_group`](https://github.com/okta/terraform-provider-okta/blob/v8.0.0/d
    terraform plan
    ```
 
-   Expected result: `No changes. Your infrastructure matches the configuration.` Running `plan` and `apply` again changes nothing until the code or Okta changes.
+   Expected result: `No changes. Your infrastructure matches the configuration.`
 
 7. **List what Terraform manages.**
 
@@ -112,7 +107,7 @@ See [`okta_group`](https://github.com/okta/terraform-provider-okta/blob/v8.0.0/d
 
    Expected result: the group's `id`, `name` and `description`. The `id` matches the one in the group's Admin Console URL.
 
-`apply` wrote `terraform.tfstate`, the state file: Terraform's record of which Okta object each resource is. Without it, Terraform would try to create the group again. `.terraform.lock.hcl` records the exact provider version, 8.0.0, so your run uses the same provider as everyone else's.
+`apply` wrote `terraform.tfstate`, the state file: Terraform's record of which Okta object each resource is. Without it, Terraform would create the group again. `providers.tf` allows any 8.x provider with `~> 8.0`. `.terraform.lock.hcl` records the version `init` installed, so every learner runs the same one.
 
 ## Check
 
@@ -123,9 +118,8 @@ Compare your file with `answer/` if `plan` differs from the expected result.
 ## What you learned
 
 - A resource block describes one Okta object.
-- `plan` previews the change. `apply` makes it.
+- `fmt` and `validate` catch layout and syntax mistakes. `plan` previews the change. `apply` makes it.
 - The state file maps each resource to its Okta object.
-- `fmt` and `validate` catch layout and syntax mistakes before Okta sees anything.
 
 ## At work
 
