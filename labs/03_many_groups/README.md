@@ -9,8 +9,8 @@ Goal: three more department groups appear in the Admin Console. An output prints
 
 ## You need
 
-- [Your first group](../02_first_group/README.md) done.
-- `test-tenant/` holds the setup files and `groups.tf` from the previous lab.
+- [first_group](../02_first_group/README.md) done.
+- `test-tenant/` holds the setup files and `groups.tf` from first_group.
 
 ## What to build
 
@@ -111,4 +111,4 @@ Compare your file with `answer/` if `plan` differs from the expected result.
 
 ## Next lab
 
-[Test users](../04_users/README.md)
+[users](../04_users/README.md)

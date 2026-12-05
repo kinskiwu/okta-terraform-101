@@ -8,12 +8,12 @@ Goal: a SAML app named Zendesk exists in the Admin Console and is assigned to a 
 
 ## You need
 
-- [Group attribute](../12_group_attribute/README.md) done.
+- [group_attribute](../12_group_attribute/README.md) done.
 - `test-tenant/` holds the setup files and `groups.tf`, `outputs.tf`, `users.tf`, `group_rules.tf`, `apps.tf`, `policies.tf`, `moves.tf` and `schemas.tf`.
 
 ## What to build
 
-This lab builds a custom SAML app with placeholder service provider addresses on `example.com`, as the OIDC app lab used `localhost`. It signs no one in to Zendesk and is not the Okta Integration Network's Zendesk app. At work, the URLs and audience come from the vendor's SAML setup page.
+This lab builds a custom SAML app with placeholder service provider addresses on `example.com`, as the app lab used `localhost`. It signs no one in to Zendesk and is not the Okta Integration Network's Zendesk app. At work, the URLs and audience come from the vendor's SAML setup page.
 
 `groups.tf`: at the end, add `okta_group.app_zendesk_users`, with name `app_zendesk_users`, description `People assigned the Zendesk app`, and the same `custom_profile_attributes` and `depends_on` as the other groups.
 

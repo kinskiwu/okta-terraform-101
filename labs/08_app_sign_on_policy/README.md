@@ -8,7 +8,7 @@ Goal: Salesforce uses its own app sign-on policy with two ordered rules. The pol
 
 ## You need
 
-- [OIDC app](../07_app/README.md) done.
+- [app](../07_app/README.md) done.
 - `test-tenant/` holds the setup files and `groups.tf`, `outputs.tf`, `users.tf`, `group_rules.tf`, `imports.tf` and `apps.tf`.
 
 ## What to build
@@ -102,4 +102,4 @@ Compare your file with `answer/` if `plan` differs from the expected result.
 
 ## Next lab
 
-[Global session policy](../09_global_session_policy/README.md)
+[global_session_policy](../09_global_session_policy/README.md)

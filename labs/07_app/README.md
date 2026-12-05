@@ -8,7 +8,7 @@ Goal: an OpenID Connect (OIDC) web app named Salesforce is assigned to a new gro
 
 ## You need
 
-- [Import a group](../06_import/README.md) done.
+- [import](../06_import/README.md) done.
 - `test-tenant/` holds the setup files and `groups.tf`, `outputs.tf`, `users.tf`, `group_rules.tf` and `imports.tf`.
 
 ## What to build
@@ -117,4 +117,4 @@ Compare your file with `answer/` if `plan` differs from the expected result.
 
 ## Next lab
 
-[App sign-on policy](../08_app_sign_on_policy/README.md)
+[app_sign_on_policy](../08_app_sign_on_policy/README.md)

@@ -9,7 +9,7 @@ Goal: a group rule places users whose department is Engineering into the dept_en
 
 ## You need
 
-- [Test users](../04_users/README.md) done.
+- [users](../04_users/README.md) done.
 - `test-tenant/` holds the setup files and `groups.tf`, `outputs.tf` and `users.tf`.
 
 ## What to build
@@ -26,7 +26,7 @@ resource "okta_group_rule" "dept_engineering_rule" {
 }
 ```
 
-`expression_value` is an Okta Expression Language condition inside an [HCL](../../docs/glossary.md#hcl) string. The quotes around `Engineering` are written `\"` so they do not end the string. `okta_group.dept_engineering.id` reads the ID of the group from the More groups lab. For other `user.` attributes, see the [Okta Expression Language reference](https://developer.okta.com/docs/reference/okta-expression-language/).
+`expression_value` is an Okta Expression Language condition inside an [HCL](../../docs/glossary.md#hcl) string. The quotes around `Engineering` are written `\"` so they do not end the string. `okta_group.dept_engineering.id` reads the ID of the group from many_groups. For other `user.` attributes, see the [Okta Expression Language reference](https://developer.okta.com/docs/reference/okta-expression-language/).
 
 | Argument | Required | In the Admin Console |
 |---|---|---|
@@ -92,4 +92,4 @@ Compare your file with `answer/` if `plan` differs from the expected result.
 
 ## Next lab
 
-[Import a group](../06_import/README.md)
+[import](../06_import/README.md)

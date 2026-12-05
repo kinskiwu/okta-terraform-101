@@ -8,8 +8,8 @@ Goal: three staged test users with a `department` attribute appear under Directo
 
 ## You need
 
-- [More groups](../03_many_groups/README.md) done.
-- `test-tenant/` holds the setup files and `groups.tf` and `outputs.tf` from the previous lab.
+- [many_groups](../03_many_groups/README.md) done.
+- `test-tenant/` holds the setup files and `groups.tf` and `outputs.tf` from many_groups.
 
 ## What to build
 
@@ -95,4 +95,4 @@ Compare your file with `answer/` if `plan` differs from the expected result.
 
 ## Next lab
 
-[Group rules](../05_group_rules/README.md)
+[group_rules](../05_group_rules/README.md)

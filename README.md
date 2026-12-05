@@ -22,13 +22,13 @@ Please use a test tenant. The labs make real changes: they give a service app Su
 
 Use a separate browser profile from any work Okta account, so you never sign in to the wrong org by mistake.
 
-New to Git? Install it with GitHub's [Set up Git](https://docs.github.com/en/get-started/git-basics/set-up-git) guide, or skip Git and download the files as a ZIP. [Setup](labs/01_setup/README.md) walks through both.
+New to Git? Install it with GitHub's [Set up Git](https://docs.github.com/en/get-started/git-basics/set-up-git) guide, or skip Git and download the files as a ZIP. The [setup lab](labs/01_setup/README.md) walks through both.
 
 If you fork this repo, your fork is public ([GitHub docs](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/working-with-forks/about-permissions-and-visibility-of-forks)). `.gitignore` keeps `terraform.tfvars`, `okta.pem` and state files out of git, so they stay on your machine.
 
 ## How to work through the labs
 
-Start with [Setup](labs/01_setup/README.md), then follow the order in the [lab list](labs/README.md). Each lab page tells you what to write in `test-tenant/`. When a lab links to a section of [concepts](docs/concepts.md), read that section before you go on.
+Start with [setup](labs/01_setup/README.md), then follow the order in the [lab list](labs/README.md). Each lab page tells you what to write in `test-tenant/`. When a lab links to a section of [concepts](docs/concepts.md), read that section before you go on.
 
 Every lab keeps its finished files in an `answer/` folder. How you use them is up to you:
 
@@ -64,7 +64,7 @@ terraform destroy
 
 Type `yes` when it asks. You should see `Destroy complete! Resources: 20 destroyed.`
 
-That removes everything the labs created except the app_zoom_users group. Terraform stopped tracking it in [Move and remove resources](labs/10_move_resources/README.md), so delete it yourself under **Directory > Groups**.
+That removes everything the labs created except the app_zoom_users group. Terraform stopped tracking it in move_resources, so delete it yourself under **Directory > Groups**.
 
 Terraform deactivates the three test users, then deletes them. Okta can't undo a user deletion ([Okta docs](https://help.okta.com/oie/en-us/content/topics/users-groups-profiles/usgp-deactivate-user-account.htm)), so never run `terraform destroy` in a folder that manages real users.
 
