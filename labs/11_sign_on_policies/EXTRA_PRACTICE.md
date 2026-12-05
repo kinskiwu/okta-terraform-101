@@ -234,7 +234,7 @@ This exercise has two phases and its own teardown.
 
 Provider pages: [`okta_policy_profile_enrollment`](https://github.com/okta/terraform-provider-okta/blob/v8.0.0/docs/resources/policy_profile_enrollment.md), [`okta_policy_profile_enrollment_apps`](https://github.com/okta/terraform-provider-okta/blob/v8.0.0/docs/resources/policy_profile_enrollment_apps.md), [`okta_ui_schema`](https://github.com/okta/terraform-provider-okta/blob/v8.0.0/docs/resources/ui_schema.md), [`okta_policy_rule_profile_enrollment`](https://github.com/okta/terraform-provider-okta/blob/v8.0.0/docs/resources/policy_rule_profile_enrollment.md).
 
-Guard: `unknown_user_action = "DENY"` stops self-registration, and the app has no users. Until phase 2, the rule keeps Okta's default; the app has no users and its redirect URI is a placeholder.
+Guard: `unknown_user_action = "DENY"` stops self-registration. Until phase 2, the rule keeps Okta's default; the app has no users and its redirect URI is a placeholder.
 
 Keep `access = "ALLOW"`: Okta refuses `DENY` there once the policy exists. `unknown_user_action = "DENY"` is the setting that turns sign-up off. Deleting the rule resource deletes the rule in Okta, so the teardown uses a `removed` block.
 
