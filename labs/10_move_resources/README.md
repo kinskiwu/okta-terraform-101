@@ -10,7 +10,7 @@ Goal: dept_marketing is renamed dept_growth and keeps its ID. app_zoom_users lea
 
 ## You need
 
-- [Global session policy](../09_global_session_policy/README.md) done.
+- [global_session_policy](../09_global_session_policy/README.md) done.
 - `test-tenant/` holds the setup files and `groups.tf`, `outputs.tf`, `users.tf`, `group_rules.tf`, `imports.tf`, `apps.tf` and `policies.tf`.
 
 ## What to build
@@ -95,4 +95,4 @@ Compare your files with `answer/` if `plan` differs from the expected result.
 
 ## Next lab
 
-[Drift](../11_drift/README.md)
+[drift](../11_drift/README.md)

@@ -174,7 +174,7 @@ Goal: `terraform plan` in `test-tenant/` reads your configuration and reports no
 
     If you see this instead: `No configuration files`. You are not in `test-tenant/`. See [errors](../../docs/tenant_setup.md#errors).
 
-    This `plan` does not sign in to your tenant: with nothing to manage, Terraform skips the provider, so wrong credentials still show no changes. The first sign-in is the `apply` in [Your first group](../02_first_group/README.md).
+    This `plan` does not sign in to your tenant: with nothing to manage, Terraform skips the provider, so wrong credentials still show no changes. The first sign-in is the `apply` in [first_group](../02_first_group/README.md).
 
 ## Check
 
@@ -188,4 +188,4 @@ In the Admin Console, open **Applications and Resources > Applications** and sel
 
 ## Next lab
 
-[Your first group](../02_first_group/README.md)
+[first_group](../02_first_group/README.md)

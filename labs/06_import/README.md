@@ -9,7 +9,7 @@ Goal: a group made by hand in the Admin Console comes under Terraform, and `plan
 
 ## You need
 
-- [Group rules](../05_group_rules/README.md) done.
+- [group_rules](../05_group_rules/README.md) done.
 - `test-tenant/` holds the setup files and `groups.tf`, `outputs.tf`, `users.tf` and `group_rules.tf`.
 
 ## What to build
@@ -115,4 +115,4 @@ Compare your file with `answer/` if `plan` differs from the expected result.
 
 ## Next lab
 
-[OIDC app](../07_app/README.md)
+[app](../07_app/README.md)

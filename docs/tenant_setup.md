@@ -4,7 +4,7 @@ Okta's [Enable Terraform access](https://developer.okta.com/docs/guides/terrafor
 
 ## Admin role
 
-Assign the service app **Super Administrator**, not the guide's example, Organization Administrator. That role cannot manage app sign-on policies ([admin role comparison](https://help.okta.com/oie/en-us/content/topics/security/administrators-admin-comparison.htm)), which the [App sign-on policy](../labs/08_app_sign_on_policy/README.md) lab creates. [production.md](production.md) covers least-privilege roles.
+Assign the service app **Super Administrator**, not the guide's example, Organization Administrator. That role cannot manage app sign-on policies ([admin role comparison](https://help.okta.com/oie/en-us/content/topics/security/administrators-admin-comparison.htm)), which the [app_sign_on_policy](../labs/08_app_sign_on_policy/README.md) lab creates. [production.md](production.md) covers least-privilege roles.
 
 Granting scopes also needs Super Administrator. The account that created the tenant has it.
 
@@ -16,7 +16,7 @@ Grant exactly these five [scopes](glossary.md#scope) on the service app's **Okta
 - `okta.users.manage`
 - `okta.apps.manage`
 - `okta.policies.manage`
-- `okta.schemas.manage`, for the custom group attribute in [Group attribute](../labs/12_group_attribute/README.md)
+- `okta.schemas.manage`, for the custom group attribute in [group_attribute](../labs/12_group_attribute/README.md)
 
 `test-tenant/providers.tf` requests the same five. Each `.manage` scope includes read access, so you need no `.read` scope. If `providers.tf` requests a scope the app was not granted, every run fails with `invalid_scope`.
 
