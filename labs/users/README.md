@@ -13,7 +13,7 @@ Goal: three staged test users with a `department` attribute appear under Directo
 
 ## What to build
 
-`users.tf` (new): add three staged users. Each user's Terraform name, such as `alex_rivera`, mirrors the user's first and last name. The first one:
+`users.tf` (new): add three staged users. The first one:
 
 ```
 resource "okta_user" "alex_rivera" {
@@ -36,15 +36,14 @@ Write the other two the same way:
 | `first_name`, `last_name` | yes | First name, Last name |
 | `login` | yes | Username |
 | `email` | yes | Primary email |
-| `department` | no | Department, on the user's profile |
-| `status` | no | Status. One of `ACTIVE` (the default), `STAGED`, `SUSPENDED` or `DEPROVISIONED` |
+| `department` | no | Department |
+| `status` | no | Status: `ACTIVE` (the default), `STAGED`, `SUSPENDED` or `DEPROVISIONED` |
 
 See [`okta_user`](https://github.com/okta/terraform-provider-okta/blob/v8.0.0/docs/resources/user.md) for every argument.
 
 - `example.com` is reserved for documentation, so no email reaches a real person.
-- Staged users get no activation email.
-- These users are never activated, so no one can sign in as them. The policy labs are therefore checked in the Admin Console only ([user states](https://help.okta.com/oie/en-us/content/topics/users-groups-profiles/usgp-end-user-states.htm)).
-- Three users stay below the free plan's limit of 10 active users ([org defaults](https://developer.okta.com/docs/reference/org-defaults/)).
+- Okta sends the activation email only when a user is activated, so staged users get none ([activate users](https://help.okta.com/oie/en-us/content/topics/users-groups-profiles/usgp-activate-user-account.htm)).
+- Three users stay well inside the Integrator Free Plan's limit of 10 active users ([org defaults](https://developer.okta.com/docs/reference/org-defaults/)).
 
 ## Steps
 
@@ -75,7 +74,7 @@ See [`okta_user`](https://github.com/okta/terraform-provider-okta/blob/v8.0.0/do
 
    Type `yes` when asked. Expected result: `Apply complete! Resources: 3 added, 0 changed, 0 destroyed.`
 
-   If you see this instead: a 403 error. The service app does not have the Super Administrator role. See [errors](../../docs/tenant_setup.md#errors).
+   If you see this instead: a `403` error. The service app lacks the Super Administrator role ([errors](../../docs/tenant_setup.md#errors)).
 
 ## Check
 
@@ -91,8 +90,8 @@ Compare your file with `answer/` if `plan` differs from the expected result.
 
 ## At work
 
-- The labs create users so the group rule has someone to place. At work an HR system or directory usually owns users ([what belongs in Terraform](../../docs/production.md#what-belongs-in-terraform-at-work)).
-- If your org does manage users in Terraform, deprovision a user before you delete it ([deprovision first](../../docs/production.md#deprovision-users-before-you-delete-them)).
+- An HR system or directory usually owns users, not Terraform ([what belongs in Terraform](../../docs/production.md#what-belongs-in-terraform-at-work)).
+- Removing an `okta_user` block deactivates and deletes the user in one `apply`, and Okta can't undo a deletion. Deprovision a user first ([deprovision first](../../docs/production.md#deprovision-users-before-you-delete-them)).
 
 ## Next lab
 
