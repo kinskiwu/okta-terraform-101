@@ -20,7 +20,7 @@ Goal: Salesforce uses its own app sign-on policy with two ordered rules. The pol
   - `Engineering two factor rule`: priority 1, `factor_mode = "2FA"`, `groups_included` holding the id of `okta_group.dept_engineering`.
   - `Sales one factor rule`: priority 2, `factor_mode = "1FA"`, `groups_included` holding the id of `okta_group.dept_sales`.
 
- [Which Okta policy applies](../../docs/concepts.md#which-okta-policy-applies) explains how app sign-on policies relate to the default policy.
+[Which Okta policy applies](../../docs/concepts.md#which-okta-policy-applies) explains how app sign-on policies relate to the default policy.
 
 - `okta_app_signon_policy_rules` applies every rule in order, as one unit ([Okta guide](https://developer.okta.com/docs/guides/terraform-migrate-consolidated-app-sign-on-policy-rules/main/)).
 - Every rule sets an explicit priority.
