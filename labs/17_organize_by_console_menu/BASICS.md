@@ -18,16 +18,18 @@ Goal: the Directory groups, group rule and group attribute move into a `director
 
 A module is a folder of `.tf` files that the root folder, `test-tenant/`, calls with a `module` block. Blocks outside the module read its values only through its outputs, as `module.directory.<output>`. Moving a block into a module changes its address, so `moved` blocks carry each object across without touching Okta.
 
-`directory_users.tf` and practice_users stay in the root folder: extra practice answers name `okta_user.alex_rivera`, `okta_user.sam_patel`, `okta_user.jordan_lee` and `okta_group.practice_users`, so those addresses never change.
+The first line of each file in `test-tenant/` names its Admin Console menu. That line tells you the folder: `groups.tf`, `group_rules.tf` and `profile_editor.tf` name Directory > Groups or Directory > Profile Editor, so they move into `directory/` and keep their names.
+
+`users.tf` and practice_users stay in the root folder: extra practice answers name `okta_user.alex_rivera`, `okta_user.sam_patel`, `okta_user.jordan_lee` and `okta_group.practice_users`, so those addresses never change.
 
 | Folder | Admin Console menu | Files |
 |---|---|---|
 | `test-tenant/directory/` | Directory > Groups, Directory > Groups > Rules, Directory > Profile Editor | `groups.tf`, `group_rules.tf`, `profile_editor.tf`, `versions.tf`, `outputs.tf` |
-| `test-tenant/` | Directory > People, Applications, Security, Customizations | `main.tf` (the module block and practice_users), `directory_users.tf`, `applications_apps.tf`, the `security_` files, `customizations_brands.tf`, and `providers.tf`, `variables.tf`, `outputs.tf`, `practice.tf` |
+| `test-tenant/` | Directory > People, Applications, Security, Customizations | `main.tf` (the module block and practice_users), `users.tf`, `apps.tf`, `policies.tf`, `networks.tf`, `api.tf`, `identity_providers.tf`, `brands.tf`, and `providers.tf`, `variables.tf`, `outputs.tf`, `practice.tf` |
 
 ## Steps
 
-1. **Move practice_users within the root folder.** In a text editor, cut the `okta_group.practice_users` block from `test-tenant/directory_groups.tf` and paste it into `main.tf`, below the first line. Then run:
+1. **Move practice_users within the root folder.** In a text editor, cut the `okta_group.practice_users` block from `test-tenant/groups.tf` and paste it into `main.tf`, below the first line. Then run:
 
    ```
    terraform plan
@@ -39,12 +41,12 @@ A module is a folder of `.tf` files that the root folder, `test-tenant/`, calls 
 
    ```
    mkdir directory
-   mv directory_groups.tf directory/groups.tf
-   mv directory_group_rules.tf directory/group_rules.tf
-   mv directory_profile_editor.tf directory/profile_editor.tf
+   mv groups.tf directory/groups.tf
+   mv group_rules.tf directory/group_rules.tf
+   mv profile_editor.tf directory/profile_editor.tf
    ```
 
-   In each moved file, delete the first comment line, which names the old file's menu, and the blank line after it.
+   Each file keeps its name; only its folder changes. In each moved file, delete the first comment line and the blank line after it: the folder now names the menu.
 
 3. **Write `directory/versions.tf` and `directory/outputs.tf`.** Create both files in `directory/`.
 
@@ -92,8 +94,8 @@ A module is a folder of `.tf` files that the root folder, `test-tenant/`, calls 
 
      Change practice_users' `depends_on` to `[module.directory]`. The schema property now sits inside the module, where a root block can't name it, and `depends_on` on a module waits for everything in it.
    - `outputs.tf`: `dept_group_ids` gets `value = module.directory.dept_group_ids`.
-   - `applications_apps.tf`: the assignment's group gets `id = module.directory.app_salesforce_users_id`.
-   - `security_policies.tf`: the first rule gets `groups_included = [module.directory.dept_group_ids["dept_engineering"]]`, the second `groups_included = [module.directory.dept_group_ids["dept_sales"]]`.
+   - `apps.tf`: the assignment's group gets `id = module.directory.app_salesforce_users_id`.
+   - `policies.tf`: the first rule gets `groups_included = [module.directory.dept_group_ids["dept_engineering"]]`, the second `groups_included = [module.directory.dept_group_ids["dept_sales"]]`.
 
 5. **Write `moves.tf`.** In `test-tenant/`, create `moves.tf` with four `moved` blocks. The first moves all four department groups at once:
 
@@ -120,17 +122,17 @@ A module is a folder of `.tf` files that the root folder, `test-tenant/`, calls 
    cp ../labs/17_organize_by_console_menu/answer/directory/*.tf directory/
    cp ../labs/17_organize_by_console_menu/answer/main.tf .
    cp ../labs/17_organize_by_console_menu/answer/outputs.tf .
-   cp ../labs/17_organize_by_console_menu/answer/applications_apps.tf .
-   cp ../labs/17_organize_by_console_menu/answer/security_policies.tf .
+   cp ../labs/17_organize_by_console_menu/answer/apps.tf .
+   cp ../labs/17_organize_by_console_menu/answer/policies.tf .
    cp ../labs/17_organize_by_console_menu/answer/moves.tf .
    ```
 
-   Then delete the three old files if they are still in the root folder:
+   Then, if `groups.tf`, `group_rules.tf` and `profile_editor.tf` are still in the root folder, delete them there. A copy in both folders declares each block twice:
 
    ```
-   rm directory_groups.tf
-   rm directory_group_rules.tf
-   rm directory_profile_editor.tf
+   rm groups.tf
+   rm group_rules.tf
+   rm profile_editor.tf
    ```
 
 6. **Preview the change.**

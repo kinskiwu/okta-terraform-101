@@ -34,7 +34,7 @@ A SAML IdP in Okta needs the partner's signing certificate. This lab has no part
   }
 ```
 
-`security_identity_providers.tf`: below the first line, add:
+`identity_providers.tf`: below the first line, add:
 
 ```hcl
 # Throwaway key and certificate for the placeholder SAML IdP. They sign nothing.
@@ -85,7 +85,7 @@ The tls resources are on HashiCorp's pages: [`tls_private_key`](https://registry
 
 ## Steps
 
-1. **Write the code.** In a text editor, add the `tls` entry to `test-tenant/providers.tf` and the four blocks to `security_identity_providers.tf`. Then, in `test-tenant/`:
+1. **Write the code.** In a text editor, add the `tls` entry to `test-tenant/providers.tf` and the four blocks to `identity_providers.tf`. Then, in `test-tenant/`:
 
    ```
    terraform fmt
@@ -97,7 +97,7 @@ The tls resources are on HashiCorp's pages: [`tls_private_key`](https://registry
 
    ```
    cp ../labs/14_identity_providers/answer/providers.tf .
-   cp ../labs/14_identity_providers/answer/security_identity_providers.tf .
+   cp ../labs/14_identity_providers/answer/identity_providers.tf .
    ```
 
 2. **Preview the change.**

@@ -18,7 +18,7 @@ Goal: a custom authorization server, Expense API, with a scope, a claim, a polic
 
 An authorization server issues tokens for one API. Its scope, claim, policy and rule are children: each names the server's ID, so Terraform creates the server first. The `lifecycle` block with `prevent_destroy` makes Terraform refuse any plan that would delete the server.
 
-`security_api.tf`: below the first line, add:
+`api.tf`: below the first line, add:
 
 ```hcl
 resource "okta_auth_server" "expense_api" {
@@ -77,7 +77,7 @@ In the Admin Console, `claim_type = "RESOURCE"` shows as **Include in token type
 
 ## Steps
 
-1. **Write the code.** In a text editor, add the five blocks to `test-tenant/security_api.tf`, with the `lifecycle` block. Then, in `test-tenant/`:
+1. **Write the code.** In a text editor, add the five blocks to `test-tenant/api.tf`, with the `lifecycle` block. Then, in `test-tenant/`:
 
    ```
    terraform fmt
@@ -88,7 +88,7 @@ In the Admin Console, `claim_type = "RESOURCE"` shows as **Include in token type
    Short on time or stuck? Copy the answer instead:
 
    ```
-   cp ../labs/13_authorization_server/answer/security_api.tf .
+   cp ../labs/13_authorization_server/answer/api.tf .
    ```
 
 2. **Preview the change.**
@@ -117,7 +117,7 @@ In the Admin Console, `claim_type = "RESOURCE"` shows as **Include in token type
 
    If you see this instead: a `Plan:` line with `to destroy` and no error. The `lifecycle` block is missing. Do not apply; add the block to `okta_auth_server.expense_api` and run the plan again.
 
-5. **Watch the destroy order.** Cut the `okta_auth_server_policy` and `okta_auth_server_policy_rule` blocks out of `security_api.tf` and keep them in a note. Then run:
+5. **Watch the destroy order.** Cut the `okta_auth_server_policy` and `okta_auth_server_policy_rule` blocks out of `api.tf` and keep them in a note. Then run:
 
    ```
    terraform plan
@@ -127,7 +127,7 @@ In the Admin Console, `claim_type = "RESOURCE"` shows as **Include in token type
 
    Expected result: `Apply complete! Resources: 0 added, 0 changed, 2 destroyed.` Above it, `okta_auth_server_policy_rule.practice_users_rule: Destruction complete` comes before `okta_auth_server_policy.expense_api_policy: Destroying...`: children go first.
 
-6. **Put them back.** Paste the two blocks back into `security_api.tf`, or copy the answer again. Run `terraform plan`.
+6. **Put them back.** Paste the two blocks back into `api.tf`, or copy the answer again. Run `terraform plan`.
 
    Expected result: `Plan: 2 to add, 0 to change, 0 to destroy.` Run `terraform apply` and type `yes`. Expected result: `Apply complete! Resources: 2 added, 0 changed, 0 destroyed.`
 
