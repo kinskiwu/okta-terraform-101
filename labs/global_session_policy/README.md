@@ -1,12 +1,12 @@
 # global_session_policy
 
-Goal: a global session policy for the dept_engineering group appears at priority 1. Its two rules are created in order through `depends_on`.
+Goal: a global session policy for dept_engineering sits at priority 1, and `depends_on` creates its two rules in order.
 
 > **Lockout warning**
 >
 > - A global session policy decides how every user it covers signs in to Okta.
 > - A mistake that covers your own account can lock you out of the Admin Console.
-> - This lab scopes the policy to one department group that holds only staged test users. Never change the scope to Everyone or to a group you belong to.
+> - This lab scopes the policy to dept_engineering, which holds only staged test users. Never change the scope to Everyone or to a group you belong to.
 
 ## New words
 
@@ -27,27 +27,23 @@ Goal: a global session policy for the dept_engineering group appears at priority
 
 [Which Okta policy applies](../../docs/concepts.md#which-okta-policy-applies) explains how the two policy types and their priorities work.
 
-The first rule asks for multifactor authentication (MFA) when `network_connection` is `OFF_NETWORK`, and asks again once `mfa_lifetime` has passed ([provider docs](https://github.com/okta/terraform-provider-okta/blob/v8.0.0/docs/resources/policy_rule_signon.md)). The second rule covers every other sign-in.
-
-Terraform ignores `priority` when it decides what to create first ([Okta syntax tips](https://developer.okta.com/docs/guides/terraform-syntax-tips/main/)). `depends_on` makes the second rule wait for the first, so Okta receives them in priority order.
-
-The policy's Terraform name ends in `_policy` and each rule's in `_rule`, as in app_sign_on_policy.
+The first rule asks for multifactor authentication (MFA) off network, and again once `mfa_lifetime` has passed. The second rule covers every other sign-in. Terraform ignores `priority` when it orders creates ([Okta syntax tips](https://developer.okta.com/docs/guides/terraform-syntax-tips/main/)), so `depends_on` makes the second rule wait for the first.
 
 | `okta_policy_signon` argument | Required | In the Admin Console |
 |---|---|---|
 | `name` | yes | Policy name |
 | `description` | no | Policy description |
 | `status` | no | `ACTIVE` (the default) or `INACTIVE` |
-| `priority` | no | The policy's place in the list. Without it, Okta puts the policy last |
-| `groups_included` | no | Assign to groups |
+| `priority` | no | Place in the list. Without it, Okta puts the policy last |
+| `groups_included` | no | Assign to Groups |
 
 | `okta_policy_rule_signon` argument | Required | In the Admin Console |
 |---|---|---|
 | `name` | yes | Rule name |
 | `policy_id` | no | The policy the rule belongs to |
-| `priority`, `status`, `access` | no | Rule order, status, and Access is (`ALLOW` by default) |
-| `network_connection` | no | AND User's IP is. `ANYWHERE` by default |
-| `mfa_required`, `mfa_prompt`, `mfa_lifetime` | no | Whether to ask for MFA, and how often |
+| `priority`, `status`, `access` | no | Rule order, status, and THEN Access is (`ALLOW` by default) |
+| `network_connection` | no | IF User's IP is. `ANYWHERE` by default |
+| `mfa_required`, `mfa_prompt`, `mfa_lifetime` | no | Multifactor authentication (MFA) is, and Users will be prompted for MFA |
 | `session_lifetime` | no | Maximum Okta global session lifetime, in minutes. Default `120` |
 
 See [`okta_policy_signon`](https://github.com/okta/terraform-provider-okta/blob/v8.0.0/docs/resources/policy_signon.md) and [`okta_policy_rule_signon`](https://github.com/okta/terraform-provider-okta/blob/v8.0.0/docs/resources/policy_rule_signon.md) for every argument.
@@ -68,7 +64,7 @@ See [`okta_policy_signon`](https://github.com/okta/terraform-provider-okta/blob/
    terraform plan
    ```
 
-   Expected result: `Plan: 3 to add, 0 to change, 0 to destroy.` `groups_included` holds one ID. It matches `dept_engineering` in `terraform output dept_group_ids`.
+   Expected result: `Plan: 3 to add, 0 to change, 0 to destroy.` `groups_included` holds one ID, the one `terraform output dept_group_ids` shows for `dept_engineering`.
 
 3. **Create the policy and rules.**
 
@@ -92,11 +88,7 @@ See [`okta_policy_signon`](https://github.com/okta/terraform-provider-okta/blob/
 
    Type `yes` when asked. Expected result: `Apply complete! Resources: 0 added, 0 changed, 3 destroyed.` `terraform destroy` at the end then reports 17 destroyed, not 20.
 
-   This works even while you are locked out:
-
-   - A global session policy governs how a user signs in to Okta ([Okta policies](https://developer.okta.com/docs/concepts/policies/)).
-   - The service app signs in with the client credentials flow, which has no user ([Okta service app guide](https://developer.okta.com/docs/guides/implement-oauth-for-okta-serviceapp/main/)).
-   - So the policy never applies to Terraform's sign-in.
+   This works while you are locked out. The policy governs how a user signs in to Okta ([Okta policies](https://developer.okta.com/docs/concepts/policies/)), and Terraform signs in with the client credentials flow, which has no user ([Okta service app guide](https://developer.okta.com/docs/guides/implement-oauth-for-okta-serviceapp/main/)).
 
 ## Check
 
@@ -116,8 +108,8 @@ Compare your file with `answer/` if `plan` differs from the expected result.
 
 ## At work
 
-- The two labs use two patterns on purpose. Okta's consolidated `okta_app_signon_policy_rules` keeps app sign-on rules in one block to stop priority drift ([Okta guide](https://developer.okta.com/docs/guides/terraform-migrate-consolidated-app-sign-on-policy-rules/main/)). Global session rules are separate resources, so `depends_on` sets their order ([Okta syntax tips](https://developer.okta.com/docs/guides/terraform-syntax-tips/main/)).
-- Set `priority` on every policy and rule, so the order lives in code. Okta still shifts other policies when a priority is taken, and the next `plan` shows the change ([which Okta policy applies](../../docs/concepts.md#which-okta-policy-applies)).
+- App sign-on rules sit in one consolidated block to stop priority drift ([Okta guide](https://developer.okta.com/docs/guides/terraform-migrate-consolidated-app-sign-on-policy-rules/main/)). Global session rules are separate resources, so `depends_on` sets their order.
+- Set `priority` on every policy and rule. Okta still shifts other policies when a priority is taken, and the next `plan` shows the change ([which Okta policy applies](../../docs/concepts.md#which-okta-policy-applies)).
 
 ## Next lab
 
