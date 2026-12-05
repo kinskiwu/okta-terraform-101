@@ -8,7 +8,7 @@ Goal: three staged test users with a `department` attribute appear under Directo
 
 ## You need
 
-- [many_groups](../many_groups/README.md) done.
+- [many_groups](../03_many_groups/README.md) done.
 - `test-tenant/` holds the setup files and `groups.tf` and `outputs.tf` from many_groups.
 
 ## What to build
@@ -56,7 +56,7 @@ See [`okta_user`](https://github.com/okta/terraform-provider-okta/blob/v8.0.0/do
 
    Expected result: `ls` lists `users.tf`.
 
-   Short on time or stuck? Copy the answer instead: `cp ../labs/users/answer/users.tf .`
+   Short on time or stuck? Copy the answer instead: `cp ../labs/04_users/answer/users.tf .`
 
 2. **Preview the change.**
 
@@ -95,4 +95,4 @@ Compare your file with `answer/` if `plan` differs from the expected result.
 
 ## Next lab
 
-[group_rules](../group_rules/README.md)
+[group_rules](../05_group_rules/README.md)

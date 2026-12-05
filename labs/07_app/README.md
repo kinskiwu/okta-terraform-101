@@ -8,7 +8,7 @@ Goal: an OpenID Connect (OIDC) web app named Salesforce is assigned to a new gro
 
 ## You need
 
-- [import](../import/README.md) done.
+- [import](../06_import/README.md) done.
 - `test-tenant/` holds the setup files and `groups.tf`, `outputs.tf`, `users.tf`, `group_rules.tf` and `imports.tf`.
 
 ## What to build
@@ -62,9 +62,9 @@ See [`okta_app_oauth`](https://github.com/okta/terraform-provider-okta/blob/v8.0
    Short on time or stuck? Copy the answers instead:
 
    ```
-   cp ../labs/app/answer/groups.tf .
-   cp ../labs/app/answer/apps.tf .
-   cp ../labs/app/answer/outputs.tf .
+   cp ../labs/07_app/answer/groups.tf .
+   cp ../labs/07_app/answer/apps.tf .
+   cp ../labs/07_app/answer/outputs.tf .
    ```
 
 2. **Preview the change.**
@@ -103,4 +103,4 @@ Compare your file with `answer/` if `plan` differs from the expected result.
 
 ## Next lab
 
-[app_sign_on_policy](../app_sign_on_policy/README.md)
+[app_sign_on_policy](../08_app_sign_on_policy/README.md)

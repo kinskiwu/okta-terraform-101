@@ -143,8 +143,8 @@ Goal: `terraform plan` in `test-tenant/` reads your configuration and reports no
     Short on time or stuck? Copy the two `.tf` files from the answer first, and write `terraform.tfvars` as in step 9:
 
     ```
-    cp ../labs/setup/answer/providers.tf .
-    cp ../labs/setup/answer/variables.tf .
+    cp ../labs/01_setup/answer/providers.tf .
+    cp ../labs/01_setup/answer/variables.tf .
     ```
 
     Then run:
@@ -174,7 +174,7 @@ Goal: `terraform plan` in `test-tenant/` reads your configuration and reports no
 
     If you see this instead: `No configuration files`. You are not in `test-tenant/`. See [errors](../../docs/tenant_setup.md#errors).
 
-    This `plan` does not sign in to your tenant: with nothing to manage, Terraform skips the provider, so wrong credentials still show no changes. The first sign-in is the `apply` in [first_group](../first_group/README.md).
+    This `plan` does not sign in to your tenant: with nothing to manage, Terraform skips the provider, so wrong credentials still show no changes. The first sign-in is the `apply` in [first_group](../02_first_group/README.md).
 
 ## Check
 
@@ -188,4 +188,4 @@ In the Admin Console, open **Applications and Resources > Applications** and sel
 
 ## Next lab
 
-[first_group](../first_group/README.md)
+[first_group](../02_first_group/README.md)

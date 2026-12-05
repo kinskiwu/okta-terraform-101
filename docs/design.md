@@ -35,7 +35,7 @@ A public repo that teaches Okta administrators who have never used Terraform to 
 - **Simplicity.** Fewest files and tools. No modules, CI, Makefile or scripts until a lab needs them.
 - **No repetition.** Installing Terraform and creating the service app link to the official guides; the repo adds only what those guides miss. Each fact lives in one place.
 - **Writing style.** Short and plain. Each step is a bold lead sentence, the exact command, then the result to expect. No closing summaries, no padding.
-- **Naming.** Multi-word file and folder names use underscores (`group_rules.tf`, `first_group/`), matching Terraform's snake_case resource names. Terraform files are named for the Okta object type they hold, in the plural, as in real projects.
+- **Naming.** Multi-word file and folder names use underscores (`group_rules.tf`, `02_first_group/`), matching Terraform's snake_case resource names. Terraform files are named for the Okta object type they hold, in the plural, as in real projects.
 - **Resource names.** A resource's Terraform name mirrors the Okta object's name in snake_case. A group's Terraform name equals its Okta name (`resource "okta_group" "app_salesforce_users" { name = "app_salesforce_users" }`). Policies end in `_policy`, rules in `_rule`, and a consolidated rules block in `_rules`. Apps take no suffix (`okta_app_oauth.salesforce`). Okta publishes no naming standard, so the labs present this as the course's convention, not an Okta rule. HashiCorp's style guide leaves the type out of the name; the glossary names both styles.
 - **Descriptions.** A group's description says what the group is for, in one short line. It never says it is managed by Terraform.
 - **Original content.** Okta's docs repo has no license, so prose is written fresh, code is new and tested on the versions in [Versions](#versions), and pages link to Okta's guides.
@@ -52,7 +52,7 @@ A public repo that teaches Okta administrators who have never used Terraform to 
 | Tool | Terraform; OpenTofu | Terraform: Okta's guides and the provider docs use it, and it reaches the widest audience. `production.md` notes that OpenTofu runs most Terraform code unchanged |
 | State | Local; remote | Local. `production.md` explains remote state |
 | Auth | API token; **OAuth 2.0 service app with a private key** | Service app, per Okta's guidance; `api_token` is legacy |
-| Configuration | Ship `providers.tf` and `variables.tf` in `test-tenant/`; **the learner writes them in setup** | Write: the sign-in configuration is what an admin most needs to read and debug at work. The finished files sit in `labs/setup/answer/` |
+| Configuration | Ship `providers.tf` and `variables.tf` in `test-tenant/`; **the learner writes them in setup** | Write: the sign-in configuration is what an admin most needs to read and debug at work. The finished files sit in `labs/01_setup/answer/` |
 | Lab code | Copy the finished file; fill in a starter file copied from the lab folder; **write in `test-tenant/` from the lab page, answer in `answer/`** | Write from the page: typing the code builds the skill an admin needs to read and write Terraform, and no second set of `.tf` files looks like the real project. Copying the answer is the catch-up path |
 | Agent help | None; coach only; **tutor to the request** | Tutor to the request: the `okta-tutor` skill coaches by default and does more when the learner asks. It never reads the credentials: Claude Code enforces this with a deny rule, Codex follows the text |
 
@@ -79,42 +79,42 @@ okta-terraform-101/
 │   └── production.md               # how real projects differ
 ├── labs/
 │   ├── README.md                   # lab list: order and what each lab shows
-│   ├── setup/
+│   ├── 01_setup/
 │   │   ├── README.md
 │   │   └── answer/                 # finished providers.tf, variables.tf
-│   ├── first_group/
+│   ├── 02_first_group/
 │   │   ├── README.md
 │   │   └── answer/                 # finished groups.tf
-│   ├── many_groups/
+│   ├── 03_many_groups/
 │   │   ├── README.md
 │   │   └── answer/                 # finished groups.tf, outputs.tf
-│   ├── users/
+│   ├── 04_users/
 │   │   ├── README.md
 │   │   └── answer/                 # finished users.tf
-│   ├── group_rules/
+│   ├── 05_group_rules/
 │   │   ├── README.md
 │   │   └── answer/                 # finished group_rules.tf
-│   ├── import/
+│   ├── 06_import/
 │   │   ├── README.md
 │   │   └── answer/                 # finished groups.tf, imports.tf
-│   ├── app/
+│   ├── 07_app/
 │   │   ├── README.md
 │   │   └── answer/                 # finished apps.tf, groups.tf, outputs.tf
-│   ├── app_sign_on_policy/
+│   ├── 08_app_sign_on_policy/
 │   │   ├── README.md
 │   │   └── answer/                 # finished apps.tf, policies.tf
-│   ├── global_session_policy/
+│   ├── 09_global_session_policy/
 │   │   ├── README.md
 │   │   └── answer/                 # finished policies.tf
-│   ├── move_resources/
+│   ├── 10_move_resources/
 │   │   ├── README.md
 │   │   └── answer/                 # finished groups.tf, moves.tf, outputs.tf
-│   ├── drift/
+│   ├── 11_drift/
 │   │   └── README.md               # no file: console edit, then plan
-│   ├── group_attribute/
+│   ├── 12_group_attribute/
 │   │   ├── README.md
 │   │   └── answer/                 # finished groups.tf, schemas.tf
-│   └── saml_app/
+│   └── 13_saml_app/
 │       ├── README.md
 │       └── answer/                 # finished apps.tf, groups.tf
 └── test-tenant/                    # the only folder Terraform runs in
@@ -122,7 +122,7 @@ okta-terraform-101/
     └── .terraform.lock.hcl         # provider checksums
 ```
 
-- Lab folders are not numbered. The order lives in the lab list, `labs/README.md`, and each lab page links to the next. A new lab adds a folder and a row; no folder is renamed.
+- Lab folders carry a two-digit order prefix (`01_setup`), so GitHub lists them in course order. The number appears only in the folder name: pages and docs call a lab by its name. A planned lab takes the next number when it is built; inserting a lab renames the folders after it and their links.
 - `test-tenant/` plays the part of a development environment. `production.md` notes that real layouts vary by company.
 - `.gitignore`: `*.tfvars`, `*.pem`, `*.tfstate`, `*.tfstate.*`, `.terraform/`, `*.tfplan`, `crash.log`, `.claude/worktrees/`, `.claude/settings.local.json`.
 - The tutor applies when someone is learning the labs. `AGENTS.md` holds the one hard rule, for every session: never read, ask for or repeat `okta.pem`, `terraform.tfvars` or the service app's client ID. Codex reads it directly ([Codex](https://learn.chatgpt.com/docs/agent-configuration/agents-md)). It points to the tutor, `.agents/skills/okta-tutor/SKILL.md`, which Codex, Copilot, Cursor and Gemini CLI load when a learner asks for tutoring ([Codex skills](https://learn.chatgpt.com/docs/build-skills), [Copilot skills](https://docs.github.com/en/copilot/concepts/agents/about-agent-skills), [Cursor skills](https://cursor.com/docs/skills), [Gemini CLI skills](https://geminicli.com/docs/cli/skills/)). Claude Code does not read `.agents/skills/`, so `CLAUDE.md` imports both files in every session ([memory](https://code.claude.com/docs/en/memory)). Neither file holds lab values; those stay on the lab pages.
@@ -351,4 +351,4 @@ app_profile_mapping is optional and comes last, so its scope reaches no later la
 
 None.
 
-TL;DR: one run folder, `test-tenant/`, grows into a real single-tenant Okta Terraform project across thirteen unnumbered labs on a free Integrator tenant, with seventeen more planned in two tracks; the learner writes each file from the lab page, the finished file sits in `answer/`, auth uses a private key, and `okta/okta` is constrained to `~> 8.0`.
+TL;DR: one run folder, `test-tenant/`, grows into a real single-tenant Okta Terraform project across thirteen numbered lab folders on a free Integrator tenant, with seventeen more planned in two tracks; the learner writes each file from the lab page, the finished file sits in `answer/`, auth uses a private key, and `okta/okta` is constrained to `~> 8.0`.

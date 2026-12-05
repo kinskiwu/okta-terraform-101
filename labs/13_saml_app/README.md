@@ -8,7 +8,7 @@ Goal: a SAML app named Zendesk exists in the Admin Console and is assigned to a 
 
 ## You need
 
-- [group_attribute](../group_attribute/README.md) done.
+- [group_attribute](../12_group_attribute/README.md) done.
 - `test-tenant/` holds the setup files and `groups.tf`, `outputs.tf`, `users.tf`, `group_rules.tf`, `apps.tf`, `policies.tf`, `moves.tf` and `schemas.tf`.
 
 ## What to build
@@ -45,8 +45,8 @@ This lab builds a custom SAML app with placeholder service provider addresses on
    Short on time or stuck? Copy the answers instead:
 
    ```
-   cp ../labs/saml_app/answer/groups.tf .
-   cp ../labs/saml_app/answer/apps.tf .
+   cp ../labs/13_saml_app/answer/groups.tf .
+   cp ../labs/13_saml_app/answer/apps.tf .
    ```
 
 2. **Preview the change.**

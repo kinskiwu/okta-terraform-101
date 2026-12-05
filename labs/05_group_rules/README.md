@@ -9,7 +9,7 @@ Goal: a group rule places users whose department is Engineering into the dept_en
 
 ## You need
 
-- [users](../users/README.md) done.
+- [users](../04_users/README.md) done.
 - `test-tenant/` holds the setup files and `groups.tf`, `outputs.tf` and `users.tf`.
 
 ## What to build
@@ -50,7 +50,7 @@ See [`okta_group_rule`](https://github.com/okta/terraform-provider-okta/blob/v8.
 
    Expected result: `ls` lists `group_rules.tf`.
 
-   Short on time or stuck? Copy the answer instead: `cp ../labs/group_rules/answer/group_rules.tf .`
+   Short on time or stuck? Copy the answer instead: `cp ../labs/05_group_rules/answer/group_rules.tf .`
 
 2. **Preview the change.**
 
@@ -92,4 +92,4 @@ Compare your file with `answer/` if `plan` differs from the expected result.
 
 ## Next lab
 
-[import](../import/README.md)
+[import](../06_import/README.md)

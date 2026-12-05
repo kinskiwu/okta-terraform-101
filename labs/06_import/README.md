@@ -9,7 +9,7 @@ Goal: a group made by hand in the Admin Console comes under Terraform, and `plan
 
 ## You need
 
-- [group_rules](../group_rules/README.md) done.
+- [group_rules](../05_group_rules/README.md) done.
 - `test-tenant/` holds the setup files and `groups.tf`, `outputs.tf`, `users.tf` and `group_rules.tf`.
 
 ## What to build
@@ -33,7 +33,7 @@ import {
 
 2. **Write `imports.tf`.** In a text editor, create `imports.tf` in `test-tenant/` with the block from What to build. Replace `paste-group-id-here` with the group ID, and keep the quotes. Then run `terraform fmt`.
 
-   Short on time or stuck? Copy the answer instead: `cp ../labs/import/answer/imports.tf .`, then paste the group ID the same way.
+   Short on time or stuck? Copy the answer instead: `cp ../labs/06_import/answer/imports.tf .`, then paste the group ID the same way.
 
    Expected result: `imports.tf` reads `id = "00g..."`, with your group ID inside the quotes.
 
@@ -60,7 +60,7 @@ import {
    ls
    ```
 
-   Short on time or stuck? Copy the answer instead: `cp ../labs/import/answer/groups.tf .`
+   Short on time or stuck? Copy the answer instead: `cp ../labs/06_import/answer/groups.tf .`
 
    Expected result: `ls` lists `imports.tf` and no `generated.tf`.
 
@@ -107,4 +107,4 @@ Compare your file with `answer/` if `plan` differs from the expected result.
 
 ## Next lab
 
-[app](../app/README.md)
+[app](../07_app/README.md)
