@@ -6,7 +6,6 @@ Goal: a group rule places users whose department is Engineering into the dept_en
 
 - [Okta Expression Language](../../docs/glossary.md#okta-expression-language)
 - [escaped quotes](../../docs/glossary.md#escaped-quotes)
-- [reference](../../docs/glossary.md#reference)
 
 ## You need
 
