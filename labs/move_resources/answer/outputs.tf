@@ -1,9 +1,9 @@
 output "dept_group_ids" {
   description = "Okta ID of each department group"
   value = {
-    dept_engineering      = okta_group.dept_engineering.id
-    dept_sales            = okta_group.dept_sales.id
-    dept_customer_support = okta_group.dept_customer_support.id
+    dept_engineering = okta_group.dept_engineering.id
+    dept_sales       = okta_group.dept_sales.id
+    dept_growth      = okta_group.dept_growth.id
   }
 }
 

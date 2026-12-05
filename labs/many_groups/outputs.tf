@@ -4,6 +4,6 @@
 #   value = {
 #     dept_engineering = okta_group.dept_engineering.id
 #     dept_sales       = okta_group.dept_sales.id
-#     dept_support     = okta_group.dept_support.id
+#     dept_marketing   = okta_group.dept_marketing.id
 #   }
 # }

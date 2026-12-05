@@ -21,6 +21,6 @@ resource "okta_user" "jordan_lee" {
   last_name  = "Lee"
   login      = "jordan.lee@example.com"
   email      = "jordan.lee@example.com"
-  department = "Support"
+  department = "Marketing"
   status     = "STAGED"
 }
