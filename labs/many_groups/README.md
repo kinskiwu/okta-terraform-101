@@ -14,7 +14,7 @@ Goal: three department groups appear in the Admin Console. An output prints thei
 
 ## What to build
 
-`groups.tf`: keep `okta_group.okta_admins` as it is, and add three blocks below it. Each block is one group, written the same way as okta_admins:
+`groups.tf`: keep `okta_group.okta_admins` as it is, and add three blocks below it:
 
 ```
 resource "okta_group" "dept_engineering" {
@@ -106,7 +106,7 @@ Compare your file with `answer/` if `plan` differs from the expected result.
 
 ## At work
 
-- Renaming a block, such as `okta_group.dept_sales` to `okta_group.sales`, deletes the group and creates a new one with a new ID, unless you add a `moved` block ([what deletes a real object](../../docs/concepts.md#what-deletes-a-real-object)).
+- Renaming a block deletes the group and creates a new one with a new ID, unless you add a `moved` block ([what deletes a real object](../../docs/concepts.md#what-deletes-a-real-object)).
 
 ## Next lab
 
