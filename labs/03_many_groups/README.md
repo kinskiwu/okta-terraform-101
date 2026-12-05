@@ -9,7 +9,7 @@ Goal: three more department groups appear in the Admin Console. An output prints
 
 ## You need
 
-- [first_group](../first_group/README.md) done.
+- [first_group](../02_first_group/README.md) done.
 - `test-tenant/` holds the setup files and `groups.tf` from first_group.
 
 ## What to build
@@ -63,8 +63,8 @@ output "dept_group_ids" {
    Short on time or stuck? Copy the answers instead:
 
    ```
-   cp ../labs/many_groups/answer/groups.tf .
-   cp ../labs/many_groups/answer/outputs.tf .
+   cp ../labs/03_many_groups/answer/groups.tf .
+   cp ../labs/03_many_groups/answer/outputs.tf .
    ```
 
 2. **Preview the change.**
@@ -111,4 +111,4 @@ Compare your file with `answer/` if `plan` differs from the expected result.
 
 ## Next lab
 
-[users](../users/README.md)
+[users](../04_users/README.md)

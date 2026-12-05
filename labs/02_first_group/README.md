@@ -10,7 +10,7 @@ Goal: one group, dept_it, appears in the Admin Console.
 
 ## You need
 
-- [setup](../setup/README.md) done.
+- [setup](../01_setup/README.md) done.
 - `test-tenant/` holds `providers.tf`, `variables.tf`, `terraform.tfvars`, `okta.pem` and `.terraform.lock.hcl`.
 
 ## What to build
@@ -43,7 +43,7 @@ See [`okta_group`](https://github.com/okta/terraform-provider-okta/blob/v8.0.0/d
 
    Expected result: `ls` lists `groups.tf`.
 
-   Short on time or stuck? Copy the answer instead: `cp ../labs/first_group/answer/groups.tf .`
+   Short on time or stuck? Copy the answer instead: `cp ../labs/02_first_group/answer/groups.tf .`
 
    You ran [`terraform init`](../../docs/glossary.md#init) in setup. It downloads the [provider](../../docs/glossary.md#provider). Run it again only when `providers.tf` or the lock file changes.
 
@@ -127,4 +127,4 @@ Compare your file with `answer/` if `plan` differs from the expected result.
 
 ## Next lab
 
-[many_groups](../many_groups/README.md)
+[many_groups](../03_many_groups/README.md)

@@ -8,7 +8,7 @@ Goal: Salesforce uses its own app sign-on policy with two ordered rules. The pol
 
 ## You need
 
-- [app](../app/README.md) done.
+- [app](../07_app/README.md) done.
 - `test-tenant/` holds the setup files and `groups.tf`, `outputs.tf`, `users.tf`, `group_rules.tf`, `imports.tf` and `apps.tf`.
 
 ## What to build
@@ -58,8 +58,8 @@ See [`okta_app_signon_policy`](https://github.com/okta/terraform-provider-okta/b
    Short on time or stuck? Copy the answers instead:
 
    ```
-   cp ../labs/app_sign_on_policy/answer/policies.tf .
-   cp ../labs/app_sign_on_policy/answer/apps.tf .
+   cp ../labs/08_app_sign_on_policy/answer/policies.tf .
+   cp ../labs/08_app_sign_on_policy/answer/apps.tf .
    ```
 
 2. **Preview the change.**
@@ -102,4 +102,4 @@ Compare your file with `answer/` if `plan` differs from the expected result.
 
 ## Next lab
 
-[global_session_policy](../global_session_policy/README.md)
+[global_session_policy](../09_global_session_policy/README.md)

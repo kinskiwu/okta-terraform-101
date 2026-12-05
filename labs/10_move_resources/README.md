@@ -10,7 +10,7 @@ Goal: dept_marketing is renamed dept_growth and keeps its ID. app_zoom_users lea
 
 ## You need
 
-- [global_session_policy](../global_session_policy/README.md) done.
+- [global_session_policy](../09_global_session_policy/README.md) done.
 - `test-tenant/` holds the setup files and `groups.tf`, `outputs.tf`, `users.tf`, `group_rules.tf`, `imports.tf`, `apps.tf` and `policies.tf`.
 
 ## What to build
@@ -33,9 +33,9 @@ The marketing team is now called Growth. This lab renames its group and stops ma
    Short on time or stuck? Copy the answers instead:
 
    ```
-   cp ../labs/move_resources/answer/groups.tf .
-   cp ../labs/move_resources/answer/outputs.tf .
-   cp ../labs/move_resources/answer/moves.tf .
+   cp ../labs/10_move_resources/answer/groups.tf .
+   cp ../labs/10_move_resources/answer/outputs.tf .
+   cp ../labs/10_move_resources/answer/moves.tf .
    ```
 
 2. **Delete `imports.tf`.** Its target, `okta_group.app_zoom_users`, is gone from the configuration, and an import block without its target is an error.
@@ -95,4 +95,4 @@ Compare your files with `answer/` if `plan` differs from the expected result.
 
 ## Next lab
 
-[drift](../drift/README.md)
+[drift](../11_drift/README.md)

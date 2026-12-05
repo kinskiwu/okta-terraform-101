@@ -20,13 +20,13 @@ Hands-on labs for Okta administrators who want to manage Okta with [Terraform](d
 ## Before you start
 
 - **Use a test tenant.** I recommend a new [Okta Integrator Free Plan](https://developer.okta.com/signup/) tenant. A [30-day free trial](https://www.okta.com/free-trial/) also works, but it expires. The labs make real changes: they give a service app Super Administrator and add a global session policy.
-- **New to Git?** Install it with GitHub's [Set up Git](https://docs.github.com/en/get-started/git-basics/set-up-git) guide, or skip Git and download the files as a ZIP. The [setup lab](labs/setup/README.md) shows both ways.
+- **New to Git?** Install it with GitHub's [Set up Git](https://docs.github.com/en/get-started/git-basics/set-up-git) guide, or skip Git and download the files as a ZIP. The [setup lab](labs/01_setup/README.md) shows both ways.
 - Use a separate browser profile from any work Okta account.
 - If you fork this repo, your fork is public ([GitHub docs](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/working-with-forks/about-permissions-and-visibility-of-forks)). `.gitignore` keeps `terraform.tfvars`, `okta.pem` and state files out of git, so they stay on your machine.
 
 ## Get started
 
-1. Start with [setup](labs/setup/README.md).
+1. Start with [setup](labs/01_setup/README.md).
 2. Work through the labs in the order of the [lab list](labs/README.md).
 3. When a lab links to [concepts](docs/concepts.md), read that section.
 

@@ -27,7 +27,7 @@ Every `plan` and `apply` reads each managed object from Okta, so a large configu
 
 ## What belongs in Terraform at work
 
-- Okta recommends managing each type of object with Terraform or the Admin Console, not both ([Okta Terraform overview](https://developer.okta.com/docs/guides/terraform-overview/main/)). A console edit to a managed object is [drift](../labs/drift/README.md).
+- Okta recommends managing each type of object with Terraform or the Admin Console, not both ([Okta Terraform overview](https://developer.okta.com/docs/guides/terraform-overview/main/)). A console edit to a managed object is [drift](../labs/11_drift/README.md).
 - Users often come from an HR system or directory, the [profile source](https://help.okta.com/oie/en-us/content/topics/users-groups-profiles/usgp-about-profile-sourcing.htm). Terraform then manages groups, group rules, apps and policies.
 - Okta recommends assigning apps to groups rather than users ([Okta syntax tips](https://developer.okta.com/docs/guides/terraform-syntax-tips/main/)).
 
@@ -37,7 +37,7 @@ If Terraform manages users, set `status = "DEPROVISIONED"` and apply before you 
 
 ## Adopt an existing tenant
 
-Look up `import` blocks, as in the [import lab](../labs/import/README.md), and `-generate-config-out` ([generating configuration](https://developer.hashicorp.com/terraform/language/import/generating-configuration)). Okta's guide advises against importing users ([Okta import guide](https://developer.okta.com/docs/guides/terraform-import-existing-resources/main/)).
+Look up `import` blocks, as in the [import lab](../labs/06_import/README.md), and `-generate-config-out` ([generating configuration](https://developer.hashicorp.com/terraform/language/import/generating-configuration)). Okta's guide advises against importing users ([Okta import guide](https://developer.okta.com/docs/guides/terraform-import-existing-resources/main/)).
 
 ## Tools
 
