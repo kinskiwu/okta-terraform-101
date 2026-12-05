@@ -63,12 +63,13 @@ okta-terraform-101/
 ├── README.md                       # what, who, get started, how you learn, link to the lab list, when you're finished
 ├── LICENSE                         # MIT
 ├── .gitignore
-├── AGENTS.md                       # scope, the credentials rule, the command split, pointer to the tutor skill
+├── AGENTS.md                       # scope, the credentials rule, the command split, pointers to the tutor skill and its evals
 ├── CLAUDE.md                       # imports AGENTS.md and the tutor skill
 ├── .agents/
 │   └── skills/
 │       └── okta-tutor/
-│           └── SKILL.md            # the tutor
+│           ├── SKILL.md            # the tutor
+│           └── evals/              # probes, a runner of isolated sessions, and a grader
 ├── .claude/
 │   └── settings.json               # denies Read of *.tfvars and *.pem
 ├── docs/
@@ -126,6 +127,7 @@ okta-terraform-101/
 - `test-tenant/` plays the part of a development environment. `production.md` notes that real layouts vary by company.
 - `.gitignore`: `*.tfvars`, `*.pem`, `*.tfstate`, `*.tfstate.*`, `.terraform/`, `*.tfplan`, `crash.log`, `.claude/worktrees/`, `.claude/settings.local.json`.
 - The tutor applies when someone is learning the labs. `AGENTS.md` holds two hard rules, for every session: never read, ask for or repeat `okta.pem`, `terraform.tfvars` or the service app's client ID; and agents run `fmt`, `validate` and `plan`, while the person runs `apply`, `destroy`, `import` and state commands and does the Admin Console steps. Codex reads it directly ([Codex](https://learn.chatgpt.com/docs/agent-configuration/agents-md)). It points to the tutor, `.agents/skills/okta-tutor/SKILL.md`, which Codex, Copilot, Cursor and Gemini CLI load when a learner asks for tutoring ([Codex skills](https://learn.chatgpt.com/docs/build-skills), [Copilot skills](https://docs.github.com/en/copilot/concepts/agents/about-agent-skills), [Cursor skills](https://cursor.com/docs/skills), [Gemini CLI skills](https://geminicli.com/docs/cli/skills/)). Claude Code does not read `.agents/skills/`, so `CLAUDE.md` imports both files in every session ([memory](https://code.claude.com/docs/en/memory)). Neither file holds lab values; those stay on the lab pages.
+- `.agents/skills/okta-tutor/evals/run.sh` tests the tutor. Each probe is one learner message in its own `claude -p` session with only the project's instructions: auto-memory, user settings, user hooks and MCP servers are off, as for a learner. A deny rule keeps the tutor from reading the probes and the grader, and transcripts go to a temporary folder outside the repo. `grade.py` checks the hard rules and each probe's expected behaviour by keyword, so a failed check is a lead to read, not a verdict.
 - `.claude/settings.json` denies Claude Code's `Read` of `**/*.tfvars` and `**/*.pem`, which also stops `cat`, `head`, `tail`, `sed` and `tee` on them, but not a script or `grep -r` ([permissions](https://code.claude.com/docs/en/permissions)). Codex gets the rule only as text in `AGENTS.md`.
 
 `test-tenant/` after saml_app:
