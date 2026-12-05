@@ -36,7 +36,7 @@ A public repo that teaches Okta administrators who have never used Terraform to 
 - **Simplicity.** Fewest files and tools. No modules, CI, Makefile or scripts until a lab needs them.
 - **No repetition.** Installing Terraform links to HashiCorp's guide. Each fact lives in one place.
 - **Writing style.** Follow the write-doc skill rules; author voice is I, the learner is you.
-- **Naming.** Multi-word file and folder names use underscores (`directory_group_rules.tf`, `02_groups/`), matching Terraform's snake_case resource names. Flat files in `test-tenant/` are prefixed by Admin Console menu (`directory_groups.tf`, `security_api.tf`), so they sort by menu. The 15 scaffold files ship pre-created; a lab that needs `imports.tf`, `moves.tf` or `directory/` has the learner create it.
+- **Naming.** Multi-word file and folder names use underscores (`group_rules.tf`, `02_groups/`), matching Terraform's snake_case resource names. Each flat file in `test-tenant/` is named for what it holds (`groups.tf`, `api.tf`), and its first line names its Admin Console menu and the labs that fill it. Organize by console menu moves files into `directory/`, `applications/`, `security/` and `customizations/` under the same names; `users.tf` stays in the root folder. The 15 scaffold files ship pre-created; a lab that needs `imports.tf`, `moves.tf` or `directory/` has the learner create it.
 - **Resource names.** A resource's Terraform name mirrors the Okta object's name in snake_case. A group's Terraform name equals its Okta name (`resource "okta_group" "app_salesforce_users" { name = "app_salesforce_users" }`). Policies end in `_policy`, rules in `_rule`, and a consolidated rules block in `_rules`. Apps take no suffix (`okta_app_oauth.salesforce`). Okta publishes no naming standard, so the labs present this as the course's convention, not an Okta rule. HashiCorp's style guide leaves the type out of the name; the glossary names both styles.
 - **Descriptions.** A group's description says what the group is for, in one short line. It never says it is managed by Terraform.
 - **Original content.** Okta's docs repo has no license, so prose is written fresh, code is new and tested on the versions in [Versions](#versions), and pages link to Okta's guides.
@@ -49,7 +49,7 @@ A public repo that teaches Okta administrators who have never used Terraform to 
 |---|---|---|
 | Folder layout | One complete folder per lab (credentials copied into each); per-lab folders with symlinks (fail on Windows by default); per-lab folders with environment variables (reload every terminal, fragile on Windows); a run folder that calls each lab as a module (modules on day one); **one run folder plus one folder per lab holding its page and files** | The last: one place to run Terraform, credentials written once, each lab's teaching next to its code |
 | Lab flow | Swap one `main.tf` per lab and `destroy` each time (unlike real projects); repo is the finished project with git tags per step (needs git, costly upkeep); **grow one project across labs** | Grow: the learner ends with a project shaped like a real one |
-| File names | One file per lab, named for the lab (never overwrites, but the result does not look like a real project); one file per Okta object type, created by the learner; **one file per Admin Console menu, prefixed by menu and pre-created** | Console-menu prefix, pre-created: `directory_groups.tf`, `applications_apps.tf`, `security_policies.tf` sort by menu, and each file's first line names its menu and the labs that fill it |
+| File names | One file per lab, named for the lab (never overwrites, but the result does not look like a real project); one file per Okta object type, created by the learner; **one file per Admin Console page, pre-created** | One file per console page, pre-created: `groups.tf`, `apps.tf`, `policies.tf`, each with a first line that names its menu and the labs that fill it |
 | Tool | Terraform; OpenTofu | Terraform: Okta's guides and the provider docs use it, and it reaches the widest audience. `production.md` notes that OpenTofu runs most Terraform code unchanged |
 | State | Local; remote | Local. `production.md` explains remote state |
 | Auth | API token; **OAuth 2.0 service app with a private key** | Service app, per Okta's guidance; `api_token` is legacy |
@@ -87,61 +87,61 @@ okta-terraform-101/
 │   │   └── BASICS.md               # service app, key, scopes, tfvars, sign-in errors; no answer/
 │   ├── 02_groups/
 │   │   ├── BASICS.md
-│   │   └── answer/                 # directory_groups.tf, outputs.tf
+│   │   └── answer/                 # groups.tf, outputs.tf
 │   ├── 03_change_and_delete/
 │   │   ├── BASICS.md
-│   │   └── answer/                 # directory_groups.tf, practice.tf
+│   │   └── answer/                 # groups.tf, practice.tf
 │   ├── 04_people/
 │   │   ├── BASICS.md
 │   │   ├── EXTRA_PRACTICE.md
-│   │   └── answer/                 # directory_users.tf, directory_group_rules.tf
+│   │   └── answer/                 # users.tf, group_rules.tf
 │   ├── 05_group_attribute/
 │   │   ├── BASICS.md
 │   │   ├── EXTRA_PRACTICE.md
-│   │   └── answer/                 # directory_profile_editor.tf, directory_groups.tf
+│   │   └── answer/                 # profile_editor.tf, groups.tf
 │   ├── 06_import/
 │   │   ├── BASICS.md
-│   │   └── answer/                 # directory_groups.tf, imports.tf
+│   │   └── answer/                 # groups.tf, imports.tf
 │   ├── 07_move_and_remove/
 │   │   ├── BASICS.md
-│   │   └── answer/                 # directory_groups.tf, outputs.tf, moves.tf
+│   │   └── answer/                 # groups.tf, outputs.tf, moves.tf
 │   ├── 08_drift/
 │   │   └── BASICS.md               # no file change: console edit, then plan
 │   ├── 09_apps/
 │   │   ├── BASICS.md
 │   │   ├── EXTRA_PRACTICE.md
-│   │   └── answer/                 # directory_groups.tf, applications_apps.tf, outputs.tf
+│   │   └── answer/                 # groups.tf, apps.tf, outputs.tf
 │   ├── 10_console_owned_settings/
 │   │   ├── BASICS.md
-│   │   └── answer/                 # applications_apps.tf
+│   │   └── answer/                 # apps.tf
 │   ├── 11_sign_on_policies/
 │   │   ├── BASICS.md
 │   │   ├── EXTRA_PRACTICE.md
-│   │   └── answer/                 # security_policies.tf, applications_apps.tf
+│   │   └── answer/                 # policies.tf, apps.tf
 │   ├── 12_network_zones/
 │   │   ├── BASICS.md
 │   │   ├── EXTRA_PRACTICE.md
-│   │   └── answer/                 # variables.tf, security_networks.tf
+│   │   └── answer/                 # variables.tf, networks.tf
 │   ├── 13_authorization_server/
 │   │   ├── BASICS.md
 │   │   ├── EXTRA_PRACTICE.md
-│   │   └── answer/                 # security_api.tf
+│   │   └── answer/                 # api.tf
 │   ├── 14_identity_providers/
 │   │   ├── BASICS.md
 │   │   ├── EXTRA_PRACTICE.md
-│   │   └── answer/                 # providers.tf, security_identity_providers.tf
+│   │   └── answer/                 # providers.tf, identity_providers.tf
 │   ├── 15_branding/
 │   │   ├── BASICS.md
 │   │   ├── EXTRA_PRACTICE.md
-│   │   └── answer/                 # customizations_brands.tf
+│   │   └── answer/                 # brands.tf
 │   ├── 16_department_groups/
 │   │   ├── BASICS.md
 │   │   ├── EXTRA_PRACTICE.md
-│   │   └── answer/                 # directory_groups.tf, directory_group_rules.tf, security_policies.tf, outputs.tf, moves.tf
+│   │   └── answer/                 # groups.tf, group_rules.tf, policies.tf, outputs.tf, moves.tf
 │   └── 17_organize_by_console_menu/
 │       ├── BASICS.md
 │       ├── EXTRA_PRACTICE.md
-│       └── answer/                 # main.tf, outputs.tf, applications_apps.tf, security_policies.tf, moves.tf,
+│       └── answer/                 # main.tf, outputs.tf, apps.tf, policies.tf, moves.tf,
 │                                   # directory/ (groups.tf, group_rules.tf, profile_editor.tf, versions.tf, outputs.tf)
 └── test-tenant/                    # the only folder Terraform runs in
     ├── README.md                   # what the files hold and which ones you add
@@ -150,16 +150,16 @@ okta-terraform-101/
     ├── outputs.tf
     ├── main.tf
     ├── practice.tf                 # extra practice, one exercise at a time
-    ├── directory_groups.tf
-    ├── directory_group_rules.tf
-    ├── directory_users.tf
-    ├── directory_profile_editor.tf
-    ├── applications_apps.tf
-    ├── security_policies.tf
-    ├── security_networks.tf
-    ├── security_api.tf
-    ├── security_identity_providers.tf
-    ├── customizations_brands.tf
+    ├── groups.tf
+    ├── group_rules.tf
+    ├── users.tf
+    ├── profile_editor.tf
+    ├── apps.tf
+    ├── policies.tf
+    ├── networks.tf
+    ├── api.tf
+    ├── identity_providers.tf
+    ├── brands.tf
     └── .terraform.lock.hcl         # provider checksums
 ```
 
@@ -180,16 +180,16 @@ test-tenant/
 ├── outputs.tf
 ├── main.tf                         # still only its first line
 ├── practice.tf                     # only its first line between exercises
-├── directory_groups.tf
-├── directory_group_rules.tf
-├── directory_users.tf
-├── directory_profile_editor.tf
-├── applications_apps.tf
-├── security_policies.tf
-├── security_networks.tf
-├── security_api.tf
-├── security_identity_providers.tf
-├── customizations_brands.tf
+├── groups.tf
+├── group_rules.tf
+├── users.tf
+├── profile_editor.tf
+├── apps.tf
+├── policies.tf
+├── networks.tf
+├── api.tf
+├── identity_providers.tf
+├── brands.tf
 ├── .terraform.lock.hcl
 ├── terraform.tfvars                # gitignored
 ├── okta.pem                        # gitignored
@@ -203,7 +203,7 @@ test-tenant/
 The learner works in one terminal window opened in `test-tenant/`. The learner writes the code the lab page gives into a file there, then runs `plan` and `apply`, then checks the Admin Console:
 
 ```
-# write the block from the lab page into directory_groups.tf
+# write the block from the lab page into groups.tf
 terraform plan
 terraform apply
 ```
@@ -211,7 +211,7 @@ terraform apply
 - `cp`, `ls` and `pwd` work the same in macOS and Linux terminals and in Windows PowerShell, where they are built-in aliases.
 - **Each answer file is the complete file as it stands at the lab's last apply**, including everything earlier labs put in it. Copying it over the earlier version is therefore safe. Copying every lab's `answer/` in order rebuilds `test-tenant/`, with the learner steps listed in [labs/README.md](../labs/README.md).
 - **Every lab page states the exact names and text:** resource type, Terraform name, Okta name or label, and the description word for word. Later pages refer to these names, so a learner's own name breaks `validate`, and copying a later answer file shows it as changes in `plan`. In the first labs the page shows whole blocks in code blocks, or one block and the values for the rest; later pages list the values without the shape, and the argument table and doc link carry the rest. The first time a new shape appears, such as `depends_on`, a nested block or a `data` block, the page shows it in a code block. Answer files keep their "why" comments.
-- At Import, the page has the learner paste the tidied block from `generated.tf` into `directory_groups.tf`. In Move and remove and Group attribute, the page names the blocks that change and what changes in each.
+- At Import, the page has the learner paste the tidied block from `generated.tf` into `groups.tf`. In Move and remove and Group attribute, the page names the blocks that change and what changes in each.
 - Labs build on each other and none ends with `destroy`.
 
 Each `BASICS.md` has these sections, in order:
@@ -242,22 +242,22 @@ Each `EXTRA_PRACTICE.md` has:
 | Folder | Title | Menu | Files | Terraform idea |
 |---|---|---|---|---|
 | `01_setup` | Setup | – | reads `providers.tf`, `variables.tf`; makes `terraform.tfvars`, `okta.pem` | init, plan, providers, variables |
-| `02_groups` | Groups | Directory | `directory_groups.tf`, `outputs.tf` | resource, apply, output |
-| `03_change_and_delete` | Change and delete | Directory | `directory_groups.tf`, `practice.tf` | plan symbols `~`, `-/+` (via `-replace`), `-`; the `practice.tf` teardown |
-| `04_people` | People | Directory | `directory_users.tf`, `directory_group_rules.tf` | reference, Okta expressions |
-| `05_group_attribute` | Group attribute | Directory > Profile Editor | `directory_profile_editor.tf`, `directory_groups.tf` | `jsonencode`, `depends_on` |
-| `06_import` | Import | Directory | `directory_groups.tf`, `imports.tf` | import block |
-| `07_move_and_remove` | Move and remove | Directory | `directory_groups.tf`, `outputs.tf`, `moves.tf` | `moved`, `removed` |
+| `02_groups` | Groups | Directory | `groups.tf`, `outputs.tf` | resource, apply, output |
+| `03_change_and_delete` | Change and delete | Directory | `groups.tf`, `practice.tf` | plan symbols `~`, `-/+` (via `-replace`), `-`; the `practice.tf` teardown |
+| `04_people` | People | Directory | `users.tf`, `group_rules.tf` | reference, Okta expressions |
+| `05_group_attribute` | Group attribute | Directory > Profile Editor | `profile_editor.tf`, `groups.tf` | `jsonencode`, `depends_on` |
+| `06_import` | Import | Directory | `groups.tf`, `imports.tf` | import block |
+| `07_move_and_remove` | Move and remove | Directory | `groups.tf`, `outputs.tf`, `moves.tf` | `moved`, `removed` |
 | `08_drift` | Drift | Directory | none | drift |
-| `09_apps` | Apps | Applications | `directory_groups.tf`, `applications_apps.tf`, `outputs.tf` | data source, block vs argument, `terraform console` |
-| `10_console_owned_settings` | Console-owned settings | Applications | `applications_apps.tf` | `lifecycle` `ignore_changes`, compared with drift |
-| `11_sign_on_policies` | Sign-on policies | Security | `security_policies.tf`, `applications_apps.tf` | priority, rule order |
-| `12_network_zones` | Network zones | Security > Networks | `variables.tf`, `security_networks.tf` | variables with type and description, tfvars, `-var`, validation |
-| `13_authorization_server` | Authorization server | Security > API | `security_api.tf` | `prevent_destroy`; destroy runs children first |
-| `14_identity_providers` | Identity providers | Security > Identity Providers | `providers.tf`, `security_identity_providers.tf` | a second provider, `init`, lock file |
-| `15_branding` | Branding | Customizations | `customizations_brands.tf` | functions on data results (`tolist(...)[0]`), `terraform console` |
-| `16_department_groups` | Department groups | Directory | `directory_groups.tf`, `directory_group_rules.tf`, `security_policies.tf`, `outputs.tf`, `moves.tf` | `for_each` over a map in `locals`, `moved` |
-| `17_organize_by_console_menu` | Organize by console menu (optional) | all | `main.tf`, `outputs.tf`, `applications_apps.tf`, `security_policies.tf`, `moves.tf`, `directory/` | modules, outputs across a module boundary |
+| `09_apps` | Apps | Applications | `groups.tf`, `apps.tf`, `outputs.tf` | data source, block vs argument, `terraform console` |
+| `10_console_owned_settings` | Console-owned settings | Applications | `apps.tf` | `lifecycle` `ignore_changes`, compared with drift |
+| `11_sign_on_policies` | Sign-on policies | Security | `policies.tf`, `apps.tf` | priority, rule order |
+| `12_network_zones` | Network zones | Security > Networks | `variables.tf`, `networks.tf` | variables with type and description, tfvars, `-var`, validation |
+| `13_authorization_server` | Authorization server | Security > API | `api.tf` | `prevent_destroy`; destroy runs children first |
+| `14_identity_providers` | Identity providers | Security > Identity Providers | `providers.tf`, `identity_providers.tf` | a second provider, `init`, lock file |
+| `15_branding` | Branding | Customizations | `brands.tf` | functions on data results (`tolist(...)[0]`), `terraform console` |
+| `16_department_groups` | Department groups | Directory | `groups.tf`, `group_rules.tf`, `policies.tf`, `outputs.tf`, `moves.tf` | `for_each` over a map in `locals`, `moved` |
+| `17_organize_by_console_menu` | Organize by console menu (optional) | all | `main.tf`, `outputs.tf`, `apps.tf`, `policies.tf`, `moves.tf`, `directory/` | modules, outputs across a module boundary |
 
 Lab decisions:
 

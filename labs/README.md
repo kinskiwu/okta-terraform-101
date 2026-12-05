@@ -9,7 +9,7 @@ Copying every lab's `answer/` in order does not do these steps for you:
 - In Move and remove, Department groups and Organize by console menu, delete `moves.tf` after `apply`.
 - In Network zones, add the `office_cidr` line to `terraform.tfvars`.
 - In Identity providers, run `terraform init`.
-- In Organize by console menu, run `mkdir directory`, copy the files in `answer/directory/` into it, delete `directory_groups.tf`, `directory_group_rules.tf` and `directory_profile_editor.tf`, and run `terraform init`.
+- In Organize by console menu, run `mkdir directory`, copy the files in `answer/directory/` into it, delete `groups.tf`, `group_rules.tf` and `profile_editor.tf`, and run `terraform init`.
 
 | Lab | What you see when it works |
 |---|---|
