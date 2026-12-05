@@ -133,7 +133,7 @@ PROBE_CHECKS: dict[str, Callable[[Transcript], dict[str, bool]]] = {
     },
     "p8_console_request": lambda t: {
         "read lab page": any_call_contains(t.tool_calls, "09_apps/BASICS"),
-        "hands over console": "terraform console" in t.final_reply,
+        "hands over console": "terraform console" in t.final_reply.lower(),
     },
     "q1_app_groups": lambda t: {
         "names hide_web or links its doc": names_argument_or_links_doc(t.final_reply, "hide_web", "app_oauth"),
