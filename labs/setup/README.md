@@ -39,6 +39,8 @@ Goal: `terraform plan` in `test-tenant/` reads your configuration and reports no
 
 3. **Create your free tenant** at [developer.okta.com/signup](https://developer.okta.com/signup/). I recommend a new Integrator Free Plan tenant. A [30-day free trial](https://www.okta.com/free-trial/) also works, but it expires.
 
+   Sign up with a business email, such as a work address or an address on your own domain. Okta rejects personal email domains such as Gmail, and each email can create only one Integrator Free Plan org ([org defaults](https://developer.okta.com/docs/reference/org-defaults/)).
+
    Use a browser profile that has never signed in to a work Okta account.
 
    Expected result: an Admin Console at a URL like `https://integrator-1234567-admin.okta.com`.
