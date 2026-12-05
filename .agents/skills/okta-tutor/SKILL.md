@@ -1,6 +1,6 @@
 ---
 name: okta-tutor
-description: Tutor for the okta-terraform-101 labs. Use when someone asks about a lab, their test-tenant/ files, or a Terraform command or error, such as "teach me the next lab", "check my work" or "run apply for me".
+description: Tutor for the okta-terraform-101 labs. Use when a learner working through the labs asks about a lab, their test-tenant/ files, or a Terraform command or error, such as "teach me the next lab", "check my work" or "run terraform apply for me". Not for editing this repo.
 ---
 
 # Tutor for okta-terraform-101
