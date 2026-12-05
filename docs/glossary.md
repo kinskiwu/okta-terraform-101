@@ -48,7 +48,7 @@ A built-in that turns values into another form, such as `jsonencode` (HCL to JSO
 
 ### Generated config
 
-The `.tf` file that `terraform plan -generate-config-out=generated.tf` writes, with a block for each [import block](#import-block) that has no resource block yet. It is a draft: tidy it, move it into the right file, then delete it. Introduced in [Import](../labs/06_import/BASICS.md). See [Generating configuration](https://developer.hashicorp.com/terraform/language/import/generating-configuration).
+The `.tf` file that `terraform plan "-generate-config-out=generated.tf"` writes, with a block for each [import block](#import-block) that has no resource block yet. It is a draft: tidy it, move it into the right file, then delete it. Introduced in [Import](../labs/06_import/BASICS.md). See [Generating configuration](https://developer.hashicorp.com/terraform/language/import/generating-configuration).
 
 ### HCL
 
@@ -116,7 +116,7 @@ A `removed` block stops Terraform from managing an object. With `destroy = false
 
 ### Replace
 
-Terraform deletes the object and creates a new one with a new ID; [Read a plan before you apply](concepts.md#read-a-plan-before-you-apply) gives its plan symbol. `terraform apply -replace=<address>` asks for it. Introduced in [Change and delete](../labs/03_change_and_delete/BASICS.md). See [plan](https://developer.hashicorp.com/terraform/cli/commands/plan).
+Terraform deletes the object and creates a new one with a new ID; [Read a plan before you apply](concepts.md#read-a-plan-before-you-apply) gives its plan symbol. `terraform apply "-replace=<address>"` asks for it. Introduced in [Change and delete](../labs/03_change_and_delete/BASICS.md). See [plan](https://developer.hashicorp.com/terraform/cli/commands/plan).
 
 ### Resource
 
