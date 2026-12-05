@@ -9,7 +9,7 @@ Goal: every group Terraform manages shows a custom attribute, Managed by Terrafo
 ## You need
 
 - [drift](../drift/README.md) done.
-- `test-tenant/` holds the setup files and `groups.tf`, `variables.tf`, `outputs.tf`, `users.tf`, `group_rules.tf`, `apps.tf`, `policies.tf` and `moves.tf`.
+- `test-tenant/` holds the setup files and `groups.tf`, `outputs.tf`, `users.tf`, `group_rules.tf`, `apps.tf`, `policies.tf` and `moves.tf`.
 - The service app has the `okta.schemas.manage` scope from setup, as [tenant setup](../../docs/tenant_setup.md#scopes) lists.
 
 ## What to build
@@ -27,9 +27,9 @@ A group's description says what the group is for. To mark which groups Terraform
 
 See [`okta_group_schema_property`](https://github.com/okta/terraform-provider-okta/blob/v8.0.0/docs/resources/group_schema_property.md) for every argument.
 
-`groups.tf`: set the attribute inside both group blocks, `managed` and app_salesforce_users.
+`groups.tf`: set the attribute inside every group block: okta_admins, the three department groups and app_salesforce_users.
 
-- `custom_profile_attributes` takes JSON ([`okta_group`](https://github.com/okta/terraform-provider-okta/blob/v8.0.0/docs/resources/group.md)). `jsonencode` turns the Terraform map into that JSON.
+- `custom_profile_attributes` takes JSON ([`okta_group`](https://github.com/okta/terraform-provider-okta/blob/v8.0.0/docs/resources/group.md)). `jsonencode` turns `{ managedByTerraform = true }` into that JSON.
 - Okta accepts a custom attribute on a group only after it exists in the group profile ([Okta API](https://developer.okta.com/docs/api/openapi/okta-management/management/tags/group/other/listgroups)). No reference links the group blocks to the schema block, so `depends_on` sets the order.
 
 ## Steps

@@ -9,7 +9,7 @@ Goal: a SAML app named Zendesk exists in the Admin Console and is assigned to a 
 ## You need
 
 - [group_attribute](../group_attribute/README.md) done.
-- `test-tenant/` holds the setup files and `groups.tf`, `variables.tf`, `outputs.tf`, `users.tf`, `group_rules.tf`, `apps.tf`, `policies.tf`, `moves.tf` and `schemas.tf`.
+- `test-tenant/` holds the setup files and `groups.tf`, `outputs.tf`, `users.tf`, `group_rules.tf`, `apps.tf`, `policies.tf`, `moves.tf` and `schemas.tf`.
 
 ## What to build
 

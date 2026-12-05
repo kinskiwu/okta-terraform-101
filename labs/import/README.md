@@ -10,7 +10,7 @@ Goal: a group made by hand in the Admin Console comes under Terraform, and `plan
 ## You need
 
 - [group_rules](../group_rules/README.md) done.
-- `test-tenant/` holds the setup files and `groups.tf`, `variables.tf`, `outputs.tf`, `users.tf` and `group_rules.tf`.
+- `test-tenant/` holds the setup files and `groups.tf`, `outputs.tf`, `users.tf` and `group_rules.tf`.
 
 ## What to build
 

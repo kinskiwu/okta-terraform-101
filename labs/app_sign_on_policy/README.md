@@ -9,7 +9,7 @@ Goal: Salesforce uses its own app sign-on policy with two ordered rules. The pol
 ## You need
 
 - [app](../app/README.md) done.
-- `test-tenant/` holds the setup files and `groups.tf`, `variables.tf`, `outputs.tf`, `users.tf`, `group_rules.tf`, `imports.tf` and `apps.tf`.
+- `test-tenant/` holds the setup files and `groups.tf`, `outputs.tf`, `users.tf`, `group_rules.tf`, `imports.tf` and `apps.tf`.
 
 ## What to build
 

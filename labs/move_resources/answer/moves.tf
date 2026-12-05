@@ -1,6 +1,6 @@
 moved {
-  from = okta_group.okta_admins
-  to   = okta_group.managed["okta_admins"]
+  from = okta_group.dept_support
+  to   = okta_group.dept_customer_support
 }
 
 removed {
