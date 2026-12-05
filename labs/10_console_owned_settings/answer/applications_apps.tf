@@ -1,0 +1,28 @@
+# Applications and Resources > Applications. Filled in labs 09, 10, 11 and 17.
+
+resource "okta_app_oauth" "salesforce" {
+  label          = "Salesforce"
+  type           = "web"
+  grant_types    = ["authorization_code"]
+  response_types = ["code"]
+  redirect_uris  = ["http://localhost:8080/authorization-code/callback"]
+  omit_secret    = true
+
+  # The Salesforce team adds redirect URIs in the Admin Console, so Terraform ignores them after create.
+  lifecycle {
+    ignore_changes = [redirect_uris]
+  }
+}
+
+resource "okta_app_group_assignments" "salesforce" {
+  app_id = okta_app_oauth.salesforce.id
+
+  group {
+    id = okta_group.app_salesforce_users.id
+  }
+}
+
+data "okta_group" "everyone" {
+  name = "Everyone"
+  type = "BUILT_IN"
+}
