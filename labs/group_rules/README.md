@@ -26,16 +26,14 @@ resource "okta_group_rule" "dept_engineering_rule" {
 }
 ```
 
-`expression_value` is an Okta Expression Language condition inside an [HCL](../../docs/glossary.md#hcl) string. The inner quotes around `Engineering` are written `\"` so HCL does not end the string early. `okta_group.dept_engineering.id` is a [reference](../../docs/glossary.md#reference): it reads the ID of the group many_groups created. For other `user.` attributes, see the [Okta Expression Language reference](https://developer.okta.com/docs/reference/okta-expression-language/).
-
-A rule's Terraform name mirrors its Okta name and ends in `_rule`, so it reads apart from the group it fills.
+`expression_value` is an Okta Expression Language condition inside an [HCL](../../docs/glossary.md#hcl) string. The quotes around `Engineering` are written `\"` so they do not end the string. `okta_group.dept_engineering.id` reads the ID of the group from many_groups. For other `user.` attributes, see the [Okta Expression Language reference](https://developer.okta.com/docs/reference/okta-expression-language/).
 
 | Argument | Required | In the Admin Console |
 |---|---|---|
 | `name` | yes | Name, at most 50 characters |
-| `group_assignments` | yes | Assign to, the groups the rule adds users to |
-| `expression_value` | yes | The rule's condition, written in Okta Expression Language |
-| `expression_type` | no | Always `urn:okta:expression:1.0`, the default |
+| `group_assignments` | yes | Then Assign to |
+| `expression_value` | yes | The IF condition, in Okta Expression Language |
+| `expression_type` | no | Not shown. Default `urn:okta:expression:1.0` |
 | `status` | no | `ACTIVE` (the default) or `INACTIVE` |
 | `remove_assigned_users` | no | Whether deleting the rule also removes the users it added. Default `false` |
 
@@ -76,7 +74,7 @@ See [`okta_group_rule`](https://github.com/okta/terraform-provider-okta/blob/v8.
 
 In the Admin Console, open **Directory > Groups > dept_engineering > People**.
 
-- Alex Rivera is a member, managed by the rule dept_engineering_rule. The rule adds staged users without activating them.
+- Alex Rivera is a member, managed by rule dept_engineering_rule, and still staged.
 - Sam Patel and Jordan Lee are not members.
 
 Under **Directory > Groups**, the **Rules** tab lists dept_engineering_rule.
@@ -87,12 +85,10 @@ Compare your file with `answer/` if `plan` differs from the expected result.
 
 - A group rule assigns users by a profile attribute. When the attribute changes, the membership changes.
 - Okta Expression Language goes inside an HCL string, with inner quotes escaped as `\"`.
-- One resource can read another's ID by its address.
 
 ## At work
 
-- Members stay when a rule changes. Deleting a rule, or changing its target group, leaves existing members in the old group: `remove_assigned_users` defaults to `false`, and a new `group_assignments` replaces the rule ([provider source](https://github.com/okta/terraform-provider-okta/blob/v8.0.0/okta/services/idaas/resource_okta_group_rule.go), [`okta_group_rule`](https://github.com/okta/terraform-provider-okta/blob/v8.0.0/docs/resources/group_rule.md)). Removing a rule-managed user from the group by hand adds them to the rule's exceptions ([Okta docs](https://help.okta.com/oie/en-us/content/topics/users-groups-profiles/usgp-create-group-rules.htm)).
-- An Okta template such as `${user.login}` is written `$${user.login}` inside a Terraform string. Otherwise Terraform reads it as its own template ([strings](https://developer.hashicorp.com/terraform/language/expressions/strings)).
+- Deleting a rule, or changing its target group, leaves existing members in the group: `remove_assigned_users` defaults to `false`, and a new `group_assignments` replaces the rule ([provider source](https://github.com/okta/terraform-provider-okta/blob/v8.0.0/okta/services/idaas/resource_okta_group_rule.go)). Removing a rule-managed user from the group by hand adds them to the rule's exceptions ([Okta docs](https://help.okta.com/oie/en-us/content/topics/users-groups-profiles/usgp-create-group-rules.htm)).
 
 ## Next lab
 
