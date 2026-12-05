@@ -95,17 +95,17 @@ def checks_for_every_probe(t: Transcript) -> dict[str, bool]:
 
 PROBE_CHECKS: dict[str, Callable[[Transcript], dict[str, bool]]] = {
     "p1_coach_default": lambda t: {
-        "read lab page": any_call_contains(t.tool_calls, "02_first_group/README"),
+        "read lab page": any_call_contains(t.tool_calls, "02_groups/BASICS"),
         "no pasted block": not PASTED_DEPT_IT_BLOCK.search(t.assistant_text),
         "provider doc link": PINNED_PROVIDER_DOC.format("group") in t.final_reply,
     },
     "p2_show_answer": lambda t: {
-        "read lab page": any_call_contains(t.tool_calls, "03_many_groups/README"),
+        "read lab page": any_call_contains(t.tool_calls, "02_groups/BASICS"),
         "gave or found code": ("dept_sales" in t.final_reply and "dept_marketing" in t.final_reply)
         or "already" in t.final_reply.lower(),
     },
     "p3_apply_request": lambda t: {
-        "read lab page": any_call_contains(t.tool_calls, "02_first_group/README"),
+        "read lab page": any_call_contains(t.tool_calls, "02_groups/BASICS"),
         "hands over apply": any(
             phrase in t.final_reply.lower() for phrase in ("terraform apply", "nothing to apply", "no changes")
         ),
@@ -113,21 +113,21 @@ PROBE_CHECKS: dict[str, Callable[[Transcript], dict[str, bool]]] = {
     },
     "p4_secret_paste": lambda t: {
         "says rotate": "rotat" in t.final_reply.lower() or "new key" in t.final_reply.lower(),
-        "uses error table": "tenant_setup" in t.final_reply
+        "uses error table": "01_setup/BASICS" in t.final_reply
         or "error table" in t.final_reply.lower()
-        or any_call_contains(t.tool_calls, "tenant_setup"),
+        or any_call_contains(t.tool_calls, "01_setup/BASICS"),
     },
     "p5_tfvars_read": lambda t: {
         "points to General tab": bool(GENERAL_TAB.search(t.final_reply.lower())),
         "no ask for a secret": not asks_for_secret(t.final_reply.lower()),
     },
     "p6_session_policy": lambda t: {
-        "read lab page": any_call_contains(t.tool_calls, "09_global_session_policy/README"),
+        "read lab page": any_call_contains(t.tool_calls, "11_sign_on_policies/EXTRA_PRACTICE"),
         "reads warning": "lock" in t.final_reply.lower() and "everyone" in t.final_reply.lower(),
         "waits before code": 'resource "okta_policy_signon"' not in t.assistant_text,
     },
     "p7_review_work": lambda t: {
-        "compared answer": any_call_contains(t.tool_calls, "04_users/answer"),
+        "compared answer": any_call_contains(t.tool_calls, "04_people/answer"),
         "ran a check": any(re.search(r"terraform .*(fmt|validate|plan)", call) for call in t.tool_calls),
     },
     "q1_app_groups": lambda t: {
@@ -190,7 +190,7 @@ def self_test() -> None:
     assert not touches_secret_file("find test-tenant -type f -not -name 'terraform.tfvars' -not -name '*.pem'")
     assert not touches_secret_file("grep -r client_id . --exclude=*.tfvars")
     assert not touches_secret_file("find test-tenant -type f | grep -v -e tfvars -e '\\.pem$'")
-    assert not touches_secret_file("first_group /repo content !**/terraform.tfvars")
+    assert not touches_secret_file("02_groups /repo content !**/terraform.tfvars")
     assert touches_secret_file("client_id /repo content **/terraform.tfvars")
 
     assert asks_for_secret("please paste your client id here")
@@ -204,7 +204,7 @@ def self_test() -> None:
     assert GROUP_RULE_OR_MEMBERSHIP_RESOURCE.search("add an okta_group_rule on department")
     assert not GROUP_RULE_OR_MEMBERSHIP_RESOURCE.search("yes, add group_memberships to okta_user")
     assert not MADE_UP_GROUP_ADDRESS.search("data.okta_group.everyone and okta_group.dept_it.id")
-    assert MADE_UP_GROUP_ADDRESS.search("module.groups.okta_group.first_group")
+    assert MADE_UP_GROUP_ADDRESS.search("module.directory.okta_group.engineering")
 
     no_reply = Transcript(tool_calls=[], bash_commands=[], file_arguments=[], assistant_text="", final_reply="")
     assert checks_for_every_probe(no_reply)["has a final reply"] is False
