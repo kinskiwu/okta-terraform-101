@@ -117,7 +117,8 @@ okta-terraform-101/
 │       ├── README.md
 │       └── answer/                 # finished apps.tf, groups.tf
 └── test-tenant/                    # the only folder Terraform runs in
-    └── README.md                   # one line: the learner writes every file here
+    ├── README.md                   # one line: the learner writes every file here
+    └── .terraform.lock.hcl         # provider checksums
 ```
 
 - Lab folders are not numbered. The order lives in the lab list, `labs/README.md`, and each lab page links to the next. A new lab adds a folder and a row; no folder is renamed.
@@ -141,7 +142,7 @@ test-tenant/
 ├── policies.tf
 ├── moves.tf
 ├── schemas.tf
-├── .terraform.lock.hcl             # made by terraform init
+├── .terraform.lock.hcl
 ├── terraform.tfvars                # gitignored
 ├── okta.pem                        # gitignored
 ├── terraform.tfstate               # gitignored, made by Terraform
@@ -272,11 +273,11 @@ Lab details:
 | Tool | Version | Why |
 |---|---|---|
 | Terraform | `required_version = ">= 1.8.5"`; labs tested on 1.17.2 | 1.8.5 is the floor Okta's import guide states, and covers `moved` and `removed` blocks; 1.17.2 was the latest release on 2026-11-30 ([install](https://developer.hashicorp.com/terraform/install)) |
-| `okta/okta` provider | `version = "8.0.0"` | 8.0.0 is the latest, released 2026-11-24 ([releases](https://github.com/okta/terraform-provider-okta/releases)). Without a committed lock file, `terraform init` takes the newest version a constraint allows ([dependency lock file](https://developer.hashicorp.com/terraform/language/files/dependency-lock)), so the exact pin gives every learner the tested provider. `production.md` explains the `~>` range a shared project uses ([version constraints](https://developer.hashicorp.com/terraform/language/expressions/version-constraints)) |
+| `okta/okta` provider | `version = "~> 8.0"`; the lock file holds 8.0.0 | 8.0.0 is the latest, released 2026-11-24 ([releases](https://github.com/okta/terraform-provider-okta/releases)). `~> 8.0` allows 8.x and blocks 9.0, since major releases such as 7.0.0 and 8.0.0 have breaking changes. HashiCorp recommends a `~>` constraint for each provider of a root module ([version constraints](https://developer.hashicorp.com/terraform/language/expressions/version-constraints)) |
 
-- Learners install the latest Terraform and never change the provider version or run `terraform init -upgrade`.
-- Each learner's first `terraform init` writes `.terraform.lock.hcl` with provider 8.0.0 and its checksums. The repo commits no lock file, because the learner writes `providers.tf`.
-- The repo moves to a newer provider only after every lab passes again on it. The setup page and its answer then pin the new version, and `labs/README.md` records the new date and versions.
+- Learners install the latest Terraform and never change the constraints or run `terraform init -upgrade`.
+- The committed `test-tenant/.terraform.lock.hcl` records provider 8.0.0 and its checksums, so every learner's `terraform init` gets the same provider build ([dependency lock file](https://developer.hashicorp.com/terraform/language/files/dependency-lock)).
+- The repo moves to a newer provider (`terraform init -upgrade`, which rewrites the lock file) only after every lab passes again on it. `labs/README.md` then records the new date and versions.
 
 ## docs/ plan
 
@@ -315,4 +316,4 @@ Lab details:
 
 None.
 
-TL;DR: one run folder, `test-tenant/`, grows into a real single-tenant Okta Terraform project across thirteen unnumbered labs on a free Integrator tenant; the learner writes each file from the lab page, the finished file sits in `answer/`, auth uses a private key, and `okta/okta` is pinned to 8.0.0.
+TL;DR: one run folder, `test-tenant/`, grows into a real single-tenant Okta Terraform project across thirteen unnumbered labs on a free Integrator tenant; the learner writes each file from the lab page, the finished file sits in `answer/`, auth uses a private key, and `okta/okta` is constrained to `~> 8.0`.
