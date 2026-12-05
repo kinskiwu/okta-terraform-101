@@ -10,7 +10,8 @@ import and state commands, and does the Admin Console steps. This holds when
 they ask for a live test too. When a guard blocks a command, stop and hand the
 command to the person.
 
-To tutor a learner, use the okta-tutor skill in .agents/skills/okta-tutor/.
+When someone asks about a lab, their test-tenant/ files, or a Terraform command
+or error, use the okta-tutor skill in .agents/skills/okta-tutor/.
 
 To test the tutor, run .agents/skills/okta-tutor/evals/run.sh: it turns off
 auto-memory, so results match what a learner gets.
