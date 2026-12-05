@@ -18,7 +18,7 @@ Goal: an admin adds a redirect URI to Salesforce in the Admin Console, and `plan
 
 The Salesforce team adds its own redirect URIs in the Admin Console. In [Drift](../08_drift/BASICS.md), a console edit to a managed argument showed in `plan`, and `apply` changed it back. Here the console owns one argument on purpose.
 
-`applications_apps.tf`: in `okta_app_oauth.salesforce`, after `omit_secret`, add a blank line, the comment and the `lifecycle` block. The app block then reads:
+`apps.tf`: in `okta_app_oauth.salesforce`, after `omit_secret`, add a blank line, the comment and the `lifecycle` block. The app block then reads:
 
 ```hcl
 resource "okta_app_oauth" "salesforce" {
@@ -40,7 +40,7 @@ Terraform sets `redirect_uris` when it creates the app. After that, `plan` ignor
 
 ## Steps
 
-1. **Write the code.** In a text editor, add the `lifecycle` block to `test-tenant/applications_apps.tf`. Then, in `test-tenant/`:
+1. **Write the code.** In a text editor, add the `lifecycle` block to `test-tenant/apps.tf`. Then, in `test-tenant/`:
 
    ```
    terraform fmt
@@ -51,7 +51,7 @@ Terraform sets `redirect_uris` when it creates the app. After that, `plan` ignor
    Short on time or stuck? Copy the answer instead:
 
    ```
-   cp ../labs/10_console_owned_settings/answer/applications_apps.tf .
+   cp ../labs/10_console_owned_settings/answer/apps.tf .
    ```
 
 2. **Preview the change.**

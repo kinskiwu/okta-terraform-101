@@ -17,9 +17,9 @@ Goal: an OpenID Connect (OIDC) web app named Salesforce is assigned to a new gro
 
 ## What to build
 
-`directory_groups.tf`: at the end, add `okta_group.app_salesforce_users`, with name `app_salesforce_users`, description `People assigned the Salesforce app`, and the same `custom_profile_attributes` and `depends_on` lines as the other groups.
+`groups.tf`: at the end, add `okta_group.app_salesforce_users`, with name `app_salesforce_users`, description `People assigned the Salesforce app`, and the same `custom_profile_attributes` and `depends_on` lines as the other groups.
 
-`applications_apps.tf`: below its first line, create the app, assign it to app_salesforce_users, and read the built-in Everyone group.
+`apps.tf`: below its first line, create the app, assign it to app_salesforce_users, and read the built-in Everyone group.
 
 - `okta_app_oauth.salesforce`, with `label = "Salesforce"`, `type = "web"`, `grant_types = ["authorization_code"]`, `response_types = ["code"]`, `redirect_uris = ["http://localhost:8080/authorization-code/callback"]` and `omit_secret = true`.
 - `okta_app_group_assignments.salesforce`, which assigns the app to app_salesforce_users through a nested block.
@@ -71,7 +71,7 @@ See [`okta_app_oauth`](https://github.com/okta/terraform-provider-okta/blob/v8.0
 
 ## Steps
 
-1. **Write the code.** In a text editor, add the group to `test-tenant/directory_groups.tf`, the app, assignment and data source to `applications_apps.tf`, and the output to `outputs.tf`. Then, in `test-tenant/`:
+1. **Write the code.** In a text editor, add the group to `test-tenant/groups.tf`, the app, assignment and data source to `apps.tf`, and the output to `outputs.tf`. Then, in `test-tenant/`:
 
    ```
    terraform fmt
@@ -82,8 +82,8 @@ See [`okta_app_oauth`](https://github.com/okta/terraform-provider-okta/blob/v8.0
    Short on time or stuck? Copy the answers instead:
 
    ```
-   cp ../labs/09_apps/answer/directory_groups.tf .
-   cp ../labs/09_apps/answer/applications_apps.tf .
+   cp ../labs/09_apps/answer/groups.tf .
+   cp ../labs/09_apps/answer/apps.tf .
    cp ../labs/09_apps/answer/outputs.tf .
    ```
 
