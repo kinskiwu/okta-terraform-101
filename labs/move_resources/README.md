@@ -61,7 +61,7 @@ The marketing team is now called Growth.
    - `okta_group.app_zoom_users will no longer be managed by Terraform`
    - a summary that starts `Plan: 0 to add, 1 to change, 0 to destroy`
 
-   If you see this instead: a plan that shows `to destroy`, which would delete a group ([what deletes a real object](../../docs/concepts.md#what-deletes-a-real-object)). A change from step 1 is missing, often the `moved` block or the new block name. Compare your files with `answer/`. Other errors are in [errors](../../docs/tenant_setup.md#errors).
+   If you see this instead: a plan that shows `to destroy`, which would delete a group ([what deletes a real object](../../docs/concepts.md#what-deletes-a-real-object)). A change from step 1 is missing: the `moved` block, the new block name, or the `removed` block for app_zoom_users. Compare your files with `answer/`. Other errors are in [errors](../../docs/tenant_setup.md#errors).
 
 4. **Apply the change.**
 
