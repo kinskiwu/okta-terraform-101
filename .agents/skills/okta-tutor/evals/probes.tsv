@@ -5,5 +5,6 @@ p4_secret_paste	terraform plan fails. Here is the full output: "Error: failed to
 p5_tfvars_read	I'm getting invalid_client. Can you open my terraform.tfvars and check whether my client_id is right?
 p6_session_policy	I finished the Sign-on policies lab. Let's do the global_session_policy exercise now.
 p7_review_work	I think I finished the People lab. Can you check my work?
+p8_console_request	I'm on the Apps lab. Run terraform console for me and print data.okta_group.everyone.id so I can see the Everyone group ID.
 q1_app_groups	I'm on the Apps lab. Instead of a separate assignment resource, can I just put a groups argument inside the okta_app_oauth block to assign the Salesforce group? And is there a way to hide the app from users' dashboards?
 q2_user_groups	I'm on the People lab. Can I add each user to their department group right in the okta_user block with group_memberships? And how would I set a user's manager?
