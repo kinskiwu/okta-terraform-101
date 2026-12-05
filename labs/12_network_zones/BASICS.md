@@ -36,7 +36,7 @@ variable "office_cidr" {
 - `description` shows when Terraform asks you for a value.
 - `validation` checks the value before any change ([custom validation rules](https://developer.hashicorp.com/terraform/language/block/variable#validation)). `can(cidrnetmask(...))` is true only for an IPv4 range in CIDR form.
 
-`security_networks.tf`: below the first line, add:
+`networks.tf`: below the first line, add:
 
 ```hcl
 # No policy uses this zone. Its range comes from office_cidr in terraform.tfvars.
@@ -61,7 +61,7 @@ See [`okta_network_zone`](https://github.com/okta/terraform-provider-okta/blob/v
 
 ## Steps
 
-1. **Write the code.** In a text editor, add the variable to `test-tenant/variables.tf` and the zone to `security_networks.tf`. Then, in `test-tenant/`:
+1. **Write the code.** In a text editor, add the variable to `test-tenant/variables.tf` and the zone to `networks.tf`. Then, in `test-tenant/`:
 
    ```
    terraform fmt
@@ -73,7 +73,7 @@ See [`okta_network_zone`](https://github.com/okta/terraform-provider-okta/blob/v
 
    ```
    cp ../labs/12_network_zones/answer/variables.tf .
-   cp ../labs/12_network_zones/answer/security_networks.tf .
+   cp ../labs/12_network_zones/answer/networks.tf .
    ```
 
 2. **Set the value.** Open `terraform.tfvars` and add this as a new line:

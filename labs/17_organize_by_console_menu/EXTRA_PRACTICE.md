@@ -9,7 +9,7 @@ You finished the basics in [BASICS.md](BASICS.md). This page is optional practic
 - Do them in the order below. Each answer builds on the one before.
 - Each follows the lab's steps:
   1. Make the folder.
-  2. Move the files, and delete each moved file's first comment line and the blank line after it.
+  2. Move each file whose first line names the menu into the folder, under the same name. Delete its first comment line and the blank line after it.
   3. Write the new files.
   4. Update `main.tf` and the other references.
   5. Write `moves.tf`.
@@ -18,13 +18,13 @@ You finished the basics in [BASICS.md](BASICS.md). This page is optional practic
   8. Run `terraform apply`.
   9. Delete `moves.tf`.
 - After each, `plan` must show `Plan: 0 to add, 0 to change, 0 to destroy.`
-- `practice.tf`, `directory_users.tf` and practice_users stay in the root folder, so every other page's exercise answers still work.
+- `practice.tf`, `users.tf` and practice_users stay in the root folder, so every other page's exercise answers still work.
 
 ## customizations
 
 Ticket: the branding team wants its own folder to review.
 
-Build a folder `customizations/` with `brands.tf` (the brand, the `okta_themes` data source and the theme, moved from `customizations_brands.tf`) and `versions.tf` (okta). The module has no inputs and no outputs. `main.tf` gains `module "customizations"`. `moves.tf` moves `okta_brand.partner_portal` and `okta_theme.partner_portal`; a data source needs no `moved` block.
+Build a folder `customizations/` with `brands.tf` (the brand, the `okta_themes` data source and the theme, moved from the root folder) and `versions.tf` (okta). The module has no inputs and no outputs. `main.tf` gains `module "customizations"`. `moves.tf` moves `okta_brand.partner_portal` and `okta_theme.partner_portal`; a data source needs no `moved` block.
 
 Provider page: [modules](https://developer.hashicorp.com/terraform/language/modules), [moved block](https://developer.hashicorp.com/terraform/language/block/moved).
 
@@ -35,7 +35,7 @@ Expected plan: two `has moved to module.customizations...` lines and `Plan: 0 to
 <details>
 <summary>Answer</summary>
 
-`customizations/brands.tf`: `customizations_brands.tf` moved here, without its first line and the blank line after it. No other change.
+`customizations/brands.tf`: the root `brands.tf` moved here, without its first line and the blank line after it. No other change.
 
 `customizations/versions.tf`:
 
@@ -94,13 +94,13 @@ Ticket: each app owner wants one file for their app.
 
 Build a folder `applications/` with one file per app, named for the app:
 
-- `salesforce.tf`: the Salesforce app, with its `lifecycle` block, and its group assignment, moved from `applications_apps.tf`. They read two input variables instead of root objects.
+- `salesforce.tf`: the Salesforce app, with its `lifecycle` block, and its group assignment, moved from `apps.tf`. They read two input variables instead of root objects.
 - `variables.tf`: `app_salesforce_users_id` and `salesforce_policy_id`, both `string`.
 - `versions.tf` (okta).
 
 The Everyone data source is a group, so it moves to `directory/groups.tf`, and `directory/outputs.tf` gains an output `everyone_group_id`. The root `everyone_group_id` output reads `module.directory.everyone_group_id`. `main.tf` gains `module "applications"`, passing `app_salesforce_users_id = module.directory.app_salesforce_users_id` and `salesforce_policy_id = okta_app_signon_policy.salesforce_policy.id`. `moves.tf` moves `okta_app_oauth.salesforce` and `okta_app_group_assignments.salesforce`.
 
-`applications_apps.tf` leaves the root folder: its app and assignment go to `applications/salesforce.tf`, and its Everyone data source goes to `directory/groups.tf`. Delete `applications_apps.tf` once it is empty. A copy left in the root folder declares each block twice.
+`apps.tf` is the file whose first line names Applications, but it splits instead of moving under its name: its app and assignment go to `applications/salesforce.tf`, and its Everyone data source goes to `directory/groups.tf`. Delete `apps.tf` from the root folder once it is empty. A copy left in the root folder declares each block twice.
 
 Provider page: [modules](https://developer.hashicorp.com/terraform/language/modules), [moved block](https://developer.hashicorp.com/terraform/language/block/moved).
 
@@ -111,7 +111,7 @@ Expected plan: two `has moved to module.applications...` lines and `Plan: 0 to a
 <details>
 <summary>Answer</summary>
 
-`applications_apps.tf`: deleted from the root folder.
+`apps.tf`: deleted from the root folder.
 
 `applications/salesforce.tf`:
 
@@ -252,7 +252,7 @@ Ticket: the security team wants every Security menu object in one folder.
 
 Build a folder `security/` with:
 
-- `policies.tf`, `networks.tf`, `api.tf` and `identity_providers.tf`, moved from the four `security_` files.
+- `policies.tf`, `networks.tf`, `api.tf` and `identity_providers.tf`: the four root files whose first line names a Security menu, moved here under the same names.
 - `versions.tf` (okta and tls).
 - `variables.tf`: `dept_group_ids` (`map(string)`), `practice_users_id` (`string`) and `office_cidr` (`string`). The root variable keeps the validation.
 - `outputs.tf`: `salesforce_policy_id`.
@@ -268,7 +268,7 @@ Expected plan: 12 `has moved to module.security...` lines and `Plan: 0 to add, 0
 <details>
 <summary>Answer</summary>
 
-`security/networks.tf` and `security/identity_providers.tf`: `security_networks.tf` and `security_identity_providers.tf` moved here, each without its first line and the blank line after it. No other change.
+`security/networks.tf` and `security/identity_providers.tf`: the root `networks.tf` and `identity_providers.tf` moved here, each without its first line and the blank line after it. No other change.
 
 `security/policies.tf`:
 

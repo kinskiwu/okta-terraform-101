@@ -19,7 +19,7 @@ Goal: one block makes all four department groups, and `plan` shows only moves.
 
 The four department groups differ only in name and description. A map holds `key = value` pairs inside `{ }`, like the `dept_group_ids` output. A `locals` block names a map of those two values, and `for_each` makes one group per map entry. Each group's address becomes `okta_group.departments["<key>"]`, so `moved` blocks tell Terraform the old and new addresses are the same groups.
 
-`directory_groups.tf`: replace the four department blocks, `dept_it`, `dept_engineering`, `dept_sales` and `dept_growth`, with this. Put it after the file's comments, above `practice_users`:
+`groups.tf`: replace the four department blocks, `dept_it`, `dept_engineering`, `dept_sales` and `dept_growth`, with this. Put it after the file's comments, above `practice_users`:
 
 ```hcl
 locals {
@@ -59,9 +59,9 @@ Four references still name the old addresses. Change each one:
 
 | File | Old | New |
 |---|---|---|
-| `directory_group_rules.tf` | `group_assignments = [okta_group.dept_engineering.id]` | `group_assignments = [okta_group.departments["dept_engineering"].id]` |
-| `security_policies.tf`, first rule | `groups_included = [okta_group.dept_engineering.id]` | `groups_included = [okta_group.departments["dept_engineering"].id]` |
-| `security_policies.tf`, second rule | `groups_included = [okta_group.dept_sales.id]` | `groups_included = [okta_group.departments["dept_sales"].id]` |
+| `group_rules.tf` | `group_assignments = [okta_group.dept_engineering.id]` | `group_assignments = [okta_group.departments["dept_engineering"].id]` |
+| `policies.tf`, first rule | `groups_included = [okta_group.dept_engineering.id]` | `groups_included = [okta_group.departments["dept_engineering"].id]` |
+| `policies.tf`, second rule | `groups_included = [okta_group.dept_sales.id]` | `groups_included = [okta_group.departments["dept_sales"].id]` |
 | `outputs.tf`, `dept_group_ids` | `okta_group.dept_it.id`, and the same for the other three | `okta_group.departments["dept_it"].id`, and the same for the other three |
 
 ## Steps
@@ -74,7 +74,7 @@ Four references still name the old addresses. Change each one:
 
    Expected result: four lines such as `"dept_it" = "00g..."`, one per department group. Keep them in a note.
 
-2. **Write the changes.** In a text editor, make the changes above in `test-tenant/directory_groups.tf`, `directory_group_rules.tf`, `security_policies.tf` and `outputs.tf`, and create `moves.tf` in `test-tenant/`. Then, in `test-tenant/`:
+2. **Write the changes.** In a text editor, make the changes above in `test-tenant/groups.tf`, `group_rules.tf`, `policies.tf` and `outputs.tf`, and create `moves.tf` in `test-tenant/`. Then, in `test-tenant/`:
 
    ```
    terraform fmt
@@ -85,9 +85,9 @@ Four references still name the old addresses. Change each one:
    Short on time or stuck? Copy the answers instead:
 
    ```
-   cp ../labs/16_department_groups/answer/directory_groups.tf .
-   cp ../labs/16_department_groups/answer/directory_group_rules.tf .
-   cp ../labs/16_department_groups/answer/security_policies.tf .
+   cp ../labs/16_department_groups/answer/groups.tf .
+   cp ../labs/16_department_groups/answer/group_rules.tf .
+   cp ../labs/16_department_groups/answer/policies.tf .
    cp ../labs/16_department_groups/answer/outputs.tf .
    cp ../labs/16_department_groups/answer/moves.tf .
    ```

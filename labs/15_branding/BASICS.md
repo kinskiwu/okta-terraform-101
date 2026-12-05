@@ -21,7 +21,7 @@ Okta makes one theme with every brand. `okta_theme` takes over that theme instea
 
 `data.okta_themes.partner_portal.themes` is a set ("Set of Object" on the provider page). A set has no order, so `[0]` fails on it. `tolist` turns it into a list, and `[0]` takes the first item ([tolist](https://developer.hashicorp.com/terraform/language/functions/tolist)).
 
-`customizations_brands.tf`: below the first line, add:
+`brands.tf`: below the first line, add:
 
 ```hcl
 # No domain uses this brand, so its theme reaches no user.
@@ -61,7 +61,7 @@ See [`okta_brand`](https://github.com/okta/terraform-provider-okta/blob/v8.0.0/d
 
 ## Steps
 
-1. **Write the code.** In a text editor, add the three blocks to `test-tenant/customizations_brands.tf`. Then, in `test-tenant/`:
+1. **Write the code.** In a text editor, add the three blocks to `test-tenant/brands.tf`. Then, in `test-tenant/`:
 
    ```
    terraform fmt
@@ -72,7 +72,7 @@ See [`okta_brand`](https://github.com/okta/terraform-provider-okta/blob/v8.0.0/d
    Short on time or stuck? Copy the answer instead:
 
    ```
-   cp ../labs/15_branding/answer/customizations_brands.tf .
+   cp ../labs/15_branding/answer/brands.tf .
    ```
 
 2. **Preview the change.**
