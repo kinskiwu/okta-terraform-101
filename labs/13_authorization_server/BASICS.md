@@ -1,0 +1,151 @@
+# Authorization server
+
+Start here. This page is the lab: do every step. [EXTRA_PRACTICE.md](EXTRA_PRACTICE.md) is optional and comes after.
+
+Goal: a custom authorization server, Expense API, with a scope, a claim, a policy and a rule exists, and Terraform refuses to delete the server.
+
+## New words
+
+- [authorization server](../../docs/glossary.md#authorization-server)
+- [lifecycle block](../../docs/glossary.md#lifecycle-block)
+
+## You need
+
+- [Network zones](../12_network_zones/BASICS.md) done.
+- `test-tenant/` holds the files from the earlier labs.
+
+## What to build
+
+An authorization server issues tokens for one API. Its scope, claim, policy and rule are children: each names the server's ID, so Terraform creates the server first. The `lifecycle` block with `prevent_destroy` makes Terraform refuse any plan that would delete the server.
+
+`security_api.tf`: below the first line, add:
+
+```hcl
+resource "okta_auth_server" "expense_api" {
+  name        = "Expense API"
+  description = "Issues tokens for the Expense API"
+  audiences   = ["api://expense-api"]
+
+  # Terraform refuses any plan that would delete this server.
+  lifecycle {
+    prevent_destroy = true
+  }
+}
+
+resource "okta_auth_server_scope" "expenses_read" {
+  auth_server_id = okta_auth_server.expense_api.id
+  name           = "expenses.read"
+}
+
+resource "okta_auth_server_claim" "email" {
+  auth_server_id = okta_auth_server.expense_api.id
+  name           = "email"
+  claim_type     = "RESOURCE"
+  value          = "user.email"
+}
+
+resource "okta_auth_server_policy" "expense_api_policy" {
+  auth_server_id   = okta_auth_server.expense_api.id
+  name             = "Expense API policy"
+  description      = "Who can get tokens for the Expense API"
+  priority         = 1
+  client_whitelist = ["ALL_CLIENTS"]
+}
+
+# practice_users has no members, so this rule lets no one get a token.
+resource "okta_auth_server_policy_rule" "practice_users_rule" {
+  auth_server_id       = okta_auth_server.expense_api.id
+  policy_id            = okta_auth_server_policy.expense_api_policy.id
+  name                 = "Practice users rule"
+  priority             = 1
+  grant_type_whitelist = ["authorization_code"]
+  group_whitelist      = [okta_group.practice_users.id]
+}
+```
+
+The required arguments of each resource, from the provider pages:
+
+| Resource | Required arguments |
+|---|---|
+| [`okta_auth_server`](https://github.com/okta/terraform-provider-okta/blob/v8.0.0/docs/resources/auth_server.md) | `name`, `audiences` (Okta supports one value) |
+| [`okta_auth_server_scope`](https://github.com/okta/terraform-provider-okta/blob/v8.0.0/docs/resources/auth_server_scope.md) | `auth_server_id`, `name` |
+| [`okta_auth_server_claim`](https://github.com/okta/terraform-provider-okta/blob/v8.0.0/docs/resources/auth_server_claim.md) | `auth_server_id`, `claim_type`, `name`, `value` |
+| [`okta_auth_server_policy`](https://github.com/okta/terraform-provider-okta/blob/v8.0.0/docs/resources/auth_server_policy.md) | `auth_server_id`, `client_whitelist`, `description`, `name`, `priority` |
+| [`okta_auth_server_policy_rule`](https://github.com/okta/terraform-provider-okta/blob/v8.0.0/docs/resources/auth_server_policy_rule.md) | `auth_server_id`, `grant_type_whitelist`, `name`, `policy_id`, `priority` |
+
+The org's default authorization server stays out of Terraform. This lab makes its own server.
+
+## Steps
+
+1. **Write the code.** In a text editor, add the five blocks to `test-tenant/security_api.tf`, with the `lifecycle` block. Then run `terraform fmt`.
+
+   Short on time or stuck? Copy the answer instead:
+
+   ```
+   cp ../labs/13_authorization_server/answer/security_api.tf .
+   ```
+
+2. **Preview the change.**
+
+   ```
+   terraform plan
+   ```
+
+   Expected result: `Plan: 5 to add, 0 to change, 0 to destroy.`
+
+3. **Create the server.**
+
+   ```
+   terraform apply
+   ```
+
+   Type `yes` when asked. Expected result: `Apply complete! Resources: 5 added, 0 changed, 0 destroyed.` The output shows `okta_auth_server.expense_api: Creation complete` before the other four start: references set the order, parent first.
+
+4. **Try to delete everything.** `-destroy` plans to delete every object Terraform manages.
+
+   ```
+   terraform plan -destroy
+   ```
+
+   Expected result: `Error: Instance cannot be destroyed`, naming `okta_auth_server.expense_api`. Nothing changes.
+
+5. **Watch the destroy order.** Cut the `okta_auth_server_policy` and `okta_auth_server_policy_rule` blocks out of `security_api.tf` and keep them in a note. Then run:
+
+   ```
+   terraform plan
+   ```
+
+   Expected result: `Plan: 0 to add, 0 to change, 2 to destroy.` `prevent_destroy` does not stop this, because it guards only the server. Run `terraform apply` and type `yes`. The output shows the rule destroyed before the policy starts: children go first.
+
+6. **Put them back.** Paste the two blocks back into `security_api.tf`, or copy the answer again. Run `terraform plan`.
+
+   Expected result: `Plan: 2 to add, 0 to change, 0 to destroy.` Run `terraform apply` and type `yes`. Expected result: `Apply complete! Resources: 2 added, 0 changed, 0 destroyed.`
+
+## Check
+
+In the Admin Console, **Security > API > Authorization Servers** lists Expense API with the audience `api://expense-api`. Open it:
+
+- **Scopes** lists expenses.read.
+- **Claims** lists email.
+- **Access Policies** lists Expense API policy, with Practice users rule.
+
+Compare your files with `answer/` if `plan` differs from the expected result.
+
+## What you learned
+
+- Terraform creates a parent before its children, and destroys children before the parent.
+- `prevent_destroy` makes any plan that deletes the object fail.
+- Deleting the `lifecycle` block removes the guard with it.
+
+## At work
+
+- Put `prevent_destroy` on objects whose loss breaks sign-in for many apps, such as an authorization server ([what deletes a real object](../../docs/concepts.md#what-deletes-a-real-object)).
+- Never manage the org's default authorization server in a lab project.
+
+## Extra practice
+
+Optional: [EXTRA_PRACTICE.md](EXTRA_PRACTICE.md) has a custom admin role and resource set that are never assigned. Skip it if you like; the next lab does not need it.
+
+## Next lab
+
+[Identity providers](../14_identity_providers/BASICS.md)
