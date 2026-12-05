@@ -146,19 +146,21 @@ Goal: `terraform plan` in `test-tenant/` reads your configuration and reports no
 
 10. **Check your files.**
 
+    Short on time or stuck? Copy the two `.tf` files from the answer first, and write `terraform.tfvars` as in step 9:
+
+    ```
+    cp ../labs/setup/answer/providers.tf .
+    cp ../labs/setup/answer/variables.tf .
+    ```
+
+    Then run:
+
     ```
     terraform fmt
     ls
     ```
 
     Expected result: `ls` lists `okta.pem`, `providers.tf`, `terraform.tfvars` and `variables.tf`.
-
-    Short on time or stuck? Copy the two `.tf` files from the answer instead, then write `terraform.tfvars` as in step 9:
-
-    ```
-    cp ../labs/setup/answer/providers.tf .
-    cp ../labs/setup/answer/variables.tf .
-    ```
 
 11. **Download the provider.**
 

@@ -130,8 +130,9 @@ okta-terraform-101/
 
 ```
 test-tenant/
+├── README.md
 ├── providers.tf
-├── variables.tf                    # credentials
+├── variables.tf                    # credential variables, no values
 ├── outputs.tf
 ├── groups.tf
 ├── users.tf
@@ -202,9 +203,9 @@ Lab details:
   3. Create the tenant, using a separate browser profile from any work Okta account. The sign-up needs a business email: Okta rejects personal domains such as Gmail and allows one Integrator Free Plan org per email ([org defaults](https://developer.okta.com/docs/reference/org-defaults/)).
   4. Create the service app by following Okta's [Enable Terraform access](https://developer.okta.com/docs/guides/terraform-enable-org-access/main/) guide, generating the key in the Admin Console. The console shows the key as JWK by default; switch to the PEM view.
   5. Copy the PEM key as is into a new file, `test-tenant/okta.pem`. The console shows the private key only once. No `openssl` conversion is needed: provider 8.0.0 reads both `BEGIN RSA PRIVATE KEY` (PKCS#1) and `BEGIN PRIVATE KEY` (PKCS#8) keys ([`sdk/v2_requestExecutor.go` at v8.0.0](https://github.com/okta/terraform-provider-okta/blob/v8.0.0/sdk/v2_requestExecutor.go)). Okta's guide still tells readers to convert to PKCS#1; that step predates the provider's PKCS#8 support.
-  6. Write `providers.tf`, `variables.tf` and `terraform.tfvars` from the page, which explains each line. `answer/` holds the two `.tf` files.
-  7. Open a terminal in `test-tenant/` and check the location with `pwd` and `ls`.
-  8. Before the first `plan`, confirm the org name in `terraform.tfvars` matches the new tenant's URL.
+  6. Open a terminal in `test-tenant/` and check the location with `pwd`.
+  7. Write `providers.tf`, `variables.tf` and `terraform.tfvars` from the page, which explains each line, and confirm the org name in `terraform.tfvars` matches the new tenant's URL. `answer/` holds the two `.tf` files.
+  8. Check the files with `terraform fmt` and `ls`.
   9. Run `terraform init` and `terraform plan`. With no resources yet, `plan` does not configure the provider or contact the tenant, so wrong credentials still show no changes; the first sign-in is first_group's `apply`.
 - **first_group.** The resource address `okta_group.okta_admins` stays the same in every lab. Its `apply` is the first call to the tenant, so its "If you see this instead" line covers `invalid_client`, `invalid_scope` and 403.
 - **many_groups.** Three plain `okta_group` blocks, one per department, and an output that lists their IDs through references. `okta_group.okta_admins` is left as it is, so nothing is recreated.
