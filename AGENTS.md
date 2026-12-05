@@ -11,3 +11,7 @@ they ask for a live test too. When a guard blocks a command, stop and hand the
 command to the person.
 
 To tutor a learner, use the okta-tutor skill in .agents/skills/okta-tutor/.
+
+To test the tutor, run .agents/skills/okta-tutor/evals/run.sh. It turns off
+auto-memory, user settings and MCP servers, so results match what a learner
+gets. Read every failed check in its transcript before trusting it.
