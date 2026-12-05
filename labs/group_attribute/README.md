@@ -10,11 +10,11 @@ Goal: every group Terraform manages shows a custom attribute, Managed by Terrafo
 
 - [drift](../drift/README.md) done.
 - `test-tenant/` holds the setup files and `groups.tf`, `outputs.tf`, `users.tf`, `group_rules.tf`, `apps.tf`, `policies.tf` and `moves.tf`.
-- The service app has the `okta.schemas.manage` scope from setup, as [tenant setup](../../docs/tenant_setup.md#scopes) lists.
+- The service app has the `okta.schemas.manage` [scope](../../docs/tenant_setup.md#scopes).
 
 ## What to build
 
-A group's description says what the group is for. To mark which groups Terraform manages, this lab adds a separate attribute to the Okta group profile, so the console shows it on every group's profile.
+The description says what a group is for, so a separate attribute on the group profile marks which groups Terraform manages.
 
 `schemas.tf` (new): add the attribute to the group profile with `okta_group_schema_property.managed_by_terraform`: `index = "managedByTerraform"`, `title = "Managed by Terraform"`, `type = "boolean"` and description `True when Terraform manages this group`.
 
@@ -38,7 +38,7 @@ See [`okta_group_schema_property`](https://github.com/okta/terraform-provider-ok
 
    Short on time or stuck? Copy the answers instead:
 
-   ```bash
+   ```
    cp ../labs/group_attribute/answer/schemas.tf .
    cp ../labs/group_attribute/answer/groups.tf .
    ```
@@ -49,7 +49,7 @@ See [`okta_group_schema_property`](https://github.com/okta/terraform-provider-ok
    terraform plan
    ```
 
-   Expected result: `Plan: 1 to add, 5 to change, 0 to destroy.` The new object is the schema property. The five groups change in place: each gains `custom_profile_attributes`.
+   Expected result: `Plan: 1 to add, 5 to change, 0 to destroy.` The schema property is added, and each of the five groups gains `custom_profile_attributes` in place.
 
    If you see this instead: a 403 error. The service app lacks the Super Administrator role. See [errors](../../docs/tenant_setup.md#errors).
 
@@ -60,7 +60,6 @@ See [`okta_group_schema_property`](https://github.com/okta/terraform-provider-ok
    ```
 
    Type `yes` when asked. Expected result: `Apply complete! Resources: 1 added, 5 changed, 0 destroyed.`
-
 
 4. **Confirm Terraform and Okta agree.**
 
@@ -79,13 +78,12 @@ Compare your files with `answer/` if `plan` differs from the expected result.
 
 ## What you learned
 
-- A custom attribute on the group profile can carry facts about a group, such as who manages it, and leaves the description for the group's purpose.
+- A custom group attribute can record who manages a group, leaving the description for its purpose.
 - `custom_profile_attributes` sets custom attributes as JSON, built with `jsonencode`.
-- `depends_on` orders blocks that Okta needs in a set order but no reference links.
 
 ## At work
 
-- Changing the group profile needs the `okta.schemas.manage` scope. A least-privilege custom role needs the matching permission too ([production](../../docs/production.md#custom-least-privilege-roles)).
+- A least-privilege custom role needs permission to change the group profile, as well as the `okta.schemas.manage` scope ([production](../../docs/production.md#custom-least-privilege-roles)).
 - The attribute is a label, not a lock. Admins can still edit a managed group in the console; [drift](../drift/README.md) shows it.
 
 ## Next lab
