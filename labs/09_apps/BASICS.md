@@ -22,7 +22,8 @@ Goal: an OpenID Connect (OIDC) web app named Salesforce is assigned to a new gro
 `applications_apps.tf`: below its first line, create the app, assign it to app_salesforce_users, and read the built-in Everyone group.
 
 - `okta_app_oauth.salesforce`, with `label = "Salesforce"`, `type = "web"`, `grant_types = ["authorization_code"]`, `response_types = ["code"]`, `redirect_uris = ["http://localhost:8080/authorization-code/callback"]` and `omit_secret = true`.
-- `okta_app_group_assignments.salesforce`, which assigns the app to app_salesforce_users through a nested block, and a `data` block that reads the Everyone group:
+- `okta_app_group_assignments.salesforce`, which assigns the app to app_salesforce_users through a nested block.
+- A `data` block that reads the Everyone group:
 
   ```hcl
   resource "okta_app_group_assignments" "salesforce" {
@@ -39,14 +40,14 @@ Goal: an OpenID Connect (OIDC) web app named Salesforce is assigned to a new gro
   }
   ```
 
+The app is not assigned to Everyone. A `data` block only reads, so Terraform never changes or deletes the Everyone group.
+
 `app_id = ...` is an argument: it has `=` and sets one value. `group { ... }` is a nested block: it has no `=`, and you repeat it once per group. Provider pages list nested blocks under "Nested Schema".
 
 The app is a generic OIDC web app named Salesforce. It is not the Okta Integration Network's Salesforce integration and signs no one in to Salesforce.
 
 - Okta recommends the authorization code flow for web apps ([Okta guide](https://developer.okta.com/docs/guides/implement-grant-type/authcode/main/)), so `grant_types = ["authorization_code"]` and `response_types = ["code"]`.
 - `redirect_uris` is where Okta sends the user back with the code. `localhost` works because the lab runs no real app.
-
-The app is not assigned to Everyone. A `data` block only reads, so Terraform never changes or deletes the Everyone group.
 
 Okta generates a client secret for the app. By default the provider stores it in the [state file](../../docs/glossary.md#state-file) in plain text. `omit_secret = true` keeps it out of state, because this lab never uses the secret.
 
@@ -66,7 +67,7 @@ Okta generates a client secret for the app. By default the provider stores it in
 
 See [`okta_app_oauth`](https://github.com/okta/terraform-provider-okta/blob/v8.0.0/docs/resources/app_oauth.md), [`okta_app_group_assignments`](https://github.com/okta/terraform-provider-okta/blob/v8.0.0/docs/resources/app_group_assignments.md) and the [`okta_group` data source](https://github.com/okta/terraform-provider-okta/blob/v8.0.0/docs/data-sources/group.md) for every argument.
 
-`outputs.tf`: at the end, add an output named `everyone_group_id`, with description `Okta ID of the built-in Everyone group, read but not managed`. Its value is the id of `data.okta_group.everyone`. It shows that the data source read an object Terraform does not manage.
+`outputs.tf`: at the end, add an output named `everyone_group_id`, with description `Okta ID of the built-in Everyone group, read but not managed`. Its value is the id of `data.okta_group.everyone`.
 
 ## Steps
 
@@ -113,6 +114,8 @@ See [`okta_app_oauth`](https://github.com/okta/terraform-provider-okta/blob/v8.0
    At the `>` prompt, type `data.okta_group.everyone.id` and press Enter. Then type `okta_app_oauth.salesforce.label` and press Enter. Type `exit` to leave.
 
    Expected result: the Everyone group's ID in quotes, the same value as `everyone_group_id`, then `"Salesforce"`. The console evaluates any expression against your files and state, and changes nothing.
+
+   If you see this instead: `Reference to undeclared resource` after `okta_group.everyone.id`. The `data.` prefix is missing; Terraform reads data sources as `data.<type>.<name>`.
 
 ## Check
 

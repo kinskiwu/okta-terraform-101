@@ -13,11 +13,11 @@ Each exercise starts from the provider page's Required list. Write those argumen
 
 ## zendesk
 
-Ticket: support wants Zendesk single sign-on through SAML.
+Ticket: support wants Zendesk single sign-on through [SAML](../../docs/glossary.md#saml).
 
 Build `okta_app_saml.zendesk` with these values, and `okta_app_group_assignments.zendesk`, which assigns it to `okta_group.practice_users` the way the Salesforce assignment does in the basics:
 
-```
+```hcl
 label                    = "Zendesk"
 sso_url                  = "https://zendesk.example.com/saml/acs"
 recipient                = "https://zendesk.example.com/saml/acs"
@@ -56,7 +56,7 @@ Provider pages: [`okta_app_saml`](https://github.com/okta/terraform-provider-okt
 
 Guard: the service provider URLs are placeholders on `example.com`, so the app signs no one in to Zendesk, and it is assigned only to practice_users.
 
-If you see this instead: `You do not have permission to access the feature you are requesting`. Your org lacks the `ADVANCED_SSO` feature flag. Email `dev-inquiries@okta.com` to request it ([`okta_app_saml`](https://github.com/okta/terraform-provider-okta/blob/v8.0.0/docs/resources/app_saml.md)). Until then, skip this exercise: delete every line below the first line of `practice.tf`.
+If `apply` shows this instead: `You do not have permission to access the feature you are requesting`. Your org lacks the `ADVANCED_SSO` feature flag. Email `dev-inquiries@okta.com` to request it ([`okta_app_saml`](https://github.com/okta/terraform-provider-okta/blob/v8.0.0/docs/resources/app_saml.md)). Until then, skip this exercise: delete every line below the first line of `practice.tf`.
 
 Expected plan: `2 to add`. Check: **Applications and Resources > Applications > Zendesk > Sign On** shows SAML 2.0. Teardown: `2 to destroy`.
 
@@ -99,7 +99,7 @@ Provider pages: [`okta_app_bookmark`](https://github.com/okta/terraform-provider
 
 Guard: a link only, assigned to practice_users.
 
-Use `okta_app_group_assignment` or `okta_app_group_assignments` for an app, not both: `okta_app_group_assignments` reads every group assigned to the app and removes the ones it does not list.
+Use `okta_app_group_assignment` or `okta_app_group_assignments` for an app, not both ([At work](BASICS.md#at-work)).
 
 Expected plan: `2 to add`. Teardown: `2 to destroy`.
 
@@ -184,7 +184,7 @@ Provider page: [`okta_app_three_field`](https://github.com/okta/terraform-provid
 
 Guard: the URL is a placeholder, and no one is assigned.
 
-Seven arguments are Required here, against two for a bookmark. The provider page is the only way to know that.
+Seven arguments are Required here, against two for a bookmark. The provider page is the only way to know that. The argument names also differ from workday's (`*_selector` here, `*_field` there); take them from the provider page.
 
 Expected plan: `1 to add`. Try next: change `extra_field_value`, and `plan` shows `1 to change`. Teardown: `1 to destroy`.
 
@@ -260,7 +260,22 @@ resource "okta_app_secure_password_store" "dropbox" {
 
 Ticket: cloud engineers want the AWS catalog app.
 
-Build `okta_app_saml.aws` (`preconfigured_app = "amazon_aws"`, label `Amazon Web Services`) and `okta_app_saml_app_settings.aws`, which holds the catalog app's settings for `okta_app_saml.aws`.
+Build `okta_app_saml.aws` (`preconfigured_app = "amazon_aws"`, label `Amazon Web Services`) and `okta_app_saml_app_settings.aws`, which holds the catalog app's settings for `okta_app_saml.aws`. Its `settings` argument takes these values:
+
+```hcl
+settings = jsonencode({
+  appFilter          = "okta"
+  awsEnvironmentType = "aws.amazon"
+  groupFilter        = "aws_(?{{accountid}}\\d+)_(?{{role}}[a-zA-Z0-9+=,.@\\-_]+)"
+  joinAllRoles       = false
+  loginURL           = "https://console.aws.amazon.com/ec2/home"
+  roleValuePattern   = "arn:aws:iam::$${accountid}:saml-provider/OKTA,arn:aws:iam::$${accountid}:role/$${role}"
+  sessionDuration    = 3200
+  useGroupMapping    = false
+})
+```
+
+Copy `groupFilter` from here, not from the provider page: its example writes `\\\\d`, which sends Okta a literal backslash. Here `\\d` reaches Okta as `\d`.
 
 Provider pages: [`okta_app_saml`](https://github.com/okta/terraform-provider-okta/blob/v8.0.0/docs/resources/app_saml.md), [`okta_app_saml_app_settings`](https://github.com/okta/terraform-provider-okta/blob/v8.0.0/docs/resources/app_saml_app_settings.md).
 
@@ -381,7 +396,7 @@ resource "okta_principal_rate_limits" "reporting_service" {
 
 ## bamboohr
 
-Ticket: HR wants Jordan Lee assigned to BambooHR with an employee ID attribute.
+Ticket: HR wants Jordan Lee assigned to BambooHR, and an employee ID attribute added to the app's user profile.
 
 Build:
 
