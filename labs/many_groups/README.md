@@ -1,6 +1,6 @@
 # many_groups
 
-Goal: three department groups appear in the Admin Console. An output prints their IDs.
+Goal: three more department groups appear in the Admin Console. An output prints all four department IDs.
 
 ## New words
 
@@ -14,7 +14,7 @@ Goal: three department groups appear in the Admin Console. An output prints thei
 
 ## What to build
 
-`groups.tf`: keep `okta_group.okta_admins` as it is, and add three blocks below it:
+`groups.tf`: keep `okta_group.dept_it` as it is, and add three blocks below it:
 
 ```
 resource "okta_group" "dept_engineering" {
@@ -39,6 +39,7 @@ resource "okta_group" "dept_marketing" {
 output "dept_group_ids" {
   description = "Okta ID of each department group"
   value = {
+    dept_it          = okta_group.dept_it.id
     dept_engineering = okta_group.dept_engineering.id
     dept_sales       = okta_group.dept_sales.id
     dept_marketing   = okta_group.dept_marketing.id
@@ -72,7 +73,7 @@ output "dept_group_ids" {
    terraform plan
    ```
 
-   Expected result: `Plan: 3 to add, 0 to change, 0 to destroy.` The new addresses are `okta_group.dept_engineering`, `okta_group.dept_sales` and `okta_group.dept_marketing`. okta_admins is not in the plan.
+   Expected result: `Plan: 3 to add, 0 to change, 0 to destroy.` The new addresses are `okta_group.dept_engineering`, `okta_group.dept_sales` and `okta_group.dept_marketing`. dept_it is not in the plan.
 
    If you see this instead: `No configuration files`. The terminal is not in `test-tenant/`. See [errors](../../docs/tenant_setup.md#errors).
 
@@ -82,7 +83,7 @@ output "dept_group_ids" {
    terraform apply
    ```
 
-   Type `yes` when asked. Expected result: `Apply complete! Resources: 3 added, 0 changed, 0 destroyed.` and `dept_group_ids` with three IDs.
+   Type `yes` when asked. Expected result: `Apply complete! Resources: 3 added, 0 changed, 0 destroyed.` and `dept_group_ids` with four IDs.
 
 4. **Print the output again.**
 
@@ -94,7 +95,7 @@ output "dept_group_ids" {
 
 ## Check
 
-In the Admin Console, open **Directory > Groups**. dept_engineering, dept_sales and dept_marketing are listed next to okta_admins.
+In the Admin Console, open **Directory > Groups**. dept_engineering, dept_sales and dept_marketing are listed next to dept_it.
 
 Compare your file with `answer/` if `plan` differs from the expected result.
 

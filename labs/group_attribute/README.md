@@ -27,7 +27,7 @@ The description says what a group is for, so a separate attribute on the group p
 
 See [`okta_group_schema_property`](https://github.com/okta/terraform-provider-okta/blob/v8.0.0/docs/resources/group_schema_property.md) for every argument.
 
-`groups.tf`: in every group block (okta_admins, the three department groups and app_salesforce_users), add `custom_profile_attributes = jsonencode({ managedByTerraform = true })` and `depends_on = [okta_group_schema_property.managed_by_terraform]`.
+`groups.tf`: in every group block (the four department groups and app_salesforce_users), add `custom_profile_attributes = jsonencode({ managedByTerraform = true })` and `depends_on = [okta_group_schema_property.managed_by_terraform]`.
 
 - `custom_profile_attributes` takes JSON ([`okta_group`](https://github.com/okta/terraform-provider-okta/blob/v8.0.0/docs/resources/group.md)). `jsonencode` turns `{ managedByTerraform = true }` into that JSON.
 - Okta accepts a custom attribute on a group only after it exists in the group profile ([Okta API](https://developer.okta.com/docs/api/openapi/okta-management/management/tags/group/other/listgroups)). No reference links the group blocks to the schema block, so `depends_on` sets the order.

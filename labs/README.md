@@ -7,8 +7,8 @@ Run every Terraform command in `test-tenant/`, your project. Each lab page says 
 | Lab | What you see when it works |
 |---|---|
 | [setup](setup/README.md) | `terraform plan` in `test-tenant/` reads your configuration and reports no changes. |
-| [first_group](first_group/README.md) | One group, okta_admins, appears in the Admin Console. |
-| [many_groups](many_groups/README.md) | Three department groups, one block each, appear in the Admin Console. An output prints their IDs. |
+| [first_group](first_group/README.md) | One group, dept_it, appears in the Admin Console. |
+| [many_groups](many_groups/README.md) | Three more department groups, one block each, appear in the Admin Console. An output prints all four department IDs. |
 | [users](users/README.md) | Three staged test users with a department appear under Directory > People. |
 | [group_rules](group_rules/README.md) | A group rule places users into a department group by department. |
 | [import](import/README.md) | A group made by hand in the Admin Console comes under Terraform. `plan` then shows no changes. |

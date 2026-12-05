@@ -92,11 +92,11 @@ A `removed` block stops Terraform from managing an object. With `destroy = false
 
 ### Resource
 
-A `resource` block describes one Okta object that Terraform manages, such as a group. Its first label is the type, `okta_group`. Its second label is your name for it, `okta_admins`. Introduced in [first_group](../labs/first_group/README.md). See [Resources](https://developer.hashicorp.com/terraform/language/resources).
+A `resource` block describes one Okta object that Terraform manages, such as a group. Its first label is the type, `okta_group`. Its second label is your name for it, `dept_it`. Introduced in [first_group](../labs/first_group/README.md). See [Resources](https://developer.hashicorp.com/terraform/language/resources).
 
 ### Resource address
 
-The name Terraform tracks an object by: its type and name, such as `okta_group.okta_admins`. `terraform state list` prints the addresses. In the labs the name matches the Okta object's name, and policy and rule names end in `_policy`, `_rule` or `_rules`. HashiCorp's [style guide](https://developer.hashicorp.com/terraform/language/style) leaves the type out, such as `okta_group.admins`, so expect both styles in other code. Introduced in [move_resources](../labs/move_resources/README.md). See [Resource addressing](https://developer.hashicorp.com/terraform/cli/state/resource-addressing).
+The name Terraform tracks an object by: its type and name, such as `okta_group.dept_it`. `terraform state list` prints the addresses. In the labs the name matches the Okta object's name, and policy and rule names end in `_policy`, `_rule` or `_rules`. HashiCorp's [style guide](https://developer.hashicorp.com/terraform/language/style) leaves the type out, such as `okta_group.admins`, so expect both styles in other code. Introduced in [move_resources](../labs/move_resources/README.md). See [Resource addressing](https://developer.hashicorp.com/terraform/cli/state/resource-addressing).
 
 ### SAML
 
