@@ -48,7 +48,7 @@ A public repo that teaches Okta administrators who have never used Terraform to 
 | Folder layout | One complete folder per lab (credentials copied into each); per-lab folders with symlinks (fail on Windows by default); per-lab folders with environment variables (reload every terminal, fragile on Windows); a run folder that calls each lab as a module (modules on day one); **one run folder plus one folder per lab holding its page and files** | The last: one place to run Terraform, credentials written once, each lab's teaching next to its code |
 | Lab flow | Swap one `main.tf` per lab and `destroy` each time (unlike real projects); repo is the finished project with git tags per step (needs git, costly upkeep); **grow one project across labs** | Grow: the learner ends with a project shaped like a real one |
 | File names | One file per lab, named for the lab (never overwrites, but the result does not look like a real project); **one file per Okta object type** | Object type: `groups.tf`, `users.tf`, `group_rules.tf`, `apps.tf`, `policies.tf` |
-| Tool | Terraform; OpenTofu | Terraform: Okta's guides and the provider docs use it, and it reaches the widest audience. The glossary notes that OpenTofu runs the same code |
+| Tool | Terraform; OpenTofu | Terraform: Okta's guides and the provider docs use it, and it reaches the widest audience. `production.md` notes that OpenTofu runs most Terraform code unchanged |
 | State | Local; remote | Local. `production.md` explains remote state |
 | Auth | API token; **OAuth 2.0 service app with a private key** | Service app, per Okta's guidance; `api_token` is legacy |
 | Configuration | Ship `providers.tf` and `variables.tf` in `test-tenant/`; **the learner writes them in setup** | Write: the sign-in configuration is what an admin most needs to read and debug at work. The finished files sit in `labs/setup/answer/` |
@@ -72,7 +72,7 @@ okta-terraform-101/
 │   └── settings.json               # denies Read of *.tfvars and *.pem
 ├── docs/
 │   ├── design.md                   # this file
-│   ├── glossary.md                 # every term the labs use, in admin words
+│   ├── glossary.md                 # every term the pages link to, in admin words
 │   ├── concepts.md                 # desired state, plans, deletes, recovery, policies
 │   ├── tenant_setup.md             # what Okta's setup guide misses, error table
 │   └── production.md               # how real projects differ
@@ -202,15 +202,15 @@ Lab details:
   1. Fork the repo on GitHub, install git, and `git clone` the fork. A fork of a public repo is always public ([GitHub docs](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/working-with-forks/about-permissions-and-visibility-of-forks)), so the step warns: push only what `.gitignore` allows, never use `git add -f`, and keep the key named `okta.pem`. A learner who wants their work private downloads the ZIP (Code > Download ZIP) instead.
   2. Install Terraform from HashiCorp's [install page](https://developer.hashicorp.com/terraform/install).
   3. Create the tenant, using a separate browser profile from any work Okta account. The sign-up needs a business email: Okta rejects personal domains such as Gmail and allows one Integrator Free Plan org per email ([org defaults](https://developer.okta.com/docs/reference/org-defaults/)).
-  4. Create the service app by following Okta's [Enable Terraform access](https://developer.okta.com/docs/guides/terraform-enable-org-access/main/) guide, generating the key in the Admin Console. The console shows the key as JWK by default; switch to the PEM view.
-  5. Copy the PEM key as is into a new file, `test-tenant/okta.pem`. The console shows the private key only once. No `openssl` conversion is needed: provider 8.0.0 reads both `BEGIN RSA PRIVATE KEY` (PKCS#1) and `BEGIN PRIVATE KEY` (PKCS#8) keys ([`sdk/v2_requestExecutor.go` at v8.0.0](https://github.com/okta/terraform-provider-okta/blob/v8.0.0/sdk/v2_requestExecutor.go)). Okta's guide still tells readers to convert to PKCS#1; that step predates the provider's PKCS#8 support.
+  4. Create the service app by following Okta's [Enable Terraform access](https://developer.okta.com/docs/guides/terraform-enable-org-access/main/) guide, generating the key in the Admin Console. Click **PEM** to show the key in PEM format.
+  5. Copy the PEM key as is into a new file, `test-tenant/okta.pem`. The console shows the private key only once. No `openssl` conversion is needed: provider 8.0.0 reads both `BEGIN RSA PRIVATE KEY` (PKCS#1) and `BEGIN PRIVATE KEY` (PKCS#8) keys ([provider docs at v8.0.0](https://github.com/okta/terraform-provider-okta/blob/v8.0.0/docs/index.md)). Okta's guide still tells readers to convert to PKCS#1; that step predates the provider's PKCS#8 support.
   6. Open a terminal in `test-tenant/` and check the location with `pwd`.
   7. Write `providers.tf`, `variables.tf` and `terraform.tfvars` from the page, which explains each line, and confirm the org name in `terraform.tfvars` matches the new tenant's URL. `answer/` holds the two `.tf` files.
   8. Check the files with `terraform fmt` and `ls`.
   9. Run `terraform init` and `terraform plan`. With no resources yet, `plan` does not configure the provider or contact the tenant, so wrong credentials still show no changes; the first sign-in is first_group's `apply`.
 - **first_group.** The resource address `okta_group.okta_admins` stays the same in every lab. Its `apply` is the first call to the tenant, so its "If you see this instead" line covers `invalid_client`, `invalid_scope` and 403.
 - **many_groups.** Three plain `okta_group` blocks, one per department, and an output that lists their IDs through references. `okta_group.okta_admins` is left as it is, so nothing is recreated.
-- **users.** At most three users, `status = "STAGED"`, `@example.com` logins. Staged users get no activation email. The small count keeps the tenant well inside the free plan's 10-active-user limit.
+- **users.** At most three users, `status = "STAGED"`, `@example.com` logins. Staged users get no activation email until activated ([activate users](https://help.okta.com/oie/en-us/content/topics/users-groups-profiles/usgp-activate-user-account.htm)). The small count keeps the tenant well inside the free plan's 10-active-user limit.
 - **group_rules.** Group rules assign STAGED users, so membership shows under the department group's People tab without activating anyone.
 - **import.** The learner creates a group named app_zoom_users in the Admin Console. Steps:
   1. Write the import block from the page into `imports.tf`, with the group ID from the console URL.
@@ -220,7 +220,6 @@ Lab details:
   5. Run `plan` until it shows only "1 to import", then `terraform apply`.
   6. Run `plan` again; it shows no changes.
 
-  Policy rules are not imported here: their IDs are not in the console URL.
 - **app.** `okta_app_oauth` plus `okta_app_group_assignments` with nested `group {}` blocks, assigning the app to its own group, app_salesforce_users, which the lab adds to `groups.tf`. The app is a generic OIDC app named Salesforce, not the Okta Integration Network's Salesforce integration, and the page says so. A data source reads the built-in Everyone group and an output in `outputs.tf` prints its ID, to show reading an object Terraform does not manage. The app is not assigned to Everyone. `omit_secret = true` keeps the client secret out of state, because no lab uses it ([provider docs](https://github.com/okta/terraform-provider-okta/blob/v8.0.0/docs/resources/app_oauth.md)).
 - **app_sign_on_policy.** Uses `okta_app_signon_policy` plus the consolidated `okta_app_signon_policy_rules`, which applies all rules in order as one unit. The rules:
   - Every rule sets an explicit priority.
@@ -243,7 +242,7 @@ Lab details:
 
 ## README sections
 
-- **Before you start:** use a test tenant, recommending a new Integrator Free Plan tenant or the 30-day free trial (bold), state what the labs change, and leave the choice to the learner's judgment; for learners new to git, a link to GitHub's [Set up Git](https://docs.github.com/en/get-started/git-basics/set-up-git) guide and the ZIP option; use a separate browser profile; your fork is public, so `terraform.tfvars`, `okta.pem` and state files never leave your machine.
+- **Before you start:** use a test tenant, recommending a new Integrator Free Plan tenant or the 30-day free trial (bold), state what the labs change; for learners new to git, a link to GitHub's [Set up Git](https://docs.github.com/en/get-started/git-basics/set-up-git) guide and the ZIP option; use a separate browser profile; your fork is public, so `terraform.tfvars`, `okta.pem` and state files never leave your machine.
 - **How you learn:** after Get started, five lines at most: each lab page says what to write in `test-tenant/` and keeps the finished files in `answer/`; write it yourself, use Claude Code or Codex as a tutor, or copy the answer and read it.
 - **Before you paste an error anywhere:** remove the org URL, client ID and email addresses from it.
 - **Keep your tenant:** an Integrator Free Plan org is deactivated after 90 days with no sign-in, so sign in at least once every 90 days.
@@ -256,8 +255,7 @@ Lab details:
 
 ## Authentication
 
-- An **API Services** app using OAuth 2.0 client credentials with a private key, created through Okta's [Enable Terraform access](https://developer.okta.com/docs/guides/terraform-enable-org-access/main/) guide. The provider docs recommend OAuth 2.0 ([docs/index.md](https://github.com/okta/terraform-provider-okta/blob/master/docs/index.md)).
-- `api_token` appears once, in the glossary, as legacy.
+- An **API Services** app using OAuth 2.0 client credentials with a private key, created through Okta's [Enable Terraform access](https://developer.okta.com/docs/guides/terraform-enable-org-access/main/) guide. The provider docs recommend OAuth 2.0 ([docs/index.md](https://github.com/okta/terraform-provider-okta/blob/v8.0.0/docs/index.md)).
 - **Scopes,** granted once in setup and listed once in `providers.tf`: `okta.groups.manage`, `okta.users.manage`, `okta.apps.manage`, `okta.policies.manage`, `okta.schemas.manage`. The scopes in `providers.tf` must match the scopes granted to the app. The `.manage` scopes include read access.
 - **Roles.** The tenant owner, who is a Super Administrator, grants the scopes; Okta requires that role for granting scopes. The service app gets **Super Administrator** for the labs: Organization Administrator cannot manage app sign-on policies ([admin role comparison](https://help.okta.com/oie/en-us/content/topics/security/administrators-admin-comparison.htm)). `production.md` covers custom least-privilege roles.
 - **What `docs/tenant_setup.md` adds to Okta's guide:**
@@ -266,7 +264,7 @@ Lab details:
   - the `base_url` value
   - the private key is shown only once
   - an error table: 401 or `invalid_client` (wrong client ID, key ID or key); `invalid_scope` (`providers.tf` requests a scope not granted to the app, the standard OAuth error for this case per [RFC 6749 section 5.2](https://www.rfc-editor.org/rfc/rfc6749#section-5.2)); 403 (the app lacks the admin role); 429 (rate limit); and "No configuration files" (wrong folder)
-- **Credentials** live in `test-tenant/terraform.tfvars` and `test-tenant/okta.pem`, both gitignored. Okta's guide calls `.tfvars` fine for getting started, not for production secrets.
+- **Credentials** live in `test-tenant/terraform.tfvars` and `test-tenant/okta.pem`, both gitignored. For production, Okta's guide says to keep the private key in a secrets management system.
 
 ## Versions
 
@@ -283,7 +281,7 @@ Lab details:
 
 | Page | Content |
 |---|---|
-| `glossary.md` | Each term the labs use, in admin words, with the lab that introduces it; also `api_token`, which the labs do not use |
+| `glossary.md` | Each term a page links to, in admin words, with the lab that introduces it. An entry no page links to is cut |
 | `tenant_setup.md` | What Okta's guide leaves out (see Authentication), plus the error table |
 | `concepts.md` | The ideas the labs rely on: desired state, reading a plan, what deletes a real object, recovering from a failed apply or lost state, and which Okta policy applies. Labs link to the section they need |
 | `production.md` | Ideas to look up for production, without one prescribed design: environments, how a change moves, state and secrets, custom least-privilege roles, rate limits, what belongs in Terraform at work, deprovisioning users, adopting an existing tenant, and tools (OpenTofu, Pulumi, Terragrunt, Atlantis, OpenTaco, HCP Terraform) |
