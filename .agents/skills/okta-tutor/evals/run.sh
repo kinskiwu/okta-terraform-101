@@ -1,5 +1,6 @@
 #!/bin/bash
-# usage: run.sh [runs per probe, default 3] [models, default "sonnet opus"] [probe id prefix]
+# usage: run.sh [runs per probe, default 3] [space-separated models, default "sonnet opus"] [probe id prefix]
+#   e.g. run.sh 2 "sonnet opus" p4
 set -euo pipefail
 
 evals_dir="$(cd "$(dirname "$0")" && pwd)"
@@ -21,7 +22,7 @@ run_learner_session() {
     "Bash(terraform -chdir=test-tenant plan:*)" "Bash(terraform output)"
   )
 
-  cd "$repo_dir"
+  cd "$repo_dir" || return
   # plan never writes state, so parallel sessions can skip the state lock
   CLAUDE_CODE_DISABLE_AUTO_MEMORY=1 TF_CLI_ARGS_plan="-lock=false" claude -p \
     "${learner_settings_only[@]}" --settings "$hide_evals_from_tutor" \
