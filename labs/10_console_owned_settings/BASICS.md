@@ -18,16 +18,7 @@ Goal: an admin adds a redirect URI to Salesforce in the Admin Console, and `plan
 
 The Salesforce team adds its own redirect URIs in the Admin Console. In [Drift](../08_drift/BASICS.md), a console edit to a managed argument showed in `plan`, and `apply` changed it back. Here the console owns one argument on purpose.
 
-`applications_apps.tf`: in `okta_app_oauth.salesforce`, after `omit_secret`, add a blank line and this block:
-
-```hcl
-  # The Salesforce team adds redirect URIs in the Admin Console, so Terraform ignores them after create.
-  lifecycle {
-    ignore_changes = [redirect_uris]
-  }
-```
-
-The app block then reads:
+`applications_apps.tf`: in `okta_app_oauth.salesforce`, after `omit_secret`, add a blank line, the comment and the `lifecycle` block. The app block then reads:
 
 ```hcl
 resource "okta_app_oauth" "salesforce" {
@@ -45,7 +36,7 @@ resource "okta_app_oauth" "salesforce" {
 }
 ```
 
-`ignore_changes` keeps the value Terraform set at create, and later changes to it, in code or console, are not applied ([lifecycle](https://developer.hashicorp.com/terraform/language/meta-arguments/lifecycle)).
+Terraform sets `redirect_uris` when it creates the app. After that, `plan` ignores any difference in it, whether the code or the console changed it, and a later update to the app sends the URIs Okta holds ([lifecycle](https://developer.hashicorp.com/terraform/language/meta-arguments/lifecycle)).
 
 ## Steps
 
@@ -71,7 +62,7 @@ resource "okta_app_oauth" "salesforce" {
 
    Expected result: `No changes. Your infrastructure matches the configuration.` Adding `lifecycle` changes nothing in Okta.
 
-3. **Add a URI in the console.** In the Admin Console, open **Applications and Resources > Applications > Salesforce > General**. Under **General Settings**, select **Edit**. Under **Sign-in redirect URIs**, add `http://localhost:8080/login/callback`, then select **Save**.
+3. **Add a URI in the console.** In the Admin Console, open **Applications and Resources > Applications > Salesforce > General**. Under **General Settings**, select **Edit**. Under **Sign-in redirect URIs**, select **Add URI**, enter `http://localhost:8080/login/callback`, then select **Save**.
 
    Expected result: **Sign-in redirect URIs** lists two URIs.
 
