@@ -1,5 +1,4 @@
 *.tfvars
-!*.tfvars.example
 *.pem
 *.tfstate
 *.tfstate.*

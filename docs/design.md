@@ -51,6 +51,7 @@ A public repo that teaches Okta administrators who have never used Terraform to 
 | Tool | Terraform; OpenTofu | Terraform: Okta's guides and the provider docs use it, and it reaches the widest audience. The glossary notes that OpenTofu runs the same code |
 | State | Local; remote | Local. `production.md` explains remote state |
 | Auth | API token; **OAuth 2.0 service app with a private key** | Service app, per Okta's guidance; `api_token` is legacy |
+| Configuration | Ship `providers.tf` and `variables.tf` in `test-tenant/`; **the learner writes them in setup** | Write: the sign-in configuration is what an admin most needs to read and debug at work. The finished files sit in `labs/setup/answer/` |
 | Lab code | Copy the finished file; fill in a starter file copied from the lab folder; **write in `test-tenant/` from the lab page, answer in `answer/`** | Write from the page: typing the code builds the skill an admin needs to read and write Terraform, and no second set of `.tf` files looks like the real project. Copying the answer is the catch-up path |
 | Agent help | None; coach only; **tutor to the request** | Tutor to the request: the `okta-tutor` skill coaches by default and does more when the learner asks. It never reads the credentials: Claude Code enforces this with a deny rule, Codex follows the text |
 
@@ -78,7 +79,8 @@ okta-terraform-101/
 ├── labs/
 │   ├── README.md                   # lab list: order and what each lab shows
 │   ├── setup/
-│   │   └── README.md
+│   │   ├── README.md
+│   │   └── answer/                 # finished providers.tf, variables.tf
 │   ├── first_group/
 │   │   ├── README.md
 │   │   └── answer/                 # finished groups.tf
@@ -115,17 +117,14 @@ okta-terraform-101/
 │       ├── README.md
 │       └── answer/                 # finished apps.tf, groups.tf
 └── test-tenant/                    # the only folder Terraform runs in
-    ├── providers.tf                # version constraints, provider block, scopes
-    ├── variables.tf                # credential variables
-    ├── terraform.tfvars.example    # copy to terraform.tfvars
-    └── .terraform.lock.hcl         # provider checksums
+    └── README.md                   # one line: the learner writes every file here
 ```
 
 - Lab folders are not numbered. The order lives in the lab list, `labs/README.md`, and each lab page links to the next. A new lab adds a folder and a row; no folder is renamed.
 - `test-tenant/` plays the part of a development environment. `production.md` notes that real layouts vary by company.
-- `.gitignore`: `*.tfvars` with `!*.tfvars.example`, `*.pem`, `*.tfstate`, `*.tfstate.*`, `.terraform/`, `*.tfplan`, `crash.log`, `.claude/worktrees/`, `.claude/settings.local.json`.
+- `.gitignore`: `*.tfvars`, `*.pem`, `*.tfstate`, `*.tfstate.*`, `.terraform/`, `*.tfplan`, `crash.log`, `.claude/worktrees/`, `.claude/settings.local.json`.
 - The tutor applies when someone is learning the labs. `AGENTS.md` holds the one hard rule, for every session: never read, ask for or repeat `okta.pem`, `terraform.tfvars` or the service app's client ID. Codex reads it directly ([Codex](https://learn.chatgpt.com/docs/agent-configuration/agents-md)). It points to the tutor, `.agents/skills/okta-tutor/SKILL.md`, which Codex, Copilot, Cursor and Gemini CLI load when a learner asks for tutoring ([Codex skills](https://learn.chatgpt.com/docs/build-skills), [Copilot skills](https://docs.github.com/en/copilot/concepts/agents/about-agent-skills), [Cursor skills](https://cursor.com/docs/skills), [Gemini CLI skills](https://geminicli.com/docs/cli/skills/)). Claude Code does not read `.agents/skills/`, so `CLAUDE.md` imports both files in every session ([memory](https://code.claude.com/docs/en/memory)). Neither file holds lab values; those stay on the lab pages.
-- `.claude/settings.json` denies Claude Code's `Read` of `**/*.tfvars` and `**/*.pem`, which also stops `cat`, `head`, `tail`, `sed` and `tee` on them, but not a script or `grep -r` ([permissions](https://code.claude.com/docs/en/permissions)). `terraform.tfvars.example` stays readable. Codex gets the rule only as text in `AGENTS.md`.
+- `.claude/settings.json` denies Claude Code's `Read` of `**/*.tfvars` and `**/*.pem`, which also stops `cat`, `head`, `tail`, `sed` and `tee` on them, but not a script or `grep -r` ([permissions](https://code.claude.com/docs/en/permissions)). Codex gets the rule only as text in `AGENTS.md`.
 
 `test-tenant/` after the last lab:
 
@@ -141,8 +140,7 @@ test-tenant/
 ├── policies.tf
 ├── moves.tf
 ├── schemas.tf
-├── terraform.tfvars.example
-├── .terraform.lock.hcl
+├── .terraform.lock.hcl             # made by terraform init
 ├── terraform.tfvars                # gitignored
 ├── okta.pem                        # gitignored
 ├── terraform.tfstate               # gitignored, made by Terraform
@@ -182,7 +180,7 @@ Each lab page has these sections, in order:
 
 | Lab | Files | Goal |
 |---|---|---|
-| setup | nothing; the learner makes `terraform.tfvars` and `okta.pem` | `terraform plan` in `test-tenant/` reads the configuration and reports no changes |
+| setup | `providers.tf`, `variables.tf`; the learner also makes `terraform.tfvars` and `okta.pem` | `terraform plan` in `test-tenant/` reads the configuration and reports no changes |
 | first_group | `groups.tf` | One group, okta_admins, appears in the Admin Console. Also covers `init`, `fmt`, `validate`, `plan`, `apply`, `state list`, `state show`, and why the lock file and state file exist |
 | many_groups | `groups.tf`, `outputs.tf` | Three department groups are created, one block each, and an output prints their IDs |
 | users | `users.tf` | Three staged test users with a `department` attribute appear under Directory > People |
@@ -204,7 +202,7 @@ Lab details:
   3. Create the tenant, using a separate browser profile from any work Okta account. The sign-up needs a business email: Okta rejects personal domains such as Gmail and allows one Integrator Free Plan org per email ([org defaults](https://developer.okta.com/docs/reference/org-defaults/)).
   4. Create the service app by following Okta's [Enable Terraform access](https://developer.okta.com/docs/guides/terraform-enable-org-access/main/) guide, generating the key in the Admin Console. The console shows the key as JWK by default; switch to the PEM view.
   5. Copy the PEM key as is into a new file, `test-tenant/okta.pem`. The console shows the private key only once. No `openssl` conversion is needed: provider 8.0.0 reads both `BEGIN RSA PRIVATE KEY` (PKCS#1) and `BEGIN PRIVATE KEY` (PKCS#8) keys ([`sdk/v2_requestExecutor.go` at v8.0.0](https://github.com/okta/terraform-provider-okta/blob/v8.0.0/sdk/v2_requestExecutor.go)). Okta's guide still tells readers to convert to PKCS#1; that step predates the provider's PKCS#8 support.
-  6. Copy `terraform.tfvars.example` to `terraform.tfvars` and fill it in.
+  6. Write `providers.tf`, `variables.tf` and `terraform.tfvars` from the page, which explains each line. `answer/` holds the two `.tf` files.
   7. Open a terminal in `test-tenant/` and check the location with `pwd` and `ls`.
   8. Before the first `plan`, confirm the org name in `terraform.tfvars` matches the new tenant's URL.
   9. Run `terraform init` and `terraform plan`. With no resources yet, `plan` does not configure the provider or contact the tenant, so wrong credentials still show no changes; the first sign-in is first_group's `apply`.
@@ -273,11 +271,11 @@ Lab details:
 | Tool | Version | Why |
 |---|---|---|
 | Terraform | `required_version = ">= 1.8.5"`; labs tested on 1.17.2 | 1.8.5 is the floor Okta's import guide states, and covers `moved` and `removed` blocks; 1.17.2 was the latest release on 2026-11-30 ([install](https://developer.hashicorp.com/terraform/install)) |
-| `okta/okta` provider | `version = "~> 8.0"`; the lock file holds 8.0.0 | 8.0.0 is the latest, released 2026-11-24 ([releases](https://github.com/okta/terraform-provider-okta/releases)). `~> 8.0` allows 8.x and blocks 9.0, since major releases such as 7.0.0 and 8.0.0 have breaking changes. HashiCorp recommends a `~>` constraint for each provider of a root module ([version constraints](https://developer.hashicorp.com/terraform/language/expressions/version-constraints)) |
+| `okta/okta` provider | `version = "8.0.0"` | 8.0.0 is the latest, released 2026-11-24 ([releases](https://github.com/okta/terraform-provider-okta/releases)). Without a committed lock file, `terraform init` takes the newest version a constraint allows ([dependency lock file](https://developer.hashicorp.com/terraform/language/files/dependency-lock)), so the exact pin gives every learner the tested provider. `production.md` explains the `~>` range a shared project uses ([version constraints](https://developer.hashicorp.com/terraform/language/expressions/version-constraints)) |
 
-- Learners install the latest Terraform and never change the constraints or run `terraform init -upgrade`.
-- The committed `.terraform.lock.hcl` records provider 8.0.0 and its checksums, so every learner gets the same provider build.
-- The repo moves to a newer provider (`terraform init -upgrade`, which rewrites the lock file) only after every lab passes again on it. `labs/README.md` then records the new date and versions.
+- Learners install the latest Terraform and never change the provider version or run `terraform init -upgrade`.
+- Each learner's first `terraform init` writes `.terraform.lock.hcl` with provider 8.0.0 and its checksums. The repo commits no lock file, because the learner writes `providers.tf`.
+- The repo moves to a newer provider only after every lab passes again on it. The setup page and its answer then pin the new version, and `labs/README.md` records the new date and versions.
 
 ## docs/ plan
 
@@ -316,4 +314,4 @@ Lab details:
 
 None.
 
-TL;DR: one run folder, `test-tenant/`, grows into a real single-tenant Okta Terraform project across thirteen unnumbered labs on a free Integrator tenant; the learner writes each file from the lab page, the finished file sits in `answer/`, auth uses a private key, and `okta/okta` is constrained to `~> 8.0`.
+TL;DR: one run folder, `test-tenant/`, grows into a real single-tenant Okta Terraform project across thirteen unnumbered labs on a free Integrator tenant; the learner writes each file from the lab page, the finished file sits in `answer/`, auth uses a private key, and `okta/okta` is pinned to 8.0.0.

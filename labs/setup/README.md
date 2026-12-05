@@ -57,37 +57,118 @@ Goal: `terraform plan` in `test-tenant/` reads your configuration and reports no
 
    No key conversion is needed: provider 8.0.0 reads both PKCS#1 (`BEGIN RSA PRIVATE KEY`) and PKCS#8 (`BEGIN PRIVATE KEY`) keys ([provider source](https://github.com/okta/terraform-provider-okta/blob/v8.0.0/sdk/v2_requestExecutor.go)).
 
-6. **Open a terminal in `test-tenant/` and copy the example variables file.** Run the `cd` from the folder that holds the clone or the unzipped folder. Use `okta-terraform-101-main` in the `cd` command if you downloaded the ZIP.
+6. **Open a terminal in `test-tenant/`.** Run the `cd` from the folder that holds the clone or the unzipped folder. Use `okta-terraform-101-main` in the `cd` command if you downloaded the ZIP.
 
    ```
    cd okta-terraform-101/test-tenant
-   cp terraform.tfvars.example terraform.tfvars
-   ```
-
-   Expected result: a new `terraform.tfvars`. Open it in a text editor and set `client_id` (from the app's General tab) and `private_key_id` (the KID from step 4). The [terraform.tfvars values](../../docs/tenant_setup.md#terraformtfvars-values) table shows where to find each value.
-
-7. **Check where you are.**
-
-   ```
    pwd
-   ls
    ```
 
-   Expected result: `pwd` ends in `test-tenant`, and `ls` lists `okta.pem`, `providers.tf`, `terraform.tfvars`, `terraform.tfvars.example` and `variables.tf`.
+   Expected result: `pwd` ends in `test-tenant`.
 
-8. **Check the org name.** `org_name` in `terraform.tfvars` is the part of your tenant URL before the first dot, without `-admin`. For `https://integrator-1234567-admin.okta.com`, it is `integrator-1234567`, and `base_url` is `okta.com`.
+7. **Write `providers.tf`.** In a text editor, create `providers.tf` in `test-tenant/` and type:
+
+   ```
+   terraform {
+     required_version = ">= 1.8.5"
+
+     required_providers {
+       okta = {
+         source  = "okta/okta"
+         version = "8.0.0"
+       }
+     }
+   }
+
+   provider "okta" {
+     org_name       = var.org_name
+     base_url       = var.base_url
+     client_id      = var.client_id
+     private_key_id = var.private_key_id
+     private_key    = "${path.module}/okta.pem"
+
+     # Must match the scopes granted to the service app.
+     scopes = [
+       "okta.groups.manage",
+       "okta.users.manage",
+       "okta.apps.manage",
+       "okta.policies.manage",
+       "okta.schemas.manage",
+     ]
+   }
+   ```
+
+   - `required_version` is the oldest Terraform these labs run on.
+   - `required_providers` names the provider Terraform downloads: `okta/okta` from the Terraform Registry, version `8.0.0` exactly, the version these labs were tested on. A shared project usually allows a range instead ([production](../../docs/production.md#provider-versions)).
+   - The `provider "okta"` block says how to sign in: your org, its domain, the service app's client ID and key ID, and the key file. `var.` reads a value from a [variable](../../docs/glossary.md#variable). [`path.module`](../../docs/glossary.md#pathmodule) is this folder, so the provider finds `okta.pem` next to this file.
+   - `scopes` must match the scopes granted to the service app in step 4.
+
+   See the provider's [configuration docs](https://github.com/okta/terraform-provider-okta/blob/v8.0.0/docs/index.md) for every argument.
+
+8. **Write `variables.tf`.** Create `variables.tf` in `test-tenant/` and type:
+
+   ```
+   variable "org_name" {
+     description = "Org name from the tenant URL, without -admin, for example integrator-1234567"
+     type        = string
+   }
+
+   variable "base_url" {
+     description = "Domain from the tenant URL, for example okta.com"
+     type        = string
+   }
+
+   variable "client_id" {
+     description = "Client ID of the Terraform service app"
+     type        = string
+   }
+
+   variable "private_key_id" {
+     description = "Key ID (kid) of the service app's public key"
+     type        = string
+   }
+   ```
+
+   Each `variable` block names a value that `providers.tf` reads. The values themselves go in `terraform.tfvars`, which `.gitignore` keeps out of git, so no `.tf` file holds your tenant's details.
+
+9. **Write `terraform.tfvars`.** Create `terraform.tfvars` in `test-tenant/` and type, with your own values:
+
+   ```
+   org_name       = "integrator-1234567"
+   base_url       = "okta.com"
+   client_id      = "paste-client-id-here"
+   private_key_id = "paste-key-id-here"
+   ```
+
+   `org_name` is the part of your tenant URL before the first dot, without `-admin`. For `https://integrator-1234567-admin.okta.com`, it is `integrator-1234567`, and `base_url` is `okta.com`. Set `client_id` from the app's General tab and `private_key_id` to the KID from step 4. The [terraform.tfvars values](../../docs/tenant_setup.md#terraformtfvars-values) table shows where to find each value.
 
    Expected result: `org_name` matches the first part of your tenant URL. On the Integrator Free Plan, it reads `integrator-` followed by your tenant's number.
 
-9. **Download the provider.**
+10. **Check your files.**
 
-   ```
-   terraform init
-   ```
+    ```
+    terraform fmt
+    ls
+    ```
 
-   Expected result: `Terraform has been successfully initialized!`
+    Expected result: `ls` lists `okta.pem`, `providers.tf`, `terraform.tfvars` and `variables.tf`.
 
-10. **Read the configuration.**
+    Short on time or stuck? Copy the two `.tf` files from the answer instead, then write `terraform.tfvars` as in step 9:
+
+    ```
+    cp ../labs/setup/answer/providers.tf .
+    cp ../labs/setup/answer/variables.tf .
+    ```
+
+11. **Download the provider.**
+
+    ```
+    terraform init
+    ```
+
+    Expected result: `Terraform has been successfully initialized!` `init` also writes `.terraform.lock.hcl`, which records provider 8.0.0 and its checksums.
+
+12. **Read the configuration.**
 
     ```
     terraform plan
@@ -106,7 +187,7 @@ In the Admin Console, open **Applications > Applications** and select your servi
 ## What you learned
 
 - Terraform runs from one folder, `test-tenant/`, and reads every `.tf` file in it.
-- The provider signs in as a service app with a private key. It uses no admin password.
+- `providers.tf` says which provider to download and how it signs in: as a service app with a private key, with no admin password.
 - `terraform.tfvars` and `okta.pem` hold your credentials and never leave your machine.
 
 ## Next lab

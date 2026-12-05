@@ -14,6 +14,10 @@ A common flow: a pull request runs `terraform fmt -check`, `terraform validate` 
 
 To roll back, change the code back and apply. Terraform has no undo ([HashiCorp apply tutorial](https://developer.hashicorp.com/terraform/tutorials/cli/apply)).
 
+## Provider versions
+
+The labs pin the provider to one version, 8.0.0, so every learner runs the version the labs were tested on. A shared project usually allows a range such as `~> 8.0`, which takes new 8.x releases and blocks 9.0, and commits `.terraform.lock.hcl` so everyone gets the same build until someone runs `terraform init -upgrade` ([version constraints](https://developer.hashicorp.com/terraform/language/expressions/version-constraints), [dependency lock file](https://developer.hashicorp.com/terraform/language/files/dependency-lock)).
+
 ## State and secrets
 
 - Shared projects keep state in a [remote backend](https://developer.hashicorp.com/terraform/language/backend) with [state locking](https://developer.hashicorp.com/terraform/language/state/locking). State holds secrets in plain text ([sensitive data](https://developer.hashicorp.com/terraform/language/state/sensitive-data)).
