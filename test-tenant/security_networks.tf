@@ -1,1 +1,1 @@
-# Security > Networks. Filled in lab 12.
+# Security > Networks. Lab that fills it: Network zones.

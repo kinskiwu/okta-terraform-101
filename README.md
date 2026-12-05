@@ -6,7 +6,7 @@ They're for Okta admins who know their way around the Admin Console and want to 
 
 ## What you'll build
 
-By the last lab you'll have one Terraform project in `test-tenant/`, laid out the way a real one is. Terraform creates and manages a small tenant for you: four department groups and two more groups with a custom Managed by Terraform attribute, three staged test users, a group rule, an OpenID Connect (OIDC) web app with its sign-on policy, a network zone, an authorization server, a SAML identity provider, and a brand with its theme.
+By the last lab you'll have one Terraform project in `test-tenant/`, laid out the way a real one is. Terraform creates and manages a small tenant for you: six groups, each with a custom Managed by Terraform attribute (four department groups, practice_users and app_salesforce_users), three staged test users, a group rule, an OpenID Connect (OIDC) web app with its sign-on policy, a network zone, an authorization server, a SAML identity provider, and a brand with its theme.
 
 Along the way you'll practice the everyday work of running Okta with Terraform:
 
@@ -23,18 +23,18 @@ Please use a test tenant. The labs make real changes: they give a service app Su
 
 Use a separate browser profile from any work Okta account, so you never sign in to the wrong org by mistake.
 
-New to Git? Install it with GitHub's [Set up Git](https://docs.github.com/en/get-started/git-basics/set-up-git) guide, or skip Git and download the files as a ZIP. The [setup lab](labs/01_setup/BASICS.md) walks through both.
+New to Git? Install it with GitHub's [Set up Git](https://docs.github.com/en/get-started/git-basics/set-up-git) guide, or skip Git and download the files as a ZIP. [Setup](labs/01_setup/BASICS.md) walks through both.
 
-If you fork this repo, your fork is public ([GitHub docs](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/working-with-forks/about-permissions-and-visibility-of-forks)). `.gitignore` keeps `terraform.tfvars`, `okta.pem` and state files out of git, so they stay on your machine.
+If you fork this repo (copy it to your own GitHub account, as Setup does), your fork is public ([GitHub docs](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/working-with-forks/about-permissions-and-visibility-of-forks)). `.gitignore` keeps `terraform.tfvars`, `okta.pem` and state files out of git, so they stay on your machine.
 
 ## How to work through the labs
 
-Start with [setup](labs/01_setup/BASICS.md), then follow the order in the [lab list](labs/README.md). Each lab page tells you what to write in `test-tenant/`. When a lab links to a section of [concepts](docs/concepts.md), read that section before you go on.
+Start with [Setup](labs/01_setup/BASICS.md), then follow the order in the [lab list](labs/README.md), which also says what each lab folder holds. Each lab page tells you what to write in `test-tenant/`. When a lab links to a section of [concepts](docs/concepts.md), read that section before you go on.
 
-Each lab folder has `BASICS.md`, the lab. Most also have `EXTRA_PRACTICE.md`, optional exercises you do one at a time in `test-tenant/practice.tf`. Labs that change files keep the finished files in `answer/`. How you use them is up to you:
+How you work through a lab is up to you:
 
 - Write the code yourself from the lab page and the docs it links.
-- Use Claude Code or Codex as a tutor. Open the repo and say "teach me the next lab".
+- Use Claude Code or Codex as a tutor. Open the repo folder in Claude Code or Codex and say "teach me the next lab".
 - If you're short on time, copy the answer and read through it.
 
 **I highly recommend typing the code yourself.** A coding agent can write it faster, but typing each block builds the muscle memory you need to write Terraform on your own.
@@ -51,9 +51,11 @@ Okta deactivates an Integrator Free Plan org if nobody signs in for 90 days ([or
 
 ## When you're done
 
-If you don't need what the labs made anymore, you can delete all of it. Empty `practice.tf` first if an exercise is still in it, and remove extra lines you added to `terraform.tfvars`.
+If you don't need what the labs made anymore, you can delete all of it. Keep `terraform.tfvars` as it is: `destroy` still needs every value in it.
 
-Open `security_api.tf` (or `security/api.tf` if you did the optional extra practice of the last lab) and delete the `lifecycle` block that holds `prevent_destroy`; otherwise `destroy` stops with `Instance cannot be destroyed`.
+If an exercise is still in `practice.tf`, tear it down first, as its page says, so that `destroy` deletes only what the labs made. Most exercises tear down when you delete every line below the first line of `practice.tf`, run `terraform plan`, check the destroy count, and run `terraform apply`. The profile_enrollment exercise in Sign-on policies extra practice uses a [removed block](docs/glossary.md#removed-block) instead. Afterwards, `practice.tf` holds only its first line.
+
+Open `security_api.tf` (or `security/api.tf` if you did the [Organize by console menu extra practice](labs/17_organize_by_console_menu/EXTRA_PRACTICE.md)) and delete the [lifecycle block](docs/glossary.md#lifecycle-block) that holds `prevent_destroy`; otherwise `destroy` stops with `Instance cannot be destroyed`.
 
 Then, in `test-tenant/`, see what would go:
 

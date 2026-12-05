@@ -1,6 +1,6 @@
 # Glossary
 
-Terms the labs use, in Admin Console words, in alphabetical order. Each entry names the lab that introduces it. An earlier page that uses the term links here.
+Terms the labs use, in Admin Console words, in alphabetical order. Each entry names the lab that introduces it. Any page that uses a term before its lab links here.
 
 ### Argument
 
@@ -64,7 +64,7 @@ An `import` block brings an existing Okta object under Terraform. It names the o
 
 ### Lifecycle block
 
-A `lifecycle` block inside a resource changes how Terraform treats it: `ignore_changes` leaves listed arguments to the console ([Console-owned settings](../labs/10_console_owned_settings/BASICS.md)), `prevent_destroy` refuses any plan that deletes the object ([Authorization server](../labs/13_authorization_server/BASICS.md)). Deleting the block removes the guard. See [lifecycle](https://developer.hashicorp.com/terraform/language/meta-arguments/lifecycle).
+A `lifecycle` block inside a resource changes how Terraform treats it: `ignore_changes` leaves listed arguments to the console ([Console-owned settings](../labs/10_console_owned_settings/BASICS.md)), `prevent_destroy` refuses any plan that deletes the object ([Authorization server](../labs/13_authorization_server/BASICS.md)). Deleting the block removes the guard. Introduced in [Console-owned settings](../labs/10_console_owned_settings/BASICS.md). See [lifecycle](https://developer.hashicorp.com/terraform/language/meta-arguments/lifecycle).
 
 ### Locals
 
@@ -72,7 +72,7 @@ A `locals` block names a value used inside the configuration, such as the depart
 
 ### Lock file
 
-`.terraform.lock.hcl` records the exact provider version `init` installed and its checksums, which prove a download is the expected file. `providers.tf` allows any 8.x version with `~> 8.0`; the lock file records which one. The repo includes it in `test-tenant/`, so every learner gets the same build. [Identity providers](../labs/14_identity_providers/BASICS.md) adds the tls provider, and `init` records it here. Introduced in [Setup](../labs/01_setup/BASICS.md). See [Dependency lock file](https://developer.hashicorp.com/terraform/language/files/dependency-lock).
+`.terraform.lock.hcl` records the exact provider version `init` installed and its checksums, which prove a download is the expected file. `providers.tf` allows a range of versions ([provider](#provider)); the lock file records which one. The repo includes it in `test-tenant/`, so every learner gets the same build. [Identity providers](../labs/14_identity_providers/BASICS.md) adds the tls provider, and `init` records it here. Introduced in [Setup](../labs/01_setup/BASICS.md). See [Dependency lock file](https://developer.hashicorp.com/terraform/language/files/dependency-lock).
 
 ### Module
 
@@ -116,7 +116,7 @@ A `removed` block stops Terraform from managing an object. With `destroy = false
 
 ### Replace
 
-`-/+` in a plan: Terraform deletes the object and creates a new one with a new ID. `terraform apply -replace=<address>` asks for it. Introduced in [Change and delete](../labs/03_change_and_delete/BASICS.md). See [plan](https://developer.hashicorp.com/terraform/cli/commands/plan).
+Terraform deletes the object and creates a new one with a new ID; [Read a plan before you apply](concepts.md#read-a-plan-before-you-apply) gives its plan symbol. `terraform apply -replace=<address>` asks for it. Introduced in [Change and delete](../labs/03_change_and_delete/BASICS.md). See [plan](https://developer.hashicorp.com/terraform/cli/commands/plan).
 
 ### Resource
 
@@ -156,7 +156,7 @@ An interactive prompt that evaluates an expression, such as `data.okta_group.eve
 
 ### Validation
 
-A `validation` block in a variable checks its value before any change, and prints its `error_message` when the check fails. Introduced in [Network zones](../labs/12_network_zones/BASICS.md). See [custom validation rules](https://developer.hashicorp.com/terraform/language/values/variables#custom-validation-rules).
+A `validation` block in a variable checks its value before any change, and prints its `error_message` when the check fails. Introduced in [Network zones](../labs/12_network_zones/BASICS.md). See [custom validation rules](https://developer.hashicorp.com/terraform/language/block/variable#validation).
 
 ### Variable
 

@@ -1,1 +1,1 @@
-# Security > Identity Providers. Filled in lab 14.
+# Security > Identity Providers. Lab that fills it: Identity providers.

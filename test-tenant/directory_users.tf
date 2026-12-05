@@ -1,1 +1,1 @@
-# Directory > People. Filled in lab 04.
+# Directory > People. Lab that fills it: People.

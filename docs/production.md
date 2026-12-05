@@ -19,7 +19,7 @@ A common flow: a pull request runs `terraform fmt -check`, `terraform validate` 
 
 ## Custom least-privilege roles
 
-The labs grant every scope in `providers.tf` at once so no lab stops for a scope step. At work, grant only the scopes a project uses. The labs give the service app Super Administrator ([why](../labs/01_setup/BASICS.md), step 4). At work, look up [custom admin roles](https://help.okta.com/oie/en-us/content/topics/security/custom-admin-role/custom-admin-roles.htm) and resource sets, so the app can change only what Terraform manages. Each new resource type then needs a scope on the app, the same scope in `providers.tf`, and the matching role permission.
+The labs grant every scope in `providers.tf` at once so no lab stops for a scope step, and give the service app Super Administrator; step 4 of [Setup](../labs/01_setup/BASICS.md) says why. At work, grant only the scopes a project uses, and look up [custom admin roles](https://help.okta.com/oie/en-us/content/topics/security/custom-admin-role/custom-admin-roles.htm) and resource sets, so the app can change only what Terraform manages. Each new resource type then needs a scope on the app, the same scope in `providers.tf`, and the matching role permission.
 
 ## Rate limits
 

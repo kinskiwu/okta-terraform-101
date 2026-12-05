@@ -1,1 +1,1 @@
-# Customizations > Brands. Filled in lab 15.
+# Customizations > Brands. Lab that fills it: Branding.
