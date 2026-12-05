@@ -17,7 +17,7 @@ A public repo that teaches Okta administrators who have never used Terraform to 
 ## Non-goals
 
 - Building a production setup. Environments, remote state, CI and secrets managers are explained in `docs/production.md`, not built.
-- Resources that need paid Okta features, outside accounts or DNS: device assurance, Identity Governance, Identity Threat Protection, custom domains, multibrand, external identity providers, custom authorization servers.
+- Resources that need paid Okta features, outside accounts or DNS: device assurance, Identity Governance, Identity Threat Protection, custom domains, external identity providers.
 - A catalog of every provider resource. A new resource becomes a new lab only when it teaches something and runs on a free tenant.
 
 ## Anti-goals
@@ -27,10 +27,11 @@ A public repo that teaches Okta administrators who have never used Terraform to 
 - The repo contains any real employer, person or tenant identifier. Well-known app product names, such as Salesforce, are allowed in example names.
 - Okta's published examples are copied without being run on the provider version in [Versions](#versions).
 - A lab policy applies to the Everyone group, to the learner's own admin account, or to the Dashboard or Admin Console apps. Any of these can lock the learner out.
+- A lab grants a `.manage` scope on authenticators, or a lab's Terraform code manages a password policy, activates an MFA policy, assigns an admin role, sets a network zone to `BLOCKLIST`, turns on self-registration, or holds a secret as a literal. `okta.policies.manage` also covers password and MFA policies, so this rule, not the scope list, keeps password policies and active MFA policies out.
 
 ## Constraints
 
-- **Basic syntax.** One resource block per Okta object, with no `for_each`, `count` or `for` expressions, so each line reads on its own.
+- **Basic syntax.** One resource block per Okta object, with no `for_each`, `count` or `for` expressions, so each line reads on its own. The exception is the advanced track (see [Planned labs](#planned-labs)): each advanced lab adds at most one named Terraform feature, and only that lab teaches it.
 - **Simplicity.** Fewest files and tools. No modules, CI, Makefile or scripts until a lab needs them.
 - **No repetition.** Installing Terraform and creating the service app link to the official guides; the repo adds only what those guides miss. Each fact lives in one place.
 - **Writing style.** Short and plain. Each step is a bold lead sentence, the exact command, then the result to expect. No closing summaries, no padding.
@@ -127,7 +128,7 @@ okta-terraform-101/
 - The tutor applies when someone is learning the labs. `AGENTS.md` holds the one hard rule, for every session: never read, ask for or repeat `okta.pem`, `terraform.tfvars` or the service app's client ID. Codex reads it directly ([Codex](https://learn.chatgpt.com/docs/agent-configuration/agents-md)). It points to the tutor, `.agents/skills/okta-tutor/SKILL.md`, which Codex, Copilot, Cursor and Gemini CLI load when a learner asks for tutoring ([Codex skills](https://learn.chatgpt.com/docs/build-skills), [Copilot skills](https://docs.github.com/en/copilot/concepts/agents/about-agent-skills), [Cursor skills](https://cursor.com/docs/skills), [Gemini CLI skills](https://geminicli.com/docs/cli/skills/)). Claude Code does not read `.agents/skills/`, so `CLAUDE.md` imports both files in every session ([memory](https://code.claude.com/docs/en/memory)). Neither file holds lab values; those stay on the lab pages.
 - `.claude/settings.json` denies Claude Code's `Read` of `**/*.tfvars` and `**/*.pem`, which also stops `cat`, `head`, `tail`, `sed` and `tee` on them, but not a script or `grep -r` ([permissions](https://code.claude.com/docs/en/permissions)). Codex gets the rule only as text in `AGENTS.md`.
 
-`test-tenant/` after the last lab:
+`test-tenant/` after saml_app:
 
 ```
 test-tenant/
@@ -240,6 +241,41 @@ Lab details:
 - **group_attribute.** An `okta_group_schema_property` adds a boolean attribute, `managedByTerraform`, to the Okta group profile, and every `okta_group` sets it through `custom_profile_attributes = jsonencode(...)`. The description stays free for the group's purpose. Okta needs the property in the schema before a group references it, and no reference links the blocks, so each group block has `depends_on` on the property. The profile change needs the fifth scope, `okta.schemas.manage`, granted in setup.
 - **saml_app.** A custom `okta_app_saml`: no `preconfigured_app`, no vendor account, no service provider to run. Placeholder URLs on `example.com` match the app lab's `localhost` pattern and the fewest-tools rule. It teaches the custom app's required arguments, `$${user.userName}` and group assignment. A real end-to-end sign-in would need a later lab. On an org without the `ADVANCED_SSO` feature, the provider docs give the error text and the request to Okta.
 
+## Planned labs
+
+The labs above are the core track. Two tracks follow saml_app, in this order:
+
+- **More Okta** keeps the basic syntax and adds Okta objects.
+- **Advanced** shows each lab's Terraform idea with a step that triggers it.
+
+app_profile_mapping is optional and comes last, so its scope reaches no later lab's `providers.tf`. Each lab moves into the table above when it merges.
+
+| Lab | Track | Okta idea | Terraform idea, and the step that shows it | Scope the lab grants |
+|---|---|---|---|---|
+| user_profile | More Okta | A custom user type, Contractor, with its own attribute (`okta_user_type`, and `okta_user_schema_property` with `user_type` set to it) | none | `okta.userTypes.manage` |
+| swa_app | More Okta | A Secure Web Authentication (SWA) app, `okta_app_swa.workday`, assigned to its own group, app_workday_users, through `okta_app_group_assignments` as in the app lab | none | none |
+| behaviors | More Okta | The four behavior detections, each with a `settings` block, used by no policy | none | `okta.behaviors.manage` |
+| service_app | More Okta | A service app (`client_credentials`, `omit_secret = true`) granted only `okta.users.read` through `okta_app_oauth_api_scope` | none | `okta.appGrants.manage` |
+| admin_roles | More Okta | A custom admin role (`okta.groups.read`) and a resource set (one group), never assigned. The lab ends in this order: remove both blocks, run `apply`, then revoke the scope in the Admin Console and remove it from `providers.tf` | none | `okta.roles.manage`, revoked at the end |
+| mfa_policy | More Okta | An authenticator enrollment policy and rule, `status = "INACTIVE"`, scoped to dept_engineering as in global_session_policy. Opens with the same lockout warning box | none | `okta.authenticators.read` |
+| shared_credentials_app | Advanced | An app whose users share one placeholder login (`okta_app_shared_credentials`) | A `sensitive = true` variable set in `terraform.tfvars`. `plan` shows `(sensitive value)`; the page says state still holds the value | none |
+| office_zone | Advanced | An IP network zone, `usage = "POLICY"`, `203.0.113.0/24`, used by no policy | Variable `validation` on `office_cidr`: `condition = can(cidrnetmask(var.office_cidr))`. `terraform plan -var 'office_cidr=203.0.113.0'` fails with the lab's `error_message` | `okta.networkZones.manage` |
+| browser_app | Advanced | A single-page OIDC app, `okta_app_oauth.expense_portal` (label Expense Portal), with PKCE, `token_endpoint_auth_method = "none"` and a trusted origin | `lifecycle { ignore_changes = [redirect_uris] }`. The learner edits the redirect URI in the Admin Console, and `plan` shows no changes | `okta.trustedOrigins.manage` |
+| branding | Advanced | A new brand, used by no domain, and its theme | `data.okta_themes` returns a set, read with `tolist(...)[0]`. `terraform console` prints the theme ID | `okta.brands.manage` |
+| auth_server | Advanced | A custom authorization server, `okta_auth_server.expense_api` (name Expense API), with one scope, `okta_auth_server_scope.expenses_read` (name `expenses:read`), and one claim. The org's default server is never managed | `prevent_destroy`. `terraform plan -destroy` fails with "Instance cannot be destroyed"; the lab ends with `prevent_destroy` removed | `okta.authorizationServers.manage` |
+| auth_server_policy | Advanced | Expense API's access policy and rule, granting `expenses:read` with Expense Portal as the only client | none | none |
+| profile_enrollment | Advanced | A profile enrollment policy assigned only to Expense Portal. Its rule takes over the built-in Catch-all Rule (`system = true`), with `unknown_user_action = "DENY"`, no target groups and no hook | none | none |
+| for_each_groups | Advanced | none: `plan` shows only moves | `for_each` over a map of strings, Okta name to description, in `okta_group.departments`, with keys dept_it (first_group's group, renamed from okta_admins in #115), dept_engineering, dept_sales and dept_growth. Four `moved` blocks map the old addresses. The lab lists every changed reference in `group_rules.tf`, `policies.tf` and `outputs.tf`, and ends the rule that first_group's address never changes | none |
+| bulk_import | Advanced | Two groups made by hand in the Admin Console, app_slack_users and app_github_users | An `import` block with `for_each` into `okta_group.app_groups` | none |
+| modules | Advanced | none: `plan` shows only moves | A local module in `groups/` with input `departments` (map of strings) and output `department_ids`. Only `okta_group.departments` moves into it, with a `moved` block. The module block has `depends_on = [okta_group_schema_property.managed_by_terraform]`, and references use `module.groups.department_ids` | none |
+| app_profile_mapping (optional) | More Okta | A Workday app user attribute (`okta_app_user_schema_property`) filled from the Okta user profile by `okta_profile_mapping`, with `delete_when_absent` left unset. All its blocks sit in `profile_mappings.tf` | none | `okta.profileMappings.manage` |
+
+- **Scopes are granted per lab.** Setup grants five scopes. A lab that needs another starts with a step that grants it on the service app and adds it to `providers.tf`, required even when the learner copies the answer. That lab's `answer/` includes `providers.tf`. The first such lab also updates the Scopes section and the `invalid_scope` row in `tenant_setup.md`.
+- **Copying answers in order** still rebuilds `test-tenant/`, with these extra learner steps: every scope grant, the shared_credentials_app value in `terraform.tfvars`, the bulk_import group IDs, the admin_roles revoke, and `terraform init` after copying the modules answer.
+- **Live tests come first.** `okta_profile_mapping`, `okta_user_schema_property` on a custom user type, what `destroy` does to the adopted Catch-all Rule, and what `destroy` leaves of the brand and its theme have not run on a free tenant. Each runs live before its lab page is written, and leaves the lab if it fails.
+- **Each lab's issue fixes its remaining exact values** before its page is written. Names above are fixed because later labs depend on them.
+- **Left out:** resources that repeat a planned lab, need an outside service or an OIN app, act on the signed-in user, or change org-wide settings. Issue #116 lists each with its reason.
+
 ## README sections
 
 - **Before you start:** use a test tenant, recommending a new Integrator Free Plan tenant or the 30-day free trial (bold), state what the labs change; for learners new to git, a link to GitHub's [Set up Git](https://docs.github.com/en/get-started/git-basics/set-up-git) guide and the ZIP option; use a separate browser profile; your fork is public, so `terraform.tfvars`, `okta.pem` and state files never leave your machine.
@@ -256,7 +292,7 @@ Lab details:
 ## Authentication
 
 - An **API Services** app using OAuth 2.0 client credentials with a private key, created through Okta's [Enable Terraform access](https://developer.okta.com/docs/guides/terraform-enable-org-access/main/) guide. The provider docs recommend OAuth 2.0 ([docs/index.md](https://github.com/okta/terraform-provider-okta/blob/v8.0.0/docs/index.md)).
-- **Scopes,** granted once in setup and listed once in `providers.tf`: `okta.groups.manage`, `okta.users.manage`, `okta.apps.manage`, `okta.policies.manage`, `okta.schemas.manage`. The scopes in `providers.tf` must match the scopes granted to the app. The `.manage` scopes include read access.
+- **Scopes,** granted in setup and listed in `providers.tf`: `okta.groups.manage`, `okta.users.manage`, `okta.apps.manage`, `okta.policies.manage`, `okta.schemas.manage`. Planned labs add scopes ([Planned labs](#planned-labs)). The scopes in `providers.tf` must match the scopes granted to the app. The `.manage` scopes include read access.
 - **Roles.** The tenant owner, who is a Super Administrator, grants the scopes; Okta requires that role for granting scopes. The service app gets **Super Administrator** for the labs: Organization Administrator cannot manage app sign-on policies ([admin role comparison](https://help.okta.com/oie/en-us/content/topics/security/administrators-admin-comparison.htm)). `production.md` covers custom least-privilege roles.
 - **What `docs/tenant_setup.md` adds to Okta's guide:**
   - the exact scope list
@@ -292,14 +328,15 @@ Lab details:
 |---|---|
 | Enable access, access security | setup, `tenant_setup.md`, `production.md` |
 | Overview, organize configuration | the repo layout, drift, `production.md` |
-| Syntax tips (priority, `depends_on`) | app_sign_on_policy, global_session_policy. `for_each` is not covered, to keep the syntax basic |
+| Syntax tips (priority, `depends_on`, `for_each`) | app_sign_on_policy, global_session_policy; `for_each` in the planned for_each_groups lab |
 | Rate limits | `production.md` |
 | Import | import |
 | Groups, group rules, app assignment | first_group, many_groups, group_rules, app |
 | User access: app sign-on and global session policies | app_sign_on_policy, global_session_policy |
 | Consolidated app sign-on policy rules | The consolidated rules resource is used in app_sign_on_policy; migrating from per-rule resources is not covered |
-| User access: MFA enrollment policy | Not covered yet; a later lab can follow the global_session_policy pattern |
-| Branding, external IdPs, custom auth servers, device assurance, identity source, ITP, custom domains, OIG, customization migration | Not covered: paid features, outside accounts or DNS, or tenant-breaking risk |
+| User access: MFA enrollment policy | The planned mfa_policy lab, with the policy inactive |
+| Branding, custom auth servers | The planned branding and auth_server labs |
+| External IdPs, device assurance, identity source, ITP, custom domains, OIG, customization migration | Not covered: paid features, outside accounts or DNS, or tenant-breaking risk |
 
 ## Testing
 
@@ -314,4 +351,4 @@ Lab details:
 
 None.
 
-TL;DR: one run folder, `test-tenant/`, grows into a real single-tenant Okta Terraform project across thirteen unnumbered labs on a free Integrator tenant; the learner writes each file from the lab page, the finished file sits in `answer/`, auth uses a private key, and `okta/okta` is constrained to `~> 8.0`.
+TL;DR: one run folder, `test-tenant/`, grows into a real single-tenant Okta Terraform project across thirteen unnumbered labs on a free Integrator tenant, with seventeen more planned in two tracks; the learner writes each file from the lab page, the finished file sits in `answer/`, auth uses a private key, and `okta/okta` is constrained to `~> 8.0`.
