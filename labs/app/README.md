@@ -9,7 +9,7 @@ Goal: an OpenID Connect (OIDC) web app named Salesforce is assigned to a new gro
 ## You need
 
 - [import](../import/README.md) done.
-- `test-tenant/` holds the setup files and `groups.tf`, `variables.tf`, `outputs.tf`, `users.tf`, `group_rules.tf` and `imports.tf`.
+- `test-tenant/` holds the setup files and `groups.tf`, `outputs.tf`, `users.tf`, `group_rules.tf` and `imports.tf`.
 
 ## What to build
 
@@ -106,7 +106,7 @@ Compare your file with `answer/` if `plan` differs from the expected result.
 
 ## At work
 
-- `okta_app_group_assignments` owns every group assigned to the app. A group someone adds in the console shows in `plan`, and `apply` removes it. Never use `for_each` on it over groups for one app ([`okta_app_group_assignments`](https://github.com/okta/terraform-provider-okta/blob/v8.0.0/docs/resources/app_group_assignments.md)).
+- `okta_app_group_assignments` owns every group assigned to the app. A group someone adds in the console shows in `plan`, and `apply` removes it ([`okta_app_group_assignments`](https://github.com/okta/terraform-provider-okta/blob/v8.0.0/docs/resources/app_group_assignments.md)).
 
 ## Next lab
 

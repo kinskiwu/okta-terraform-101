@@ -11,7 +11,7 @@ resource "okta_app_signon_policy_rules" "salesforce_policy_rules" {
     priority        = 1
     access          = "ALLOW"
     factor_mode     = "2FA"
-    groups_included = [okta_group.managed["dept_engineering"].id]
+    groups_included = [okta_group.dept_engineering.id]
   }
 
   rule {
@@ -19,7 +19,7 @@ resource "okta_app_signon_policy_rules" "salesforce_policy_rules" {
     priority        = 2
     access          = "ALLOW"
     factor_mode     = "1FA"
-    groups_included = [okta_group.managed["dept_sales"].id]
+    groups_included = [okta_group.dept_sales.id]
   }
 }
 
@@ -28,7 +28,7 @@ resource "okta_policy_signon" "engineering_session_policy" {
   description     = "Global session rules for dept_engineering only"
   status          = "ACTIVE"
   priority        = 1
-  groups_included = [okta_group.managed["dept_engineering"].id]
+  groups_included = [okta_group.dept_engineering.id]
 }
 
 resource "okta_policy_rule_signon" "engineering_off_network_rule" {

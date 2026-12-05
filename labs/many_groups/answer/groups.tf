@@ -3,9 +3,17 @@ resource "okta_group" "okta_admins" {
   description = "People who administer this Okta org"
 }
 
-resource "okta_group" "managed" {
-  for_each = var.groups
+resource "okta_group" "dept_engineering" {
+  name        = "dept_engineering"
+  description = "Engineering department members"
+}
 
-  name        = each.key
-  description = each.value
+resource "okta_group" "dept_sales" {
+  name        = "dept_sales"
+  description = "Sales department members"
+}
+
+resource "okta_group" "dept_support" {
+  name        = "dept_support"
+  description = "Support department members"
 }

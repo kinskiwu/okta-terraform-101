@@ -30,11 +30,12 @@ A public repo that teaches Okta administrators who have never used Terraform to 
 
 ## Constraints
 
+- **Basic syntax.** One resource block per Okta object, with no `for_each`, `count` or `for` expressions, so each line reads on its own.
 - **Simplicity.** Fewest files and tools. No modules, CI, Makefile or scripts until a lab needs them.
 - **No repetition.** Installing Terraform and creating the service app link to the official guides; the repo adds only what those guides miss. Each fact lives in one place.
 - **Writing style.** Short and plain. Each step is a bold lead sentence, the exact command, then the result to expect. No closing summaries, no padding.
 - **Naming.** Multi-word file and folder names use underscores (`group_rules.tf`, `first_group/`), matching Terraform's snake_case resource names. Terraform files are named for the Okta object type they hold, in the plural, as in real projects.
-- **Resource names.** A resource's Terraform name mirrors the Okta object's name in snake_case. A group's Terraform name equals its Okta name (`resource "okta_group" "app_salesforce_users" { name = "app_salesforce_users" }`). Policies end in `_policy`, rules in `_rule`, and a consolidated rules block in `_rules`. Apps take no suffix (`okta_app_oauth.salesforce`). A `for_each` block that holds groups of several kinds is named `managed`, and its map keys are the Okta group names. Okta publishes no naming standard, so the labs present this as the course's convention, not an Okta rule. HashiCorp's style guide leaves the type out of the name; the glossary names both styles.
+- **Resource names.** A resource's Terraform name mirrors the Okta object's name in snake_case. A group's Terraform name equals its Okta name (`resource "okta_group" "app_salesforce_users" { name = "app_salesforce_users" }`). Policies end in `_policy`, rules in `_rule`, and a consolidated rules block in `_rules`. Apps take no suffix (`okta_app_oauth.salesforce`). Okta publishes no naming standard, so the labs present this as the course's convention, not an Okta rule. HashiCorp's style guide leaves the type out of the name; the glossary names both styles.
 - **Descriptions.** A group's description says what the group is for, in one short line. It never says it is managed by Terraform.
 - **Original content.** Okta's docs repo has no license, so prose is written fresh, code is new and tested on the versions in [Versions](#versions), and pages link to Okta's guides.
 - **No employer, person or tenant information.** Names look like a real tenant's but identify no real employer, person or tenant (`okta_admins`, `dept_engineering`, `app_salesforce_users`). Well-known app product names, such as Salesforce, are allowed. Test users use `@example.com`, a domain reserved for documentation (RFC 2606), so no email reaches a real person. Example tenant names use the Integrator Free Plan form with a fake number, `integrator-1234567`.
@@ -86,7 +87,6 @@ okta-terraform-101/
 │   ├── many_groups/
 │   │   ├── README.md
 │   │   ├── groups.tf
-│   │   ├── variables.tf
 │   │   ├── outputs.tf
 │   │   └── answer/                 # the same files, finished
 │   ├── users/
@@ -121,7 +121,7 @@ okta-terraform-101/
 │   │   ├── README.md
 │   │   ├── moves.tf
 │   │   ├── groups.tf
-│   │   ├── variables.tf
+│   │   ├── outputs.tf
 │   │   └── answer/                 # the same files, finished
 │   ├── drift/
 │   │   └── README.md               # no file: console edit, then plan
@@ -153,7 +153,7 @@ okta-terraform-101/
 ```
 test-tenant/
 ├── providers.tf
-├── variables.tf                    # credentials + groups
+├── variables.tf                    # credentials
 ├── outputs.tf
 ├── groups.tf
 ├── users.tf
@@ -207,14 +207,14 @@ Each lab page has these sections, in order:
 |---|---|---|
 | setup | nothing; the learner makes `terraform.tfvars` and `okta.pem` | `terraform plan` in `test-tenant/` reads the configuration and reports no changes |
 | first_group | `groups.tf` | One group, okta_admins, appears in the Admin Console. Also covers `init`, `fmt`, `validate`, `plan`, `apply`, `state list`, `state show`, and why the lock file and state file exist |
-| many_groups | `groups.tf`, `variables.tf`, `outputs.tf` | Three department groups are created from one block with `for_each` over a `groups` variable, and an output prints their IDs |
+| many_groups | `groups.tf`, `outputs.tf` | Three department groups are created, one block each, and an output prints their IDs |
 | users | `users.tf` | Three staged test users with a `department` attribute appear under Directory > People |
 | group_rules | `group_rules.tf` | A group rule places users by `department` into a department group; covers Okta Expression Language in HCL with escaped quotes |
 | import | `imports.tf`, `groups.tf` | A group made by hand in the Admin Console comes under Terraform, and `plan` then shows no changes |
 | app | `groups.tf`, `apps.tf`, `outputs.tf` | An OIDC web app named Salesforce exists and is assigned to a new group, app_salesforce_users; a data source reads a group Terraform does not manage |
 | app_sign_on_policy | `policies.tf`, `apps.tf` | The lab app uses its own app sign-on policy with ordered rules, and the policy's page shows them in that order |
 | global_session_policy | `policies.tf` | A global session policy scoped to one department group appears at priority 1 with two rules in the intended order, created in that order through `depends_on` |
-| move_resources | `moves.tf`, `groups.tf`, `variables.tf` | okta_admins moves into the `managed` block with a `moved` block and keeps its ID; the imported group leaves Terraform with a `removed` block and stays in Okta |
+| move_resources | `moves.tf`, `groups.tf`, `outputs.tf` | dept_support is renamed dept_customer_support with a `moved` block and keeps its ID; the imported group leaves Terraform with a `removed` block and stays in Okta |
 | drift | nothing | A console edit to a managed group shows in `plan`, and `apply` puts it back |
 | group_attribute | `schemas.tf`, `groups.tf` | A custom Managed by Terraform attribute on the group profile, set to true on every group Terraform manages |
 | saml_app | `apps.tf`, `groups.tf` | A custom SAML app, Zendesk, with placeholder service provider URLs on `example.com`, assigned to its own group, app_zendesk_users |
@@ -231,8 +231,8 @@ Lab details:
   7. Open a terminal in `test-tenant/` and check the location with `pwd` and `ls`.
   8. Before the first `plan`, confirm the org name in `terraform.tfvars` matches the new tenant's URL.
   9. Run `terraform init` and `terraform plan`. With no resources yet, `plan` does not configure the provider or contact the tenant, so wrong credentials still show no changes; the first sign-in is first_group's `apply`.
-- **first_group.** The resource address `okta_group.okta_admins` stays unchanged until move_resources. Its `apply` is the first call to the tenant, so its "If you see this instead" line covers `invalid_client`, `invalid_scope` and 403.
-- **many_groups.** The learner's first own variable: `groups`, a map with a default value, added to `variables.tf` next to the credential variables. `okta_group.okta_admins` is left as it is, so nothing is recreated.
+- **first_group.** The resource address `okta_group.okta_admins` stays the same in every lab. Its `apply` is the first call to the tenant, so its "If you see this instead" line covers `invalid_client`, `invalid_scope` and 403.
+- **many_groups.** Three plain `okta_group` blocks, one per department, and an output that lists their IDs through references. `okta_group.okta_admins` is left as it is, so nothing is recreated.
 - **users.** At most three users, `status = "STAGED"`, `@example.com` logins. Staged users get no activation email. The small count keeps the tenant well inside the free plan's 10-active-user limit.
 - **group_rules.** Group rules assign STAGED users, so membership shows under the department group's People tab without activating anyone.
 - **import.** The learner creates a group named app_zoom_users in the Admin Console. Steps:
@@ -258,7 +258,7 @@ Lab details:
 
   Resources: `okta_policy_signon` and two `okta_policy_rule_signon` rules. Each sets an explicit `priority`, and the second rule has `depends_on` the first, because Terraform ignores `priority` when ordering creation ([Okta syntax tips](https://developer.okta.com/docs/guides/terraform-syntax-tips/main/)). The lab ends with a recovery step: if the Admin Console sign-in fails, delete the policy block and run `terraform apply`. This works because a global session policy governs how a user signs in to Okta ([Okta policies](https://developer.okta.com/docs/concepts/policies/)), while the service app uses the client credentials flow, which has no end user ([Okta service app guide](https://developer.okta.com/docs/guides/implement-oauth-for-okta-serviceapp/main/)). The policy therefore never applies to Terraform's sign-in.
 - **move_resources.** Two lessons on changing what Terraform tracks without changing Okta:
-  - The okta_admins block leaves `groups.tf`, `okta_admins` joins the `groups` default in `variables.tf`, and a `moved` block in `moves.tf` maps the old address to the new one. `plan` shows a move, not a destroy and create.
+  - The support team is renamed: the dept_support block becomes `okta_group.dept_customer_support` with a new name and description, `outputs.tf` follows, and a `moved` block in `moves.tf` maps the old address to the new one. `plan` shows a move and an in-place update, not a destroy and create.
   - The app_zoom_users block leaves `groups.tf`, and a `removed` block with `destroy = false` in `moves.tf` stops Terraform from tracking it. The group stays in the Admin Console. The learner deletes `imports.tf`, because an import block whose target is gone from the configuration is an error.
 - **drift.** Ends with the rule: a Terraform-managed object is changed only through Terraform.
 - **group_attribute.** An `okta_group_schema_property` adds a boolean attribute, `managedByTerraform`, to the Okta group profile, and every `okta_group` sets it through `custom_profile_attributes = jsonencode(...)`. The description stays free for the group's purpose. Okta needs the property in the schema before a group references it, and no reference links the blocks, so each group block has `depends_on` on the property. The profile change needs the fifth scope, `okta.schemas.manage`, granted in setup.
@@ -317,7 +317,7 @@ Lab details:
 |---|---|
 | Enable access, access security | setup, `tenant_setup.md`, `production.md` |
 | Overview, organize configuration | the repo layout, drift, `production.md` |
-| Syntax tips (`for_each`, priority, `depends_on`) | many_groups, app_sign_on_policy, global_session_policy |
+| Syntax tips (priority, `depends_on`) | app_sign_on_policy, global_session_policy. `for_each` is not covered, to keep the syntax basic |
 | Rate limits | `production.md` |
 | Import | import |
 | Groups, group rules, app assignment | first_group, many_groups, group_rules, app |

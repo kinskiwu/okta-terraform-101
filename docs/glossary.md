@@ -58,14 +58,6 @@ A `\"` inside a Terraform string. A Terraform string starts and ends with `"`. A
 
 `terraform fmt` rewrites the `.tf` files in the folder in Terraform's standard layout. It changes how the files look, never what they do. Introduced in [first_group](../labs/first_group/README.md). See [fmt](https://developer.hashicorp.com/terraform/cli/commands/fmt).
 
-### for expression
-
-An expression that builds a new collection from another one, such as `{ for name, group in okta_group.managed : name => group.id }`. Braces make the result a map of key to value ([for expressions](https://developer.hashicorp.com/terraform/language/expressions/for)). Introduced in [many_groups](../labs/many_groups/README.md).
-
-### for_each
-
-A setting that makes one block create one object for each item in a [map](#map). Adding an item to the map adds an object. Removing an item deletes its object. Inside the block, `each.key` is the item's key and `each.value` its value. In the labs the key is the group name and the value its description. Introduced in [many_groups](../labs/many_groups/README.md). See [for_each](https://developer.hashicorp.com/terraform/language/meta-arguments/for_each).
-
 ### Fork
 
 Your own copy of a repository on GitHub ([GitHub docs](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/working-with-forks/fork-a-repo)). Introduced in [setup](../labs/setup/README.md).
@@ -97,10 +89,6 @@ An `import` block brings an object made in the Admin Console under Terraform. It
 ### Lock file
 
 `.terraform.lock.hcl` records the exact provider version and its checksums. `providers.tf` allows any 8.x version with `~> 8.0`. The lock file fixes the exact one, 8.0.0. A checksum proves that a download is the expected file. The repo includes this file, so every learner downloads the same provider version. Introduced in [first_group](../labs/first_group/README.md). See [Dependency lock file](https://developer.hashicorp.com/terraform/language/files/dependency-lock).
-
-### Map
-
-A list of `key = value` pairs inside braces, such as `{ dept_sales = "Sales department members" }`. The key names each object inside Terraform. In the labs, the key is also the group name in Okta, and the value is the group's description. Introduced in [many_groups](../labs/many_groups/README.md). See [Types and values](https://developer.hashicorp.com/terraform/language/expressions/types).
 
 ### Moved block
 
@@ -144,7 +132,7 @@ A plugin that lets Terraform work with one product's API. These labs use `okta/o
 
 ### Reference
 
-A way for one block to use a value from another block, such as `okta_group.managed["dept_engineering"].id`. Terraform reads references to decide the order in which it creates objects. Introduced in [group_rules](../labs/group_rules/README.md). See [References to values](https://developer.hashicorp.com/terraform/language/expressions/references).
+A way for one block to use a value from another block, such as `okta_group.dept_engineering.id`. Terraform reads references to decide the order in which it creates objects. Introduced in [many_groups](../labs/many_groups/README.md). See [References to values](https://developer.hashicorp.com/terraform/language/expressions/references).
 
 ### Removed block
 
@@ -156,7 +144,7 @@ A `resource` block describes one Okta object that Terraform manages, such as a g
 
 ### Resource address
 
-The name Terraform tracks an object by. It is the type and name, such as `okta_group.okta_admins`. A [for_each](#for_each) block adds a key, such as `okta_group.managed["dept_sales"]`. `terraform state list` prints the addresses. In the labs, the name mirrors the Okta object's name. A group's name equals its Okta name, policies end in `_policy`, a single rule in `_rule`, and a block that holds several rules in `_rules`. That is a house convention. HashiCorp's [style guide](https://developer.hashicorp.com/terraform/language/style) uses a descriptive noun without the type, such as `okta_group.admins`, so expect both styles in other code. Introduced in [move_resources](../labs/move_resources/README.md). See [Resource addressing](https://developer.hashicorp.com/terraform/cli/state/resource-addressing).
+The name Terraform tracks an object by. It is the type and name, such as `okta_group.okta_admins`. `terraform state list` prints the addresses. In the labs, the name mirrors the Okta object's name. A group's name equals its Okta name, policies end in `_policy`, a single rule in `_rule`, and a block that holds several rules in `_rules`. That is a house convention. HashiCorp's [style guide](https://developer.hashicorp.com/terraform/language/style) uses a descriptive noun without the type, such as `okta_group.admins`, so expect both styles in other code. Introduced in [move_resources](../labs/move_resources/README.md). See [Resource addressing](https://developer.hashicorp.com/terraform/cli/state/resource-addressing).
 
 ### SAML
 
@@ -188,4 +176,4 @@ The file that holds your tenant's values for the credential [variables](#variabl
 
 ### Variable
 
-A `variable` block names a value that is set outside the block that uses it, such as `groups`. The default value applies unless `terraform.tfvars` sets another. Introduced in [many_groups](../labs/many_groups/README.md). See [Input variables](https://developer.hashicorp.com/terraform/language/values/variables).
+A `variable` block names a value that is set outside the block that uses it, such as `org_name`. `terraform.tfvars` sets the value. Introduced in [setup](../labs/setup/README.md). See [Input variables](https://developer.hashicorp.com/terraform/language/values/variables).

@@ -9,7 +9,7 @@ Your `.tf` files describe how Okta should end up, not the steps to get there ([W
 That has two results you see in the labs:
 
 - An edit made in the Admin Console to a managed object is [drift](glossary.md#drift). The next `apply` puts the object back to match the files.
-- Removing a block, or an entry from a [for_each](glossary.md#for_each) map, tells Terraform the object should not exist. The next `apply` deletes it.
+- Removing a block tells Terraform the object should not exist. The next `apply` deletes it.
 
 A script runs its steps every time and does not know what already exists. Terraform knows, so running `apply` twice in a row changes nothing the second time.
 
@@ -34,8 +34,7 @@ In Okta, a replacement is a new object with a new ID. Anything that pointed at t
 ## What deletes a real object
 
 - **Deleting a resource block** plans a destroy of its object.
-- **Deleting a map entry** under `for_each` plans a destroy of that entry's object.
-- **Renaming a map key** changes the object's [resource address](glossary.md#resource-address). Terraform identifies `for_each` objects by key ([for_each](https://developer.hashicorp.com/terraform/language/meta-arguments/for_each)), so it plans to delete the object and create a new one with a new ID. A [moved block](glossary.md#moved-block) turns that into a move.
+- **Renaming a resource block**, such as `okta_group.dept_sales` to `okta_group.sales`, changes the object's [resource address](glossary.md#resource-address). Terraform identifies each object by its address, so it plans to delete the object and create a new one with a new ID. A [moved block](glossary.md#moved-block) turns that into a move ([moved](https://developer.hashicorp.com/terraform/language/block/moved)).
 - **A [removed block](glossary.md#removed-block) with `destroy = false`** stops Terraform from tracking the object and leaves it in Okta ([removed](https://developer.hashicorp.com/terraform/language/block/removed)).
 - **`prevent_destroy`** in a `lifecycle` block does not help when you delete the block itself: the setting goes with it ([lifecycle](https://developer.hashicorp.com/terraform/language/meta-arguments/lifecycle)).
 - **Users** are deleted for good. Okta can't undo a user deletion (see [destroy](glossary.md#destroy)).

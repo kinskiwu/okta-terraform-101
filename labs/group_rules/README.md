@@ -11,13 +11,13 @@ Goal: a group rule places users whose department is Engineering into the dept_en
 ## You need
 
 - [users](../users/README.md) done.
-- `test-tenant/` holds the setup files and `groups.tf`, `variables.tf`, `outputs.tf` and `users.tf`.
+- `test-tenant/` holds the setup files and `groups.tf`, `outputs.tf` and `users.tf`.
 
 ## What to build
 
 `group_rules.tf` is new: add the dept_engineering_rule group rule at its TODO.
 
-`expression_value` is an Okta Expression Language condition inside an [HCL](../../docs/glossary.md#hcl) string. The inner quotes around `Engineering` are written `\"` so HCL does not end the string early. `okta_group.managed["dept_engineering"].id` is a [reference](../../docs/glossary.md#reference): it reads the ID of the group many_groups created. For other `user.` attributes, see the [Okta Expression Language reference](https://developer.okta.com/docs/reference/okta-expression-language/).
+`expression_value` is an Okta Expression Language condition inside an [HCL](../../docs/glossary.md#hcl) string. The inner quotes around `Engineering` are written `\"` so HCL does not end the string early. `okta_group.dept_engineering.id` is a [reference](../../docs/glossary.md#reference): it reads the ID of the group many_groups created. For other `user.` attributes, see the [Okta Expression Language reference](https://developer.okta.com/docs/reference/okta-expression-language/).
 
 A rule's Terraform name mirrors its Okta name and ends in `_rule`, so it reads apart from the group it fills.
 

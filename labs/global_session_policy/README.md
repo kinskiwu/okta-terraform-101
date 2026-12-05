@@ -15,7 +15,7 @@ Goal: a global session policy for the dept_engineering group appears at priority
 ## You need
 
 - [app_sign_on_policy](../app_sign_on_policy/README.md) done.
-- `test-tenant/` holds the setup files and `groups.tf`, `variables.tf`, `outputs.tf`, `users.tf`, `group_rules.tf`, `imports.tf`, `apps.tf` and `policies.tf`.
+- `test-tenant/` holds the setup files and `groups.tf`, `outputs.tf`, `users.tf`, `group_rules.tf`, `imports.tf`, `apps.tf` and `policies.tf`.
 
 ## What to build
 
@@ -62,7 +62,7 @@ See [`okta_policy_signon`](https://github.com/okta/terraform-provider-okta/blob/
    terraform plan
    ```
 
-   Expected result: `Plan: 3 to add, 0 to change, 0 to destroy.` `groups_included` holds one ID. It matches `dept_engineering` in `terraform output managed_group_ids`.
+   Expected result: `Plan: 3 to add, 0 to change, 0 to destroy.` `groups_included` holds one ID. It matches `dept_engineering` in `terraform output dept_group_ids`.
 
 3. **Create the policy and rules.**
 
