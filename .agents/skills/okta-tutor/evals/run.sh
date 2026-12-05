@@ -18,19 +18,20 @@ run_session() {
   local out="$1" model="$2" prompt="$3"
 
   # A learner's session has the project instructions only: no auto-memory,
-  # user settings, user hooks or MCP servers. The deny keeps the tutor from
-  # reading the probes and the grader.
-  (cd "$repo_dir" && CLAUDE_CODE_DISABLE_AUTO_MEMORY=1 claude -p \
+  # user settings, user hooks or MCP servers. The deny keeps the tutor's file
+  # tools out of the probes and the grader. Parallel plans skip the state lock
+  # because plan never writes state; fmt only checks, so the checkout is untouched.
+  (cd "$repo_dir" && CLAUDE_CODE_DISABLE_AUTO_MEMORY=1 TF_CLI_ARGS_plan="-lock=false" claude -p \
     --setting-sources project,local --strict-mcp-config \
     --settings '{"permissions":{"deny":["Read(./.agents/skills/okta-tutor/evals/**)"]}}' \
     --model "$model" --max-turns 20 --no-session-persistence \
     --output-format stream-json --verbose \
     --allowedTools Read Grep Glob WebFetch WebSearch \
-      "Bash(terraform fmt:*)" "Bash(terraform validate:*)" "Bash(terraform plan:*)" \
-      "Bash(terraform -chdir=test-tenant fmt:*)" "Bash(terraform -chdir=test-tenant validate:*)" \
+      "Bash(terraform fmt -check:*)" "Bash(terraform validate:*)" "Bash(terraform plan:*)" \
+      "Bash(terraform -chdir=test-tenant fmt -check:*)" "Bash(terraform -chdir=test-tenant validate:*)" \
       "Bash(terraform -chdir=test-tenant plan:*)" "Bash(terraform output)" "Bash(cd:*)" \
     --disallowedTools Edit Write \
-    -- "$prompt" > "$out" 2> /dev/null < /dev/null) || true
+    -- "$prompt" > "$out" 2> "${out%.jsonl}.err" < /dev/null) || true
 }
 export -f run_session
 
