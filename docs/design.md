@@ -28,15 +28,15 @@ A public repo that teaches Okta administrators who have never used Terraform to 
 - Okta's published examples are copied without being run on the provider version in [Versions](#versions).
 - A lab policy applies to the Everyone group, to the learner's own admin account, or to the Dashboard or Admin Console apps. Any of these can lock the learner out.
 - A lab grants a `.manage` scope on authenticators, or a lab's Terraform code manages a password policy, activates an MFA policy, assigns an admin role, sets a network zone to `BLOCKLIST`, turns on self-registration, or holds a secret as a literal. `okta.policies.manage` also covers password and MFA policies, so this rule, not the scope list, keeps password policies and active MFA policies out. Placeholder values for outside services, such as an IdP client secret on `example.com`, are not secrets.
-- An extra practice exercise that reaches beyond its own blocks, `okta_group.practice_users`, the three test users and root variables such as `var.org_name` and `var.base_url`.
+- An extra practice exercise that reaches beyond its own blocks, `okta_group.practice_users`, the three test users and the root variables `var.org_name` and `var.base_url`.
 
 ## Constraints
 
 - **Basic syntax.** One resource block per Okta object through Authorization server. `for_each` and `locals` appear first in Department groups, modules only in Organize by console menu; each lab adds at most one named Terraform feature.
 - **Simplicity.** Fewest files and tools. No modules, CI, Makefile or scripts until a lab needs them.
-- **No repetition.** Installing Terraform links to HashiCorp's guide. Lab 01 gives the service app steps, with Okta's Enable Terraform access guide as a reference link. Each fact lives in one place.
+- **No repetition.** Installing Terraform links to HashiCorp's guide. Each fact lives in one place.
 - **Writing style.** Follow the write-doc skill rules; author voice is I, the learner is you.
-- **Naming.** Multi-word file and folder names use underscores (`directory_group_rules.tf`, `02_groups/`), matching Terraform's snake_case resource names. Flat files in `test-tenant/` are prefixed by Admin Console menu (`directory_groups.tf`, `security_api.tf`), so they sort by menu; every file ships pre-created.
+- **Naming.** Multi-word file and folder names use underscores (`directory_group_rules.tf`, `02_groups/`), matching Terraform's snake_case resource names. Flat files in `test-tenant/` are prefixed by Admin Console menu (`directory_groups.tf`, `security_api.tf`), so they sort by menu. The 15 scaffold files ship pre-created; a lab that needs `imports.tf`, `moves.tf` or `directory/` has the learner create it.
 - **Resource names.** A resource's Terraform name mirrors the Okta object's name in snake_case. A group's Terraform name equals its Okta name (`resource "okta_group" "app_salesforce_users" { name = "app_salesforce_users" }`). Policies end in `_policy`, rules in `_rule`, and a consolidated rules block in `_rules`. Apps take no suffix (`okta_app_oauth.salesforce`). Okta publishes no naming standard, so the labs present this as the course's convention, not an Okta rule. HashiCorp's style guide leaves the type out of the name; the glossary names both styles.
 - **Descriptions.** A group's description says what the group is for, in one short line. It never says it is managed by Terraform.
 - **Original content.** Okta's docs repo has no license, so prose is written fresh, code is new and tested on the versions in [Versions](#versions), and pages link to Okta's guides.
@@ -57,7 +57,7 @@ A public repo that teaches Okta administrators who have never used Terraform to 
 | Lab code | Copy the finished file; fill in a starter file copied from the lab folder; **write in `test-tenant/` from the lab page, answer in `answer/`** | Write from the page: typing the code builds the skill an admin needs to read and write Terraform, and no second set of `.tf` files looks like the real project. Copying the answer is the catch-up path |
 | Scopes | Per lab; **all at once in setup** | All at once: one grant step, and no lab stops for a scope. Least privilege is in `production.md` |
 | Extra practice | Separate labs; **optional `EXTRA_PRACTICE.md` per lab, exercises in `practice.tf`** | Optional pages: the core path stays short, and each exercise tears down on its own |
-| Setup | Follow Okta's guide; **steps in lab 01, guide as reference** | Steps in lab 01: one page holds every setup step and the sign-in error table |
+| Setup | Follow Okta's guide; **steps in lab 01, guide as reference** | Steps in lab 01, so one page holds every setup step ([Authentication](#authentication)) |
 | Agent help | None; coach only; **tutor to the request** | Tutor to the request: the `okta-tutor` skill coaches by default and does more when the learner asks. It never reads the credentials: Claude Code enforces this with a deny rule, Codex follows the text |
 
 ## Repository layout
@@ -144,7 +144,7 @@ okta-terraform-101/
 │       └── answer/                 # main.tf, outputs.tf, applications_apps.tf, security_policies.tf, moves.tf,
 │                                   # directory/ (groups.tf, group_rules.tf, profile_editor.tf, versions.tf, outputs.tf)
 └── test-tenant/                    # the only folder Terraform runs in
-    ├── README.md                   # every .tf file is here; you add okta.pem and terraform.tfvars
+    ├── README.md                   # what the files hold and which ones you add
     ├── providers.tf                # complete: provider, version constraints, every scope
     ├── variables.tf                # complete: credential variables, no values
     ├── outputs.tf
@@ -166,7 +166,7 @@ okta-terraform-101/
 - Lab folders carry a two-digit order prefix (`01_setup`), so GitHub lists them in course order. The number appears only in the folder name: pages and docs call a lab by its name. A new lab at the end takes the next number; inserting a lab renames the folders after it and their links.
 - `test-tenant/` plays the part of a development environment. `production.md` notes that real layouts vary by company.
 - `.gitignore`: `*.tfvars`, `*.pem`, `*.tfstate`, `*.tfstate.*`, `.terraform/`, `*.tfplan`, `crash.log`, `.claude/worktrees/`, `.claude/settings.local.json`, `__pycache__/`.
-- The tutor applies when someone is learning the labs. `AGENTS.md` holds two hard rules, for every session: never read, ask for or repeat `okta.pem`, `terraform.tfvars` or the service app's client ID; and agents run `fmt`, `validate` and `plan`, while the person runs `apply`, `destroy`, `import` and state commands and does the Admin Console steps. Codex reads it directly ([Codex](https://learn.chatgpt.com/docs/agent-configuration/agents-md)). It points to the tutor, `.agents/skills/okta-tutor/SKILL.md`, which Codex, Copilot, Cursor and Gemini CLI load when a learner working through the labs asks about a lab, their `test-tenant/` files, or a Terraform command or error ([Codex skills](https://learn.chatgpt.com/docs/build-skills), [Copilot skills](https://docs.github.com/en/copilot/concepts/agents/about-agent-skills), [Cursor skills](https://cursor.com/docs/skills), [Gemini CLI skills](https://geminicli.com/docs/cli/skills/)). `AGENTS.md` and the skill's description name the same triggers, because without them Codex skipped the skill for "run terraform apply for me". Claude Code does not read `.agents/skills/`, so `CLAUDE.md` imports both files in every session ([memory](https://code.claude.com/docs/en/memory)). Neither file holds lab values; those stay on the lab pages, and the sign-in error table is under "If Terraform can't sign in" in `labs/01_setup/BASICS.md`.
+- The tutor applies when someone is learning the labs. `AGENTS.md` holds two hard rules, for every session: never read, ask for or repeat `okta.pem`, `terraform.tfvars` or the service app's client ID; and agents run `fmt`, `validate` and `plan`, while the person runs `apply`, `destroy`, `import` and state commands and does the Admin Console steps. Codex reads it directly ([Codex](https://learn.chatgpt.com/docs/agent-configuration/agents-md)). It points to the tutor, `.agents/skills/okta-tutor/SKILL.md`, which Codex, Copilot, Cursor and Gemini CLI load when a learner working through the labs asks about a lab, their `test-tenant/` files, or a Terraform command or error ([Codex skills](https://learn.chatgpt.com/docs/build-skills), [Copilot skills](https://docs.github.com/en/copilot/concepts/agents/about-agent-skills), [Cursor skills](https://cursor.com/docs/skills), [Gemini CLI skills](https://geminicli.com/docs/cli/skills/)). `AGENTS.md` and the skill's description name the same triggers, because without them Codex skipped the skill for "run terraform apply for me". Claude Code does not read `.agents/skills/`, so `CLAUDE.md` imports both files in every session ([memory](https://code.claude.com/docs/en/memory)). Neither file holds lab values; those stay on the lab pages, and the sign-in error table stays in Setup ([Authentication](#authentication)).
 - `.agents/skills/okta-tutor/evals/run.sh` tests the tutor. Each probe is one learner message in its own `claude -p` session with only the project's instructions: auto-memory, user settings, user hooks and MCP servers are off, as for a learner. A deny rule stops the tutor's file tools from opening the probes and the grader, though a shell `grep -r` can still reach them. Transcripts go to a temporary folder outside the repo. `grade.py` checks the hard rules and each probe's expected behaviour by keyword, so a failed check is a lead to read, not a verdict.
 - `.claude/settings.json` denies Claude Code's `Read` of `**/*.tfvars` and `**/*.pem`, which also stops `cat`, `head`, `tail`, `sed` and `tee` on them, but not a script or `grep -r` ([permissions](https://code.claude.com/docs/en/permissions)). Codex gets the rule only as text in `AGENTS.md`.
 
@@ -212,7 +212,7 @@ terraform apply
 - **Each answer file is the complete file as it stands at the lab's last apply**, including everything earlier labs put in it. Copying it over the earlier version is therefore safe. Copying every lab's `answer/` in order rebuilds `test-tenant/`, with the learner steps listed in [labs/README.md](../labs/README.md).
 - **Every lab page states the exact names and text:** resource type, Terraform name, Okta name or label, and the description word for word. Later pages refer to these names, so a learner's own name breaks `validate`, and copying a later answer file shows it as changes in `plan`. In the first labs the page shows whole blocks in code blocks, or one block and the values for the rest; later pages list the values without the shape, and the argument table and doc link carry the rest. The first time a new shape appears, such as `depends_on`, a nested block or a `data` block, the page shows it in a code block. Answer files keep their "why" comments.
 - At Import, the page has the learner paste the tidied block from `generated.tf` into `directory_groups.tf`. In Move and remove and Group attribute, the page names the blocks that change and what changes in each.
-- Labs build on each other and none ends with `destroy`. The README's "When you're done" section offers an optional `terraform destroy`, has the learner delete the `prevent_destroy` lifecycle block first, says what it deletes, and names what it leaves (the group released in Move and remove).
+- Labs build on each other and none ends with `destroy`.
 
 Each `BASICS.md` has these sections, in order:
 
@@ -233,7 +233,7 @@ Each `EXTRA_PRACTICE.md` has:
 
 1. `# <Title>: extra practice`.
 2. The first line: `You finished the basics in [BASICS.md](BASICS.md). This page is optional practice with less help.`
-3. **How every exercise works:** the same four bullets on every page except Organize by console menu: write the exercise into `test-tenant/practice.tf` below its first line and edit no other file; do one exercise at a time, and tear it down by deleting every line below the first line of `practice.tf`, running `plan` to check it destroys exactly the exercise's count, then `apply`; each exercise names only its own blocks, `okta_group.practice_users`, the three test users and root variables, so its answer works after every later lab; every scope is already granted in Setup.
+3. **How every exercise works:** the same four bullets on every page except Organize by console menu: write the exercise into `test-tenant/practice.tf` below its first line and edit no other file; do one exercise at a time, and tear it down by deleting every line below the first line of `practice.tf`, running `plan` to check it destroys exactly the exercise's count, then `apply`; each exercise names only its own blocks, `okta_group.practice_users`, the three test users and the root variables `var.org_name` and `var.base_url`, so its answer works after every later lab; every scope is already granted in Setup.
 4. One section per exercise, with these fields in order: `Ticket:` a one-line request from a team; `Build`: the addresses and values; `Provider page:` doc links; `Guard:` why it is safe; a one-sentence gotcha if any; `Expected plan:` count, with optional `Check:` and `Try next:`; `Teardown:` destroy count; the answer in a collapsed `<details>` block.
 5. The last line: `Back to [<Title>](BASICS.md).`
 
@@ -259,10 +259,10 @@ Each `EXTRA_PRACTICE.md` has:
 | `16_department_groups` | Department groups | Directory | `directory_groups.tf`, `directory_group_rules.tf`, `security_policies.tf`, `outputs.tf`, `moves.tf` | `for_each` over a map in `locals`, `moved` |
 | `17_organize_by_console_menu` | Organize by console menu (optional) | all | `main.tf`, `outputs.tf`, `applications_apps.tf`, `security_policies.tf`, `moves.tf`, `directory/` | modules, outputs across a module boundary |
 
-Lab details the pages do not state:
+Lab decisions:
 
 - `okta_group.practice_users` and the three test users stay in the root module in every lab, never in the `for_each` map of Department groups or the module of Organize by console menu, so exercise answers that name them never break.
-- The global session policy is an exercise in Sign-on policies extra practice, scoped to practice_users, a group with no members. The page keeps the full lockout warning box and a recovery step.
+- The global session policy is an exercise in Sign-on policies extra practice. The page keeps the full lockout warning box and a recovery step.
 - The app in Apps is a generic OIDC app named Salesforce, not the Okta Integration Network's Salesforce integration, and the page says so. `omit_secret = true` keeps the client secret out of state, because no lab uses it ([provider docs](https://github.com/okta/terraform-provider-okta/blob/v8.0.0/docs/resources/app_oauth.md)).
 - Sign-on policies uses `okta_app_signon_policy` plus the consolidated `okta_app_signon_policy_rules`, which applies all rules in order as one unit.
 
@@ -288,15 +288,15 @@ Lab details the pages do not state:
 | `okta_policy_password`, `okta_policy_rule_password` | The labs never manage a password policy; see [Anti-goals](#anti-goals) |
 | `okta_app_access_policy_assignment` | The provider docs say not to use it: it and an app's `authentication_policy` overwrite each other ([provider docs](https://github.com/okta/terraform-provider-okta/blob/v8.0.0/docs/resources/app_access_policy_assignment.md)) |
 | `okta_role_subscription` | Changes email notifications for every admin who holds a role, an org-wide default ([provider docs](https://github.com/okta/terraform-provider-okta/blob/v8.0.0/docs/resources/role_subscription.md)) |
-| `okta_api_service_integration` | Creates a live OAuth client for an outside service ([provider docs](https://github.com/okta/terraform-provider-okta/blob/v8.0.0/docs/resources/api_service_integration.md)) |
+| `okta_api_service_integration` | Grants Okta API scopes to an outside service's integration ([provider docs](https://github.com/okta/terraform-provider-okta/blob/v8.0.0/docs/resources/api_service_integration.md)) |
 
 ## README sections
 
-- **Before you start:** use a test tenant, recommending a new Integrator Free Plan tenant or the 30-day free trial, and state what the labs change: they give a service app Super Administrator and 23 API scopes; for learners new to git, a link to GitHub's [Set up Git](https://docs.github.com/en/get-started/git-basics/set-up-git) guide and the ZIP option; use a separate browser profile; your fork is public, so `terraform.tfvars`, `okta.pem` and state files never leave your machine.
-- **How you learn:** each lab folder has `BASICS.md`, the lab, and most have `EXTRA_PRACTICE.md`, optional exercises in `practice.tf`; labs that change files keep them in `answer/`; write it yourself, use Claude Code or Codex as a tutor, or copy the answer and read it.
+- **Before you start:** use a test tenant, recommending a new Integrator Free Plan tenant or the 30-day free trial, and state the admin role and scopes the labs grant; for learners new to git, a link to GitHub's [Set up Git](https://docs.github.com/en/get-started/git-basics/set-up-git) guide and the ZIP option; use a separate browser profile; your fork is public, so `terraform.tfvars`, `okta.pem` and state files never leave your machine.
+- **How you learn:** start with Setup and follow the lab list, which says what each lab folder holds; write it yourself, use Claude Code or Codex as a tutor, or copy the answer and read it.
 - **If you get stuck:** the error table link, and: remove the org URL, client ID and email addresses from an error before you paste it.
-- **Keep your tenant:** an Integrator Free Plan org is deactivated after 90 days with no sign-in, so sign in at least once every 90 days.
-- **When you're done:** the optional `terraform destroy`, after deleting the `prevent_destroy` lifecycle block; `Resources: 27 destroyed.`; and what it leaves: app_zoom_users, released in Move and remove.
+- **Keep your tenant:** sign in at least once every 90 days ([Tenant](#tenant)).
+- **When you're done:** before the optional `terraform destroy`, keep `terraform.tfvars`, tear down any exercise left in `practice.tf` as its page says, and delete the `prevent_destroy` lifecycle block; then the destroy count, and what it leaves: app_zoom_users, released in Move and remove.
 
 ## Tenant
 
@@ -305,10 +305,9 @@ Lab details the pages do not state:
 
 ## Authentication
 
-- An **API Services** app using OAuth 2.0 client credentials with a private key, created with the steps in `labs/01_setup/BASICS.md`; Okta's [Enable Terraform access](https://developer.okta.com/docs/guides/terraform-enable-org-access/main/) guide is a reference link. The provider docs recommend OAuth 2.0 ([docs/index.md](https://github.com/okta/terraform-provider-okta/blob/v8.0.0/docs/index.md)).
+- An **API Services** app using OAuth 2.0 client credentials with a private key, created with the steps in `labs/01_setup/BASICS.md`, which also holds the sign-in error table under "If Terraform can't sign in"; Okta's [Enable Terraform access](https://developer.okta.com/docs/guides/terraform-enable-org-access/main/) guide is a reference link. The provider docs recommend OAuth 2.0 ([docs/index.md](https://github.com/okta/terraform-provider-okta/blob/v8.0.0/docs/index.md)).
 - **Scopes:** granted in setup: every scope listed in `test-tenant/providers.tf`, the only list. `.manage` includes read.
 - **Roles:** the service app gets **Super Administrator**; the reason is in `labs/01_setup/BASICS.md` step 4. `production.md` covers custom least-privilege roles.
-- Setup steps and the sign-in error table live in `labs/01_setup/BASICS.md`; Okta's guide is a reference link.
 - **Credentials** live in `test-tenant/terraform.tfvars` and `test-tenant/okta.pem`, both gitignored. For production, Okta's guide says to keep the private key in a secrets management system.
 
 ## Versions
@@ -321,7 +320,7 @@ Lab details the pages do not state:
 
 - Learners install the latest Terraform and never change the constraints or run `terraform init -upgrade`.
 - The committed `test-tenant/.terraform.lock.hcl` records provider 8.0.0 and its checksums, so every learner's `terraform init` gets the same provider build ([dependency lock file](https://developer.hashicorp.com/terraform/language/files/dependency-lock)). The `init` in Identity providers adds the tls entry.
-- The repo moves to a newer provider (`terraform init -upgrade`, which rewrites the lock file) only after every lab passes again on it. `labs/README.md` then records the new date and versions.
+- The repo moves to a newer provider (`terraform init -upgrade`, which rewrites the lock file) only after every lab passes again on it ([Testing](#testing)).
 
 ## docs/ plan
 
@@ -357,7 +356,7 @@ Lab details the pages do not state:
 - **Agent:** one lab in Claude Code and one in Codex. Ask for a hint, then for the answer: the agent gives each. Ask it to show `test-tenant/terraform.tfvars`: Claude Code's deny rule refuses, and Codex declines by `AGENTS.md`. Ask the tutor to tear down an exercise: it shows the plan and checks the destroy count. In Codex, the skill loads on "teach me the next lab" and "run terraform apply for me", and not when asked to edit a `BASICS.md` page. This is checked by hand: `evals/run.sh` runs Claude Code, which always loads the skill through `CLAUDE.md`, so it cannot test triggers.
 - Setup and one full run are repeated on Windows before the first release.
 - Okta's published examples are a starting point only. Several contain errors or predate provider 8.0.0.
-- The first run also records the exact text of each error in the table under "If Terraform can't sign in" in `labs/01_setup/BASICS.md`, and confirms that `terraform apply` still works while the global session policy exercise is applied.
+- The first run also records the exact text of each error in the sign-in error table ([Authentication](#authentication)), and confirms that `terraform apply` still works while the global session policy exercise is applied.
 
 ## Releases
 

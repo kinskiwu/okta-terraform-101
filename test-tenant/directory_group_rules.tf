@@ -1,1 +1,1 @@
-# Directory > Groups > Rules. Filled in labs 04 and 16.
+# Directory > Groups, Rules tab. Labs that fill it: People; Department groups.

@@ -1,1 +1,1 @@
-# Applications and Resources > Applications. Filled in labs 09, 10, 11 and 17.
+# Applications and Resources > Applications. Labs that fill it: Apps; Console-owned settings; Sign-on policies; Organize by console menu.

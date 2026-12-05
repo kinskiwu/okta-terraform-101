@@ -1,1 +1,1 @@
-# Security > Authentication Policies. Filled in labs 11, 16 and 17.
+# Security > Authentication Policies. Labs that fill it: Sign-on policies; Department groups; Organize by console menu.

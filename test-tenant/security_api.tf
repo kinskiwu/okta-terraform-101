@@ -1,1 +1,1 @@
-# Security > API > Authorization Servers. Filled in lab 13.
+# Security > API, Authorization Servers tab. Lab that fills it: Authorization server.

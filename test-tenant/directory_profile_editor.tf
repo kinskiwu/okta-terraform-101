@@ -1,1 +1,1 @@
-# Directory > Profile Editor. Filled in lab 05.
+# Directory > Profile Editor. Lab that fills it: Group attribute.

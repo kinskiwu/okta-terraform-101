@@ -1,1 +1,1 @@
-# Module blocks and practice_users for the optional lab 17, organize by console menu.
+# Used only in the optional Organize by console menu lab, which fills it.

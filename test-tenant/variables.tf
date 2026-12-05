@@ -1,4 +1,4 @@
-# Values you set in terraform.tfvars. You read it in lab 01; lab 12 adds office_cidr.
+# Values you set in terraform.tfvars. You read it in Setup; Network zones adds office_cidr.
 
 variable "org_name" {
   description = "Org name from the tenant URL, without -admin, for example integrator-1234567"

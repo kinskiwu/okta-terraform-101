@@ -1,1 +1,1 @@
-# Directory > Groups. Filled in labs 02, 03, 05, 06, 07, 09, 16 and 17.
+# Directory > Groups. Labs that fill it: Groups; Change and delete; Group attribute; Import; Move and remove; Apps; Department groups; Organize by console menu.
