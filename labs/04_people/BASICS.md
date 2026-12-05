@@ -19,7 +19,7 @@ Goal: three staged test users with a department appear under Directory > People,
 
 `directory_users.tf`: three staged users, below the file's first line. The first one:
 
-```
+```hcl
 resource "okta_user" "alex_rivera" {
   first_name = "Alex"
   last_name  = "Rivera"
@@ -51,7 +51,7 @@ See [`okta_user`](https://github.com/okta/terraform-provider-okta/blob/v8.0.0/do
 
 `directory_group_rules.tf`: the dept_engineering_rule group rule, below the file's first line:
 
-```
+```hcl
 resource "okta_group_rule" "dept_engineering_rule" {
   name              = "dept_engineering_rule"
   status            = "ACTIVE"
@@ -102,7 +102,7 @@ See [`okta_group_rule`](https://github.com/okta/terraform-provider-okta/blob/v8.
 
    Type `yes` when asked. Expected result: `Apply complete! Resources: 3 added, 0 changed, 0 destroyed.`
 
-   If you see this instead: a `403` error. The service app lacks the Super Administrator role. See [If Terraform can't sign in](../01_setup/BASICS.md#if-terraform-cant-sign-in).
+   If you see this instead: a `403` error. See [If Terraform can't sign in](../01_setup/BASICS.md#if-terraform-cant-sign-in).
 
 4. **Write the rule.** Add the rule to `test-tenant/directory_group_rules.tf`. Then run `terraform fmt`.
 
@@ -118,6 +118,8 @@ See [`okta_group_rule`](https://github.com/okta/terraform-provider-okta/blob/v8.
 
    Expected result: `Plan: 1 to add, 0 to change, 0 to destroy.`
 
+   If you see this instead: an error at the `expression_value` line, such as `Missing newline after argument`. A `\"` around `Engineering` is missing its backslash. Compare the line with What to build.
+
 6. **Create the rule.**
 
    ```
@@ -131,7 +133,7 @@ See [`okta_group_rule`](https://github.com/okta/terraform-provider-okta/blob/v8.
 In the Admin Console:
 
 - **Directory > People** lists Alex Rivera, Sam Patel and Jordan Lee with status Staged. Each profile shows its department.
-- **Directory > Groups > dept_engineering > People** lists Alex Rivera, managed by rule dept_engineering_rule, and still staged. Sam Patel and Jordan Lee are not members.
+- **Directory > Groups > dept_engineering > People** lists Alex Rivera, managed by rule dept_engineering_rule, and still staged. Sam Patel and Jordan Lee are not members. If the list is empty, refresh the page after a minute.
 - Under **Directory > Groups**, the **Rules** tab lists dept_engineering_rule.
 
 Compare your files with `answer/` if `plan` differs from the expected result.

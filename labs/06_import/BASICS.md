@@ -16,9 +16,9 @@ Goal: a group made by hand in the Admin Console comes under Terraform, and `plan
 
 ## What to build
 
-`imports.tf` (new): an `import` block with the group's ID. It tells Terraform which existing Okta object a [resource address](../../docs/glossary.md#resource-address) should take over:
+`imports.tf` (new): an `import` block with the group's ID. It tells Terraform which existing Okta object a resource block should take over:
 
-```
+```hcl
 import {
   to = okta_group.app_zoom_users
   id = "paste-group-id-here"
@@ -42,22 +42,24 @@ import {
 3. **Let Terraform write the block for you.** The file name must not exist yet.
 
    ```
-   terraform plan -generate-config-out=generated.tf
+   terraform plan "-generate-config-out=generated.tf"
    ```
 
-   Expected result: `Plan: 1 to import, 0 to add, 0 to change, 0 to destroy.` and a new file, `generated.tf`.
+   The quotes keep PowerShell from splitting the argument at the dot.
+
+   Expected result: `Plan: 1 to import, 0 to add, 0 to change, 0 to destroy.`, a new file, `generated.tf`, and `Warning: Config generation is experimental`. The warning is expected.
 
    If you see this instead: `Cannot import non-existent remote object`. The ID in `imports.tf` is wrong. Copy it from the group's URL again. For sign-in errors, see [If Terraform can't sign in](../01_setup/BASICS.md#if-terraform-cant-sign-in).
 
 4. **Read `generated.tf`.** Open it in a text editor.
 
-   Expected result: one `okta_group` block named `app_zoom_users` with `name = "app_zoom_users"`, plus attributes set to `null`. `null` means the argument is left out, so its default applies ([types and values](https://developer.hashicorp.com/terraform/language/expressions/types)).
+   Expected result: one `okta_group` block named `app_zoom_users` with `name = "app_zoom_users"`, plus other attributes, most set to `null`. `null` means the argument is left out, so its default applies ([types and values](https://developer.hashicorp.com/terraform/language/expressions/types)).
 
 5. **Paste the block into `directory_groups.tf`, and delete `generated.tf`.** Keeping both declares the group twice.
 
    Open `directory_groups.tf` in a text editor. At the end, paste the block from `generated.tf`. Inside its braces, delete every line except `name = "app_zoom_users"`, so the block reads:
 
-   ```
+   ```hcl
    resource "okta_group" "app_zoom_users" {
      name = "app_zoom_users"
    }
@@ -82,7 +84,9 @@ import {
    terraform plan
    ```
 
-   Expected result: `Plan: 1 to import, 0 to add, 0 to change, 0 to destroy.` If the plan also shows a change, the block differs from the group in Okta. Edit `directory_groups.tf` to match and run `plan` again. Otherwise `apply` changes the group in Okta to match the block.
+   Expected result: `Plan: 1 to import, 0 to add, 0 to change, 0 to destroy.`, with no line marked `~`.
+
+   If you see this instead: `1 to change`. The `~` line names an argument in the app_zoom_users block that differs from the group in Okta. Change that line in `directory_groups.tf` to the value Okta has, or delete it if the group has none, and run `plan` again. Otherwise `apply` changes the group in Okta to match the block.
 
 7. **Import the group.**
 
@@ -111,7 +115,7 @@ import {
 
 ## Check
 
-In the Admin Console, open **Directory > Groups > app_zoom_users**. The group is unchanged, with the same ID you pasted into `imports.tf`. `terraform state list` now includes `okta_group.app_zoom_users`.
+In the Admin Console, open **Directory > Groups > app_zoom_users**. The group is unchanged, with the same ID as in step 1. `terraform state list` now includes `okta_group.app_zoom_users`.
 
 Compare your files with `answer/` if `plan` differs from the expected result.
 

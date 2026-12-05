@@ -17,15 +17,25 @@ Goal: `terraform plan` in `test-tenant/` reads your configuration and reports no
 
 ## Steps
 
-1. **Fork this repo on GitHub.** Then install [git](https://git-scm.com/downloads) and clone your fork. Replace `your-github-user` with your GitHub user name.
+1. **Fork this repo on GitHub, and clone your fork.**
 
-   A fork of a public repo is always public ([GitHub docs](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/working-with-forks/about-permissions-and-visibility-of-forks)). To keep your work private, skip the fork and download the ZIP (Code > Download ZIP).
+   A fork of a public repo is always public ([GitHub docs](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/working-with-forks/about-permissions-and-visibility-of-forks)). To keep your work private, skip the fork and download the ZIP (Code > Download ZIP), then move the unzipped `okta-terraform-101-main` folder to your home folder.
 
-   ```
-   git clone https://github.com/your-github-user/okta-terraform-101.git
-   ```
+   1. On GitHub, click **Fork** on this repo's page.
+   2. Install [git](https://git-scm.com/downloads). Open a terminal (see You need) and run:
 
-   Expected result: a new `okta-terraform-101` folder.
+      ```
+      git --version
+      ```
+
+      Expected result: a line that starts with `git version`.
+   3. In the same terminal, clone your fork. Replace `your-github-user` with your GitHub user name:
+
+      ```
+      git clone https://github.com/your-github-user/okta-terraform-101.git
+      ```
+
+   Expected result: a new `okta-terraform-101` folder in your home folder, where a new terminal starts.
 
    No lab needs a push. If you push, push only what `.gitignore` allows. Never run `git add -f`, and keep the key file named `okta.pem`.
 
@@ -39,7 +49,7 @@ Goal: `terraform plan` in `test-tenant/` reads your configuration and reports no
 
 3. **Create an Integrator Free Plan tenant** at [developer.okta.com/signup](https://developer.okta.com/signup/). A [30-day free trial](https://www.okta.com/free-trial/) also works, but it expires. Use a browser profile that has never signed in to a work Okta account.
 
-   Sign up with a business email, such as a work address or an address on your own domain. Okta rejects personal email domains such as Gmail, and each email can create only one Integrator Free Plan org ([org defaults](https://developer.okta.com/docs/reference/org-defaults/)).
+   Sign up with a business email, such as a work address or an address on your own domain. Some email addresses can't be used to sign up, and each email can create only one Integrator Free Plan org ([org defaults](https://developer.okta.com/docs/reference/org-defaults/)).
 
    Expected result: an Admin Console at a URL like `https://integrator-1234567-admin.okta.com`.
 
@@ -48,22 +58,26 @@ Goal: `terraform plan` in `test-tenant/` reads your configuration and reports no
    1. Open **Applications and Resources > Applications**, click **Create App Integration**, select **API Services**, and click **Next**. On an org that is not an Integrator Free Plan org, the path is **Create App Integration > Classic experience**.
    2. Name it `Terraform` and click **Save**.
    3. On the **General** tab, in **Client Credentials**, click **Edit** and select **Public key / Private key**.
-   4. Click **Add key**, then **Generate new key**. In **Private key**, click **PEM**. Keep the dialog open until step 5 is done: Okta shows the [private key](../../docs/glossary.md#private-key) only once.
-   5. Click **Done**, then **Save**.
-   6. On the **Okta API Scopes** tab, click **Grant** next to every [scope](../../docs/glossary.md#scope) listed in `test-tenant/providers.tf`, 23 in all. Confirm with **Grant Scope** if asked. Each `.manage` scope includes read access.
-   7. On the **Admin roles** tab, click **Edit assignments**, then **Add assignment**. Select the role **Super Administrator** and click **Save Changes**. Organization Administrator cannot manage app sign-on policies ([admin role comparison](https://help.okta.com/oie/en-us/content/topics/security/administrators-admin-comparison.htm)), which [Sign-on policies](../11_sign_on_policies/BASICS.md) creates. Granting scopes also needs Super Administrator; the account that created the tenant has it.
+   4. Click **Add key**, then **Generate new key**. In **Private key**, click **PEM**. Okta shows the [private key](../../docs/glossary.md#private-key) only once, so do not click **Done** yet.
+   5. **Save the private key before you close the dialog.** Jump to the next numbered step, "Save the private key in `test-tenant/` as `okta.pem`", do it, then come back here.
+   6. Click **Done**, **Save**, and then **Save** again.
+   7. In a text editor, open `test-tenant/providers.tf` in your copy of the repo and find the `scopes` list. On the **Okta API Scopes** tab, click **Grant** next to every [scope](../../docs/glossary.md#scope) in that list, 23 in all. Confirm with **Grant Scope** if asked. Each `.manage` scope includes read access.
+   8. On the **Admin roles** tab, click **Edit assignments**, then **Add assignment**. Select the role **Super Administrator** and click **Save Changes**. Organization Administrator cannot manage app sign-on policies ([admin role comparison](https://help.okta.com/oie/en-us/content/topics/security/administrators-admin-comparison.htm)), which [Sign-on policies](../11_sign_on_policies/BASICS.md) creates. Granting scopes also needs Super Administrator; the account that created the tenant has it.
 
    Expected result: **Public Keys** shows one active key with a key ID (KID). **Okta API Scopes** shows the 23 scopes as granted. **Admin roles** shows Super Administrator.
 
-5. **Save the private key in `test-tenant/` as `okta.pem`, not `okta.pem.txt`.** In a text editor, paste the whole key, from the `-----BEGIN` line to the `-----END` line.
+5. **Save the private key in `test-tenant/` as `okta.pem`, not `okta.pem.txt`.** In a plain-text editor, paste the whole key, from the `-----BEGIN` line to the `-----END` line, and save it as `okta.pem` in the `test-tenant/` folder of your copy of the repo.
+
+   - TextEdit on macOS: choose **Format > Make Plain Text** before you save ([TextEdit guide](https://support.apple.com/guide/textedit/txtee6663a0e/mac)).
+   - Notepad on Windows: in **Save as**, set **Save as type** to **All files**, and type the name with its quotes, `"okta.pem"`, so Notepad adds no `.txt`.
 
    Expected result: the file's first line starts with `-----BEGIN` and its last line starts with `-----END`.
 
    Skip the PKCS#1 conversion in Okta's guide. Provider 8.0.0 reads both `BEGIN RSA PRIVATE KEY` and `BEGIN PRIVATE KEY` keys ([provider docs](https://github.com/okta/terraform-provider-okta/blob/v8.0.0/docs/index.md)).
 
-   If you lose the key, generate a new key pair and set the old public key to Inactive.
+   If you lose the key, open the app's **General** tab and, in **Public Keys**, click **Add key**, then **Generate new key**. Save the new private key as in this step, set the old public key to Inactive, and put the new key ID (KID) in `private_key_id` in `terraform.tfvars` (step 9).
 
-6. **Open a terminal in `test-tenant/`.** Run the `cd` from the folder that holds the clone or the unzipped folder. Use `okta-terraform-101-main` in the `cd` command if you downloaded the ZIP.
+6. **Open a terminal in `test-tenant/`.** A new terminal starts in your home folder, which holds the clone, or the unzipped folder you moved there. Use `okta-terraform-101-main` in the `cd` command if you downloaded the ZIP.
 
    ```
    cd okta-terraform-101/test-tenant
@@ -71,6 +85,8 @@ Goal: `terraform plan` in `test-tenant/` reads your configuration and reports no
    ```
 
    Expected result: `pwd` ends in `test-tenant`.
+
+   If you see this instead: `no such file or directory` on macOS, or `Cannot find path` in PowerShell. The folder is not in your home folder. Move it there, then run the `cd` again.
 
 7. **Read `providers.tf`.** Open it in a text editor. Do not change it.
 
@@ -89,7 +105,7 @@ Goal: `terraform plan` in `test-tenant/` reads your configuration and reports no
 
    Expected result: four `variable` blocks: `org_name`, `base_url`, `client_id` and `private_key_id`.
 
-9. **Write `terraform.tfvars`.** Create `terraform.tfvars` in `test-tenant/` and type, with your own values:
+9. **Write `terraform.tfvars`.** Create `terraform.tfvars` in `test-tenant/` as a plain-text file, the same way you saved `okta.pem` in step 5, and type, with your own values:
 
    ```
    org_name       = "integrator-1234567"
@@ -116,7 +132,7 @@ Goal: `terraform plan` in `test-tenant/` reads your configuration and reports no
     ls
     ```
 
-    Expected result: `ls` lists `okta.pem` and `terraform.tfvars` next to the 15 `.tf` files and `README.md`.
+    Expected result: `ls` lists `okta.pem` and `terraform.tfvars` next to the 15 `.tf` files and `README.md`. PowerShell also lists `.gitignore` and `.terraform.lock.hcl`.
 
 11. **Download the provider.**
 
@@ -124,7 +140,7 @@ Goal: `terraform plan` in `test-tenant/` reads your configuration and reports no
     terraform init
     ```
 
-    Expected result: `Terraform has been successfully initialized!` `init` installs the exact version that `.terraform.lock.hcl` records, 8.0.0, and checks its checksums.
+    Expected result: `Terraform has been successfully initialized!`
 
 12. **Read the configuration.**
 
@@ -134,7 +150,7 @@ Goal: `terraform plan` in `test-tenant/` reads your configuration and reports no
 
     Expected result: `No changes. Your infrastructure matches the configuration.`
 
-    If you see this instead: `No configuration files`. You are not in `test-tenant/`. See [If Terraform can't sign in](#if-terraform-cant-sign-in).
+    If you see this instead: `No configuration files`. You are not in `test-tenant/`. Run the `cd` from step 6 again.
 
     This `plan` does not sign in to your tenant: with nothing to manage, Terraform skips the provider, so wrong credentials still show no changes. The first sign-in is the `apply` in [Groups](../02_groups/BASICS.md).
 
@@ -159,6 +175,7 @@ Find the row that matches your error. Before you share an error, see [If you get
 | Error contains | Cause | Fix |
 |---|---|---|
 | `401` or `invalid_client` | Wrong client ID, key ID or private key. | Compare `client_id` and `private_key_id` in `terraform.tfvars` with the app's General tab. Check that `okta.pem` holds the key for that key ID. |
+| `invalid private key` | The provider found no key in `okta.pem`: the file is missing, is named `okta.pem.txt`, or is not plain text. | Save the key again as in step 5, then check the name with `ls`. |
 | `invalid_scope` | `providers.tf` requests a scope that the app was not granted ([RFC 6749 section 5.2](https://www.rfc-editor.org/rfc/rfc6749#section-5.2)). | Grant every scope listed in `providers.tf` on the app's Okta API Scopes tab (step 4). |
 | `403` | The app does not have an admin role that can change the object. | Assign the app Super Administrator (step 4). |
 | `429` | You reached Okta's [rate limit](https://developer.okta.com/docs/reference/rate-limits/) for that API. Most limits count requests per minute. | Wait one minute, then run the command again. [production.md](../../docs/production.md#rate-limits) covers rate limits for large configurations. |

@@ -29,9 +29,10 @@ This lab changes no file. [Desired state, not a script](../../docs/concepts.md#d
 
    Expected result: `Plan: 0 to add, 1 to change, 0 to destroy.` On `okta_group.dept_sales`, `description` goes from `"Edited in the console"` back to `"Sales department members"`.
 
-   `No changes.` means the edit was not saved. Repeat step 1.
+   If you see this instead:
 
-   If you see this instead: `No configuration files`. The terminal is not in `test-tenant/`. See [If Terraform can't sign in](../01_setup/BASICS.md#if-terraform-cant-sign-in).
+   - `No changes.` The edit was not saved. Repeat step 1.
+   - `No configuration files`. The terminal is not in `test-tenant/`. Open it there as in [Setup](../01_setup/BASICS.md) step 6.
 
 3. **Put it back.**
 

@@ -19,7 +19,16 @@ Goal: every group Terraform manages shows a custom attribute, Managed by Terrafo
 
 The description says what a group is for, so a separate attribute on the group profile marks which groups Terraform manages.
 
-`directory_profile_editor.tf`: below the file's first line, add the attribute to the group profile with `okta_group_schema_property.managed_by_terraform`: `index = "managedByTerraform"`, `title = "Managed by Terraform"`, `type = "boolean"` and description `True when Terraform manages this group`.
+`directory_profile_editor.tf`: below the file's first line, add the attribute to the group profile:
+
+```hcl
+resource "okta_group_schema_property" "managed_by_terraform" {
+  index       = "managedByTerraform"
+  title       = "Managed by Terraform"
+  type        = "boolean"
+  description = "True when Terraform manages this group"
+}
+```
 
 | `okta_group_schema_property` argument | Required | In the Admin Console |
 |---|---|---|
@@ -30,9 +39,9 @@ The description says what a group is for, so a separate attribute on the group p
 
 See [`okta_group_schema_property`](https://github.com/okta/terraform-provider-okta/blob/v8.0.0/docs/resources/group_schema_property.md) for every argument.
 
-`directory_groups.tf`: add a comment after the file's first line, and two lines to every group block: the four department groups and practice_users. dept_it then reads:
+`directory_groups.tf`: add a comment after the file's first line (a line that starts with `#` is a comment, which Terraform ignores), and two lines to every group block: the four department groups and practice_users. dept_it then reads:
 
-```
+```hcl
 # Okta needs the attribute in the group profile before a group can set it, so every group depends_on the schema property.
 
 resource "okta_group" "dept_it" {
@@ -44,7 +53,7 @@ resource "okta_group" "dept_it" {
 ```
 
 - `custom_profile_attributes` takes JSON ([`okta_group`](https://github.com/okta/terraform-provider-okta/blob/v8.0.0/docs/resources/group.md)). `jsonencode` is a function, a built-in that turns a value into another form: here it turns `{ managedByTerraform = true }` from HCL into JSON.
-- Okta accepts a custom attribute on a group only after it exists in the group profile ([Okta API](https://developer.okta.com/docs/api/openapi/okta-management/management/tags/group/other/listgroups)). No reference links the group blocks to the schema block, so `depends_on` sets the order: each group waits for the attribute it sets.
+- Okta accepts a custom attribute on a group only after it exists in the group profile ([group schema API](https://developer.okta.com/docs/api/openapi/okta-management/management/tags/schema/other/updategroupschema)). No reference links the group blocks to the schema block, so `depends_on` sets the order: each group waits for the attribute it sets.
 
 ## Steps
 

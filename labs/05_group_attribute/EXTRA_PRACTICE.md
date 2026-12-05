@@ -23,7 +23,7 @@ Provider pages: [`okta_user_type`](https://github.com/okta/terraform-provider-ok
 
 Guard: both properties are scoped to the Contractor type through `user_type`, so the default user profile is untouched, and no user has this type.
 
-A base property can only change its permissions, `required` on `firstName` and `lastName`, or a `login` pattern, and its `title` and `type` must match Okta's values. Changing `unique`, `external_name` or `external_namespace` on a custom property deletes and recreates it, which loses its data.
+A base property can only change its permissions, `required` on `firstName` and `lastName`, or a `login` pattern, and its `title` and `type` must match Okta's values.
 
 Expected plan: `3 to add`. Check: **Directory > Profile Editor** lists Contractor, and its profile lists Agency.
 
