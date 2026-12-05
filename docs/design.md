@@ -38,7 +38,7 @@ A public repo that teaches Okta administrators who have never used Terraform to 
 - **Resource names.** A resource's Terraform name mirrors the Okta object's name in snake_case. A group's Terraform name equals its Okta name (`resource "okta_group" "app_salesforce_users" { name = "app_salesforce_users" }`). Policies end in `_policy`, rules in `_rule`, and a consolidated rules block in `_rules`. Apps take no suffix (`okta_app_oauth.salesforce`). Okta publishes no naming standard, so the labs present this as the course's convention, not an Okta rule. HashiCorp's style guide leaves the type out of the name; the glossary names both styles.
 - **Descriptions.** A group's description says what the group is for, in one short line. It never says it is managed by Terraform.
 - **Original content.** Okta's docs repo has no license, so prose is written fresh, code is new and tested on the versions in [Versions](#versions), and pages link to Okta's guides.
-- **No employer, person or tenant information.** Names look like a real tenant's but identify no real employer, person or tenant (`okta_admins`, `dept_engineering`, `app_salesforce_users`). Well-known app product names, such as Salesforce, are allowed. Test users use `@example.com`, a domain reserved for documentation (RFC 2606), so no email reaches a real person. Example tenant names use the Integrator Free Plan form with a fake number, `integrator-1234567`.
+- **No employer, person or tenant information.** Names look like a real tenant's but identify no real employer, person or tenant (`dept_engineering`, `app_salesforce_users`). Well-known app product names, such as Salesforce, are allowed. Test users use `@example.com`, a domain reserved for documentation (RFC 2606), so no email reaches a real person. Example tenant names use the Integrator Free Plan form with a fake number, `integrator-1234567`.
 - **License.** MIT for the whole repo.
 
 ## Approaches considered
@@ -183,8 +183,8 @@ Each lab page has these sections, in order:
 | Lab | Files | Goal |
 |---|---|---|
 | setup | `providers.tf`, `variables.tf`; the learner also makes `terraform.tfvars` and `okta.pem` | `terraform plan` in `test-tenant/` reads the configuration and reports no changes |
-| first_group | `groups.tf` | One group, okta_admins, appears in the Admin Console. Also covers `init`, `fmt`, `validate`, `plan`, `apply`, `state list`, `state show`, and why the lock file and state file exist |
-| many_groups | `groups.tf`, `outputs.tf` | Three department groups are created, one block each, and an output prints their IDs |
+| first_group | `groups.tf` | One group, dept_it, appears in the Admin Console. Also covers `init`, `fmt`, `validate`, `plan`, `apply`, `state list`, `state show`, and why the lock file and state file exist |
+| many_groups | `groups.tf`, `outputs.tf` | Three more department groups are created, one block each, and an output prints all four department IDs |
 | users | `users.tf` | Three staged test users with a `department` attribute appear under Directory > People |
 | group_rules | `group_rules.tf` | A group rule places users by `department` into a department group; covers Okta Expression Language in HCL with escaped quotes |
 | import | `imports.tf`, `groups.tf` | A group made by hand in the Admin Console comes under Terraform, and `plan` then shows no changes |
@@ -208,8 +208,8 @@ Lab details:
   7. Write `providers.tf`, `variables.tf` and `terraform.tfvars` from the page, which explains each line, and confirm the org name in `terraform.tfvars` matches the new tenant's URL. `answer/` holds the two `.tf` files.
   8. Check the files with `terraform fmt` and `ls`.
   9. Run `terraform init` and `terraform plan`. With no resources yet, `plan` does not configure the provider or contact the tenant, so wrong credentials still show no changes; the first sign-in is first_group's `apply`.
-- **first_group.** The resource address `okta_group.okta_admins` stays the same in every lab. Its `apply` is the first call to the tenant, so its "If you see this instead" line covers `invalid_client`, `invalid_scope` and 403.
-- **many_groups.** Three plain `okta_group` blocks, one per department, and an output that lists their IDs through references. `okta_group.okta_admins` is left as it is, so nothing is recreated.
+- **first_group.** The resource address `okta_group.dept_it` stays the same in every lab. Its `apply` is the first call to the tenant, so its "If you see this instead" line covers `invalid_client`, `invalid_scope` and 403.
+- **many_groups.** Three plain `okta_group` blocks, one per new department, and an output that lists all four department IDs through references. `okta_group.dept_it` is left as it is, so nothing is recreated.
 - **users.** At most three users, `status = "STAGED"`, `@example.com` logins. Staged users get no activation email until activated ([activate users](https://help.okta.com/oie/en-us/content/topics/users-groups-profiles/usgp-activate-user-account.htm)). The small count keeps the tenant well inside the free plan's 10-active-user limit.
 - **group_rules.** Group rules assign STAGED users, so membership shows under the department group's People tab without activating anyone.
 - **import.** The learner creates a group named app_zoom_users in the Admin Console. Steps:

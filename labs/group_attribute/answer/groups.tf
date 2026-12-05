@@ -1,9 +1,9 @@
 # Okta needs the attribute in the group profile before a group can set it,
 # so every group depends_on the schema property.
 
-resource "okta_group" "okta_admins" {
-  name                      = "okta_admins"
-  description               = "People who administer this Okta org"
+resource "okta_group" "dept_it" {
+  name                      = "dept_it"
+  description               = "IT department members"
   custom_profile_attributes = jsonencode({ managedByTerraform = true })
   depends_on                = [okta_group_schema_property.managed_by_terraform]
 }

@@ -1,4 +1,4 @@
-resource "okta_group" "okta_admins" {
-  name        = "okta_admins"
-  description = "People who administer this Okta org"
+resource "okta_group" "dept_it" {
+  name        = "dept_it"
+  description = "IT department members"
 }

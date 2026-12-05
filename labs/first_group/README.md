@@ -1,6 +1,6 @@
 # first_group
 
-Goal: one group, okta_admins, appears in the Admin Console.
+Goal: one group, dept_it, appears in the Admin Console.
 
 ## New words
 
@@ -15,16 +15,16 @@ Goal: one group, okta_admins, appears in the Admin Console.
 
 ## What to build
 
-Create `groups.tf` in `test-tenant/` and add the okta_admins group:
+Create `groups.tf` in `test-tenant/` and add the dept_it group:
 
 ```
-resource "okta_group" "okta_admins" {
-  name        = "okta_admins"
-  description = "People who administer this Okta org"
+resource "okta_group" "dept_it" {
+  name        = "dept_it"
+  description = "IT department members"
 }
 ```
 
-`okta_group` is the resource type. `okta_admins` is the name Terraform uses for it. `name` is the name Okta shows. In these labs the two names are the same. That is this course's convention, not an Okta rule.
+`okta_group` is the resource type. `dept_it` is the name Terraform uses for it. `name` is the name Okta shows. In these labs the two names are the same. That is this course's convention, not an Okta rule.
 
 | Argument | Required | In the Admin Console |
 |---|---|---|
@@ -69,7 +69,7 @@ See [`okta_group`](https://github.com/okta/terraform-provider-okta/blob/v8.0.0/d
    terraform plan
    ```
 
-   Expected result: `Plan: 1 to add, 0 to change, 0 to destroy.` with `okta_group.okta_admins will be created`. [Read a plan before you apply](../../docs/concepts.md#read-a-plan-before-you-apply) explains the symbols.
+   Expected result: `Plan: 1 to add, 0 to change, 0 to destroy.` with `okta_group.dept_it will be created`. [Read a plan before you apply](../../docs/concepts.md#read-a-plan-before-you-apply) explains the symbols.
 
 5. **Create the group.**
 
@@ -97,12 +97,12 @@ See [`okta_group`](https://github.com/okta/terraform-provider-okta/blob/v8.0.0/d
    terraform state list
    ```
 
-   Expected result: `okta_group.okta_admins`.
+   Expected result: `okta_group.dept_it`.
 
 8. **Show what Terraform knows about the group.**
 
    ```
-   terraform state show okta_group.okta_admins
+   terraform state show okta_group.dept_it
    ```
 
    Expected result: the group's `id`, `name` and `description`. The `id` matches the one in the group's Admin Console URL.
@@ -111,7 +111,7 @@ See [`okta_group`](https://github.com/okta/terraform-provider-okta/blob/v8.0.0/d
 
 ## Check
 
-In the Admin Console, open **Directory > Groups**. okta_admins is listed with the description People who administer this Okta org.
+In the Admin Console, open **Directory > Groups**. dept_it is listed with the description IT department members.
 
 Compare your file with `answer/` if `plan` differs from the expected result.
 
