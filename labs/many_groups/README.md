@@ -14,23 +14,50 @@ Goal: three department groups appear in the Admin Console. An output prints thei
 
 ## What to build
 
-`groups.tf` keeps `okta_group.okta_admins` as it is and adds three blocks at the TODO: `okta_group.dept_engineering`, `okta_group.dept_sales` and `okta_group.dept_marketing`. Each block is one group, written the same way as okta_admins.
+`groups.tf`: keep `okta_group.okta_admins` as it is, and add three blocks below it. Each block is one group, written the same way as okta_admins:
 
-`outputs.tf` is new: add the `dept_group_ids` output at its TODO, which prints each department group's ID. `okta_group.dept_engineering.id` is a reference: it reads the ID Okta gave that group.
+```
+resource "okta_group" "dept_engineering" {
+  name        = "dept_engineering"
+  description = "Engineering department members"
+}
+
+resource "okta_group" "dept_sales" {
+  name        = "dept_sales"
+  description = "Sales department members"
+}
+
+resource "okta_group" "dept_marketing" {
+  name        = "dept_marketing"
+  description = "Marketing department members"
+}
+```
+
+`outputs.tf` (new): add an output that prints each department group's ID:
+
+```
+output "dept_group_ids" {
+  description = "Okta ID of each department group"
+  value = {
+    dept_engineering = okta_group.dept_engineering.id
+    dept_sales       = okta_group.dept_sales.id
+    dept_marketing   = okta_group.dept_marketing.id
+  }
+}
+```
+
+`okta_group.dept_engineering.id` is a reference: it reads the ID Okta gave that group.
 
 ## Steps
 
-1. **Open the starters.** In `test-tenant/`:
+1. **Write the code.** In a text editor, add the three groups to `test-tenant/groups.tf`, and create `outputs.tf` in `test-tenant/` with the output. Then, in `test-tenant/`:
 
    ```
-   cp ../labs/many_groups/groups.tf .
-   cp ../labs/many_groups/outputs.tf .
+   terraform fmt
    ls
    ```
 
    Expected result: `ls` lists `groups.tf` and `outputs.tf`.
-
-   The `groups.tf` copy replaces your version of that file. `outputs.tf` is new. Open both files in a text editor and write the code at each TODO. Delete each TODO comment once its code is written, then run `terraform fmt`.
 
    Short on time or stuck? Copy the answers instead:
 

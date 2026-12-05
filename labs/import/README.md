@@ -14,7 +14,14 @@ Goal: a group made by hand in the Admin Console comes under Terraform, and `plan
 
 ## What to build
 
-`imports.tf` is new: uncomment its `import` block and paste in the group ID. It tells Terraform which existing Okta object a resource address should take over.
+`imports.tf` (new): an `import` block with the group's ID. It tells Terraform which existing Okta object a resource address should take over:
+
+```
+import {
+  to = okta_group.app_zoom_users
+  id = "paste-group-id-here"
+}
+```
 
 `groups.tf` gets a block for that group at the end, tidied from the block Terraform writes for you in step 3.
 
@@ -24,13 +31,7 @@ Goal: a group made by hand in the Admin Console comes under Terraform, and `plan
 
    Expected result: the group's page opens. Its URL ends in the group ID, which starts with `00g`.
 
-2. **Open the `imports.tf` starter.** In `test-tenant/`:
-
-   ```
-   cp ../labs/import/imports.tf .
-   ```
-
-   Open `imports.tf` in a text editor and write the code at the TODO: remove the `#` marks and replace `paste-group-id-here` with the group ID. Keep the quotes. Delete each TODO comment once its code is written, then run `terraform fmt`.
+2. **Write `imports.tf`.** In a text editor, create `imports.tf` in `test-tenant/` with the block from What to build. Replace `paste-group-id-here` with the group ID, and keep the quotes. Then run `terraform fmt`.
 
    Short on time or stuck? Copy the answer instead: `cp ../labs/import/answer/imports.tf .`, then paste the group ID the same way.
 
@@ -50,13 +51,9 @@ Goal: a group made by hand in the Admin Console comes under Terraform, and `plan
 
    Expected result: `generated.tf` holds one `okta_group` block named `app_zoom_users` with `name = "app_zoom_users"`, plus attributes set to `null`. `null` means the argument is left out, so its default applies ([types and values](https://developer.hashicorp.com/terraform/language/expressions/types)). The tidied block keeps only `name`.
 
-5. **Open the `groups.tf` starter, paste in the block, and delete `generated.tf`.** Keeping both declares the group twice.
+5. **Paste the block into `groups.tf`, and delete `generated.tf`.** Keeping both declares the group twice.
 
-   ```
-   cp ../labs/import/groups.tf .
-   ```
-
-   The copy replaces your version of that file. Open it in a text editor. At the TODO, paste the block from `generated.tf` and delete every line set to `null`. Delete each TODO comment, then run `terraform fmt`. Then:
+   Open `groups.tf` in a text editor. At the end, paste the block from `generated.tf` and delete every line set to `null`, so only `name = "app_zoom_users"` is left. Then run `terraform fmt`, and:
 
    ```
    rm generated.tf

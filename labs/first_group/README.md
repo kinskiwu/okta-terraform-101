@@ -15,7 +15,14 @@ Goal: one group, okta_admins, appears in the Admin Console.
 
 ## What to build
 
-`groups.tf` is new: add the okta_admins group at its TODO.
+Create `groups.tf` in `test-tenant/` and add the okta_admins group:
+
+```
+resource "okta_group" "okta_admins" {
+  name        = "okta_admins"
+  description = "People who administer this Okta org"
+}
+```
 
 `okta_group` is the resource type. `okta_admins` is the name Terraform uses for it. `name` is the name Okta shows. `description` says what the group is for.
 
@@ -31,16 +38,13 @@ See [`okta_group`](https://github.com/okta/terraform-provider-okta/blob/v8.0.0/d
 
 ## Steps
 
-1. **Open the starter.** In `test-tenant/`:
+1. **Write the code.** In a text editor, create `groups.tf` in `test-tenant/` and type the block from What to build. Then, in `test-tenant/`:
 
    ```
-   cp ../labs/first_group/groups.tf .
    ls
    ```
 
    Expected result: `ls` lists `groups.tf`.
-
-   Open `groups.tf` in a text editor and write the code at each TODO. Delete each TODO comment once its code is written.
 
    Short on time or stuck? Copy the answer instead: `cp ../labs/first_group/answer/groups.tf .`
 

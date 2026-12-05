@@ -30,13 +30,7 @@ The marketing team is now called Growth.
 
 ## Steps
 
-1. **Open the starters.** In `test-tenant/`, copy them in, open each file in a text editor and write the code at each TODO. Delete each TODO comment once its code is written, then run `terraform fmt`. The copies of `groups.tf` and `outputs.tf` replace your versions of those files. `moves.tf` is new.
-
-   ```
-   cp ../labs/move_resources/groups.tf .
-   cp ../labs/move_resources/outputs.tf .
-   cp ../labs/move_resources/moves.tf .
-   ```
+1. **Write the changes.** In a text editor, make the changes above in `test-tenant/groups.tf` and `outputs.tf`, and create `moves.tf` in `test-tenant/`. Then run `terraform fmt`.
 
    Short on time or stuck? Copy the answers instead:
 
@@ -67,7 +61,7 @@ The marketing team is now called Growth.
    - `okta_group.app_zoom_users will no longer be managed by Terraform`
    - a summary that starts `Plan: 0 to add, 1 to change, 0 to destroy`
 
-   If you see this instead: a plan that shows `to destroy`, which would delete a group ([what deletes a real object](../../docs/concepts.md#what-deletes-a-real-object)). A TODO is unfinished, or a file is missing. Finish the TODO, or copy the missing starter from step 1. Other errors are in [errors](../../docs/tenant_setup.md#errors).
+   If you see this instead: a plan that shows `to destroy`, which would delete a group ([what deletes a real object](../../docs/concepts.md#what-deletes-a-real-object)). A change from step 1 is missing, often the `moved` block or the new block name. Compare your files with `answer/`. Other errors are in [errors](../../docs/tenant_setup.md#errors).
 
 4. **Apply the change.**
 

@@ -13,9 +13,13 @@ Goal: an OpenID Connect (OIDC) web app named Salesforce is assigned to a new gro
 
 ## What to build
 
-`groups.tf` gets one group for the app's users, at the TODO at the end.
+`groups.tf`: at the end, add `okta_group.app_salesforce_users`, with name `app_salesforce_users` and description `People assigned the Salesforce app`.
 
-`apps.tf` is new. At its TODOs, create the app, assign it to app_salesforce_users, and read the built-in Everyone group.
+`apps.tf` (new): create the app, assign it to app_salesforce_users, and read the built-in Everyone group.
+
+- `okta_app_oauth.salesforce`, with `label = "Salesforce"`, `type = "web"`, `grant_types = ["authorization_code"]`, `response_types = ["code"]`, `redirect_uris = ["http://localhost:8080/authorization-code/callback"]` and `omit_secret = true`.
+- `okta_app_group_assignments.salesforce`. Its `app_id` is the id of `okta_app_oauth.salesforce`. One nested `group` block, with `id` set to the id of `okta_group.app_salesforce_users`.
+- A `data "okta_group" "everyone"` block that reads the group with `name = "Everyone"` and `type = "BUILT_IN"`.
 
 The app is a generic OIDC web app named Salesforce, so the names look like a real tenant's. It is not the Salesforce integration from the Okta Integration Network, and it signs no one in to Salesforce.
 
@@ -49,22 +53,18 @@ Okta generates a client secret for the app. By default the provider stores it in
 
 See [`okta_app_oauth`](https://github.com/okta/terraform-provider-okta/blob/v8.0.0/docs/resources/app_oauth.md) and [`okta_app_group_assignments`](https://github.com/okta/terraform-provider-okta/blob/v8.0.0/docs/resources/app_group_assignments.md) for every argument.
 
-`outputs.tf` gets one output, at the TODO at the end. It shows that the data source read an object Terraform does not manage. Nothing else uses it.
+`outputs.tf`: at the end, add an output named `everyone_group_id`, with description `Okta ID of the built-in Everyone group, read but not managed`. Its value is the id of `data.okta_group.everyone`. It shows that the data source read an object Terraform does not manage. Nothing else uses it.
 
 ## Steps
 
-1. **Open the starters.** In `test-tenant/`:
+1. **Write the code.** In a text editor, add the group to `test-tenant/groups.tf`, create `apps.tf` in `test-tenant/`, and add the output to `outputs.tf`. Then, in `test-tenant/`:
 
    ```
-   cp ../labs/app/groups.tf .
-   cp ../labs/app/apps.tf .
-   cp ../labs/app/outputs.tf .
+   terraform fmt
    ls
    ```
 
    Expected result: `ls` lists `apps.tf`, `groups.tf` and `outputs.tf`.
-
-   The copies of `groups.tf` and `outputs.tf` replace your versions of those files. Open each file in a text editor and write the code at each TODO. Delete each TODO comment once its code is written, then run `terraform fmt`.
 
    Short on time or stuck? Copy the answers instead:
 

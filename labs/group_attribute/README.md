@@ -16,7 +16,7 @@ Goal: every group Terraform manages shows a custom attribute, Managed by Terrafo
 
 A group's description says what the group is for. To mark which groups Terraform manages, this lab adds a separate attribute to the Okta group profile, so the console shows it on every group's profile.
 
-`schemas.tf` (new): add the attribute to the group profile.
+`schemas.tf` (new): add the attribute to the group profile with `okta_group_schema_property.managed_by_terraform`: `index = "managedByTerraform"`, `title = "Managed by Terraform"`, `type = "boolean"` and description `True when Terraform manages this group`.
 
 | `okta_group_schema_property` argument | Required | In the Admin Console |
 |---|---|---|
@@ -27,19 +27,14 @@ A group's description says what the group is for. To mark which groups Terraform
 
 See [`okta_group_schema_property`](https://github.com/okta/terraform-provider-okta/blob/v8.0.0/docs/resources/group_schema_property.md) for every argument.
 
-`groups.tf`: set the attribute inside every group block: okta_admins, the three department groups and app_salesforce_users.
+`groups.tf`: in every group block (okta_admins, the three department groups and app_salesforce_users), add `custom_profile_attributes = jsonencode({ managedByTerraform = true })` and `depends_on = [okta_group_schema_property.managed_by_terraform]`.
 
 - `custom_profile_attributes` takes JSON ([`okta_group`](https://github.com/okta/terraform-provider-okta/blob/v8.0.0/docs/resources/group.md)). `jsonencode` turns `{ managedByTerraform = true }` into that JSON.
 - Okta accepts a custom attribute on a group only after it exists in the group profile ([Okta API](https://developer.okta.com/docs/api/openapi/okta-management/management/tags/group/other/listgroups)). No reference links the group blocks to the schema block, so `depends_on` sets the order.
 
 ## Steps
 
-1. **Open the starters.** In `test-tenant/`, copy them in, open each file in a text editor and write the code at each TODO. Delete each TODO comment once its code is written, then run `terraform fmt`. The copy of `groups.tf` replaces your version of that file. `schemas.tf` is new.
-
-   ```
-   cp ../labs/group_attribute/schemas.tf .
-   cp ../labs/group_attribute/groups.tf .
-   ```
+1. **Write the changes.** In a text editor, create `schemas.tf` in `test-tenant/`, and add the two lines to every block in `groups.tf`. Then run `terraform fmt`.
 
    Short on time or stuck? Copy the answers instead:
 
