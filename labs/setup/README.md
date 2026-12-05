@@ -107,10 +107,6 @@ In the Admin Console, open **Applications > Applications** and select your servi
 - The provider signs in as a service app with a private key. It uses no admin password.
 - `terraform.tfvars` and `okta.pem` hold your credentials and never leave your machine.
 
-## Tested
-
-Tested: Not yet run on a live tenant.
-
 ## Next lab
 
 [first_group](../first_group/README.md)

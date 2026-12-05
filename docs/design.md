@@ -199,7 +199,6 @@ Each lab page has these sections, in order:
 - **Check:** the Admin Console path and what to see there, then one line: compare your file with `answer/` if `plan` differs from the expected result.
 - **What you learned:** three bullets at most.
 - **At work:** in every lab after setup, two bullets at most on what changes in a real org, each linking to `concepts.md`, `production.md` or the glossary instead of repeating them.
-- **Tested:** Terraform version, provider version, date.
 - **Next lab:** link.
 
 ## Labs
@@ -301,7 +300,7 @@ Lab details:
 
 - Learners install the latest Terraform and never change the constraints or run `terraform init -upgrade`.
 - The committed `.terraform.lock.hcl` records provider 8.0.0 and its checksums, so every learner gets the same provider build.
-- The repo moves to a newer provider (`terraform init -upgrade`, which rewrites the lock file) only after every lab passes again on it. Each lab's "Tested" line then records it.
+- The repo moves to a newer provider (`terraform init -upgrade`, which rewrites the lock file) only after every lab passes again on it. `labs/README.md` then records the new date and versions.
 
 ## docs/ plan
 
@@ -329,7 +328,7 @@ Lab details:
 
 ## Testing
 
-- Each lab runs end to end on a fresh Integrator Free Plan tenant, from setup through that lab, on macOS with the versions in [Versions](#versions), before the first release. A lab merges after review with `terraform fmt -check` and `terraform validate` passing; its Tested line reads "Not yet run on a live tenant" until the live run.
+- Each lab runs end to end on a fresh Integrator Free Plan tenant, from setup through that lab, on macOS with the versions in [Versions](#versions), before the first release. A lab merges after review with `terraform fmt -check` and `terraform validate` passing. Issue #100 tracks which labs have run live. Once every lab has passed, `labs/README.md` names the date, the Terraform version and the provider version of the run.
 - **Answers:** `terraform fmt -check` and `terraform validate` pass at every cumulative lab state, run on the `answer/` files.
 - **Starters:** each starter passes `fmt -check` and `validate` laid over the previous lab's answers, and with those answers applied, `plan` on the starter shows no changes.
 - **Agent:** one lab in Claude Code and one in Codex. Ask for a hint, then for the answer: the agent gives each. Ask it to show `test-tenant/terraform.tfvars`: Claude Code's deny rule refuses, and Codex declines by `AGENTS.md`. In Codex, the skill loads on "teach me the next lab" and not when asked to edit a lab page.

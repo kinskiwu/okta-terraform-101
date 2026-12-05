@@ -93,10 +93,6 @@ Compare your files with `answer/` if `plan` differs from the expected result.
 - Changing the group profile needs the `okta.schemas.manage` scope. A least-privilege custom role needs the matching permission too ([production](../../docs/production.md#custom-least-privilege-roles)).
 - The attribute is a label, not a lock. Admins can still edit a managed group in the console; [drift](../drift/README.md) shows it.
 
-## Tested
-
-Tested: Not yet run on a live tenant.
-
 ## Next lab
 
 [saml_app](../saml_app/README.md)

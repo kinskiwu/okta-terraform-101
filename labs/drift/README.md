@@ -62,10 +62,6 @@ In the Admin Console, open **Directory > Groups > dept_sales**. The description 
 - If the console edit was right, copy it into the code instead. `plan` then shows no changes.
 - `ignore_changes` in a `lifecycle` block hides exactly the drift this lab teaches you to see ([lifecycle](https://developer.hashicorp.com/terraform/language/meta-arguments/lifecycle)).
 
-## Tested
-
-Tested: Not yet run on a live tenant.
-
 ## Next lab
 
 [group_attribute](../group_attribute/README.md)
