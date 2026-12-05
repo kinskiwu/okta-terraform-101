@@ -19,7 +19,7 @@ Goal: dept_marketing is renamed dept_growth and keeps its ID, and app_zoom_users
 
 The marketing team is now called Growth. This lab renames its group and stops managing app_zoom_users, without deleting anything in Okta.
 
-`directory_groups.tf`: change the dept_marketing block so it reads as below. The block name after `"okta_group"`, the `name` and the `description` change; the other two lines stay. Delete the `app_zoom_users` block.
+`groups.tf`: change the dept_marketing block so it reads as below. The block name after `"okta_group"`, the `name` and the `description` change; the other two lines stay. Delete the `app_zoom_users` block.
 
 ```hcl
 resource "okta_group" "dept_growth" {
@@ -54,7 +54,7 @@ removed {
 
 ## Steps
 
-1. **Note dept_marketing's ID, then write the changes.** In `test-tenant/`, run `terraform output dept_group_ids` and note the ID next to `dept_marketing`. In a text editor, make the changes above in `test-tenant/directory_groups.tf` and `outputs.tf`, and create `moves.tf` in `test-tenant/`. Then run:
+1. **Note dept_marketing's ID, then write the changes.** In `test-tenant/`, run `terraform output dept_group_ids` and note the ID next to `dept_marketing`. In a text editor, make the changes above in `test-tenant/groups.tf` and `outputs.tf`, and create `moves.tf` in `test-tenant/`. Then run:
 
    ```
    terraform fmt
@@ -65,7 +65,7 @@ removed {
    Short on time or stuck? Copy the answers instead:
 
    ```
-   cp ../labs/07_move_and_remove/answer/directory_groups.tf .
+   cp ../labs/07_move_and_remove/answer/groups.tf .
    cp ../labs/07_move_and_remove/answer/outputs.tf .
    cp ../labs/07_move_and_remove/answer/moves.tf .
    ```
@@ -87,7 +87,7 @@ removed {
 
    - A `to destroy` count above 0, which would delete a group ([what deletes a real object](../../docs/concepts.md#what-deletes-a-real-object)). A change from step 1 is missing: the `moved` block, the new block name, or the `removed` block for app_zoom_users. Compare your files with `answer/`.
    - `Reference to undeclared resource` in `outputs.tf`. It still names `okta_group.dept_marketing`: change it to `dept_growth`.
-   - `Removed resource still exists`. The app_zoom_users block is still in `directory_groups.tf`: delete it.
+   - `Removed resource still exists`. The app_zoom_users block is still in `groups.tf`: delete it.
 
 3. **Apply the change.**
 

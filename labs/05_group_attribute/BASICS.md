@@ -19,7 +19,7 @@ Goal: every group Terraform manages shows a custom attribute, Managed by Terrafo
 
 The description says what a group is for, so a separate attribute on the group profile marks which groups Terraform manages.
 
-`directory_profile_editor.tf`: below the file's first line, add the attribute to the group profile:
+`profile_editor.tf`: below the file's first line, add the attribute to the group profile:
 
 ```hcl
 resource "okta_group_schema_property" "managed_by_terraform" {
@@ -39,7 +39,7 @@ resource "okta_group_schema_property" "managed_by_terraform" {
 
 See [`okta_group_schema_property`](https://github.com/okta/terraform-provider-okta/blob/v8.0.0/docs/resources/group_schema_property.md) for every argument.
 
-`directory_groups.tf`: add a comment after the file's first line (a line that starts with `#` is a comment, which Terraform ignores), and two lines to every group block: the four department groups and practice_users. dept_it then reads:
+`groups.tf`: add a comment after the file's first line (a line that starts with `#` is a comment, which Terraform ignores), and two lines to every group block: the four department groups and practice_users. dept_it then reads:
 
 ```hcl
 # Okta needs the attribute in the group profile before a group can set it, so every group depends_on the schema property.
@@ -57,7 +57,7 @@ resource "okta_group" "dept_it" {
 
 ## Steps
 
-1. **Write the changes.** In a text editor, add the schema property to `test-tenant/directory_profile_editor.tf`, and the comment and the two lines to every block in `directory_groups.tf`. Then run:
+1. **Write the changes.** In a text editor, add the schema property to `test-tenant/profile_editor.tf`, and the comment and the two lines to every block in `groups.tf`. Then run:
 
    ```
    terraform fmt
@@ -68,8 +68,8 @@ resource "okta_group" "dept_it" {
    Short on time or stuck? Copy the answers instead:
 
    ```
-   cp ../labs/05_group_attribute/answer/directory_profile_editor.tf .
-   cp ../labs/05_group_attribute/answer/directory_groups.tf .
+   cp ../labs/05_group_attribute/answer/profile_editor.tf .
+   cp ../labs/05_group_attribute/answer/groups.tf .
    ```
 
 2. **Preview the change.**

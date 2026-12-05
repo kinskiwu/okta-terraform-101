@@ -25,7 +25,7 @@ import {
 }
 ```
 
-`directory_groups.tf` gets a block for that group at the end, tidied from the block Terraform writes in step 3.
+`groups.tf` gets a block for that group at the end, tidied from the block Terraform writes in step 3.
 
 ## Steps
 
@@ -55,9 +55,9 @@ import {
 
    Expected result: one `okta_group` block named `app_zoom_users` with `name = "app_zoom_users"`, plus other attributes, most set to `null`. `null` means the argument is left out, so its default applies ([types and values](https://developer.hashicorp.com/terraform/language/expressions/types)).
 
-5. **Paste the block into `directory_groups.tf`, and delete `generated.tf`.** Keeping both declares the group twice.
+5. **Paste the block into `groups.tf`, and delete `generated.tf`.** Keeping both declares the group twice.
 
-   Open `directory_groups.tf` in a text editor. At the end, paste the block from `generated.tf`. Inside its braces, delete every line except `name = "app_zoom_users"`, so the block reads:
+   Open `groups.tf` in a text editor. At the end, paste the block from `generated.tf`. Inside its braces, delete every line except `name = "app_zoom_users"`, so the block reads:
 
    ```hcl
    resource "okta_group" "app_zoom_users" {
@@ -74,7 +74,7 @@ import {
    ls
    ```
 
-   Short on time or stuck? Copy the answer instead: `cp ../labs/06_import/answer/directory_groups.tf .`
+   Short on time or stuck? Copy the answer instead: `cp ../labs/06_import/answer/groups.tf .`
 
    Expected result: `ls` lists `imports.tf` and no `generated.tf`.
 
@@ -86,7 +86,7 @@ import {
 
    Expected result: `Plan: 1 to import, 0 to add, 0 to change, 0 to destroy.`, with no line marked `~`.
 
-   If you see this instead: `1 to change`. The `~` line names an argument in the app_zoom_users block that differs from the group in Okta. Change that line in `directory_groups.tf` to the value Okta has, or delete it if the group has none, and run `plan` again. Otherwise `apply` changes the group in Okta to match the block.
+   If you see this instead: `1 to change`. The `~` line names an argument in the app_zoom_users block that differs from the group in Okta. Change that line in `groups.tf` to the value Okta has, or delete it if the group has none, and run `plan` again. Otherwise `apply` changes the group in Okta to match the block.
 
 7. **Import the group.**
 
@@ -122,7 +122,7 @@ Compare your files with `answer/` if `plan` differs from the expected result.
 ## What you learned
 
 - An `import` block brings an existing object under Terraform without recreating it.
-- `-generate-config-out` drafts the resource block. You paste the tidied block into `directory_groups.tf` and delete the draft.
+- `-generate-config-out` drafts the resource block. You paste the tidied block into `groups.tf` and delete the draft.
 - Run `plan` until it shows only the import, before you `apply`.
 
 ## At work
