@@ -61,7 +61,7 @@ A module is a folder of `.tf` files that the root folder, `test-tenant/`, calls 
    }
    ```
 
-   `outputs.tf`: the two values blocks in the root folder still need.
+   `outputs.tf`: the two values that root blocks still need from the module.
 
    ```hcl
    output "dept_group_ids" {
@@ -94,18 +94,25 @@ A module is a folder of `.tf` files that the root folder, `test-tenant/`, calls 
    - `outputs.tf`: `dept_group_ids` gets `value = module.directory.dept_group_ids`.
    - `applications_apps.tf`: the assignment's group gets `id = module.directory.app_salesforce_users_id`.
    - `security_policies.tf`: the first rule gets `groups_included = [module.directory.dept_group_ids["dept_engineering"]]`, the second `groups_included = [module.directory.dept_group_ids["dept_sales"]]`.
-   - `moves.tf` (new): four `moved` blocks. The first moves all four department groups at once:
 
-     ```hcl
-     moved {
-       from = okta_group.departments
-       to   = module.directory.okta_group.departments
-     }
-     ```
+5. **Write `moves.tf`.** In `test-tenant/`, create `moves.tf` with four `moved` blocks. The first moves all four department groups at once:
 
-     Write the same for `okta_group.app_salesforce_users`, `okta_group_rule.dept_engineering_rule` and `okta_group_schema_property.managed_by_terraform`, each to the same address under `module.directory.`.
+   ```hcl
+   moved {
+     from = okta_group.departments
+     to   = module.directory.okta_group.departments
+   }
+   ```
 
-   Then run `terraform fmt -recursive`, which formats the files in `directory/` too.
+   Write the same for `okta_group.app_salesforce_users`, `okta_group_rule.dept_engineering_rule` and `okta_group_schema_property.managed_by_terraform`, each to the same address under `module.directory.`.
+
+   Then, in `test-tenant/`:
+
+   ```
+   terraform fmt -recursive
+   ```
+
+   `-recursive` formats the files in `directory/` too. Expected result: `fmt` prints the name of each file it reformatted, or nothing if every file was already formatted.
 
    Short on time or stuck? Copy the answers instead. Run `mkdir directory` first if you skipped step 2:
 
@@ -126,7 +133,7 @@ A module is a folder of `.tf` files that the root folder, `test-tenant/`, calls 
    rm directory_profile_editor.tf
    ```
 
-5. **Preview the change.**
+6. **Preview the change.**
 
    ```
    terraform plan
@@ -134,7 +141,7 @@ A module is a folder of `.tf` files that the root folder, `test-tenant/`, calls 
 
    Expected result: `Error: Module not installed`. Terraform has not recorded the new module yet; the next step does.
 
-6. **Record the module.**
+7. **Record the module.**
 
    ```
    terraform init
@@ -142,7 +149,7 @@ A module is a folder of `.tf` files that the root folder, `test-tenant/`, calls 
 
    Expected result: `Terraform has been successfully initialized!`
 
-7. **Preview the change again.**
+8. **Preview the change again.**
 
    ```
    terraform plan
@@ -150,9 +157,9 @@ A module is a folder of `.tf` files that the root folder, `test-tenant/`, calls 
 
    Expected result: seven `has moved to module.directory...` lines (the four department groups, app_salesforce_users, the rule and the attribute) and `Plan: 0 to add, 0 to change, 0 to destroy.`
 
-   If you see this instead: anything `to destroy`. A `moved` block is missing. Do not apply. Check `moves.tf` against step 4.
+   If you see this instead: anything `to destroy`. A `moved` block is missing. Do not apply. Check `moves.tf` against step 5.
 
-8. **Record the moves.**
+9. **Record the moves.**
 
    ```
    terraform apply
@@ -160,14 +167,14 @@ A module is a folder of `.tf` files that the root folder, `test-tenant/`, calls 
 
    Type `yes` when asked. Expected result: `Apply complete! Resources: 0 added, 0 changed, 0 destroyed.`
 
-9. **Delete `moves.tf`.**
+10. **Delete `moves.tf`.**
 
-   ```
-   rm moves.tf
-   terraform plan
-   ```
+    ```
+    rm moves.tf
+    terraform plan
+    ```
 
-   Expected result: `No changes.`
+    Expected result: `No changes.`
 
 ## Check
 

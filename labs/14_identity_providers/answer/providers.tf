@@ -1,4 +1,4 @@
-# How Terraform signs in to Okta. You read it in lab 01; lab 14 adds the tls provider.
+# How Terraform signs in to Okta. You read it in Setup; Identity providers adds the tls provider.
 
 terraform {
   required_version = ">= 1.8.5"

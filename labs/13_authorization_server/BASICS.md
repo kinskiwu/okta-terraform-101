@@ -73,11 +73,17 @@ The required arguments of each resource, from the provider pages:
 | [`okta_auth_server_policy`](https://github.com/okta/terraform-provider-okta/blob/v8.0.0/docs/resources/auth_server_policy.md) | `auth_server_id`, `client_whitelist`, `description`, `name`, `priority` |
 | [`okta_auth_server_policy_rule`](https://github.com/okta/terraform-provider-okta/blob/v8.0.0/docs/resources/auth_server_policy_rule.md) | `auth_server_id`, `grant_type_whitelist`, `name`, `policy_id`, `priority` |
 
-The org's default authorization server stays out of Terraform. This lab makes its own server.
+In the Admin Console, `claim_type = "RESOURCE"` shows as **Include in token type: Access Token**, `client_whitelist = ["ALL_CLIENTS"]` as **Assign to: All clients**, and `grant_type_whitelist = ["authorization_code"]` as the **Authorization Code** grant type.
 
 ## Steps
 
-1. **Write the code.** In a text editor, add the five blocks to `test-tenant/security_api.tf`, with the `lifecycle` block. Then run `terraform fmt`.
+1. **Write the code.** In a text editor, add the five blocks to `test-tenant/security_api.tf`, with the `lifecycle` block. Then, in `test-tenant/`:
+
+   ```
+   terraform fmt
+   ```
+
+   Expected result: `fmt` prints the name of each file it reformatted, or nothing if every file was already formatted.
 
    Short on time or stuck? Copy the answer instead:
 
@@ -109,13 +115,17 @@ The org's default authorization server stays out of Terraform. This lab makes it
 
    Expected result: `Error: Instance cannot be destroyed`, naming `okta_auth_server.expense_api`. Nothing changes.
 
+   If you see this instead: a `Plan:` line with `to destroy` and no error. The `lifecycle` block is missing. Do not apply; add the block to `okta_auth_server.expense_api` and run the plan again.
+
 5. **Watch the destroy order.** Cut the `okta_auth_server_policy` and `okta_auth_server_policy_rule` blocks out of `security_api.tf` and keep them in a note. Then run:
 
    ```
    terraform plan
    ```
 
-   Expected result: `Plan: 0 to add, 0 to change, 2 to destroy.` `prevent_destroy` does not stop this, because it guards only the server. Run `terraform apply` and type `yes`. The output shows the rule destroyed before the policy starts: children go first.
+   Expected result: `Plan: 0 to add, 0 to change, 2 to destroy.` `prevent_destroy` does not stop this, because it guards only the server. Run `terraform apply` and type `yes`.
+
+   Expected result: `Apply complete! Resources: 0 added, 0 changed, 2 destroyed.` Above it, `okta_auth_server_policy_rule.practice_users_rule: Destruction complete` comes before `okta_auth_server_policy.expense_api_policy: Destroying...`: children go first.
 
 6. **Put them back.** Paste the two blocks back into `security_api.tf`, or copy the answer again. Run `terraform plan`.
 
@@ -135,7 +145,7 @@ Compare your files with `answer/` if `plan` differs from the expected result.
 
 - Terraform creates a parent before its children, and destroys children before the parent.
 - `prevent_destroy` makes any plan that deletes the object fail.
-- Deleting the `lifecycle` block removes the guard with it.
+- Deleting the whole resource block removes the guard with it, so `prevent_destroy` does not stop that delete.
 
 ## At work
 

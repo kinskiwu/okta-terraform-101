@@ -1,4 +1,4 @@
-# Directory > Groups > Rules. Filled in labs 04 and 16.
+# Directory > Groups, Rules tab. Labs that fill it: People; Department groups.
 
 resource "okta_group_rule" "dept_engineering_rule" {
   name              = "dept_engineering_rule"

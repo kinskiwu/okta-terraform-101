@@ -19,7 +19,7 @@ Provider page: [`okta_idp_oidc`](https://github.com/okta/terraform-provider-okta
 
 Guard: no routing rule points at the IdP, and its URLs and client values are placeholders.
 
-Okta needs a `client_secret` of at least 32 characters for the default HS256 request signing. In a profile mapping, the IdP's attributes are `appuser.`, not `idpuser.`. `validate` warns that `client_secret` has a write-only alternative; ignore it for a placeholder.
+Okta needs a `client_secret` of at least 32 characters for the default HS256 request signing. In a profile mapping, the IdP's attributes are `appuser.`, not `idpuser.`. `plan` warns that `client_secret` has a write-only alternative; ignore it for a placeholder.
 
 Expected plan: `2 to add`. The data source is read, not counted. Teardown: `2 to destroy`.
 
@@ -68,7 +68,7 @@ Provider page: [`okta_idp_social`](https://github.com/okta/terraform-provider-ok
 
 Guard: the client is a placeholder, and no routing rule points at the IdP.
 
-`validate` warns that `client_secret` has a write-only alternative; ignore it for a placeholder.
+`plan` warns that `client_secret` has a write-only alternative; ignore it for a placeholder.
 
 Expected plan: `1 to add`. Teardown: `1 to destroy`.
 
@@ -96,7 +96,7 @@ Build `tls_private_key.fcm_push_provider` and `okta_push_provider.fcm_push_provi
 
 Provider page: [`okta_push_provider`](https://github.com/okta/terraform-provider-okta/blob/v8.0.0/docs/resources/push_provider.md).
 
-Guard: the project and service account are placeholders, so Okta sends no push notifications through it.
+Guard: the project and service account are placeholders, so Okta sends no push notifications through it. The new tls key sits in state in plain text, as in the basics; it signs nothing ([state and secrets](../../docs/production.md#state-and-secrets)).
 
 Expected plan: `2 to add`. Teardown: `2 to destroy`.
 

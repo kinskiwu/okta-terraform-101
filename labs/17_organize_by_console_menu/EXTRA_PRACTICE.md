@@ -7,7 +7,16 @@ You finished the basics in [BASICS.md](BASICS.md). This page is optional practic
 - Each exercise moves one more Admin Console menu into a module, the way the lab moved Directory.
 - Each one is a refactor: it changes no object in Okta, so it has no teardown and stays.
 - Do them in the order below. Each answer builds on the one before.
-- Each follows the lab's steps: make the folder, move the files and delete each moved file's first comment line and the blank line after it, write the new files, update `main.tf` and the other references, write `moves.tf`, run `terraform init`, `plan` and `apply`, then delete `moves.tf`.
+- Each follows the lab's steps:
+  1. Make the folder.
+  2. Move the files, and delete each moved file's first comment line and the blank line after it.
+  3. Write the new files.
+  4. Update `main.tf` and the other references.
+  5. Write `moves.tf`.
+  6. Run `terraform init`.
+  7. Run `terraform plan`.
+  8. Run `terraform apply`.
+  9. Delete `moves.tf`.
 - After each, `plan` must show `Plan: 0 to add, 0 to change, 0 to destroy.`
 - `practice.tf`, `directory_users.tf` and practice_users stay in the root folder, so every other page's exercise answers still work.
 
@@ -44,7 +53,7 @@ terraform {
 `main.tf`:
 
 ```hcl
-# Module blocks and practice_users for the optional lab 17, organize by console menu.
+# Used only in the optional Organize by console menu lab, which fills it.
 
 module "directory" {
   source = "./directory"
@@ -91,6 +100,8 @@ Build a folder `applications/` with one file per app, named for the app:
 
 The Everyone data source is a group, so it moves to `directory/groups.tf`, and `directory/outputs.tf` gains an output `everyone_group_id`. The root `everyone_group_id` output reads `module.directory.everyone_group_id`. `main.tf` gains `module "applications"`, passing `app_salesforce_users_id = module.directory.app_salesforce_users_id` and `salesforce_policy_id = okta_app_signon_policy.salesforce_policy.id`. `moves.tf` moves `okta_app_oauth.salesforce` and `okta_app_group_assignments.salesforce`.
 
+`applications_apps.tf` leaves the root folder: its app and assignment go to `applications/salesforce.tf`, and its Everyone data source goes to `directory/groups.tf`. Delete `applications_apps.tf` once it is empty. A copy left in the root folder declares each block twice.
+
 Provider page: [modules](https://developer.hashicorp.com/terraform/language/modules), [moved block](https://developer.hashicorp.com/terraform/language/block/moved).
 
 Guard: a refactor. Apply only when `plan` shows `0 to add, 0 to change, 0 to destroy`.
@@ -99,6 +110,8 @@ Expected plan: two `has moved to module.applications...` lines and `Plan: 0 to a
 
 <details>
 <summary>Answer</summary>
+
+`applications_apps.tf`: deleted from the root folder.
 
 `applications/salesforce.tf`:
 
@@ -175,7 +188,7 @@ output "everyone_group_id" {
 `outputs.tf`:
 
 ```hcl
-# Values Terraform prints after apply. Filled in labs 02, 07, 09, 16 and 17.
+# Values Terraform prints after apply. Labs that fill it: Groups; Move and remove; Apps; Department groups; Organize by console menu.
 
 output "dept_group_ids" {
   description = "Okta ID of each department group"
@@ -191,7 +204,7 @@ output "everyone_group_id" {
 `main.tf`:
 
 ```hcl
-# Module blocks and practice_users for the optional lab 17, organize by console menu.
+# Used only in the optional Organize by console menu lab, which fills it.
 
 module "directory" {
   source = "./directory"
@@ -250,7 +263,7 @@ Provider page: [modules](https://developer.hashicorp.com/terraform/language/modu
 
 Guard: a refactor. Apply only when `plan` shows `0 to add, 0 to change, 0 to destroy`. Every exercise answer on the other pages still works, because `practice.tf` names only root objects and root variables.
 
-Expected plan: 12 `has moved to module.security...` lines and `Plan: 0 to add, 0 to change, 0 to destroy.`
+Expected plan: 12 `has moved to module.security...` lines and `Plan: 0 to add, 0 to change, 0 to destroy.` If you see `Error: Instance cannot be destroyed` instead, the `moved` block for `okta_auth_server.expense_api` is missing: `prevent_destroy` stops the plan that would delete the server.
 
 <details>
 <summary>Answer</summary>
@@ -379,7 +392,7 @@ terraform {
 `main.tf`:
 
 ```hcl
-# Module blocks and practice_users for the optional lab 17, organize by console menu.
+# Used only in the optional Organize by console menu lab, which fills it.
 
 module "directory" {
   source = "./directory"

@@ -1,4 +1,4 @@
-# Security > Networks. Filled in lab 12.
+# Security > Networks. Lab that fills it: Network zones.
 
 # No policy uses this zone. Its range comes from office_cidr in terraform.tfvars.
 resource "okta_network_zone" "office_zone" {

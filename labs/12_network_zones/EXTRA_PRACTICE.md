@@ -25,7 +25,7 @@ Guard: the URL and password are placeholders, and no one is assigned the app.
 
 `plan` shows `(sensitive value)`, but the [state file](../../docs/glossary.md#state-file) still holds the password in plain text.
 
-Expected plan: `1 to add`. Teardown: `1 to destroy`, then delete the `linkedin_shared_password` line from `terraform.tfvars`. Left in, it makes Terraform warn about a value for an undeclared variable.
+Expected plan: `1 to add`. Teardown: when you delete the lines in `practice.tf`, also delete the `linkedin_shared_password` line from `terraform.tfvars`, before you run `plan`. Left in, it makes Terraform warn about a value for an undeclared variable. Then `plan` shows `1 to destroy`.
 
 <details>
 <summary>Answer</summary>
@@ -91,7 +91,7 @@ Build four behavior detections, each with a `settings` block:
 
 Provider page: [`okta_behavior_velocity`](https://github.com/okta/terraform-provider-okta/blob/v8.0.0/docs/resources/behavior_velocity.md). The other three follow the same shape.
 
-Guard: no policy rule uses them, so they flag nothing. Their names differ from Okta's built-in behaviors.
+Guard: no policy rule uses them, so nothing acts on what they detect. Their names differ from Okta's built-in behaviors.
 
 The provider documents no import for these four, so if state is lost, delete them by hand under **Security > Behavior Detection**.
 
@@ -145,11 +145,11 @@ resource "okta_behavior_velocity" "impossible_travel" {
 
 Ticket: the identity team prepares a token hook and a user-created event hook before the receiving service exists.
 
-Build `okta_hook_key.hook_signing_key`, `okta_inline_hook.token_enrichment_hook` (type `com.okta.oauth2.tokens.transform`, version `1.0.0`, URI `https://hooks.example.com/token`, method `POST`) and `okta_event_hook.user_created_hook` (event `user.lifecycle.create`, URI `https://hooks.example.com/user-created`). Each takes `name` equal to its label.
+Build `okta_hook_key.hook_signing_key` (a key pair Okta can sign its inline hook calls with), `okta_inline_hook.token_enrichment_hook` (type `com.okta.oauth2.tokens.transform`, version `1.0.0`, URI `https://hooks.example.com/token`, method `POST`) and `okta_event_hook.user_created_hook` (event `user.lifecycle.create`, URI `https://hooks.example.com/user-created`). Each takes `name` equal to its label.
 
 Provider page: [`okta_hook_key`](https://github.com/okta/terraform-provider-okta/blob/v8.0.0/docs/resources/hook_key.md), [`okta_inline_hook`](https://github.com/okta/terraform-provider-okta/blob/v8.0.0/docs/resources/inline_hook.md), [`okta_event_hook`](https://github.com/okta/terraform-provider-okta/blob/v8.0.0/docs/resources/event_hook.md).
 
-Guard: Okta sends no events until an event hook is verified, and this exercise never verifies it. No authorization server rule calls the inline hook.
+Guard: Okta sends no events until an event hook is verified, and this exercise never verifies it. Nothing in Okta calls the inline hook.
 
 `channel` is an argument written `channel = { ... }`, not a block.
 
@@ -202,7 +202,7 @@ Build one device assurance policy per platform:
 
 Provider page: [`okta_policy_device_assurance_ios`](https://github.com/okta/terraform-provider-okta/blob/v8.0.0/docs/resources/policy_device_assurance_ios.md). Each needs `platform`, which must match its resource type.
 
-Guard: no authentication policy rule uses them, so they check no device.
+Guard: no app sign-on policy rule uses them, so they check no device.
 
 Expected plan: `4 to add`. Try next: `jailbreak = true` on iOS, `1 to change`. Teardown: `4 to destroy`.
 
