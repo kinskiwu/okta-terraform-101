@@ -15,7 +15,7 @@ This lab ships no files. [Desired state, not a script](../../docs/concepts.md#de
 
 ## Steps
 
-1. **Edit a managed group in the Admin Console.** Open **Directory > Groups > dept_sales**. Change the description to `Edited in the console` and save.
+1. **Edit a managed group in the Admin Console.** Open **Directory > Groups > dept_sales > Profile** and click **Edit**. Change the description to `Edited in the console` and click **Save**.
 
    Expected result: the dept_sales page shows the new description.
 
@@ -25,11 +25,11 @@ This lab ships no files. [Desired state, not a script](../../docs/concepts.md#de
    terraform plan
    ```
 
-   Expected result: `Plan: 0 to add, 1 to change, 0 to destroy.` The change is on `okta_group.dept_sales`. Its `description` goes from `"Edited in the console"` back to `"Sales department members"`.
+   Expected result: `Plan: 0 to add, 1 to change, 0 to destroy.` On `okta_group.dept_sales`, `description` goes from `"Edited in the console"` back to `"Sales department members"`.
 
    `No changes.` means the edit was not saved. Repeat step 1.
 
-   If you see this instead: `No configuration files`. The terminal is not in `test-tenant/`. See [errors](../../docs/tenant_setup.md#errors).
+   If you see this instead: `No configuration files`. The terminal is not in `test-tenant/` ([errors](../../docs/tenant_setup.md#errors)).
 
 3. **Put it back.**
 
@@ -53,14 +53,14 @@ In the Admin Console, open **Directory > Groups > dept_sales**. The description 
 
 ## What you learned
 
-- Drift is any difference between Okta and the configuration. `plan` shows it.
+- Drift is a change made in Okta outside Terraform. `plan` shows it.
 - `apply` makes Okta match the configuration, undoing console edits.
 - **A Terraform-managed object is changed only through Terraform.**
 
 ## At work
 
 - If the console edit was right, copy it into the code instead. `plan` then shows no changes.
-- `ignore_changes` in a `lifecycle` block hides exactly the drift this lab teaches you to see ([lifecycle](https://developer.hashicorp.com/terraform/language/meta-arguments/lifecycle)).
+- `ignore_changes` in a [`lifecycle`](https://developer.hashicorp.com/terraform/language/meta-arguments/lifecycle) block hides drift on the attributes it lists.
 
 ## Next lab
 
