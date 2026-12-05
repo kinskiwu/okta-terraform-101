@@ -1,12 +1,12 @@
 # Tenant setup
 
-Okta's [Enable Terraform access](https://developer.okta.com/docs/guides/terraform-enable-org-access/main/) guide shows how to create the [service app](glossary.md#service-app) that Terraform signs in as. This page lists what that guide leaves out, or does differently, for these labs. Use it next to the guide when you work through the [setup lab](../labs/setup/README.md).
+Okta's [Enable Terraform access](https://developer.okta.com/docs/guides/terraform-enable-org-access/main/) guide shows how to create the [service app](glossary.md#service-app) that Terraform signs in as. This page lists what the labs need that the guide leaves out or does differently. Use it next to the guide in the [setup lab](../labs/setup/README.md).
 
 ## Admin role
 
-Assign the service app **Super Administrator**. Okta's guide uses Organization Administrator as its example. That role cannot manage app sign-on policies ([admin role comparison](https://help.okta.com/oie/en-us/content/topics/security/administrators-admin-comparison.htm)). The [app_sign_on_policy](../labs/app_sign_on_policy/README.md) lab creates an app sign-on policy. [production.md](production.md) covers least-privilege roles.
+Assign the service app **Super Administrator**, not the guide's example, Organization Administrator. That role cannot manage app sign-on policies ([admin role comparison](https://help.okta.com/oie/en-us/content/topics/security/administrators-admin-comparison.htm)), which the [app_sign_on_policy](../labs/app_sign_on_policy/README.md) lab creates. [production.md](production.md) covers least-privilege roles.
 
-Granting scopes also needs Super Administrator. The account that created the tenant has this role.
+Granting scopes also needs Super Administrator. The account that created the tenant has it.
 
 ## Scopes
 
@@ -18,11 +18,11 @@ Grant exactly these five [scopes](glossary.md#scope) on the service app's **Okta
 - `okta.policies.manage`
 - `okta.schemas.manage`, for the custom group attribute in [group_attribute](../labs/group_attribute/README.md)
 
-`test-tenant/providers.tf` requests the same five. Each `.manage` scope includes read access, so you need no `.read` scope. If `providers.tf` requests a scope that the app was not granted, every run fails with `invalid_scope`.
+`test-tenant/providers.tf` requests the same five. Each `.manage` scope includes read access, so you need no `.read` scope. If `providers.tf` requests a scope the app was not granted, every run fails with `invalid_scope`.
 
 ## Private key
 
-Okta shows the [private key](glossary.md#private-key) only once, in the dialog where you generate it. Copy it before you close the dialog. A lost key cannot be shown again. To replace it, generate a new key pair and set the old public key to Inactive.
+Okta shows the [private key](glossary.md#private-key) only once, in the dialog where you generate it. Copy it before you close the dialog. If you lose it, generate a new key pair and set the old public key to Inactive.
 
 ## terraform.tfvars values
 
@@ -32,12 +32,12 @@ Example values for a tenant at `https://integrator-1234567.okta.com`:
 |---|---|---|
 | `org_name` | `integrator-1234567` | The part of the tenant URL before the first dot. Leave out `-admin`: it is part of the Admin Console URL, not the org name. |
 | `base_url` | `okta.com` | The part of the tenant URL after the org name and its dot. |
-| `client_id` | the app's client ID | Applications > Applications > your service app > General > Client Credentials. |
-| `private_key_id` | the key's ID (KID) | The PUBLIC KEYS table on the same General tab, next to the key you generated. |
+| `client_id` | the app's client ID | Applications and Resources > Applications > your service app > General > Client Credentials. |
+| `private_key_id` | the key's ID (KID) | The **Public Keys** list on the same General tab, next to the key you generated. |
 
 ## Errors
 
-Find the row whose first column matches your error text. Before you share an error, see [Before you paste an error anywhere](../README.md#before-you-paste-an-error-anywhere).
+Find the row that matches your error. Before you share an error, see [Before you paste an error anywhere](../README.md#before-you-paste-an-error-anywhere).
 
 | Error contains | Cause | Fix |
 |---|---|---|
