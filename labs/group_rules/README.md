@@ -14,7 +14,17 @@ Goal: a group rule places users whose department is Engineering into the dept_en
 
 ## What to build
 
-`group_rules.tf` is new: add the dept_engineering_rule group rule at its TODO.
+`group_rules.tf` (new): add the dept_engineering_rule group rule:
+
+```
+resource "okta_group_rule" "dept_engineering_rule" {
+  name              = "dept_engineering_rule"
+  status            = "ACTIVE"
+  group_assignments = [okta_group.dept_engineering.id]
+  expression_type   = "urn:okta:expression:1.0"
+  expression_value  = "user.department == \"Engineering\""
+}
+```
 
 `expression_value` is an Okta Expression Language condition inside an [HCL](../../docs/glossary.md#hcl) string. The inner quotes around `Engineering` are written `\"` so HCL does not end the string early. `okta_group.dept_engineering.id` is a [reference](../../docs/glossary.md#reference): it reads the ID of the group many_groups created. For other `user.` attributes, see the [Okta Expression Language reference](https://developer.okta.com/docs/reference/okta-expression-language/).
 
@@ -33,16 +43,14 @@ See [`okta_group_rule`](https://github.com/okta/terraform-provider-okta/blob/v8.
 
 ## Steps
 
-1. **Open the starter.** In `test-tenant/`:
+1. **Write the code.** In a text editor, create `group_rules.tf` in `test-tenant/` with the rule. Then, in `test-tenant/`:
 
    ```
-   cp ../labs/group_rules/group_rules.tf .
+   terraform fmt
    ls
    ```
 
    Expected result: `ls` lists `group_rules.tf`.
-
-   Open `group_rules.tf` in a text editor and write the code at each TODO. Delete each TODO comment once its code is written, then run `terraform fmt`.
 
    Short on time or stuck? Copy the answer instead: `cp ../labs/group_rules/answer/group_rules.tf .`
 

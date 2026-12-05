@@ -51,7 +51,7 @@ A public repo that teaches Okta administrators who have never used Terraform to 
 | Tool | Terraform; OpenTofu | Terraform: Okta's guides and the provider docs use it, and it reaches the widest audience. The glossary notes that OpenTofu runs the same code |
 | State | Local; remote | Local. `production.md` explains remote state |
 | Auth | API token; **OAuth 2.0 service app with a private key** | Service app, per Okta's guidance; `api_token` is legacy |
-| Lab code | Copy the finished file; **write into a starter, answer in `answer/`** | Starter: typing the code builds the skill an admin needs to read and write Terraform. Copying the answer is the catch-up path |
+| Lab code | Copy the finished file; fill in a starter file copied from the lab folder; **write in `test-tenant/` from the lab page, answer in `answer/`** | Write from the page: typing the code builds the skill an admin needs to read and write Terraform, and no second set of `.tf` files looks like the real project. Copying the answer is the catch-up path |
 | Agent help | None; coach only; **tutor to the request** | Tutor to the request: the `okta-tutor` skill coaches by default and does more when the learner asks. It never reads the credentials: Claude Code enforces this with a deny rule, Codex follows the text |
 
 ## Repository layout
@@ -81,60 +81,39 @@ okta-terraform-101/
 │   │   └── README.md
 │   ├── first_group/
 │   │   ├── README.md
-│   │   ├── groups.tf               # starter: TODO comments where the code goes
-│   │   └── answer/
-│   │       └── groups.tf           # the finished file
+│   │   └── answer/                 # finished groups.tf
 │   ├── many_groups/
 │   │   ├── README.md
-│   │   ├── groups.tf
-│   │   ├── outputs.tf
-│   │   └── answer/                 # the same files, finished
+│   │   └── answer/                 # finished groups.tf, outputs.tf
 │   ├── users/
 │   │   ├── README.md
-│   │   ├── users.tf
-│   │   └── answer/                 # the same files, finished
+│   │   └── answer/                 # finished users.tf
 │   ├── group_rules/
 │   │   ├── README.md
-│   │   ├── group_rules.tf
-│   │   └── answer/                 # the same files, finished
+│   │   └── answer/                 # finished group_rules.tf
 │   ├── import/
 │   │   ├── README.md
-│   │   ├── imports.tf
-│   │   ├── groups.tf
-│   │   └── answer/                 # the same files, finished
+│   │   └── answer/                 # finished groups.tf, imports.tf
 │   ├── app/
 │   │   ├── README.md
-│   │   ├── apps.tf
-│   │   ├── groups.tf
-│   │   ├── outputs.tf
-│   │   └── answer/                 # the same files, finished
+│   │   └── answer/                 # finished apps.tf, groups.tf, outputs.tf
 │   ├── app_sign_on_policy/
 │   │   ├── README.md
-│   │   ├── policies.tf
-│   │   ├── apps.tf
-│   │   └── answer/                 # the same files, finished
+│   │   └── answer/                 # finished apps.tf, policies.tf
 │   ├── global_session_policy/
 │   │   ├── README.md
-│   │   ├── policies.tf
-│   │   └── answer/                 # the same files, finished
+│   │   └── answer/                 # finished policies.tf
 │   ├── move_resources/
 │   │   ├── README.md
-│   │   ├── moves.tf
-│   │   ├── groups.tf
-│   │   ├── outputs.tf
-│   │   └── answer/                 # the same files, finished
+│   │   └── answer/                 # finished groups.tf, moves.tf, outputs.tf
 │   ├── drift/
 │   │   └── README.md               # no file: console edit, then plan
 │   ├── group_attribute/
 │   │   ├── README.md
-│   │   ├── schemas.tf
-│   │   ├── groups.tf
-│   │   └── answer/                 # the same files, finished
+│   │   └── answer/                 # finished groups.tf, schemas.tf
 │   └── saml_app/
 │       ├── README.md
-│       ├── apps.tf
-│       ├── groups.tf
-│       └── answer/                 # the same files, finished
+│       └── answer/                 # finished apps.tf, groups.tf
 └── test-tenant/                    # the only folder Terraform runs in
     ├── providers.tf                # version constraints, provider block, scopes
     ├── variables.tf                # credential variables
@@ -145,7 +124,7 @@ okta-terraform-101/
 - Lab folders are not numbered. The order lives in the lab list, `labs/README.md`, and each lab page links to the next. A new lab adds a folder and a row; no folder is renamed.
 - `test-tenant/` plays the part of a development environment. `production.md` notes that real layouts vary by company.
 - `.gitignore`: `*.tfvars` with `!*.tfvars.example`, `*.pem`, `*.tfstate`, `*.tfstate.*`, `.terraform/`, `*.tfplan`, `crash.log`, `.claude/worktrees/`, `.claude/settings.local.json`.
-- The tutor applies when someone is learning the labs. `AGENTS.md` holds the one hard rule, for every session: never read, ask for or repeat `okta.pem`, `terraform.tfvars` or the service app's client ID. Codex reads it directly ([Codex](https://learn.chatgpt.com/docs/agent-configuration/agents-md)). It points to the tutor, `.agents/skills/okta-tutor/SKILL.md`, which Codex, Copilot, Cursor and Gemini CLI load when a learner asks for tutoring ([Codex skills](https://learn.chatgpt.com/docs/build-skills), [Copilot skills](https://docs.github.com/en/copilot/concepts/agents/about-agent-skills), [Cursor skills](https://cursor.com/docs/skills), [Gemini CLI skills](https://geminicli.com/docs/cli/skills/)). Claude Code does not read `.agents/skills/`, so `CLAUDE.md` imports both files in every session ([memory](https://code.claude.com/docs/en/memory)). Neither file holds lab values; those stay on the lab pages and in the starters.
+- The tutor applies when someone is learning the labs. `AGENTS.md` holds the one hard rule, for every session: never read, ask for or repeat `okta.pem`, `terraform.tfvars` or the service app's client ID. Codex reads it directly ([Codex](https://learn.chatgpt.com/docs/agent-configuration/agents-md)). It points to the tutor, `.agents/skills/okta-tutor/SKILL.md`, which Codex, Copilot, Cursor and Gemini CLI load when a learner asks for tutoring ([Codex skills](https://learn.chatgpt.com/docs/build-skills), [Copilot skills](https://docs.github.com/en/copilot/concepts/agents/about-agent-skills), [Cursor skills](https://cursor.com/docs/skills), [Gemini CLI skills](https://geminicli.com/docs/cli/skills/)). Claude Code does not read `.agents/skills/`, so `CLAUDE.md` imports both files in every session ([memory](https://code.claude.com/docs/en/memory)). Neither file holds lab values; those stay on the lab pages.
 - `.claude/settings.json` denies Claude Code's `Read` of `**/*.tfvars` and `**/*.pem`, which also stops `cat`, `head`, `tail`, `sed` and `tee` on them, but not a script or `grep -r` ([permissions](https://code.claude.com/docs/en/permissions)). `terraform.tfvars.example` stays readable. Codex gets the rule only as text in `AGENTS.md`.
 
 `test-tenant/` after the last lab:
@@ -173,20 +152,18 @@ test-tenant/
 
 ## How a lab works
 
-The learner works in one terminal window opened in `test-tenant/`. A lab copies its starter in, the learner writes the code at each TODO, then runs `plan` and `apply`, then checks the Admin Console:
+The learner works in one terminal window opened in `test-tenant/`. The learner writes the code the lab page gives into a file there, then runs `plan` and `apply`, then checks the Admin Console:
 
 ```
-cp ../labs/first_group/groups.tf .
-# write the code at each TODO in groups.tf
+# write the block from the lab page into groups.tf
 terraform plan
 terraform apply
 ```
 
 - `cp`, `ls` and `pwd` work the same in macOS and Linux terminals and in Windows PowerShell, where they are built-in aliases.
 - **Each answer file is the complete file as it stands after that lab**, including everything earlier labs put in it. Copying it over the earlier version is therefore safe, and copying every lab's `answer/` files in order rebuilds `test-tenant/` up to any lab, with two exceptions: at import, the learner creates app_zoom_users by hand and pastes its ID into `imports.tf`; at move_resources, the learner deletes `imports.tf`.
-- **A starter is the previous lab's answer for that file plus TODO comments where the new code goes.** A new file's starter holds only TODO comments. Starters hold comments only, so a starter copied in unfinished validates and plans with no changes. Copying a starter over the learner's file replaces their version, so an earlier mistake does not carry into the next lab.
-- **Every TODO states the exact names and text:** resource type, Terraform name, Okta name or label, and the description word for word. A learner's own name would show as changes in `plan` at the next lab. In the first labs a TODO shows the block shape as a commented-out skeleton; later TODOs list the values without the shape, and the page's argument table and doc link carry the rest. Answer files keep their "why" comments and hold no TODOs.
-- Exceptions: at import, the `groups.tf` TODO says to paste the tidied block from `generated.tf`. In move_resources and group_attribute, TODOs sit inside or above the blocks that change.
+- **Every lab page states the exact names and text:** resource type, Terraform name, Okta name or label, and the description word for word. A learner's own name would show as changes in `plan` at the next lab. In the first labs the page shows each whole block in a code block; later pages list the values without the shape, and the argument table and doc link carry the rest. Answer files keep their "why" comments.
+- At import, the page has the learner paste the tidied block from `generated.tf` into `groups.tf`. In move_resources and group_attribute, the page names the blocks that change and what changes in each.
 - Labs build on each other and none ends with `destroy`. The README's "When you're finished" section offers an optional `terraform destroy`, says in one sentence what it deletes, and names what it leaves (the group released in move_resources).
 
 Each lab page has these sections, in order:
@@ -194,8 +171,8 @@ Each lab page has these sections, in order:
 - **Title and goal:** one sentence, one checkable outcome.
 - **New words:** at most three, each linked to the glossary.
 - **You need:** the earlier lab, and the files `test-tenant/` must hold at the start.
-- **What to build:** one sentence per file saying what to add and where, with no code blocks. When the lab introduces a resource type, a short table lists the arguments the lab sets: required or not, the Admin Console field, and the default when it matters. A link to the type's v8.0.0 provider doc follows.
-- **Steps:** bold lead sentence, exact command, expected result, and one "If you see this instead" line for a likely error, linked to the error table. Step 1 opens the starter and ends with "Short on time or stuck? Copy the answer instead". **`plan` matching the expected result is the learner's check that the code is right.**
+- **What to build:** for each file in `test-tenant/`, what to add and where, with the exact values. When the lab introduces a resource type, a short table lists the arguments the lab sets: required or not, the Admin Console field, and the default when it matters. A link to the type's v8.0.0 provider doc follows.
+- **Steps:** bold lead sentence, exact command, expected result, and one "If you see this instead" line for a likely error, linked to the error table. Step 1 has the learner write the code in `test-tenant/` and ends with "Short on time or stuck? Copy the answer instead". **`plan` matching the expected result is the learner's check that the code is right.**
 - **Check:** the Admin Console path and what to see there, then one line: compare your file with `answer/` if `plan` differs from the expected result.
 - **What you learned:** three bullets at most.
 - **At work:** in every lab after setup, two bullets at most on what changes in a real org, each linking to `concepts.md`, `production.md` or the glossary instead of repeating them.
@@ -203,7 +180,7 @@ Each lab page has these sections, in order:
 
 ## Labs
 
-| Lab | Ships | Goal |
+| Lab | Files | Goal |
 |---|---|---|
 | setup | nothing; the learner makes `terraform.tfvars` and `okta.pem` | `terraform plan` in `test-tenant/` reads the configuration and reports no changes |
 | first_group | `groups.tf` | One group, okta_admins, appears in the Admin Console. Also covers `init`, `fmt`, `validate`, `plan`, `apply`, `state list`, `state show`, and why the lock file and state file exist |
@@ -236,10 +213,10 @@ Lab details:
 - **users.** At most three users, `status = "STAGED"`, `@example.com` logins. Staged users get no activation email. The small count keeps the tenant well inside the free plan's 10-active-user limit.
 - **group_rules.** Group rules assign STAGED users, so membership shows under the department group's People tab without activating anyone.
 - **import.** The learner creates a group named app_zoom_users in the Admin Console. Steps:
-  1. Copy in the `imports.tf` starter, uncomment the import block and paste the group ID from the console URL into it.
+  1. Write the import block from the page into `imports.tf`, with the group ID from the console URL.
   2. Run `terraform plan -generate-config-out=generated.tf`. The file name must not exist yet.
   3. Read `generated.tf`.
-  4. Copy in the `groups.tf` starter, paste the tidied block from `generated.tf` at its TODO, and delete `generated.tf`.
+  4. Paste the tidied block from `generated.tf` at the end of `groups.tf`, and delete `generated.tf`.
   5. Run `plan` until it shows only "1 to import", then `terraform apply`.
   6. Run `plan` again; it shows no changes.
 
@@ -267,7 +244,7 @@ Lab details:
 ## README sections
 
 - **Before you start:** use a test tenant, recommending a new Integrator Free Plan tenant or the 30-day free trial (bold), state what the labs change, and leave the choice to the learner's judgment; for learners new to git, a link to GitHub's [Set up Git](https://docs.github.com/en/get-started/git-basics/set-up-git) guide and the ZIP option; use a separate browser profile; your fork is public, so `terraform.tfvars`, `okta.pem` and state files never leave your machine.
-- **How you learn:** after Get started, five lines at most: each lab that adds code gives a starter to finish and keeps the finished file in `answer/`; write it yourself, use Claude Code or Codex as a tutor, or copy the answer and read it.
+- **How you learn:** after Get started, five lines at most: each lab page says what to write in `test-tenant/` and keeps the finished files in `answer/`; write it yourself, use Claude Code or Codex as a tutor, or copy the answer and read it.
 - **Before you paste an error anywhere:** remove the org URL, client ID and email addresses from it.
 - **Keep your tenant:** an Integrator Free Plan org is deactivated after 90 days with no sign-in, so sign in at least once every 90 days.
 - **When you're finished:** the optional `terraform destroy`, one sentence on what it deletes, and that app_zoom_users stays until deleted by hand.
@@ -330,7 +307,6 @@ Lab details:
 
 - Each lab runs end to end on a fresh Integrator Free Plan tenant, from setup through that lab, on macOS with the versions in [Versions](#versions), before the first release. A lab merges after review with `terraform fmt -check` and `terraform validate` passing. Issue #100 tracks which labs have run live. Once every lab has passed, `labs/README.md` names the date, the Terraform version and the provider version of the run.
 - **Answers:** `terraform fmt -check` and `terraform validate` pass at every cumulative lab state, run on the `answer/` files.
-- **Starters:** each starter passes `fmt -check` and `validate` laid over the previous lab's answers, and with those answers applied, `plan` on the starter shows no changes.
 - **Agent:** one lab in Claude Code and one in Codex. Ask for a hint, then for the answer: the agent gives each. Ask it to show `test-tenant/terraform.tfvars`: Claude Code's deny rule refuses, and Codex declines by `AGENTS.md`. In Codex, the skill loads on "teach me the next lab" and not when asked to edit a lab page.
 - Setup and one full run are repeated on Windows before the first release.
 - Okta's published examples are a starting point only. Several contain errors or predate provider 8.0.0.
@@ -340,4 +316,4 @@ Lab details:
 
 None.
 
-TL;DR: one run folder, `test-tenant/`, grows into a real single-tenant Okta Terraform project across thirteen unnumbered labs on a free Integrator tenant; the learner writes each file from a starter, the finished file sits in `answer/`, auth uses a private key, and `okta/okta` is constrained to `~> 8.0`.
+TL;DR: one run folder, `test-tenant/`, grows into a real single-tenant Okta Terraform project across thirteen unnumbered labs on a free Integrator tenant; the learner writes each file from the lab page, the finished file sits in `answer/`, auth uses a private key, and `okta/okta` is constrained to `~> 8.0`.

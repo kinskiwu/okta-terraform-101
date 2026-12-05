@@ -13,7 +13,23 @@ Goal: three staged test users with a `department` attribute appear under Directo
 
 ## What to build
 
-`users.tf` is new: add three staged users at its TODO, Alex Rivera (Engineering), Sam Patel (Sales) and Jordan Lee (Marketing). Each user's Terraform name, such as `alex_rivera`, mirrors the user's first and last name.
+`users.tf` (new): add three staged users. Each user's Terraform name, such as `alex_rivera`, mirrors the user's first and last name. The first one:
+
+```
+resource "okta_user" "alex_rivera" {
+  first_name = "Alex"
+  last_name  = "Rivera"
+  login      = "alex.rivera@example.com"
+  email      = "alex.rivera@example.com"
+  department = "Engineering"
+  status     = "STAGED"
+}
+```
+
+Write the other two the same way:
+
+- `sam_patel`: Sam Patel, `sam.patel@example.com` as login and email, department `Sales`.
+- `jordan_lee`: Jordan Lee, `jordan.lee@example.com` as login and email, department `Marketing`.
 
 | Argument | Required | In the Admin Console |
 |---|---|---|
@@ -32,16 +48,14 @@ See [`okta_user`](https://github.com/okta/terraform-provider-okta/blob/v8.0.0/do
 
 ## Steps
 
-1. **Open the starter.** In `test-tenant/`:
+1. **Write the code.** In a text editor, create `users.tf` in `test-tenant/` with the three users. Then, in `test-tenant/`:
 
    ```
-   cp ../labs/users/users.tf .
+   terraform fmt
    ls
    ```
 
    Expected result: `ls` lists `users.tf`.
-
-   Open `users.tf` in a text editor and write the code at each TODO. Delete each TODO comment once its code is written, then run `terraform fmt`.
 
    Short on time or stuck? Copy the answer instead: `cp ../labs/users/answer/users.tf .`
 

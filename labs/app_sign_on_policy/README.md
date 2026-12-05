@@ -13,7 +13,14 @@ Goal: Salesforce uses its own app sign-on policy with two ordered rules. The pol
 
 ## What to build
 
-`policies.tf` is new. At its TODOs, create the policy and all its rules as one unit. [Which Okta policy applies](../../docs/concepts.md#which-okta-policy-applies) explains how app sign-on policies relate to the default policy.
+`policies.tf` (new): create the policy and all its rules as one unit.
+
+- `okta_app_signon_policy.salesforce_policy`, with name `Salesforce policy` and description `Sign-on rules for the Salesforce app`.
+- `okta_app_signon_policy_rules.salesforce_policy_rules`, with `policy_id` set to `okta_app_signon_policy.salesforce_policy.id` and two `rule` blocks, both `access = "ALLOW"`, in this order:
+  - `Engineering two factor rule`: priority 1, `factor_mode = "2FA"`, `groups_included` holding the id of `okta_group.dept_engineering`.
+  - `Sales one factor rule`: priority 2, `factor_mode = "1FA"`, `groups_included` holding the id of `okta_group.dept_sales`.
+
+ [Which Okta policy applies](../../docs/concepts.md#which-okta-policy-applies) explains how app sign-on policies relate to the default policy.
 
 - `okta_app_signon_policy_rules` applies every rule in order, as one unit ([Okta guide](https://developer.okta.com/docs/guides/terraform-migrate-consolidated-app-sign-on-policy-rules/main/)).
 - Every rule sets an explicit priority.
@@ -37,21 +44,18 @@ Goal: Salesforce uses its own app sign-on policy with two ordered rules. The pol
 
 See [`okta_app_signon_policy`](https://github.com/okta/terraform-provider-okta/blob/v8.0.0/docs/resources/app_signon_policy.md) and [`okta_app_signon_policy_rules`](https://github.com/okta/terraform-provider-okta/blob/v8.0.0/docs/resources/app_signon_policy_rules.md) for every argument.
 
-`apps.tf` gets one new line in the Salesforce app block, at the TODO. The line sets `authentication_policy`, which attaches the policy to Salesforce only.
+`apps.tf`: add one line to the Salesforce app block, `authentication_policy = okta_app_signon_policy.salesforce_policy.id`, which attaches the policy to Salesforce only.
 
 ## Steps
 
-1. **Open the starters.** In `test-tenant/`:
+1. **Write the code.** In a text editor, create `policies.tf` in `test-tenant/`, and add the line to `apps.tf`. Then, in `test-tenant/`:
 
    ```
-   cp ../labs/app_sign_on_policy/policies.tf .
-   cp ../labs/app_sign_on_policy/apps.tf .
+   terraform fmt
    ls
    ```
 
    Expected result: `ls` lists `apps.tf` and `policies.tf`.
-
-   The copy of `apps.tf` replaces your version of that file. Open each file in a text editor and write the code at each TODO. Delete each TODO comment once its code is written, then run `terraform fmt`.
 
    Short on time or stuck? Copy the answers instead:
 

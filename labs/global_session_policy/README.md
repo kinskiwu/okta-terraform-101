@@ -19,7 +19,11 @@ Goal: a global session policy for the dept_engineering group appears at priority
 
 ## What to build
 
-`policies.tf`: add a global session policy and its two rules below the app sign-on policy. [Which Okta policy applies](../../docs/concepts.md#which-okta-policy-applies) explains how the two policy types and their priorities work.
+`policies.tf`: add a global session policy and its two rules below the app sign-on policy.
+
+- `okta_policy_signon.engineering_session_policy`, with name `Engineering session policy`, description `Global session rules for dept_engineering only`, `status = "ACTIVE"`, `priority = 1` and `groups_included` holding the id of `okta_group.dept_engineering`.
+- `okta_policy_rule_signon.engineering_off_network_rule` in that policy, with name `Engineering off network rule`, `priority = 1`, `status = "ACTIVE"`, `access = "ALLOW"`, `network_connection = "OFF_NETWORK"`, `mfa_required = true`, `mfa_prompt = "SESSION"`, `mfa_lifetime = 15` and `session_lifetime = 240`.
+- `okta_policy_rule_signon.engineering_anywhere_rule` in that policy, with name `Engineering anywhere rule`, `priority = 2`, `status = "ACTIVE"`, `access = "ALLOW"`, `network_connection = "ANYWHERE"`, `session_lifetime = 480`, and `depends_on` the off network rule so it is created second. [Which Okta policy applies](../../docs/concepts.md#which-okta-policy-applies) explains how the two policy types and their priorities work.
 
 The first rule asks for multifactor authentication (MFA) when `network_connection` is `OFF_NETWORK`, and asks again once `mfa_lifetime` has passed ([provider docs](https://github.com/okta/terraform-provider-okta/blob/v8.0.0/docs/resources/policy_rule_signon.md)). The second rule covers every other sign-in.
 
@@ -48,10 +52,10 @@ See [`okta_policy_signon`](https://github.com/okta/terraform-provider-okta/blob/
 
 ## Steps
 
-1. **Open the starter.** In `test-tenant/`, copy it in, open `policies.tf` in a text editor and write the code at each TODO. Delete each TODO comment once its code is written, then run `terraform fmt`. The copy replaces your version of `policies.tf`.
+1. **Write the code.** In a text editor, add the policy and its two rules to `test-tenant/policies.tf`. Then, in `test-tenant/`:
 
    ```
-   cp ../labs/global_session_policy/policies.tf .
+   terraform fmt
    ```
 
    Short on time or stuck? Copy the answer instead: `cp ../labs/global_session_policy/answer/policies.tf .`

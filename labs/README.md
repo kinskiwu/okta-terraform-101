@@ -4,7 +4,7 @@ Do the labs in this order. Each lab builds on the one before. GitHub lists the f
 
 Run every Terraform command in `test-tenant/`.
 
-`test-tenant/` is your workspace. Each lab that adds code gives you a starter file to finish there, and its `answer/` folder holds the finished files. Each answer file is the complete file as it stands after that lab, so copying it into `test-tenant/` is safe. The import answer `imports.tf` still needs your group ID. Copying a starter or an answer replaces your version of that file.
+`test-tenant/` is your project. Each lab page says exactly what to write in which file there, and you write it in `test-tenant/`. The lab's `answer/` folder holds the finished files, to check your work or catch up. Each answer file is the complete file as it stands after that lab, so copying it into `test-tenant/` is safe, but it replaces your version of that file. The import answer `imports.tf` still needs your group ID.
 
 | Lab | What you see when it works |
 |---|---|

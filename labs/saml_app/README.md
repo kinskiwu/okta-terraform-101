@@ -15,9 +15,12 @@ Goal: a SAML app named Zendesk exists in the Admin Console and is assigned to a 
 
 Most apps in a company sign users in with SAML. This lab builds a custom SAML app with placeholder service provider addresses on `example.com`, the same way the app lab built an OIDC app on `localhost`. It signs no one in to Zendesk, and it is not the Zendesk integration from the Okta Integration Network.
 
-`groups.tf`: add one group for the app's users, app_zendesk_users, at the end, with the same `custom_profile_attributes` and `depends_on` as the other groups.
+`groups.tf`: at the end, add `okta_group.app_zendesk_users`, with name `app_zendesk_users`, description `People assigned the Zendesk app`, and the same `custom_profile_attributes` and `depends_on` as the other groups.
 
 `apps.tf`: add the SAML app and its group assignment above the `everyone` data source.
+
+- `okta_app_saml.zendesk`, with `label = "Zendesk"`; `sso_url`, `recipient` and `destination` all `"https://zendesk.example.com/saml/acs"`; `audience = "https://zendesk.example.com/saml/metadata"`; `subject_name_id_template = "$${user.userName}"`; `subject_name_id_format = "urn:oasis:names:tc:SAML:1.1:nameid-format:emailAddress"`; `response_signed = true`; `signature_algorithm = "RSA_SHA256"`; `digest_algorithm = "SHA256"`; and `authn_context_class_ref = "urn:oasis:names:tc:SAML:2.0:ac:classes:PasswordProtectedTransport"`.
+- `okta_app_group_assignments.zendesk`, assigning `okta_app_saml.zendesk` to `okta_group.app_zendesk_users`, the same way as the Salesforce assignment.
 
 - `$${user.userName}` reaches Okta as `${user.userName}`, an Okta template for the user's username. The extra `$` stops Terraform from reading it as its own template ([strings](https://developer.hashicorp.com/terraform/language/expressions/strings)).
 - The three URLs and the audience normally come from the vendor's SAML setup page. Here they are placeholders.
@@ -38,12 +41,7 @@ A catalog app sets `preconfigured_app` instead of the fields marked "for a custo
 
 ## Steps
 
-1. **Open the starters.** In `test-tenant/`, copy them in, open each file in a text editor and write the code at each TODO. Delete each TODO comment once its code is written, then run `terraform fmt`. Each copy replaces your version of that file.
-
-   ```
-   cp ../labs/saml_app/groups.tf .
-   cp ../labs/saml_app/apps.tf .
-   ```
+1. **Write the code.** In a text editor, add the group to `test-tenant/groups.tf` and the app and assignment to `apps.tf`. Then run `terraform fmt`.
 
    Short on time or stuck? Copy the answers instead:
 
