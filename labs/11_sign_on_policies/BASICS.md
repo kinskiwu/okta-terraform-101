@@ -15,7 +15,7 @@ Goal: Salesforce uses its own app sign-on policy with two ordered rules, and the
 
 ## What to build
 
-`security_policies.tf`: below its first line, create the policy and its rules:
+`policies.tf`: below its first line, create the policy and its rules:
 
 - `okta_app_signon_policy.salesforce_policy`, with name `Salesforce policy` and description `Sign-on rules for the Salesforce app`.
 - `okta_app_signon_policy_rules.salesforce_policy_rules`, with `policy_id` set to `okta_app_signon_policy.salesforce_policy.id` and two `rule` blocks, both `access = "ALLOW"`:
@@ -45,11 +45,11 @@ Goal: Salesforce uses its own app sign-on policy with two ordered rules, and the
 
 See [`okta_app_signon_policy`](https://github.com/okta/terraform-provider-okta/blob/v8.0.0/docs/resources/app_signon_policy.md) and [`okta_app_signon_policy_rules`](https://github.com/okta/terraform-provider-okta/blob/v8.0.0/docs/resources/app_signon_policy_rules.md) for every argument.
 
-`applications_apps.tf`: in the Salesforce app block, after `omit_secret` and before `lifecycle`, add one line, `authentication_policy = okta_app_signon_policy.salesforce_policy.id`. It attaches the policy to Salesforce only. This is safe: only Salesforce uses the policy, and dept_engineering and dept_sales hold only staged users, who cannot sign in.
+`apps.tf`: in the Salesforce app block, after `omit_secret` and before `lifecycle`, add one line, `authentication_policy = okta_app_signon_policy.salesforce_policy.id`. It attaches the policy to Salesforce only. This is safe: only Salesforce uses the policy, and dept_engineering and dept_sales hold only staged users, who cannot sign in.
 
 ## Steps
 
-1. **Write the code.** In a text editor, add the policy and rules to `test-tenant/security_policies.tf`, and the line to `applications_apps.tf`. Then, in `test-tenant/`:
+1. **Write the code.** In a text editor, add the policy and rules to `test-tenant/policies.tf`, and the line to `apps.tf`. Then, in `test-tenant/`:
 
    ```
    terraform fmt
@@ -60,8 +60,8 @@ See [`okta_app_signon_policy`](https://github.com/okta/terraform-provider-okta/b
    Short on time or stuck? Copy the answers instead:
 
    ```
-   cp ../labs/11_sign_on_policies/answer/security_policies.tf .
-   cp ../labs/11_sign_on_policies/answer/applications_apps.tf .
+   cp ../labs/11_sign_on_policies/answer/policies.tf .
+   cp ../labs/11_sign_on_policies/answer/apps.tf .
    ```
 
 2. **Preview the change.**
