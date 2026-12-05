@@ -108,6 +108,8 @@ See [`okta_group_rule`](https://github.com/okta/terraform-provider-okta/blob/v8.
 
    Expected result: no output, or `group_rules.tf` if `fmt` changed its layout.
 
+   If you see this instead: an error at the `expression_value` line, such as `Missing newline after argument`. A `\"` around `Engineering` is missing its backslash. Compare the line with What to build.
+
    Short on time or stuck? Copy the answer instead: `cp ../labs/04_people/answer/group_rules.tf .`
 
 5. **Preview the rule.**
@@ -117,8 +119,6 @@ See [`okta_group_rule`](https://github.com/okta/terraform-provider-okta/blob/v8.
    ```
 
    Expected result: `Plan: 1 to add, 0 to change, 0 to destroy.`
-
-   If you see this instead: an error at the `expression_value` line, such as `Missing newline after argument`. A `\"` around `Engineering` is missing its backslash. Compare the line with What to build.
 
 6. **Create the rule.**
 

@@ -53,6 +53,8 @@ Step 7 adds the other three groups, dept_engineering, dept_sales and dept_market
 
    Expected result: no output, or `groups.tf` if `fmt` changed its layout.
 
+   If you see this instead: `Invalid multi-line string`, `Unclosed configuration block` or `Invalid character`. A quote or brace is missing or extra. Compare the block with What to build.
+
 3. **Check the configuration.**
 
    ```
@@ -60,8 +62,6 @@ Step 7 adds the other three groups, dept_engineering, dept_sales and dept_market
    ```
 
    Expected result: `Success! The configuration is valid.`
-
-   If you see this instead: `Unclosed configuration block` or `Invalid character`. A quote or brace is missing or extra. Compare the block with What to build.
 
 4. **Preview the change.**
 

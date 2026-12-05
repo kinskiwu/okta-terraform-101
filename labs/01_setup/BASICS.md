@@ -107,7 +107,7 @@ Goal: `terraform plan` in `test-tenant/` reads your configuration and reports no
 
 9. **Write `terraform.tfvars`.** Create `terraform.tfvars` in `test-tenant/` as a plain-text file, the same way you saved `okta.pem` in step 5, and type, with your own values:
 
-   ```
+   ```hcl
    org_name       = "integrator-1234567"
    base_url       = "okta.com"
    client_id      = "paste-client-id-here"
@@ -132,7 +132,7 @@ Goal: `terraform plan` in `test-tenant/` reads your configuration and reports no
     ls
     ```
 
-    Expected result: `ls` lists `okta.pem` and `terraform.tfvars` next to the 15 `.tf` files and `README.md`. PowerShell also lists `.gitignore` and `.terraform.lock.hcl`.
+    Expected result: `ls` lists `okta.pem` and `terraform.tfvars` next to the 15 `.tf` files and `README.md`. PowerShell also lists `.terraform.lock.hcl`.
 
 11. **Download the provider.**
 

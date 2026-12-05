@@ -56,7 +56,7 @@ Sign in at least once every 90 days. Okta deactivates an Integrator Free Plan or
 
 ## When you're done
 
-To delete everything the labs made, work in `test-tenant/`. Keep `terraform.tfvars` as it is: `destroy` still needs every value in it.
+To delete everything the labs made, work in `test-tenant/`. Keep `terraform.tfvars` as it is, apart from any line an exercise's teardown removes: `destroy` still needs every other value in it.
 
 1. Tear down any exercise still in `practice.tf`, as its page says, so that `destroy` deletes only what the labs made. Most exercises tear down when you delete every line below the first line of `practice.tf`, run `terraform plan`, check the destroy count, and run `terraform apply`. The profile_enrollment exercise in Sign-on policies extra practice uses a [removed block](docs/glossary.md#removed-block) instead. Afterwards, `practice.tf` holds only its first line.
 
