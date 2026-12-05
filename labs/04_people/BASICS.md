@@ -17,7 +17,7 @@ Goal: three staged test users with a department appear under Directory > People,
 
 ## What to build
 
-`directory_users.tf`: three staged users, below the file's first line. The first one:
+`users.tf`: three staged users, below the file's first line. The first one:
 
 ```hcl
 resource "okta_user" "alex_rivera" {
@@ -49,7 +49,7 @@ See [`okta_user`](https://github.com/okta/terraform-provider-okta/blob/v8.0.0/do
 - Okta sends the activation email only when a user is activated, so staged users get none ([activate users](https://help.okta.com/oie/en-us/content/topics/users-groups-profiles/usgp-activate-user-account.htm)).
 - Three users stay well inside the Integrator Free Plan's limit of 10 active users ([org defaults](https://developer.okta.com/docs/reference/org-defaults/)).
 
-`directory_group_rules.tf`: the dept_engineering_rule group rule, below the file's first line:
+`group_rules.tf`: the dept_engineering_rule group rule, below the file's first line:
 
 ```hcl
 resource "okta_group_rule" "dept_engineering_rule" {
@@ -76,15 +76,15 @@ See [`okta_group_rule`](https://github.com/okta/terraform-provider-okta/blob/v8.
 
 ## Steps
 
-1. **Write the users.** In a text editor, add the three users to `test-tenant/directory_users.tf`. Then, in `test-tenant/`:
+1. **Write the users.** In a text editor, add the three users to `test-tenant/users.tf`. Then, in `test-tenant/`:
 
    ```
    terraform fmt
    ```
 
-   Expected result: no output, or `directory_users.tf` if `fmt` changed its layout.
+   Expected result: no output, or `users.tf` if `fmt` changed its layout.
 
-   Short on time or stuck? Copy the answer instead: `cp ../labs/04_people/answer/directory_users.tf .`
+   Short on time or stuck? Copy the answer instead: `cp ../labs/04_people/answer/users.tf .`
 
 2. **Preview the users.**
 
@@ -104,11 +104,11 @@ See [`okta_group_rule`](https://github.com/okta/terraform-provider-okta/blob/v8.
 
    If you see this instead: a `403` error. See [If Terraform can't sign in](../01_setup/BASICS.md#if-terraform-cant-sign-in).
 
-4. **Write the rule.** Add the rule to `test-tenant/directory_group_rules.tf`. Then run `terraform fmt`.
+4. **Write the rule.** Add the rule to `test-tenant/group_rules.tf`. Then run `terraform fmt`.
 
-   Expected result: no output, or `directory_group_rules.tf` if `fmt` changed its layout.
+   Expected result: no output, or `group_rules.tf` if `fmt` changed its layout.
 
-   Short on time or stuck? Copy the answer instead: `cp ../labs/04_people/answer/directory_group_rules.tf .`
+   Short on time or stuck? Copy the answer instead: `cp ../labs/04_people/answer/group_rules.tf .`
 
 5. **Preview the rule.**
 

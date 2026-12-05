@@ -16,11 +16,11 @@ Goal: you change, replace and delete a group and read each plan symbol, and prac
 
 ## What to build
 
-practice_users is an empty group that every extra practice exercise is scoped to. It lives in `directory_groups.tf`, not `practice.tf`, so a teardown never deletes it. You create it, change it and replace it, then create and delete a throwaway group in `practice.tf`. [Read a plan before you apply](../../docs/concepts.md#read-a-plan-before-you-apply) lists every plan symbol this lab shows.
+practice_users is an empty group that every extra practice exercise is scoped to. It lives in `groups.tf`, not `practice.tf`, so a teardown never deletes it. You create it, change it and replace it, then create and delete a throwaway group in `practice.tf`. [Read a plan before you apply](../../docs/concepts.md#read-a-plan-before-you-apply) lists every plan symbol this lab shows.
 
 ## Steps
 
-1. **Add practice_users, name only.** In `test-tenant/directory_groups.tf`, add this block after dept_marketing:
+1. **Add practice_users, name only.** In `test-tenant/groups.tf`, add this block after dept_marketing:
 
    ```hcl
    resource "okta_group" "practice_users" {
@@ -34,7 +34,7 @@ practice_users is an empty group that every extra practice exercise is scoped to
    terraform fmt
    ```
 
-   Expected result: no output, or `directory_groups.tf` if `fmt` changed its layout.
+   Expected result: no output, or `groups.tf` if `fmt` changed its layout.
 
 2. **Create it (`+`).**
 
@@ -59,7 +59,7 @@ practice_users is an empty group that every extra practice exercise is scoped to
    }
    ```
 
-   Short on time or stuck? Copy the answer instead: `cp ../labs/03_change_and_delete/answer/directory_groups.tf .`
+   Short on time or stuck? Copy the answer instead: `cp ../labs/03_change_and_delete/answer/groups.tf .`
 
    Then run:
 

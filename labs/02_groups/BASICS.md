@@ -17,7 +17,7 @@ Goal: four department groups appear in the Admin Console, and an output prints t
 
 ## What to build
 
-`directory_groups.tf`: four department groups, below the file's first line. The first one, dept_it:
+`groups.tf`: four department groups, below the file's first line. The first one, dept_it:
 
 ```hcl
 resource "okta_group" "dept_it" {
@@ -41,9 +41,9 @@ Step 7 adds the other three groups, dept_engineering, dept_sales and dept_market
 
 ## Steps
 
-1. **Write dept_it.** In a text editor, open `test-tenant/directory_groups.tf`. Below its first line, type the dept_it block from What to build.
+1. **Write dept_it.** In a text editor, open `test-tenant/groups.tf`. Below its first line, type the dept_it block from What to build.
 
-   Expected result: `directory_groups.tf` holds its first line, a blank line and the dept_it block.
+   Expected result: `groups.tf` holds its first line, a blank line and the dept_it block.
 
 2. **Format the files.** In `test-tenant/`:
 
@@ -51,7 +51,7 @@ Step 7 adds the other three groups, dept_engineering, dept_sales and dept_market
    terraform fmt
    ```
 
-   Expected result: no output, or `directory_groups.tf` if `fmt` changed its layout.
+   Expected result: no output, or `groups.tf` if `fmt` changed its layout.
 
 3. **Check the configuration.**
 
@@ -94,7 +94,7 @@ Step 7 adds the other three groups, dept_engineering, dept_sales and dept_market
 
    `apply` wrote `terraform.tfstate`, the state file: Terraform's record of which Okta object each resource is. Without it, Terraform would create the group again. The provider version comes from the lock file, as in [Setup](../01_setup/BASICS.md) step 7.
 
-7. **Write three more groups and the output.** In `directory_groups.tf`, keep dept_it as it is and add three blocks below it:
+7. **Write three more groups and the output.** In `groups.tf`, keep dept_it as it is and add three blocks below it:
 
    ```hcl
    resource "okta_group" "dept_engineering" {
@@ -138,7 +138,7 @@ Step 7 adds the other three groups, dept_engineering, dept_sales and dept_market
    Short on time or stuck? Copy the answers instead, then run `terraform fmt`:
 
    ```
-   cp ../labs/02_groups/answer/directory_groups.tf .
+   cp ../labs/02_groups/answer/groups.tf .
    cp ../labs/02_groups/answer/outputs.tf .
    ```
 
