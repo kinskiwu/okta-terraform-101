@@ -163,7 +163,7 @@ Introduced in [Move and remove](../labs/07_move_and_remove/BASICS.md). See [move
 
 ### Okta Expression Language
 
-The expression syntax the Admin Console uses in group rules and profile mappings, such as `user.department == "Engineering"`.
+The expression syntax the Admin Console uses in group rules and profile mappings, such as `String.toLowerCase(user.department) == "engineering"`.
 
 In a `.tf` file the expression sits inside a Terraform string. Its quotes therefore become [escaped quotes](#escaped-quotes).
 
