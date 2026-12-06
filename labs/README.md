@@ -2,6 +2,8 @@
 
 Do the labs in folder order. Each builds on the one before.
 
+Every lab and extra practice exercise ran end to end on an Integrator Free Plan tenant on 2026-12-05, with Terraform 1.17.2, okta/okta 8.0.0 and hashicorp/tls 4.4.2.
+
 Each lab folder holds:
 
 - `BASICS.md`: the lab.
