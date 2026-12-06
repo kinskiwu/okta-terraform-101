@@ -11,9 +11,8 @@ for skill in .agents/skills/*/SKILL.md; do
   imports+=$'\n'"@${skill}"
 done
 
-if [[ "$(cat CLAUDE.md 2>/dev/null)" == "${imports}" ]]; then
-  exit 0
+if ! printf '%s\n' "${imports}" | cmp -s - CLAUDE.md; then
+  printf '%s\n' "${imports}" >CLAUDE.md
 fi
 
-printf '%s\n' "${imports}" >CLAUDE.md
 git add CLAUDE.md
