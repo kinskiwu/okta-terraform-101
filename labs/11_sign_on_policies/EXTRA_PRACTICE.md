@@ -230,7 +230,7 @@ Provider pages: [`okta_policy_mfa`](https://github.com/okta/terraform-provider-o
 
 Guard: both have `status = "INACTIVE"`. Okta applies them to no one. The policy is scoped to practice_users. This course never activates an MFA policy.
 
-- The org keeps email for recovery only, so it can't be offered for enrollment.
+- The org keeps email for recovery only. Okta cannot offer it for enrollment.
 - Okta rejects a policy that leaves no multifactor authenticator enabled.
 
 Expected plan: `2 to add`.

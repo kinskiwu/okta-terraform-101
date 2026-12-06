@@ -54,7 +54,7 @@ See [`okta_app_signon_policy`](https://github.com/okta/terraform-provider-okta/b
 Why the line is safe:
 
 - The line attaches the policy to Salesforce only ([`okta_app_oauth`](https://github.com/okta/terraform-provider-okta/blob/v8.0.0/docs/resources/app_oauth.md)).
-- This is safe: only Salesforce uses the policy. dept_engineering and dept_sales hold only staged users, who cannot sign in.
+- Only Salesforce uses the policy. dept_engineering and dept_sales hold only staged users, who cannot sign in.
 
 ## Steps
 

@@ -66,6 +66,7 @@ resource "okta_auth_server_policy_rule" "practice_users_rule" {
 Why the code looks this way:
 
 - Each child names the server's ID. That reference makes Terraform create the server first.
+- The `lifecycle` block with `prevent_destroy` makes Terraform refuse any plan that would delete the server.
 
 The required arguments of each resource, from the provider pages:
 
