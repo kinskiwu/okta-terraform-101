@@ -1,14 +1,12 @@
 # Labs
 
-Do the labs in this order: each builds on the one before. Each folder holds `BASICS.md`, the lab; most also hold `EXTRA_PRACTICE.md`, optional exercises with less help. Labs that change files keep the finished files in `answer/`, and the lab step that writes the code ends with the `cp` lines that copy them into [`test-tenant/`](../test-tenant/README.md). Copying an answer is safe but replaces your version.
+Do the labs in folder order. Each builds on the one before.
 
-Copying every lab's `answer/` in order does not do these steps for you:
+Each lab folder holds:
 
-- Do Setup and Drift in full: they have no `answer/`.
-- In Import, create app_zoom_users in the Admin Console and paste its ID into `imports.tf`, then delete `imports.tf` after `apply`.
-- In Move and remove and Department groups, delete `moves.tf` after `apply`.
-- In Network zones, add the `office_cidr` line to `terraform.tfvars`.
-- In Identity providers, run `terraform init`.
+- `BASICS.md`: the lab.
+- `EXTRA_PRACTICE.md`, in most labs: optional exercises with less help.
+- `answer/`, in labs that change files: the finished files. The lab step that writes the code ends with the `cp` lines that copy them into [`test-tenant/`](../test-tenant/README.md). Copying an answer is safe, but it replaces your version.
 
 | Lab | What you see when it works |
 |---|---|
@@ -28,4 +26,15 @@ Copying every lab's `answer/` in order does not do these steps for you:
 | [Identity providers](14_identity_providers/BASICS.md) | A SAML IdP with a test certificate exists, and no routing rule uses it. |
 | [Branding](15_branding/BASICS.md) | A new brand has its own theme colors, and no domain uses it. |
 | [Department groups](16_department_groups/BASICS.md) | One block makes the four department groups, and `plan` shows only moves. |
+
+## If you copy the answers
+
+Copying every lab's `answer/` in order skips these steps. Do them yourself:
+
+- Setup and Drift have no `answer/`: do them in full.
+- In Import, create app_zoom_users in the Admin Console and paste its ID into `imports.tf`, then delete `imports.tf` after `apply`.
+- In Move and remove and Department groups, delete `moves.tf` after `apply`.
+- In Network zones, add the `office_cidr` line to `terraform.tfvars`.
+- In Identity providers, run `terraform init`.
+
 When you finish, see [When you're done](../README.md#when-youre-done).
