@@ -17,7 +17,9 @@ Goal: four department groups appear in the Admin Console, and an output prints t
 
 ## What to build
 
-`groups.tf`: four department groups, below the file's first line. The first one, dept_it:
+A group is a named set of users. Okta assigns apps and policies to groups.
+
+`groups.tf`: four department groups, below the file's first line, a comment that lists the labs that fill the file. The first one, dept_it:
 
 ```hcl
 resource "okta_group" "dept_it" {
@@ -37,7 +39,7 @@ The whole `resource` section is a [block](../../docs/glossary.md#block). Each `n
 
 See [`okta_group`](https://github.com/okta/terraform-provider-okta/blob/v8.0.0/docs/resources/group.md) for every argument.
 
-Step 7 adds the other three groups, dept_engineering, dept_sales and dept_marketing, and an output in `outputs.tf` that prints each group's ID.
+Later, step 7 adds the other three groups, dept_engineering, dept_sales and dept_marketing, and an output in `outputs.tf` that prints each group's ID.
 
 ## Steps
 
@@ -71,6 +73,8 @@ Step 7 adds the other three groups, dept_engineering, dept_sales and dept_market
 
    Expected result: `Plan: 1 to add, 0 to change, 0 to destroy.` with `okta_group.dept_it will be created`. [Read a plan before you apply](../../docs/concepts.md#read-a-plan-before-you-apply) explains the symbols.
 
+   With no state yet, this `plan` does not sign in to your tenant, so a clean plan does not yet prove your credentials work. Step 5 does.
+
 5. **Create the group.**
 
    ```
@@ -81,7 +85,7 @@ Step 7 adds the other three groups, dept_engineering, dept_sales and dept_market
 
    This is the first time Terraform signs in to your tenant.
 
-   If you see this instead: `invalid_client`, `invalid_scope` or a 403. See [If Terraform can't sign in](../01_setup/BASICS.md#if-terraform-cant-sign-in).
+   If you see this instead: an error such as `invalid private key`, `invalid_client` or a 403. See [If Terraform can't sign in](../01_setup/BASICS.md#if-terraform-cant-sign-in).
 
 6. **List what Terraform manages, and show the group.**
 
@@ -90,9 +94,9 @@ Step 7 adds the other three groups, dept_engineering, dept_sales and dept_market
    terraform state show okta_group.dept_it
    ```
 
-   Expected result: `state list` prints `okta_group.dept_it`. `state show` prints the group's `id`, `name` and `description`. To see that ID in the Admin Console, open **Directory > Groups > dept_it**: the page URL ends in the same `id`.
+   Expected result: `state list` prints `okta_group.dept_it`. `state show` prints the group's `id`, `name` and `description`, and two attributes this lab does not set, `custom_profile_attributes` and `skip_users`, which you can ignore. To see that ID in the Admin Console, open **Directory > Groups > dept_it**: the last part of the page URL is the same `id`.
 
-   `apply` wrote `terraform.tfstate`, the state file: Terraform's record of which Okta object each resource is. Without it, Terraform would create the group again. The provider version comes from the lock file, as in [Setup](../01_setup/BASICS.md) step 7.
+   `apply` wrote `terraform.tfstate`, the state file: Terraform's record of which Okta object each resource is. Without it, Terraform would create the group again. The provider version comes from the [lock file](../../docs/glossary.md#lock-file), as in [Setup](../01_setup/BASICS.md) step 7.
 
 7. **Write three more groups and the output.** In `groups.tf`, keep dept_it as it is and add three blocks below it:
 
@@ -135,7 +139,7 @@ Step 7 adds the other three groups, dept_engineering, dept_sales and dept_market
 
    Expected result: no output, or the names of the files `fmt` changed.
 
-   Short on time or stuck? Copy the answers instead, then run `terraform fmt`:
+   Short on time or stuck? Copy the answers instead, from `test-tenant/`, then run `terraform fmt`. Each copy replaces the whole file, dept_it included:
 
    ```
    cp ../labs/02_groups/answer/groups.tf .
@@ -148,7 +152,7 @@ Step 7 adds the other three groups, dept_engineering, dept_sales and dept_market
    terraform plan
    ```
 
-   Expected result: `Plan: 3 to add, 0 to change, 0 to destroy.` The new groups are `okta_group.dept_engineering`, `okta_group.dept_sales` and `okta_group.dept_marketing`. dept_it is not in the plan. `Changes to Outputs:` lists `dept_group_ids`.
+   Expected result: `Plan: 3 to add, 0 to change, 0 to destroy.` The new groups are `okta_group.dept_engineering`, `okta_group.dept_sales` and `okta_group.dept_marketing`. dept_it is not in the plan, because state already records it and nothing about it changed: a resource with no change gets no line. `Changes to Outputs:` lists `dept_group_ids`.
 
 9. **Create the groups.**
 
@@ -164,7 +168,7 @@ Step 7 adds the other three groups, dept_engineering, dept_sales and dept_market
     terraform output dept_group_ids
     ```
 
-    Expected result: the same four names and IDs.
+    Expected result: the same four names and IDs, as a map in braces with one line per group, such as `"dept_it" = "00g..."`.
 
 ## Check
 

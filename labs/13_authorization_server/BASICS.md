@@ -115,21 +115,27 @@ In the Admin Console, `claim_type = "RESOURCE"` shows as **Include in token type
 
    Expected result: `Error: Instance cannot be destroyed`, naming `okta_auth_server.expense_api`. Nothing changes.
 
-   If you see this instead: a `Plan:` line with `to destroy` and no error. The `lifecycle` block is missing. Do not apply; add the block to `okta_auth_server.expense_api` and run the plan again.
+   Terraform also prints a `Plan:` line with `to destroy` above the error. The error is what matters: it stops the plan.
 
-5. **Watch the destroy order.** Cut the `okta_auth_server_policy` and `okta_auth_server_policy_rule` blocks out of `api.tf` and keep them in a note. Then run:
+   If you see this instead: a `Plan:` line and no error. The `lifecycle` block is missing. Do not apply; add the block to `okta_auth_server.expense_api` and run the plan again.
+
+5. **Watch the destroy order.** Cut the `okta_auth_server_policy` and `okta_auth_server_policy_rule` blocks out of `api.tf`, with the comment line above the rule, and keep them in a note. Then run:
 
    ```
    terraform plan
    ```
 
-   Expected result: `Plan: 0 to add, 0 to change, 2 to destroy.` `prevent_destroy` does not stop this, because it guards only the server. Run `terraform apply` and type `yes`.
+   Expected result: `Plan: 0 to add, 0 to change, 2 to destroy.` `prevent_destroy` does not stop this, because it guards only the server. If the count is not 2, stop: do not apply, and compare `api.tf` with the answer. Deleting the server's own block would delete its guard with it, so `prevent_destroy` would not stop that either.
+
+   Run `terraform apply` and type `yes`.
 
    Expected result: `Apply complete! Resources: 0 added, 0 changed, 2 destroyed.` Above it, `okta_auth_server_policy_rule.practice_users_rule: Destruction complete` comes before `okta_auth_server_policy.expense_api_policy: Destroying...`: children go first.
 
 6. **Put them back.** Paste the two blocks back into `api.tf`, or copy the answer again. Run `terraform plan`.
 
    Expected result: `Plan: 2 to add, 0 to change, 0 to destroy.` Run `terraform apply` and type `yes`. Expected result: `Apply complete! Resources: 2 added, 0 changed, 0 destroyed.`
+
+   The guard stays for the rest of the course, so every `plan -destroy` fails until you remove it. [When you're done](../../README.md#when-youre-done) removes it first.
 
 ## Check
 

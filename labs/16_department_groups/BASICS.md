@@ -17,7 +17,7 @@ Goal: one block makes all four department groups, and `plan` shows only moves.
 
 ## What to build
 
-The four department groups differ only in name and description. A map holds `key = value` pairs inside `{ }`, like the `dept_group_ids` output. A `locals` block names a map of those two values, and `for_each` makes one group per map entry. Each group's address becomes `okta_group.departments["<key>"]`, so `moved` blocks tell Terraform the old and new addresses are the same groups.
+The four department groups differ only in name and description. A map holds `key = value` pairs inside `{ }`, like the `dept_group_ids` output. A `locals` block names a map of those two values, and `for_each` makes one group per map entry. `local.departments` is the map, a value in your files; `okta_group.departments` is the four groups Terraform makes from it. Each group's address becomes `okta_group.departments["<key>"]`, so `moved` blocks tell Terraform the old and new addresses are the same groups.
 
 `groups.tf`: replace the four department blocks, `dept_it`, `dept_engineering`, `dept_sales` and `dept_growth`, with this. Put it after the file's comments, above `practice_users`:
 
@@ -55,7 +55,7 @@ moved {
 
 Write the same for `dept_engineering`, `dept_sales` and `dept_growth`.
 
-Four references still name the old addresses. Change each one:
+Seven references in three files still name the old addresses: one in `group_rules.tf`, two in `policies.tf` and four in `outputs.tf`. Change each one:
 
 | File | Old | New |
 |---|---|---|
@@ -110,7 +110,7 @@ Four references still name the old addresses. Change each one:
 
    Expected result: one line per group, such as `okta_group.dept_it has moved to okta_group.departments["dept_it"]`, and `Plan: 0 to add, 0 to change, 0 to destroy.`
 
-   If you see this instead: anything `to destroy`. `moves.tf` is missing, so Terraform would delete the four groups and create new ones. Do not apply. Create `moves.tf` and run `plan` again.
+   If you see this instead: any `to add` or `to destroy`. `moves.tf` is missing, so Terraform would delete the four groups and create new ones. Do not apply. Create `moves.tf` and run `plan` again.
 
 5. **Record the moves.**
 

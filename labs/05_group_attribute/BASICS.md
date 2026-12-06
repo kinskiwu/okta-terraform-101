@@ -39,7 +39,7 @@ resource "okta_group_schema_property" "managed_by_terraform" {
 
 See [`okta_group_schema_property`](https://github.com/okta/terraform-provider-okta/blob/v8.0.0/docs/resources/group_schema_property.md) for every argument.
 
-`groups.tf`: add a comment after the file's first line (a line that starts with `#` is a comment, which Terraform ignores), and two lines to every group block: the four department groups and practice_users. dept_it then reads:
+`groups.tf`: add a comment after the file's first line (a line that starts with `#` is a comment, which Terraform ignores), and two lines inside every group block in `groups.tf`, five blocks in all: the four department groups and practice_users. dept_it then reads:
 
 ```hcl
 # Okta needs the attribute in the group profile before a group can set it, so every group depends_on the schema property.
@@ -78,7 +78,7 @@ resource "okta_group" "dept_it" {
    terraform plan
    ```
 
-   Expected result: `Plan: 1 to add, 5 to change, 0 to destroy.` The schema property is added, and each of the five groups gains `custom_profile_attributes` in place.
+   Expected result: `Plan: 1 to add, 5 to change, 0 to destroy.` The schema property is added, and each of the five groups is updated in-place. Each shows `~ custom_profile_attributes`, not `+`, because the attribute already held an empty value, `jsonencode({})`.
 
 3. **Add the attribute and set it.**
 

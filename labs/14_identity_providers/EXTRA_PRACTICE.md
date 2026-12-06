@@ -8,6 +8,7 @@ You finished the basics in [BASICS.md](BASICS.md). This page is optional practic
 - Do one exercise at a time. To tear it down, delete every line below the first line of `practice.tf`, run `terraform plan` and check it destroys exactly the exercise's count, then run `terraform apply`. One at a time, so the destroy count proves only that exercise goes.
 - Each exercise names only its own blocks, `okta_group.practice_users`, the three test users and the root variables `var.org_name` and `var.base_url`, so its answer works after every later lab.
 - Every scope is already granted from [Setup](../01_setup/BASICS.md).
+- Use only the placeholder secrets given here. `practice.tf` and the state file keep any secret you write in plain text.
 
 ## partner_oidc_idp
 
@@ -19,7 +20,7 @@ Provider page: [`okta_idp_oidc`](https://github.com/okta/terraform-provider-okta
 
 Guard: no routing rule points at the IdP, and its URLs and client values are placeholders.
 
-Okta needs a `client_secret` of at least 32 characters for the default HS256 request signing. In a profile mapping, the IdP's attributes are `appuser.`, not `idpuser.`. `plan` warns that `client_secret` has a write-only alternative; ignore it for a placeholder.
+The endpoints are `authorization_url` (`/authorize`, binding `HTTP-REDIRECT`), `token_url` (`/token`, binding `HTTP-POST`), `jwks_url` (`/keys`, binding `HTTP-REDIRECT`) and `issuer_url` (the host itself). Okta needs a `client_secret` of at least 32 characters for the default HS256 request signing. In a profile mapping, the IdP's attributes are `appuser.`, not `idpuser.`. `plan` warns that `client_secret` has a write-only alternative; ignore it for a placeholder.
 
 Expected plan: `2 to add`. The data source is read, not counted. Teardown: `2 to destroy`.
 
@@ -92,7 +93,7 @@ resource "okta_idp_social" "google" {
 
 Ticket: the mobile team prepares a Firebase push provider.
 
-Build `tls_private_key.fcm_push_provider` and `okta_push_provider.fcm_push_provider` (name `fcm_push_provider`, type `FCM`), with a placeholder service account whose private key comes from the tls key.
+Build `tls_private_key.fcm_push_provider` and `okta_push_provider.fcm_push_provider` (name `fcm_push_provider`, type `FCM`), with a placeholder service account whose private key comes from the tls key. `service_account_json` takes the fields of a Google service account key file, listed on the provider page; set `private_key` to the tls key's `private_key_pem_pkcs8`.
 
 Provider page: [`okta_push_provider`](https://github.com/okta/terraform-provider-okta/blob/v8.0.0/docs/resources/push_provider.md).
 

@@ -59,7 +59,7 @@ practice_users is an empty group that every extra practice exercise is scoped to
    }
    ```
 
-   Short on time or stuck? Copy the answer instead: `cp ../labs/03_change_and_delete/answer/groups.tf .`
+   Short on time or stuck? Copy the answer instead of typing the block: `cp ../labs/03_change_and_delete/answer/groups.tf .` It replaces the whole `groups.tf`.
 
    Then run:
 
@@ -67,7 +67,7 @@ practice_users is an empty group that every extra practice exercise is scoped to
    terraform plan
    ```
 
-   Expected result: `okta_group.practice_users will be updated in place`, with `+ description = "Empty group that extra practice objects are scoped to"` inside it, and `Plan: 0 to add, 1 to change, 0 to destroy.` A `+` inside a `~` block adds an argument that had no value. The group is still updated in place.
+   Expected result: `okta_group.practice_users will be updated in-place`, with `+ description = "Empty group that extra practice objects are scoped to"` inside it, and `Plan: 0 to add, 1 to change, 0 to destroy.` A `+` inside a `~` block adds an argument that had no value. The group is still updated in place.
 
    ```
    terraform apply
@@ -75,7 +75,7 @@ practice_users is an empty group that every extra practice exercise is scoped to
 
    Type `yes` when asked. Expected result: `Apply complete! Resources: 0 added, 1 changed, 0 destroyed.`
 
-   In the Admin Console, open **Directory > Groups > practice_users** and note the ID at the end of the page URL.
+   In the Admin Console, open **Directory > Groups > practice_users** and note the ID, the last part of the page URL. Step 5 compares it with the new one.
 
 4. **Preview a replacement (`-/+`).**
 
@@ -95,7 +95,7 @@ practice_users is an empty group that every extra practice exercise is scoped to
    terraform apply "-replace=okta_group.practice_users"
    ```
 
-   Type `yes` when asked. Expected result: `Apply complete! Resources: 1 added, 0 changed, 1 destroyed.` Open **Directory > Groups > practice_users** again: the page URL ends in a different ID.
+   Type `yes` when asked. Expected result: `Apply complete! Resources: 1 added, 0 changed, 1 destroyed.` Open **Directory > Groups > practice_users** again: the last part of the page URL is a different ID from the one you noted in step 3.
 
 6. **Check the plan is clean.**
 
@@ -126,9 +126,9 @@ practice_users is an empty group that every extra practice exercise is scoped to
 
    Expected result: `okta_group.practice_teardown will be destroyed`, with `(because okta_group.practice_teardown is not in configuration)`, and `Plan: 0 to add, 0 to change, 1 to destroy.`
 
-   Deleting a block tells Terraform the object should not exist. This time you expect the destroy, so check that every address in the plan is one you wrote in `practice.tf`.
+   Deleting a block tells Terraform the object should not exist. This time you expect the destroy, so check that the plan destroys exactly one address, `okta_group.practice_teardown`.
 
-   If you see this instead: a destroy of any other address. Stop, do not type `yes`, and restore the lines you deleted.
+   If you see this instead: a destroy of any other address, `okta_group.practice_users` included. Stop, do not type `yes`, and restore the lines you deleted.
 
 9. **Apply the teardown.**
 

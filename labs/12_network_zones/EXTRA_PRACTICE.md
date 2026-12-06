@@ -13,7 +13,7 @@ You finished the basics in [BASICS.md](BASICS.md). This page is optional practic
 
 Ticket: marketing shares one LinkedIn company login.
 
-Build `variable "linkedin_shared_password"`, marked `sensitive`, and `okta_app_shared_credentials.linkedin` (label `LinkedIn`, URL `https://linkedin.example.com/login`, button `btn-login`, username field `txtbox-username`, password field `txtbox-password`, shared username `marketing-team`, shared password from the variable). Both go in `practice.tf`. Then add this line to `terraform.tfvars`:
+Build `variable "linkedin_shared_password"`, marked `sensitive`, and `okta_app_shared_credentials.linkedin` (label `LinkedIn`, URL `https://linkedin.example.com/login`, button `btn-login`, username field `txtbox-username`, password field `txtbox-password`, shared username `marketing-team`, shared password from the variable). Both go in `practice.tf`. Then add this to `terraform.tfvars`, on its own line, once:
 
 ```
 linkedin_shared_password = "practice-only-not-a-real-password"
@@ -23,7 +23,7 @@ Provider page: [`okta_app_shared_credentials`](https://github.com/okta/terraform
 
 Guard: the URL and password are placeholders, and no one is assigned the app.
 
-`plan` shows `(sensitive value)`, but the [state file](../../docs/glossary.md#state-file) still holds the password in plain text.
+`plan` shows `(sensitive value)`, but the [state file](../../docs/glossary.md#state-file) still holds the password in plain text. After the teardown, `terraform.tfstate.backup` still holds it too, until the next `apply` that changes state. This is why the password must be a placeholder.
 
 Expected plan: `1 to add`. Teardown: when you delete the lines in `practice.tf`, also delete the `linkedin_shared_password` line from `terraform.tfvars`, before you run `plan`. Left in, it makes Terraform warn about a value for an undeclared variable. Then `plan` shows `1 to destroy`.
 
@@ -89,7 +89,7 @@ Build four behavior detections, each with a `settings` block:
 - `okta_behavior_anomalous_device.unfamiliar_device` (`max_events_used_for_evaluation = 20`)
 - `okta_behavior_velocity.impossible_travel` (`velocity_kph = 805`)
 
-Provider page: [`okta_behavior_velocity`](https://github.com/okta/terraform-provider-okta/blob/v8.0.0/docs/resources/behavior_velocity.md). The other three follow the same shape.
+Provider page: [`okta_behavior_velocity`](https://github.com/okta/terraform-provider-okta/blob/v8.0.0/docs/resources/behavior_velocity.md). The other three follow the same shape. Each also needs `name`, equal to its Terraform name, and `type`: `ANOMALOUS_LOCATION`, `ANOMALOUS_IP`, `ANOMALOUS_DEVICE` or `VELOCITY`.
 
 Guard: no policy rule uses them, so nothing acts on what they detect. Their names differ from Okta's built-in behaviors.
 
@@ -145,13 +145,13 @@ resource "okta_behavior_velocity" "impossible_travel" {
 
 Ticket: the identity team prepares a token hook and a user-created event hook before the receiving service exists.
 
-Build `okta_hook_key.hook_signing_key` (a key pair Okta can sign its inline hook calls with), `okta_inline_hook.token_enrichment_hook` (type `com.okta.oauth2.tokens.transform`, version `1.0.0`, URI `https://hooks.example.com/token`, method `POST`) and `okta_event_hook.user_created_hook` (event `user.lifecycle.create`, URI `https://hooks.example.com/user-created`). Each takes `name` equal to its label.
+Build `okta_hook_key.hook_signing_key` (a key the provider documents for use with Okta inline hooks; this exercise does not connect it to the inline hook), `okta_inline_hook.token_enrichment_hook` (type `com.okta.oauth2.tokens.transform`, version `1.0.0`, URI `https://example.com/hooks/token`, method `POST`) and `okta_event_hook.user_created_hook` (event `user.lifecycle.create`, URI `https://example.com/hooks/user-created`). Each takes `name` equal to its label. Okta refuses some placeholder hosts, such as `hooks.example.com`, with `Invalid URL provided`.
 
 Provider page: [`okta_hook_key`](https://github.com/okta/terraform-provider-okta/blob/v8.0.0/docs/resources/hook_key.md), [`okta_inline_hook`](https://github.com/okta/terraform-provider-okta/blob/v8.0.0/docs/resources/inline_hook.md), [`okta_event_hook`](https://github.com/okta/terraform-provider-okta/blob/v8.0.0/docs/resources/event_hook.md).
 
 Guard: Okta sends no events until an event hook is verified, and this exercise never verifies it. Nothing in Okta calls the inline hook.
 
-`channel` is an argument written `channel = { ... }`, not a block.
+`channel` is an argument written `channel = { ... }`, not a block. The inline hook's channel takes `version`, `uri` and `method`; the event hook's takes `type = "HTTP"`, `version` and `uri`.
 
 Expected plan: `3 to add`. Teardown: `3 to destroy`.
 
@@ -170,7 +170,7 @@ resource "okta_inline_hook" "token_enrichment_hook" {
 
   channel = {
     version = "1.0.0"
-    uri     = "https://hooks.example.com/token"
+    uri     = "https://example.com/hooks/token"
     method  = "POST"
   }
 }
@@ -182,7 +182,7 @@ resource "okta_event_hook" "user_created_hook" {
   channel = {
     type    = "HTTP"
     version = "1.0.0"
-    uri     = "https://hooks.example.com/user-created"
+    uri     = "https://example.com/hooks/user-created"
   }
 }
 ```
@@ -200,7 +200,7 @@ Build one device assurance policy per platform:
 - `okta_policy_device_assurance_macos.macos_baseline_policy` (`secure_hardware_present = true`)
 - `okta_policy_device_assurance_windows.windows_baseline_policy` (`secure_hardware_present = true`)
 
-Provider page: [`okta_policy_device_assurance_ios`](https://github.com/okta/terraform-provider-okta/blob/v8.0.0/docs/resources/policy_device_assurance_ios.md). Each needs `platform`, which must match its resource type.
+Provider page: [`okta_policy_device_assurance_ios`](https://github.com/okta/terraform-provider-okta/blob/v8.0.0/docs/resources/policy_device_assurance_ios.md). Each needs `name`, equal to its Terraform name, and `platform`, which must match its resource type: `ANDROID`, `IOS`, `MACOS` or `WINDOWS`.
 
 Guard: no app sign-on policy rule uses them, so they check no device.
 

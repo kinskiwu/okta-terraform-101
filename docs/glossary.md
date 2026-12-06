@@ -28,7 +28,7 @@ Makes Terraform create one block's object only after another's, when no [referen
 
 ### destroy
 
-`terraform destroy` deletes every object the configuration manages, after you type `yes`. For a user, Terraform deactivates the account, then deletes it, and Okta can't undo the deletion ([Okta docs](https://help.okta.com/oie/en-us/content/topics/users-groups-profiles/usgp-deactivate-user-account.htm)). Deleting an `okta_user` block does the same on the next `apply`. In the labs that is three staged test users; on a real org, it is real people. Introduced in [Change and delete](../labs/03_change_and_delete/BASICS.md). Used in [When you're done](../README.md#when-youre-done). See [destroy](https://developer.hashicorp.com/terraform/cli/commands/destroy).
+To destroy is to delete a real object. Deleting a resource block destroys its object on the next `apply`, and `terraform destroy` deletes every object the configuration manages, after you type `yes`. For a user, Terraform deactivates the account, then deletes it, and Okta can't undo the deletion ([Okta docs](https://help.okta.com/oie/en-us/content/topics/users-groups-profiles/usgp-deactivate-user-account.htm)). Deleting an `okta_user` block does the same on the next `apply`. In the labs that is three staged test users; on a real org, it is real people. Introduced in [Change and delete](../labs/03_change_and_delete/BASICS.md). Used in [When you're done](../README.md#when-youre-done). See [destroy](https://developer.hashicorp.com/terraform/cli/commands/destroy).
 
 ### Drift
 
@@ -140,7 +140,7 @@ A collection with no order, so `[0]` does not work on it; `tolist` turns it into
 
 ### State file
 
-`terraform.tfstate`, Terraform's record of which Okta object belongs to each [resource address](#resource-address). `apply` writes it. It holds object details in plain text, including secrets such as an app's client secret, so `.gitignore` keeps it out of git. Keys Terraform generates, such as the tls key in [Identity providers](../labs/14_identity_providers/BASICS.md), are stored here too. Marking a value `sensitive` does not keep it out of the state file ([Sensitive data](https://developer.hashicorp.com/terraform/language/state/sensitive-data)). Introduced in [Groups](../labs/02_groups/BASICS.md). See [State](https://developer.hashicorp.com/terraform/language/state).
+`terraform.tfstate`, Terraform's record of which Okta object belongs to each [resource address](#resource-address). `apply` writes it. It holds object details in plain text, including secrets such as an app's client secret, so `.gitignore` keeps it out of git. Keys Terraform generates, such as the tls key in [Identity providers](../labs/14_identity_providers/BASICS.md), are stored here too. Marking a value `sensitive` does not keep it out of the state file ([Sensitive data](https://developer.hashicorp.com/terraform/language/manage-sensitive-data)). Introduced in [Groups](../labs/02_groups/BASICS.md). See [State](https://developer.hashicorp.com/terraform/language/state).
 
 ### Terraform
 

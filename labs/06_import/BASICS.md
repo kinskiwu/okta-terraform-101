@@ -47,17 +47,17 @@ import {
 
    The quotes keep PowerShell from splitting the argument at the dot.
 
-   Expected result: `Plan: 1 to import, 0 to add, 0 to change, 0 to destroy.`, a new file, `generated.tf`, and `Warning: Config generation is experimental`. The warning is expected.
+   Expected result: `Plan: 1 to import, 0 to add, 0 to change, 0 to destroy.`, and a new file, `generated.tf`.
 
    If you see this instead: `Cannot import non-existent remote object`. The ID in `imports.tf` is wrong. Copy it from the group's URL again. For sign-in errors, see [If Terraform can't sign in](../01_setup/BASICS.md#if-terraform-cant-sign-in).
 
 4. **Read `generated.tf`.** Open it in a text editor.
 
-   Expected result: one `okta_group` block named `app_zoom_users` with `name = "app_zoom_users"`, plus other attributes, most set to `null`. `null` means the argument is left out, so its default applies ([types and values](https://developer.hashicorp.com/terraform/language/expressions/types)).
+   Expected result: one `okta_group` block named `app_zoom_users` with `name = "app_zoom_users"`, plus `description = null` and `custom_profile_attributes = jsonencode({})`. `null` means the argument is left out, so its default applies ([types and values](https://developer.hashicorp.com/terraform/language/expressions/types)).
 
 5. **Paste the block into `groups.tf`, and delete `generated.tf`.** Keeping both declares the group twice.
 
-   Open `groups.tf` in a text editor. At the end, paste the block from `generated.tf`. Inside its braces, delete every line except `name = "app_zoom_users"`, so the block reads:
+   Open `groups.tf` in a text editor. At the end, paste the `resource` block from `generated.tf`, without the `# __generated__` comment lines above it. Inside its braces, delete every line except `name = "app_zoom_users"`, so the block reads:
 
    ```hcl
    resource "okta_group" "app_zoom_users" {
@@ -65,7 +65,7 @@ import {
    }
    ```
 
-   This group gets no Managed by Terraform attribute, because the next lab stops managing it.
+   The deleted lines held only empty values, the same as the group has in Okta, so leaving them out changes nothing; step 6 confirms it. This group gets no Managed by Terraform attribute, because [Move and remove](../07_move_and_remove/BASICS.md) stops managing it.
 
    Then run `terraform fmt`, and:
 

@@ -19,7 +19,7 @@ Goal: a new brand, Partner portal, has its own theme colors, and no domain uses 
 
 Okta makes one theme with every brand. `okta_theme` takes over that theme instead of creating one: the theme API only reads and updates, so `theme_id` is required in practice. A data source, `okta_themes`, reads the brand's themes to find that ID.
 
-`data.okta_themes.partner_portal.themes` is a set ("Set of Object" on the provider page). A set has no order, so `[0]` fails on it. `tolist` turns it into a list, and `[0]` takes the first item ([tolist](https://developer.hashicorp.com/terraform/language/functions/tolist)).
+`data.okta_themes.partner_portal.themes` is a set ("Set of Object" on the provider page). A set has no order, so `[0]` fails on it. `tolist` turns it into a list, and `[0]` takes the first item ([tolist](https://developer.hashicorp.com/terraform/language/functions/tolist)). The brand has one theme, so the first item is the only one.
 
 `brands.tf`: below the first line, add:
 

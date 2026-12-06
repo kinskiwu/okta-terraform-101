@@ -47,7 +47,7 @@ By the last lab, `test-tenant/` holds one Terraform project laid out the way a r
 
 - Check the links on the lab page and the [glossary](docs/glossary.md).
 - If Terraform can't sign in to Okta, use the table in [If Terraform can't sign in](labs/01_setup/BASICS.md#if-terraform-cant-sign-in).
-- If a lab is wrong or unclear, [open an issue](https://github.com/kinskiwu/okta-terraform-101/issues) and tell me which step.
+- If a lab is wrong or unclear, open an issue on this repo's **Issues** tab and tell me which step.
 - Before you paste an error anywhere, take out your org URL, client ID and any email addresses. They point straight at your tenant.
 
 ## Keep your tenant
@@ -56,11 +56,13 @@ Sign in at least once every 90 days. Okta deactivates an Integrator Free Plan or
 
 ## When you're done
 
-To delete everything the labs made, work in `test-tenant/`. Keep `terraform.tfvars` as it is, apart from any line an exercise's teardown removes: `destroy` still needs every other value in it.
+To delete everything the labs made, work in `test-tenant/`. Keep `terraform.tfvars` as it is, apart from the `linkedin_shared_password` line, which the linkedin exercise's teardown removes: `destroy` still needs every other value in it.
+
+Terraform deactivates the three test users, then deletes them. Okta can't undo a user deletion ([Okta docs](https://help.okta.com/oie/en-us/content/topics/users-groups-profiles/usgp-deactivate-user-account.htm)), so never run `terraform destroy` in a folder that manages real users.
 
 1. Tear down any exercise still in `practice.tf`, as its page says, so that `destroy` deletes only what the labs made. Most exercises tear down when you delete every line below the first line of `practice.tf`, run `terraform plan`, check the destroy count, and run `terraform apply`. The profile_enrollment exercise in Sign-on policies extra practice uses a [removed block](docs/glossary.md#removed-block) instead. Afterwards, `practice.tf` holds only its first line.
 
-2. Open `api.tf` and delete the [lifecycle block](docs/glossary.md#lifecycle-block) that holds `prevent_destroy`. Otherwise `destroy` stops with `Instance cannot be destroyed`.
+2. Open `api.tf` and delete the [lifecycle block](docs/glossary.md#lifecycle-block) that holds `prevent_destroy`. Save the file. Otherwise `destroy` stops with `Instance cannot be destroyed`.
 
 3. Preview what would be deleted. This changes nothing ([destroy](https://developer.hashicorp.com/terraform/cli/commands/destroy)).
 
@@ -76,9 +78,7 @@ To delete everything the labs made, work in `test-tenant/`. Keep `terraform.tfva
 
    You should see `Destroy complete! Resources: 27 destroyed.`
 
-5. Delete the app_zoom_users group yourself under **Directory > Groups**. Terraform stopped tracking it in [Move and remove](labs/07_move_and_remove/BASICS.md). Do the same for app_slack_users and app_github_users if you made them for the Department groups extra practice.
-
-Terraform deactivates the three test users, then deletes them. Okta can't undo a user deletion ([Okta docs](https://help.okta.com/oie/en-us/content/topics/users-groups-profiles/usgp-deactivate-user-account.htm)), so never run `terraform destroy` in a folder that manages real users.
+5. Delete the app_zoom_users group yourself under **Directory > Groups**. Terraform stopped tracking it in [Move and remove](labs/07_move_and_remove/BASICS.md). The bulk_import exercise's teardown already deleted app_slack_users and app_github_users.
 
 ## License
 

@@ -52,19 +52,21 @@ resource "okta_app_signon_policy_rule" "practice_two_factor_rule" {
 >
 > - A global session policy decides how every user it covers signs in to Okta.
 > - A mistake that covers your own account can lock you out of the Admin Console.
-> - This exercise scopes the policy to practice_users, which has no members. Never change the scope to Everyone or to a group you belong to.
+> - This exercise scopes the policy to practice_users, which has no members. Never change the scope to Everyone or to a group you belong to, and never delete the `groups_included` line.
+> - Keep the Admin Console open in this window until step 4 is done, so you still have a session if a new sign-in fails.
 
 Ticket: security wants MFA off network for one group, with shorter sessions.
 
 Build:
 
 - `okta_policy_signon.practice_session_policy`, with name `Practice session policy`, description `Global session rules for practice_users only`, `status = "ACTIVE"`, `priority = 1` and `groups_included` holding the id of `okta_group.practice_users`.
-- `okta_policy_rule_signon.practice_off_network_rule` in that policy, with name `Practice off network rule`, `priority = 1`, `status = "ACTIVE"`, `access = "ALLOW"`, `network_connection = "OFF_NETWORK"`, `mfa_required = true`, `mfa_prompt = "SESSION"`, `mfa_lifetime = 15` and `session_lifetime = 240`.
+- `okta_policy_rule_signon.practice_off_network_rule` in that policy, with name `Practice off network rule`, `priority = 1`, `status = "ACTIVE"`, `access = "ALLOW"`, `network_connection = "ZONE"`, `network_excludes` holding the id of the `LegacyIpZone` network zone, `mfa_required = true`, `mfa_prompt = "SESSION"`, `mfa_lifetime = 15` and `session_lifetime = 240`.
+- `data.okta_network_zone.legacy_ip_zone`, which reads the `LegacyIpZone` IP zone already in your org (**Security > Networks**).
 - `okta_policy_rule_signon.practice_anywhere_rule` in that policy, with name `Practice anywhere rule`, `priority = 2`, `status = "ACTIVE"`, `access = "ALLOW"`, `network_connection = "ANYWHERE"`, `session_lifetime = 480`, and `depends_on` the off network rule so it is created second.
 
 [Which Okta policy applies](../../docs/concepts.md#which-okta-policy-applies) explains how the two policy types and their priorities work.
 
-The first rule asks for multifactor authentication (MFA) off network, and again once `mfa_lifetime` has passed. The second rule covers every other sign-in. Terraform ignores `priority` when it orders creates ([Okta syntax tips](https://developer.okta.com/docs/guides/terraform-syntax-tips/main/)), so `depends_on` makes the second rule wait for the first.
+The first rule asks for multifactor authentication (MFA) off network, and again once `mfa_lifetime` has passed. Okta refuses `network_connection = "OFF_NETWORK"` in an org with more than one network zone: `You cannot use the connection type: OFF_NETWORK when the feature: MULTIPLE_NETWORK_ZONES is enabled.` So the rule says off network another way: any zone except `LegacyIpZone`. The second rule covers every other sign-in. Terraform ignores `priority` when it orders creates ([Okta syntax tips](https://developer.okta.com/docs/guides/terraform-syntax-tips/main/)), so `depends_on` makes the second rule wait for the first.
 
 | `okta_policy_signon` argument | Required | In the Admin Console |
 |---|---|---|
@@ -80,6 +82,7 @@ The first rule asks for multifactor authentication (MFA) off network, and again 
 | `policy_id` | no | The policy the rule belongs to |
 | `priority`, `status`, `access` | no | Rule order, status, and THEN Access is (`ALLOW` by default) |
 | `network_connection` | no | IF User's IP is. `ANYWHERE` by default |
+| `network_excludes` | no | The zones excluded when `network_connection` is `ZONE` |
 | `mfa_required`, `mfa_prompt`, `mfa_lifetime` | no | Multifactor authentication (MFA) is, and Users will be prompted for MFA |
 | `session_lifetime` | no | Maximum Okta global session lifetime, in minutes. Default `120` |
 
@@ -115,9 +118,9 @@ Guard: the scope in the lockout warning above.
 
    Type `yes` when asked. Expected result: `Apply complete! Resources: 3 added, 0 changed, 0 destroyed.` The output lists `practice_off_network_rule` finishing before `practice_anywhere_rule` starts.
 
-4. **Confirm you can still sign in.** Sign out of the Admin Console and sign in again.
+4. **Confirm you can still sign in.** Keep the Admin Console open, and sign in to it again in a private window.
 
-   Expected result: you reach the Admin Console as before.
+   Expected result: you reach the Admin Console as before. practice_users has no members, so this proves only that the policy did not catch your account.
 
    If sign-in fails: in `test-tenant/`, delete every line below the first line of `practice.tf`, then run:
 
@@ -135,6 +138,10 @@ Expected plan: `3 to add`. Check: in **Security > Global Session Policy**, Pract
 <summary>Answer</summary>
 
 ```hcl
+data "okta_network_zone" "legacy_ip_zone" {
+  name = "LegacyIpZone"
+}
+
 resource "okta_policy_signon" "practice_session_policy" {
   name            = "Practice session policy"
   description     = "Global session rules for practice_users only"
@@ -149,7 +156,8 @@ resource "okta_policy_rule_signon" "practice_off_network_rule" {
   priority           = 1
   status             = "ACTIVE"
   access             = "ALLOW"
-  network_connection = "OFF_NETWORK"
+  network_connection = "ZONE"
+  network_excludes   = [data.okta_network_zone.legacy_ip_zone.id]
   mfa_required       = true
   mfa_prompt         = "SESSION"
   mfa_lifetime       = 15
@@ -173,6 +181,11 @@ resource "okta_policy_rule_signon" "practice_anywhere_rule" {
 </details>
 
 ## mfa_enrollment_policy
+
+> **Lockout warning**
+>
+> - An active authenticator enrollment policy can make the users it covers enroll in new factors at their next sign-in.
+> - This exercise keeps the policy at `status = "INACTIVE"` and scoped to practice_users. Never make it `ACTIVE`, and never change the scope.
 
 Ticket: security drafts an authenticator enrollment policy before turning it on.
 
@@ -249,6 +262,8 @@ Build:
 
 Expected plan: `4 to add`. Apply it before phase 2: run `terraform apply` and type `yes`. Expected result: `Apply complete! Resources: 4 added, 0 changed, 0 destroyed.`
 
+Do phase 2 right away. Until then, the policy's Catch-all Rule lets anyone who opens Signup Portal register.
+
 <details>
 <summary>Answer, phase 1</summary>
 
@@ -297,9 +312,9 @@ Okta created the policy's Catch-all Rule with the policy and allows only one rul
 
    Expected result: the policy ID in quotes.
 
-2. **Find the rule ID.** In the browser where you are signed in to the Admin Console, open `https://<org_name>.<base_url>/api/v1/policies/<policy_id>/rules`, with your own org name, base URL and the policy ID. Copy the `id` of the rule named Catch-all Rule.
+2. **Find the rule ID.** In the browser where you are signed in to the Admin Console, open `https://<org_name>-admin.<base_url>/api/v1/policies/<policy_id>/rules`, with your own org name, base URL and the policy ID. The address uses the Admin Console domain, with `-admin`. Copy the `id` of the rule named Catch-all Rule.
 
-   Expected result: a JSON list with one rule, named Catch-all Rule.
+   Expected result: a JSON list with one rule, named Catch-all Rule. Its `profileAttributes` lists `firstName`, `lastName` and `email`, and its `unknownUserAction` is `REGISTER`.
 
    If you see this instead: a sign-in page, or JSON with an `errorCode`. Check the org name, base URL and policy ID in the address. If it still fails, stop here and use the phase 1 case in [Teardown](#teardown).
 
@@ -311,11 +326,11 @@ Okta created the policy's Catch-all Rule with the policy and allows only one rul
    terraform plan
    ```
 
-   Expected result: `Plan: 1 to import, 0 to add, 0 to change, 0 to destroy.`
+   Expected result: `Plan: 1 to import, 0 to add, 1 to change, 0 to destroy.` The one change is `unknown_user_action`, from `"REGISTER"` to `"DENY"`, which turns sign-up off.
 
-   If you see this instead: `Plan: 1 to import, 0 to add, 1 to change, 0 to destroy.`, with the change on `unknown_user_action`. Okta gave the rule another value, and `apply` sets it to `DENY`, which turns sign-up off.
+   If you see this instead: a change to a `profile_attributes` block. The resource's attributes differ from the rule's; compare them with the JSON from step 2.
 
-5. **Apply.** Run `terraform apply` and type `yes`. Expected result: `Apply complete! Resources: 1 imported, 0 added, 0 changed, 0 destroyed.`
+5. **Apply.** Run `terraform apply` and type `yes`. Expected result: `Apply complete! Resources: 1 imported, 0 added, 1 changed, 0 destroyed.`
 
 Try next (optional): set `ui_schema_id = okta_ui_schema.signup_form.id` inside `profile_enrollment`, and run `plan`: `1 to change`. Do not apply it; the teardown assumes the rule has no form. Remove the line again before the teardown.
 
@@ -350,6 +365,12 @@ resource "okta_policy_rule_profile_enrollment" "signup_portal_catch_all_rule" {
       }
 
       profile_attributes {
+        name     = "firstName"
+        label    = "First name"
+        required = true
+      }
+
+      profile_attributes {
         name     = "lastName"
         label    = "Last name"
         required = true
@@ -371,18 +392,22 @@ resource "okta_policy_rule_profile_enrollment" "signup_portal_catch_all_rule" {
 
 If you stopped after phase 1, no rule is in state: use the usual teardown, delete every line below the first line of `practice.tf`, and `plan` shows `4 to destroy`.
 
-After phase 2, this teardown differs from the other exercises. Replace every line below the first line of `practice.tf` with only:
+After phase 2, this teardown differs from the other exercises. Deleting the policy deletes its rule in Okta, so Terraform must stop managing the rule rather than destroy it.
 
-```hcl
-removed {
-  from = okta_policy_rule_profile_enrollment.signup_portal_catch_all_rule
+1. Replace every line below the first line of `practice.tf` with only:
 
-  lifecycle {
-    destroy = false
-  }
-}
-```
+   ```hcl
+   removed {
+     from = okta_policy_rule_profile_enrollment.signup_portal_catch_all_rule
 
-Run `terraform plan`. Expected result: `okta_policy_rule_profile_enrollment.signup_portal_catch_all_rule will no longer be managed by Terraform` and `Plan: 0 to add, 0 to change, 4 to destroy.` Run `terraform apply` and type `yes`. Expected result: `Apply complete! Resources: 0 added, 0 changed, 4 destroyed.` Then delete the `removed` block too, and `terraform plan` shows `No changes.` Deleting the policy deletes its rule in Okta.
+     lifecycle {
+       destroy = false
+     }
+   }
+   ```
+
+2. Run `terraform plan`. Expected result: `okta_policy_rule_profile_enrollment.signup_portal_catch_all_rule will no longer be managed by Terraform` and `Plan: 0 to add, 0 to change, 4 to destroy.`
+3. Run `terraform apply` and type `yes`. Expected result: `Apply complete! Resources: 0 added, 0 changed, 4 destroyed.`
+4. Delete the `removed` block too, and run `terraform plan`. Expected result: `No changes.`
 
 Back to [Sign-on policies](BASICS.md).
