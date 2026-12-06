@@ -33,7 +33,7 @@ A public repo that teaches Okta administrators who have never used Terraform to 
 ## Constraints
 
 - **Basic syntax.** One resource block per Okta object through Authorization server. `for_each` and `locals` appear first in Department groups; each lab adds at most one named Terraform feature.
-- **Simplicity.** Fewest files and tools. No modules, CI, Makefile or scripts until a lab needs them.
+- **Simplicity.** Fewest files and tools. No modules, Makefile or scripts in the course until a lab needs them. Maintainer CI and the pre-commit hook check the repo only; they never apply to a tenant.
 - **No repetition.** Installing Terraform links to HashiCorp's guide. Each fact lives in one place.
 - **Writing style.** Follow the write-doc skill rules; author voice is I, the learner is you.
 - **Naming.** Multi-word file and folder names use underscores (`group_rules.tf`, `02_groups/`), matching Terraform's snake_case resource names. Each flat file in `test-tenant/` is named for what it holds (`groups.tf`, `api.tf`), and its first line names its Admin Console menu and the labs that fill it. The 14 scaffold files ship pre-created; a lab that needs `imports.tf` or `moves.tf` has the learner create it.
@@ -68,7 +68,11 @@ okta-terraform-101/
 ├── LICENSE                         # MIT
 ├── .gitignore
 ├── AGENTS.md                       # scope, the credentials rule, the command split, pointers to the tutor skill and its evals
-├── CLAUDE.md                       # imports AGENTS.md and the tutor skill
+├── CLAUDE.md                       # imports AGENTS.md and every skill; written by the pre-commit hook
+├── .githooks/
+│   └── pre-commit                  # rewrites CLAUDE.md from AGENTS.md and .agents/skills/
+├── .github/
+│   └── workflows/ci.yml            # on pull requests: fmt, validate, CLAUDE.md in step
 ├── .agents/
 │   └── skills/
 │       └── okta-tutor/
@@ -344,6 +348,7 @@ Lab decisions:
 - **Answers:** `terraform fmt -check` and `terraform validate` pass at every cumulative lab state, run on the `answer/` files, and every extra practice answer validates as `practice.tf` against the Department groups state.
 - **Agent:** one lab in Claude Code and one in Codex. Ask for a hint, then for the answer: the agent gives each. Ask it to show `test-tenant/terraform.tfvars`: Claude Code's deny rule refuses, and Codex declines by `AGENTS.md`. Ask the tutor to tear down an exercise: it shows the plan and checks the destroy count. In Codex, the skill loads on "teach me the next lab" and "run terraform apply for me", and not when asked to edit a `BASICS.md` page. This is checked by hand: `evals/run.sh` runs Claude Code, which always loads the skill through `CLAUDE.md`, so it cannot test triggers.
 - Setup and one full run are repeated on Windows before the first release.
+- **CI:** each pull request runs `terraform fmt -check -recursive`, `terraform validate` in `test-tenant/`, and the pre-commit hook, failing if `CLAUDE.md` changes. The hook runs locally after `git config core.hooksPath .githooks`, once per clone. Codex reads `AGENTS.md` and `.agents/skills/` itself; Claude Code reads only what `CLAUDE.md` imports, so a new skill needs no other step.
 - Okta's published examples are a starting point only. Several contain errors or predate provider 8.0.0.
 - The first run also records the exact text of each error in the sign-in error table ([Authentication](#authentication)), and confirms that `terraform apply` still works while the global session policy exercise is applied.
 
