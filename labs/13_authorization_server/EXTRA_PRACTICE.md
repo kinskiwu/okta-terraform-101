@@ -10,7 +10,7 @@ You finished the basics in [BASICS.md](BASICS.md). This page is optional practic
   1. Delete every line below the first line of `practice.tf`.
   2. Run `terraform plan`. Check it destroys exactly the exercise's count.
   3. Run `terraform apply`.
-- Each exercise names only its own blocks, `okta_group.practice_users`, the three test users, `var.org_name` and `var.base_url`.
+- Each exercise names only its own blocks, `okta_group.practice_users`, the three test users and the root variables `var.org_name` and `var.base_url`. That keeps its answer working after every later lab.
 - Every scope is already granted from [Setup](../01_setup/BASICS.md).
 
 ## group_reader_role

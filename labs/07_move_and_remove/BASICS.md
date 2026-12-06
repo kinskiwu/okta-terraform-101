@@ -95,7 +95,7 @@ removed {
 
    If you see this instead:
 
-   - A `to destroy` count above 0. It would delete a group ([what deletes a real object](../../docs/concepts.md#what-deletes-a-real-object)). A step 1 change is missing. Check the `moved` block, the new block name and the `removed` block for app_zoom_users.
+   - A `to destroy` count above 0. **Do not apply: it would delete a group** ([what deletes a real object](../../docs/concepts.md#what-deletes-a-real-object)). A step 1 change is missing. Check the `moved` block, the new block name and the `removed` block for app_zoom_users. Compare your files with `answer/`.
    - `Reference to undeclared resource` in `outputs.tf`. It still names `okta_group.dept_marketing`: change it to `dept_growth`.
    - `Removed resource still exists`. The app_zoom_users block is still in `groups.tf`: delete it.
 
@@ -130,11 +130,11 @@ removed {
 
    Expected result: `No changes. Your infrastructure matches the configuration.`
 
-   Both blocks are done once this one project applies them. State now holds the new address and no longer holds app_zoom_users.
+   In this one project, both blocks have done their job once applied. State now holds the new address and no longer holds app_zoom_users.
 
 ## Check
 
-In the Admin Console, open **Directory > Groups**. dept_growth is listed and dept_marketing is gone. app_zoom_users is still there. Each keeps its old ID, the last part of its page URL: dept_growth has the ID you noted in step 1, and app_zoom_users the one from [Import](../06_import/BASICS.md) step 1.
+In the Admin Console, open **Directory > Groups**. dept_growth is listed. dept_marketing is gone. app_zoom_users is still there. Each keeps its old ID, the last part of its page URL. app_zoom_users has the ID from [Import](../06_import/BASICS.md) step 1.
 
 Compare your files with `answer/` if `plan` differs from the expected result.
 

@@ -10,7 +10,7 @@ You finished the basics in [BASICS.md](BASICS.md). This page is optional practic
   1. Delete every line below the first line of `practice.tf`.
   2. Run `terraform plan`. Check it destroys exactly the exercise's count.
   3. Run `terraform apply`.
-- Each exercise names only its own blocks, `okta_group.practice_users`, the three test users, `var.org_name` and `var.base_url`.
+- Each exercise names only its own blocks, `okta_group.practice_users`, the three test users and the root variables `var.org_name` and `var.base_url`. That keeps its answer working after every later lab.
 - Every scope is already granted from [Setup](../01_setup/BASICS.md).
 
 ## group_memberships
@@ -47,13 +47,13 @@ resource "okta_group_memberships" "practice_users" {
 
 Ticket: Sam Patel needs to join practice_users from the user's side.
 
+Tear down the group_memberships exercise first.
+
 Build `okta_user_group_memberships.sam_patel`, with `user_id` set to Sam Patel's ID and `groups` a list holding practice_users' ID.
 
 Provider page: [`okta_user_group_memberships`](https://github.com/okta/terraform-provider-okta/blob/v8.0.0/docs/resources/user_group_memberships.md).
 
 Guard: it adds a staged test user to an empty group. The teardown empties the group again.
-
-Tear down the group_memberships exercise first.
 
 **Manage a group's members with one resource type only, never both at once.**
 

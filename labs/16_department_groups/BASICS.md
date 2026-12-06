@@ -50,6 +50,8 @@ resource "okta_group" "departments" {
 }
 ```
 
+Why the code looks this way:
+
 - `each.key` is the map key, such as `dept_it`.
 - `each.value` is its description.
 - `practice_users` and `app_salesforce_users` stay as they are. `practice_users` keeps its own block because extra practice answers name it.
@@ -90,7 +92,7 @@ Change the seven references that still name the old addresses, as this table sho
    terraform fmt
    ```
 
-   Expected result: `fmt` prints the name of each file it reformatted, or nothing if every file was already formatted.
+   Expected result: no output, or the names of the files `fmt` changed.
 
    Short on time or stuck? Copy the answers instead:
 
@@ -122,7 +124,9 @@ Change the seven references that still name the old addresses, as this table sho
 
    If you see this instead: any `to add` or `to destroy`. `moves.tf` is missing. Terraform would delete the four groups and create new ones.
 
-   **Do not apply.** Create `moves.tf` and run `plan` again.
+   **Do not apply.**
+
+   Create `moves.tf` and run `plan` again.
 
 5. **Record the moves.**
 
@@ -166,11 +170,11 @@ Compare your files with `answer/` if `plan` differs from the expected result.
 ## At work
 
 - Add a department by adding one line to the map ([for_each](https://developer.hashicorp.com/terraform/language/meta-arguments/for_each)).
-- Removing a key destroys that group; read the plan ([what deletes a real object](../../docs/concepts.md#what-deletes-a-real-object)).
+- Removing a key destroys that group. Read the plan ([what deletes a real object](../../docs/concepts.md#what-deletes-a-real-object)).
 
 ## Extra practice
 
-Optional: [EXTRA_PRACTICE.md](EXTRA_PRACTICE.md) has importing several console-made groups with one block. Skip it if you like. The next lab does not need it.
+Optional: [EXTRA_PRACTICE.md](EXTRA_PRACTICE.md) has importing several console-made groups with one block. Skip it if you like.
 
 ## Next lab
 

@@ -47,7 +47,7 @@ resource "okta_app_oauth" "salesforce" {
    terraform fmt
    ```
 
-   Expected result: `fmt` lists the files it reformatted, or prints nothing.
+   Expected result: no output, or the names of the files `fmt` changed.
 
    Short on time or stuck? Copy the answer instead:
 
@@ -75,7 +75,11 @@ resource "okta_app_oauth" "salesforce" {
 
    Expected result: `No changes. Your infrastructure matches the configuration.`
 
-   If you see this instead: a change that removes the URI you added in the console, with `Plan: 0 to add, 1 to change, 0 to destroy.` The `lifecycle` block is missing or names another argument. **Do not apply.** Fix the block and run `plan` again.
+   If you see this instead: a change that removes the URI you added in the console, with `Plan: 0 to add, 1 to change, 0 to destroy.` The `lifecycle` block is missing or names another argument.
+
+   **Do not apply.**
+
+   Fix the block and run `plan` again.
 
 ## Check
 

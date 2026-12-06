@@ -70,6 +70,8 @@ resource "okta_idp_saml" "partner_saml_idp" {
 }
 ```
 
+Why the code looks this way:
+
 - Copy the `x5c` line as it is. It strips the certificate's header, footer and line breaks, which Okta's `x5c` field rejects.
 - The tls private key sits in the state file in plain text. Here it signs nothing.
 - A signing key can't be updated in place, or removed while an IdP uses it. A changed `x5c` makes a new key and moves every IdP on the old one to it, even IdPs Terraform does not manage ([`okta_idp_saml_key`](https://github.com/okta/terraform-provider-okta/blob/v8.0.0/docs/resources/idp_saml_key.md)).
@@ -97,7 +99,7 @@ In the Admin Console, the IdP's arguments show as:
    terraform fmt
    ```
 
-   Expected result: `fmt` lists each file it reformatted, or prints nothing.
+   Expected result: no output, or the names of the files `fmt` changed.
 
    Short on time or stuck? Copy the answers instead:
 
@@ -114,7 +116,9 @@ In the Admin Console, the IdP's arguments show as:
 
    Expected result: `Error: Inconsistent dependency lock file`. It says `hashicorp/tls` is `required by this configuration but no version is selected`, and suggests `terraform init -upgrade`.
 
-   Nothing changes: Terraform has not downloaded the new provider yet. Run plain `terraform init` in step 3 instead. `-upgrade` can move okta to a newer 8.x than the 8.0.0 these labs were tested on.
+   Nothing changes. Terraform has not downloaded the new provider yet.
+
+   **Do not run `terraform init -upgrade`.** It can move okta to a newer 8.x than the 8.0.0 these labs were tested on. Step 3 runs plain `terraform init`.
 
 3. **Download the new provider.**
 
@@ -161,7 +165,7 @@ Compare your files with `answer/` if `plan` differs from the expected result.
 
 ## Extra practice
 
-Optional: [EXTRA_PRACTICE.md](EXTRA_PRACTICE.md) has an OIDC IdP with a profile mapping, a Google IdP and a push provider. Skip it if you like; the next lab does not need it.
+Optional: [EXTRA_PRACTICE.md](EXTRA_PRACTICE.md) has an OIDC IdP with a profile mapping, a Google IdP and a push provider. Skip it if you like. The next lab does not need it.
 
 ## Next lab
 

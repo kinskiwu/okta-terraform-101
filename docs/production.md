@@ -19,13 +19,17 @@ A common flow: a pull request runs `terraform fmt -check`, `terraform validate` 
 
 ## Custom least-privilege roles
 
-The labs grant every scope in `providers.tf` at once so no lab stops for a scope step, and give the service app Super Administrator; step 4 of [Setup](../labs/01_setup/BASICS.md) says why. At work, grant only the scopes a project uses, and look up [custom admin roles](https://help.okta.com/oie/en-us/content/topics/security/custom-admin-role/custom-admin-roles.htm) and resource sets, so the app can change only what Terraform manages. Each new resource type then needs a scope on the app, the same scope in `providers.tf`, and the matching role permission.
+The labs grant every scope in `providers.tf` at once, so no lab stops for a scope step. They also give the service app Super Administrator. Step 4 of [Setup](../labs/01_setup/BASICS.md) says why.
+
+At work, grant only the scopes a project uses. Look up [custom admin roles](https://help.okta.com/oie/en-us/content/topics/security/custom-admin-role/custom-admin-roles.htm) and resource sets, so the app can change only what Terraform manages.
+
+Each new resource type then needs three things: a scope on the app, the same scope in `providers.tf`, and the matching role permission.
 
 ## Rate limits
 
-Every `plan` and `apply` reads each managed object from Okta, so a large configuration can reach a rate limit. See Okta's [rate limit guide](https://developer.okta.com/docs/guides/terraform-design-rate-limits/main/) and `max_api_capacity` in the [provider docs](https://github.com/okta/terraform-provider-okta/blob/v8.0.0/docs/index.md). Skip the refresh only when nothing else changes the objects Terraform manages.
+Every `plan` and `apply` reads each managed object from Okta, so a large configuration can reach a rate limit. See Okta's [rate limit guide](https://developer.okta.com/docs/guides/terraform-design-rate-limits/main/) and `max_api_capacity` in the [provider docs](https://github.com/okta/terraform-provider-okta/blob/v8.0.0/docs/index.md).
 
-The guide's apply step prints `-refresh-false`; the flag is `-refresh=false` ([plan](https://developer.hashicorp.com/terraform/cli/commands/plan)).
+The guide's apply step prints `-refresh-false`. The flag is `-refresh=false` ([plan](https://developer.hashicorp.com/terraform/cli/commands/plan)). Skip the refresh only when nothing else changes the objects Terraform manages.
 
 ## What belongs in Terraform at work
 

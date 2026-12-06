@@ -29,15 +29,21 @@ import {
 
 ## Steps
 
-1. **Create the group by hand.** In the Admin Console, open **Directory > Groups**. Click **Add group**. Name it `app_zoom_users`, leave the description empty, and save.
+1. **Create the group by hand.** In the Admin Console, open **Directory > Groups**. Click **Add group**. Name it `app_zoom_users`. Leave the description empty. Click **Save**.
 
-   Expected result: `app_zoom_users` is in the group list. Click it. The page URL ends in the group ID, which starts with `00g`.
+   Expected result: `app_zoom_users` is in the group list.
+
+   Click it. The page URL ends in the group ID, which starts with `00g`.
 
 2. **Write `imports.tf`.** In a text editor, create `imports.tf` in `test-tenant/` with the block from What to build. Replace `paste-group-id-here` with the group ID, and keep the quotes. Then run `terraform fmt`.
 
-   Short on time or stuck? Copy the answer instead: `cp ../labs/06_import/answer/imports.tf .`, then paste the group ID the same way.
-
    Expected result: `imports.tf` reads `id = "00g..."`, with your group ID inside the quotes.
+
+   Short on time or stuck? Copy the answer instead, then paste the group ID the same way:
+
+   ```
+   cp ../labs/06_import/answer/imports.tf .
+   ```
 
 3. **Let Terraform write the block for you.** The file name must not exist yet. The quotes keep PowerShell from splitting the argument at the dot.
 
@@ -80,9 +86,13 @@ import {
 
      Keeping both declares the group twice.
 
-   Short on time or stuck? Copy the answer instead: `cp ../labs/06_import/answer/groups.tf .`
-
    Expected result: `ls` lists `imports.tf` and no `generated.tf`.
+
+   Short on time or stuck? Copy the answer instead:
+
+   ```
+   cp ../labs/06_import/answer/groups.tf .
+   ```
 
    This group gets no Managed by Terraform attribute, because [Move and remove](../07_move_and_remove/BASICS.md) stops managing it.
 

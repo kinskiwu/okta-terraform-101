@@ -4,14 +4,15 @@ You finished the basics in [BASICS.md](BASICS.md). This page is optional practic
 
 ## How every exercise works
 
-- Write the exercise's blocks into `test-tenant/practice.tf`, below its first line. Edit no other file. The `linkedin` exercise also adds one line to `terraform.tfvars`, and its teardown removes it.
+- Write the exercise's blocks into `test-tenant/practice.tf`, below its first line. Edit no other file.
 - Do one exercise at a time, so the destroy count proves only that exercise goes.
 - To tear an exercise down:
   1. Delete every line below the first line of `practice.tf`.
   2. Run `terraform plan`. Check it destroys exactly the exercise's count.
   3. Run `terraform apply`.
-- Each exercise names only its own blocks, `okta_group.practice_users`, the three test users, `var.org_name` and `var.base_url`.
+- Each exercise names only its own blocks, `okta_group.practice_users`, the three test users and the root variables `var.org_name` and `var.base_url`. That keeps its answer working after every later lab.
 - Every scope is already granted from [Setup](../01_setup/BASICS.md).
+- Exception: the `linkedin` exercise also adds one line to `terraform.tfvars`. Its teardown removes it.
 
 ## linkedin
 
@@ -37,7 +38,9 @@ Provider page: [`okta_app_shared_credentials`](https://github.com/okta/terraform
 
 Guard: the URL and password are placeholders, and no one is assigned the app.
 
-`plan` shows `(sensitive value)`, but the [state file](../../docs/glossary.md#state-file) still holds the password in plain text. After the teardown, `terraform.tfstate.backup` still holds it too, until the next `apply` that changes state. This is why the password must be a placeholder.
+**Use only the placeholder password.**
+
+`plan` shows `(sensitive value)`, but the [state file](../../docs/glossary.md#state-file) still holds it in plain text. After the teardown, `terraform.tfstate.backup` still holds it too, until the next `apply` that changes state.
 
 Expected plan: `1 to add`.
 

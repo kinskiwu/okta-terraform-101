@@ -16,7 +16,7 @@ Goal: a console edit to a group Terraform manages shows in `plan`, and `apply` p
 
 ## Steps
 
-1. **Edit a managed group in the Admin Console.** Open **Directory > Groups > dept_sales > Profile** and click **Edit**. Change the description to `Edited in the console` and click **Save**.
+1. **Edit a managed group in the Admin Console.** Open **Directory > Groups > dept_sales > Profile**. Click **Edit**. Change the description to `Edited in the console`. Click **Save**.
 
    Expected result: the dept_sales page shows the new description.
 
@@ -41,9 +41,7 @@ Goal: a console edit to a group Terraform manages shows in `plan`, and `apply` p
    terraform apply
    ```
 
-   Type `yes` when asked.
-
-   Expected result: `Apply complete! Resources: 0 added, 1 changed, 0 destroyed.`
+   Type `yes` when asked. Expected result: `Apply complete! Resources: 0 added, 1 changed, 0 destroyed.`
 
 4. **Confirm Terraform and Okta agree.**
 

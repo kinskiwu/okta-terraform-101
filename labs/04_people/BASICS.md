@@ -37,6 +37,8 @@ Write the other two the same way:
 | `sam_patel` | Sam Patel | `sam.patel@example.com` | `Sales` |
 | `jordan_lee` | Jordan Lee | `jordan.lee@example.com` | `Marketing` |
 
+Why the code looks this way:
+
 - `example.com` is reserved for documentation: no email reaches a real person.
 - Staged users get no activation email: Okta sends it only when a user is activated ([activate users](https://help.okta.com/oie/en-us/content/topics/users-groups-profiles/usgp-activate-user-account.htm)).
 - Three users stay well inside the Integrator Free Plan's limit of 10 active users ([org defaults](https://developer.okta.com/docs/reference/org-defaults/)).
@@ -63,6 +65,8 @@ resource "okta_group_rule" "dept_engineering_rule" {
 }
 ```
 
+Why the code looks this way:
+
 - `okta_group.dept_engineering.id` is a reference: it reads the ID of the dept_engineering group. Terraform therefore creates the group before the rule.
 - `expression_value` is an Okta Expression Language condition inside an [HCL](../../docs/glossary.md#hcl) string. For other `user.` attributes, see the [Okta Expression Language reference](https://developer.okta.com/docs/reference/okta-expression-language/).
 - The quotes around `Engineering` are written `\"` so they do not end the string.
@@ -88,9 +92,13 @@ See [`okta_group_rule`](https://github.com/okta/terraform-provider-okta/blob/v8.
    terraform fmt
    ```
 
-   Expected result: no output, or `users.tf` if `fmt` changed its layout.
+   Expected result: no output, or the names of the files `fmt` changed, such as `users.tf`.
 
-   Short on time or stuck? Copy the answer instead: `cp ../labs/04_people/answer/users.tf .`
+   Short on time or stuck? Copy the answer instead:
+
+   ```
+   cp ../labs/04_people/answer/users.tf .
+   ```
 
 2. **Preview the users.**
 
@@ -118,11 +126,15 @@ See [`okta_group_rule`](https://github.com/okta/terraform-provider-okta/blob/v8.
    terraform fmt
    ```
 
-   Expected result: no output, or `group_rules.tf` if `fmt` changed its layout.
+   Expected result: no output, or the names of the files `fmt` changed, such as `group_rules.tf`.
 
    If you see this instead: an error at the `expression_value` line, such as `Missing newline after argument`. A `\"` around `Engineering` is missing its backslash. Compare the line with What to build.
 
-   Short on time or stuck? Copy the answer instead: `cp ../labs/04_people/answer/group_rules.tf .`
+   Short on time or stuck? Copy the answer instead:
+
+   ```
+   cp ../labs/04_people/answer/group_rules.tf .
+   ```
 
 5. **Preview the rule.**
 

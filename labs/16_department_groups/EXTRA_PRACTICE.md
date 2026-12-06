@@ -10,7 +10,7 @@ You finished the basics in [BASICS.md](BASICS.md). This page is optional practic
   1. Delete every line below the first line of `practice.tf`.
   2. Run `terraform plan`. Check it destroys exactly the exercise's count.
   3. Run `terraform apply`.
-- Each exercise names only its own blocks, `okta_group.practice_users`, the three test users, `var.org_name` and `var.base_url`.
+- Each exercise names only its own blocks, `okta_group.practice_users`, the three test users and the root variables `var.org_name` and `var.base_url`. That keeps its answer working after every later lab.
 - Every scope is already granted from [Setup](../01_setup/BASICS.md).
 
 ## bulk_import
@@ -19,7 +19,7 @@ Ticket: two app groups made by hand, app_slack_users and app_github_users, shoul
 
 Build it in this order:
 
-1. In the Admin Console, open **Directory > Groups**. Create app_slack_users and app_github_users with no description. `okta_group.app_groups` sets none. A description would show as `2 to change`.
+1. In the Admin Console, open **Directory > Groups**. Click **Add group**. Name it app_slack_users. Leave the description empty. Click **Save**. Repeat for app_github_users. `okta_group.app_groups` sets no description. A description would show as `2 to change`.
 2. Write these blocks:
    - a `locals` map from each group name to its Okta ID
    - one `import` block with `for_each` over the map, where `to = okta_group.app_groups[each.key]` and `id = each.value`

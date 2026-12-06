@@ -122,7 +122,7 @@ Compare your files with `answer/` if `plan` differs from the expected result.
 
 ## Extra practice
 
-Optional: [EXTRA_PRACTICE.md](EXTRA_PRACTICE.md) has a Contractor user type with its own attributes. Skip it if you like; the next lab does not need it.
+Optional: [EXTRA_PRACTICE.md](EXTRA_PRACTICE.md) has a Contractor user type with its own attributes. Skip it if you like. The next lab does not need it.
 
 ## Next lab
 

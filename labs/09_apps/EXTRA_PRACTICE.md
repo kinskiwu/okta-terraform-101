@@ -10,10 +10,9 @@ You finished the basics in [BASICS.md](BASICS.md). This page is optional practic
   1. Delete every line below the first line of `practice.tf`.
   2. Run `terraform plan`. Check it destroys exactly the exercise's count.
   3. Run `terraform apply`.
-- Each exercise names only its own blocks, `okta_group.practice_users`, the three test users, `var.org_name` and `var.base_url`.
+- Each exercise names only its own blocks, `okta_group.practice_users`, the three test users and the root variables `var.org_name` and `var.base_url`. That keeps its answer working after every later lab.
 - Every scope is already granted from [Setup](../01_setup/BASICS.md).
-
-Each exercise starts from the provider page's Required list. Write those arguments first, then the optional ones the exercise gives.
+- Start each exercise from the provider page's Required list. Write those arguments first, then the optional ones the exercise gives.
 
 ## zendesk
 
@@ -73,9 +72,9 @@ Provider pages: [`okta_app_saml`](https://github.com/okta/terraform-provider-okt
 
 Guard: the service provider URLs are placeholders on `example.com`. The app signs no one in to Zendesk. It is assigned only to practice_users.
 
-If `apply` shows this instead: `You do not have permission to access the feature you are requesting`. Your org lacks the `ADVANCED_SSO` feature flag. Email `dev-inquiries@okta.com` to request it. Until then, skip this exercise: delete every line below the first line of `practice.tf`.
-
 Expected plan: `2 to add`.
+
+If you see this instead: `apply` fails with `You do not have permission to access the feature you are requesting`. Your org lacks the `ADVANCED_SSO` feature flag. Email `dev-inquiries@okta.com` to request it. Until then, skip this exercise: delete every line below the first line of `practice.tf`.
 
 Check: **Applications and Resources > Applications > Zendesk > Sign On** shows SAML 2.0.
 
