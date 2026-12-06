@@ -8,10 +8,12 @@ They're for Okta admins who know their way around the Admin Console. Each lab ta
 
 Do the labs in order: each one builds on the one before.
 
+<a href="labs/README.md">
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/images/learning-path-dark.svg">
-  <img alt="Learning path: 16 labs in six stages. Basics, Users and groups, Existing objects, Apps and access, Org-wide objects, Refactor." src="docs/images/learning-path-light.svg">
+  <img alt="Learning path: 16 labs in six stages. Basics, Users and groups, Existing objects, Apps and access, Org-wide objects, Refactor. Opens the lab list." src="docs/images/learning-path-light.svg">
 </picture>
+</a>
 
 **Your first step: open [Setup](labs/01_setup/BASICS.md).** It walks you through installing everything and creating your tenant.
 
