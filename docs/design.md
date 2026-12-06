@@ -1,5 +1,7 @@
 # Okta Terraform 101 design
 
+For maintainers: how the course is built. Learners can skip this page.
+
 A public repo that teaches Okta administrators who have never used Terraform to manage Okta with Terraform, through hands-on labs in their own free Okta tenant.
 
 ## Audience
@@ -214,13 +216,13 @@ terraform apply
 Each `BASICS.md` has these sections, in order:
 
 1. `# <Title>`: plain words, sentence case, no number.
-2. The first line: `Start here. This page is the lab: do every step.`, followed by `[EXTRA_PRACTICE.md](EXTRA_PRACTICE.md) is optional and comes after.` in labs that have one.
+2. The first line: `Do every step.`, followed by `[EXTRA_PRACTICE.md](EXTRA_PRACTICE.md) is optional and comes after.` in labs that have one.
 3. `Goal:` one sentence, one checkable outcome.
 4. **New words:** at most three glossary links.
 5. **You need:** the previous lab, and "`test-tenant/` holds the files from the earlier labs."
-6. **What to build:** per file, what to add and where, with the exact values; an argument table (Argument, Required, In the Admin Console) for each new resource type; the type's v8.0.0 provider doc link.
-7. **Steps:** bold lead sentence, exact command, `Expected result:`, and `If you see this instead:` where an error is likely, linking "If Terraform can't sign in" in Setup for sign-in errors. The step that writes the code ends with "Short on time or stuck? Copy the answer instead:" and the `cp` lines. **`plan` matching the expected result is the learner's check that the code is right.**
-8. **Check:** the Admin Console path and what to see there, then "Compare your files with `answer/` if `plan` differs from the expected result." (not in Setup or Drift).
+6. **What to build:** per file, what to add and where, with the exact values; an argument table (Argument, Required, In the Admin Console) for each new resource type; the type's v8.0.0 provider doc link. Why the code looks as it does comes after the code, in at most three one-line bullets.
+7. **Steps:** bold lead sentence, exact command, `Expected result:`, and `If you see this instead:` where an error is likely, written as the output, then its cause, then its fix, linking "If Terraform can't sign in" in Setup for sign-in errors. The step that writes the code ends, after its expected result, with "Short on time or stuck? Copy the answer instead:" and the `cp` lines. **`plan` matching the expected result is the learner's check that the code is right.**
+8. **Check:** the Admin Console path and what to see there, then "Compare your files with `answer/` if `plan` differs from the expected result." (not in Setup or Drift). It does not repeat the last step's output.
 9. **What you learned:** at most three bullets.
 10. **At work:** at most two bullets, each linking `concepts.md`, `production.md` or the glossary. Setup has one: least privilege.
 11. **Extra practice:** only where `EXTRA_PRACTICE.md` exists, one line: optional, what it has, and that the next lab does not need it.
@@ -230,9 +232,24 @@ Each `EXTRA_PRACTICE.md` has:
 
 1. `# <Title>: extra practice`.
 2. The first line: `You finished the basics in [BASICS.md](BASICS.md). This page is optional practice with less help.`
-3. **How every exercise works:** the same four bullets on every page: write the exercise into `test-tenant/practice.tf` below its first line and edit no other file; do one exercise at a time, and tear it down by deleting every line below the first line of `practice.tf`, running `plan` to check it destroys exactly the exercise's count, then `apply`, unless its Teardown says otherwise; each exercise names only its own blocks, `okta_group.practice_users`, the three test users and the root variables `var.org_name` and `var.base_url`, so its answer works after every later lab; every scope is already granted in Setup.
-4. One section per exercise, with these fields in order: `Ticket:` a one-line request from a team; `Build`: the addresses and values; `Provider page:` doc links; `Guard:` why it is safe; a one-sentence gotcha if any; `Expected plan:` count, with optional `Check:` and `Try next:`; `Teardown:` destroy count; the answer in a collapsed `<details>` block.
+3. **How every exercise works:** the same bullets on every page: write the exercise into `test-tenant/practice.tf` below its first line and edit no other file; do one exercise at a time; the three teardown steps (delete every line below the first line of `practice.tf`, run `plan` to check it destroys exactly the exercise's count, then `apply`), unless its Teardown says otherwise; each exercise names only its own blocks, `okta_group.practice_users`, the three test users, `var.org_name` and `var.base_url`, so its answer works after every later lab; every scope is already granted in Setup.
+4. One section per exercise, with these fields in order: `Ticket:` a one-line request from a team; `Build`: the addresses and values; `Provider page:` doc links; `Guard:` why it is safe; a one-sentence gotcha if any; `Expected plan:` count, with optional `Check:` and `Try next:`; `Teardown:` destroy count; the answer in a collapsed `<details>` block. Each field starts its own line.
 5. The last line: `Back to [<Title>](BASICS.md).`
+
+## Writing rules
+
+Every page in `labs/` and `docs/` follows these rules. They set how a page reads, never what it tells the learner to do.
+
+- **Action first.** A step or bullet opens with what to do or what is true. The reason follows.
+- **Short sentences:** at most 20 words, one idea each. A sentence that joins two ideas with "so", "and" or a semicolon becomes two.
+- **Short blocks:** at most three sentences a paragraph. A longer explanation becomes bullets, one fact each.
+- **One Admin Console action per sentence,** with the labels in bold: "Open **Directory > Groups**. Select **Add group**."
+- **Say it once.** A page states a fact once, and links to the page that owns a fact instead of repeating it.
+- **Asides go last.** A reason, exception or link the next action does not need goes after the step's expected result, or under What you learned or At work.
+- **Warnings stand alone.** A warning that protects the tenant is bold, on its own line, never inside a table cell.
+- **Exact text stays exact.** Commands, code, names, values, expected output and links do not change for readability.
+- **Voice:** the author is "I" and the learner is "you".
+- **No time estimates** unless measured on a live run.
 
 ## Labs
 

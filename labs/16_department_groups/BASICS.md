@@ -1,6 +1,6 @@
 # Department groups
 
-Start here. This page is the lab: do every step. [EXTRA_PRACTICE.md](EXTRA_PRACTICE.md) is optional and comes after.
+Do every step. [EXTRA_PRACTICE.md](EXTRA_PRACTICE.md) is optional and comes after.
 
 Goal: one block makes all four department groups, and `plan` shows only moves.
 
@@ -17,7 +17,15 @@ Goal: one block makes all four department groups, and `plan` shows only moves.
 
 ## What to build
 
-The four department groups differ only in name and description. A map holds `key = value` pairs inside `{ }`, like the `dept_group_ids` output. A `locals` block names a map of those two values, and `for_each` makes one group per map entry. `local.departments` is the map, a value in your files; `okta_group.departments` is the four groups Terraform makes from it. Each group's address becomes `okta_group.departments["<key>"]`, so `moved` blocks tell Terraform the old and new addresses are the same groups.
+The four department groups differ only in name and description.
+
+- A map holds `key = value` pairs inside `{ }`, like the `dept_group_ids` output.
+- A `locals` block names a map of those two values.
+- `for_each` makes one group per map entry.
+- `local.departments` is the map, a value in your files.
+- `okta_group.departments` is the four groups Terraform makes from it.
+- Each group's address becomes `okta_group.departments["<key>"]`.
+- `moved` blocks tell Terraform the old and new addresses are the same groups.
 
 `groups.tf`: replace the four department blocks, `dept_it`, `dept_engineering`, `dept_sales` and `dept_growth`, with this. Put it after the file's comments, above `practice_users`:
 
@@ -42,9 +50,11 @@ resource "okta_group" "departments" {
 }
 ```
 
-`each.key` is the map key, such as `dept_it`, and `each.value` is its description. `practice_users` and `app_salesforce_users` stay as they are. practice_users keeps its own block because extra practice answers name it.
+- `each.key` is the map key, such as `dept_it`.
+- `each.value` is its description.
+- `practice_users` and `app_salesforce_users` stay as they are. `practice_users` keeps its own block because extra practice answers name it.
 
-`moves.tf` (new): four `moved` blocks, one per group, such as:
+`moves.tf` (new): one `moved` block per group. The one for `dept_it` is:
 
 ```hcl
 moved {
@@ -55,7 +65,7 @@ moved {
 
 Write the same for `dept_engineering`, `dept_sales` and `dept_growth`.
 
-Seven references in three files still name the old addresses: one in `group_rules.tf`, two in `policies.tf` and four in `outputs.tf`. Change each one:
+Change the seven references that still name the old addresses, as this table shows. One is in `group_rules.tf`, two are in `policies.tf` and four are in `outputs.tf`.
 
 | File | Old | New |
 |---|---|---|
@@ -66,7 +76,7 @@ Seven references in three files still name the old addresses: one in `group_rule
 
 ## Steps
 
-1. **Record the IDs.** The Check compares the groups' IDs before and after, so print them first. In `test-tenant/`:
+1. **Record the IDs.** Print the groups' IDs first. The Check compares them before and after. In `test-tenant/`:
 
    ```
    terraform output dept_group_ids
@@ -74,7 +84,7 @@ Seven references in three files still name the old addresses: one in `group_rule
 
    Expected result: four lines such as `"dept_it" = "00g..."`, one per department group. Keep them in a note.
 
-2. **Write the changes.** In a text editor, make the changes above in `test-tenant/groups.tf`, `group_rules.tf`, `policies.tf` and `outputs.tf`, and create `moves.tf` in `test-tenant/`. Then, in `test-tenant/`:
+2. **Write the changes.** In a text editor, make the changes above. Edit `test-tenant/groups.tf`, `group_rules.tf`, `policies.tf` and `outputs.tf`. Create `moves.tf` in `test-tenant/`. Then, in `test-tenant/`:
 
    ```
    terraform fmt
@@ -92,7 +102,7 @@ Seven references in three files still name the old addresses: one in `group_rule
    cp ../labs/16_department_groups/answer/moves.tf .
    ```
 
-3. **Check every reference.** `terraform validate` checks the files for mistakes, such as a reference to a block that does not exist, without contacting Okta.
+3. **Check every reference.** `terraform validate` checks the files for mistakes without contacting Okta. One such mistake is a reference to a block that does not exist.
 
    ```
    terraform validate
@@ -100,7 +110,7 @@ Seven references in three files still name the old addresses: one in `group_rule
 
    Expected result: `Success! The configuration is valid.`
 
-   If you see this instead: `Reference to undeclared resource`, naming `okta_group.dept_...`. A reference from the table above still names the old address. Change it and run `validate` again.
+   If you see this instead: `Reference to undeclared resource` for an `okta_group.dept_...` address. A reference from the table above still names the old address. Change it and run `validate` again.
 
 4. **Preview the change.**
 
@@ -110,7 +120,9 @@ Seven references in three files still name the old addresses: one in `group_rule
 
    Expected result: one line per group, such as `okta_group.dept_it has moved to okta_group.departments["dept_it"]`, and `Plan: 0 to add, 0 to change, 0 to destroy.`
 
-   If you see this instead: any `to add` or `to destroy`. `moves.tf` is missing, so Terraform would delete the four groups and create new ones. Do not apply. Create `moves.tf` and run `plan` again.
+   If you see this instead: any `to add` or `to destroy`. `moves.tf` is missing. Terraform would delete the four groups and create new ones.
+
+   **Do not apply.** Create `moves.tf` and run `plan` again.
 
 5. **Record the moves.**
 
@@ -128,7 +140,7 @@ Seven references in three files still name the old addresses: one in `group_rule
 
    Expected result: `okta_group.departments["dept_it"]` and the other three department groups, with no `okta_group.dept_it`.
 
-7. **Delete `moves.tf`.** State now holds the new addresses, so the `moved` blocks have done their job.
+7. **Delete `moves.tf`.** State now holds the new addresses. The `moved` blocks have done their job.
 
    ```
    rm moves.tf
@@ -139,7 +151,9 @@ Seven references in three files still name the old addresses: one in `group_rule
 
 ## Check
 
-In the Admin Console, **Directory > Groups** still lists the four department groups. Run `terraform output dept_group_ids`: it prints the same four IDs you kept in step 1, so Okta kept every group.
+In the Admin Console, open **Directory > Groups**. It still lists the four department groups.
+
+Run `terraform output dept_group_ids`. It prints the same four IDs you kept in step 1. Okta kept every group.
 
 Compare your files with `answer/` if `plan` differs from the expected result.
 
@@ -156,7 +170,7 @@ Compare your files with `answer/` if `plan` differs from the expected result.
 
 ## Extra practice
 
-Optional: [EXTRA_PRACTICE.md](EXTRA_PRACTICE.md) has importing several console-made groups with one block. Skip it if you like; the next lab does not need it.
+Optional: [EXTRA_PRACTICE.md](EXTRA_PRACTICE.md) has importing several console-made groups with one block. Skip it if you like. The next lab does not need it.
 
 ## Next lab
 

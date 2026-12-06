@@ -1,6 +1,6 @@
 # Console-owned settings
 
-Start here. This page is the lab: do every step.
+Do every step.
 
 Goal: an admin adds a redirect URI to Salesforce in the Admin Console, and `plan` shows no changes.
 
@@ -16,9 +16,9 @@ Goal: an admin adds a redirect URI to Salesforce in the Admin Console, and `plan
 
 ## What to build
 
-The Salesforce team adds its own redirect URIs in the Admin Console. In [Drift](../08_drift/BASICS.md), a console edit to a managed argument showed in `plan`, and `apply` changed it back. Here the console owns one argument on purpose.
+The Salesforce team adds its own redirect URIs in the Admin Console. Here the console owns that one argument on purpose. In [Drift](../08_drift/BASICS.md), `plan` showed a console edit to a managed argument, and `apply` changed it back.
 
-`apps.tf`: in `okta_app_oauth.salesforce`, after `omit_secret`, add a blank line, the comment and the `lifecycle` block. The app block then reads:
+In `apps.tf`, add the comment and `lifecycle` block after `omit_secret` in `okta_app_oauth.salesforce`. Leave a blank line before them. The app block then reads:
 
 ```hcl
 resource "okta_app_oauth" "salesforce" {
@@ -36,7 +36,8 @@ resource "okta_app_oauth" "salesforce" {
 }
 ```
 
-Terraform sets `redirect_uris` when it creates the app. After that, `plan` ignores any difference in it, whether the code or the console changed it, and a later update to the app sends the URIs Okta holds ([lifecycle](https://developer.hashicorp.com/terraform/language/meta-arguments/lifecycle)).
+- Terraform sets `redirect_uris` when it creates the app.
+- After that, `plan` ignores any difference in it, from the code or the console. A later update to the app sends the URIs Okta holds ([lifecycle](https://developer.hashicorp.com/terraform/language/meta-arguments/lifecycle)).
 
 ## Steps
 
@@ -46,7 +47,7 @@ Terraform sets `redirect_uris` when it creates the app. After that, `plan` ignor
    terraform fmt
    ```
 
-   Expected result: `fmt` prints the name of each file it reformatted, or nothing if every file was already formatted.
+   Expected result: `fmt` lists the files it reformatted, or prints nothing.
 
    Short on time or stuck? Copy the answer instead:
 
@@ -62,7 +63,7 @@ Terraform sets `redirect_uris` when it creates the app. After that, `plan` ignor
 
    Expected result: `No changes. Your infrastructure matches the configuration.` Adding `lifecycle` changes nothing in Okta.
 
-3. **Add a URI in the console.** In the Admin Console, open **Applications and Resources > Applications > Salesforce > General**. Under **General Settings**, select **Edit**. Under **Sign-in redirect URIs**, select **Add URI**, enter `http://localhost:8080/login/callback`, then select **Save**.
+3. **Add a URI in the console.** In the Admin Console, open **Applications and Resources > Applications > Salesforce > General**. Under **General Settings**, select **Edit**. Under **Sign-in redirect URIs**, select **Add URI**. Enter `http://localhost:8080/login/callback`. Select **Save**.
 
    Expected result: **Sign-in redirect URIs** lists two URIs.
 
@@ -74,23 +75,22 @@ Terraform sets `redirect_uris` when it creates the app. After that, `plan` ignor
 
    Expected result: `No changes. Your infrastructure matches the configuration.`
 
-   If you see this instead: `Plan: 0 to add, 1 to change, 0 to destroy.` The change removes the URI you added in the console. The `lifecycle` block is missing or names another argument. Do not apply; fix the block and run `plan` again.
+   If you see this instead: a change that removes the URI you added in the console, with `Plan: 0 to add, 1 to change, 0 to destroy.` The `lifecycle` block is missing or names another argument. **Do not apply.** Fix the block and run `plan` again.
 
 ## Check
 
-In the Admin Console, **Applications and Resources > Applications > Salesforce > General** shows both redirect URIs, and `terraform plan` shows no changes.
+In the Admin Console, **Applications and Resources > Applications > Salesforce > General** shows both redirect URIs.
 
 Compare your files with `answer/` if `plan` differs from the expected result.
 
 ## What you learned
 
-- Drift on a managed argument shows in `plan`, as in [Drift](../08_drift/BASICS.md).
 - `ignore_changes` hands one argument to the console on purpose.
 - Everything else on the app stays under Terraform.
 
 ## At work
 
-- List only arguments another team owns; `ignore_changes` also hides your own mistakes on them ([lifecycle block](../../docs/glossary.md#lifecycle-block)).
+- List only arguments another team owns. `ignore_changes` also hides your own mistakes on them ([lifecycle block](../../docs/glossary.md#lifecycle-block)).
 - A Terraform-managed object is still changed through Terraform for every other argument ([what belongs in Terraform](../../docs/production.md#what-belongs-in-terraform-at-work)).
 
 ## Next lab

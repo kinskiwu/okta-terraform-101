@@ -5,8 +5,12 @@ You finished the basics in [BASICS.md](BASICS.md). This page is optional practic
 ## How every exercise works
 
 - Write the exercise's blocks into `test-tenant/practice.tf`, below its first line. Edit no other file.
-- Do one exercise at a time. To tear it down, delete every line below the first line of `practice.tf`, run `terraform plan` and check it destroys exactly the exercise's count, then run `terraform apply`. One at a time, so the destroy count proves only that exercise goes.
-- Each exercise names only its own blocks, `okta_group.practice_users`, the three test users and the root variables `var.org_name` and `var.base_url`, so its answer works after every later lab.
+- Do one exercise at a time, so the destroy count proves only that exercise goes.
+- To tear an exercise down:
+  1. Delete every line below the first line of `practice.tf`.
+  2. Run `terraform plan`. Check it destroys exactly the exercise's count.
+  3. Run `terraform apply`.
+- Each exercise names only its own blocks, `okta_group.practice_users`, the three test users, `var.org_name` and `var.base_url`.
 - Every scope is already granted from [Setup](../01_setup/BASICS.md).
 
 ## group_reader_role
@@ -19,9 +23,13 @@ Provider page: [`okta_resource_set`](https://github.com/okta/terraform-provider-
 
 Guard: the role is never assigned to anyone, so it grants nothing. This course never assigns an admin role.
 
-`resources` takes API URLs, such as `https://<org>.<base_url>/api/v1/groups/<group ID>`. Build the URL with `${}` from `var.org_name`, `var.base_url` and the group's ID: `${...}` in a string inserts a Terraform value, as `"${path.module}/okta.pem"` does in `providers.tf`.
+`resources` takes API URLs, such as `https://<org>.<base_url>/api/v1/groups/<group ID>`. Build the URL with `${}` from `var.org_name`, `var.base_url` and the group's ID. In a string, `${...}` inserts a Terraform value, as `"${path.module}/okta.pem"` does in `providers.tf`.
 
-Expected plan: `2 to add`. Check: **Security > Administrators** lists group_reader on the **Roles** tab and practice_users_set on the **Resources** tab. Teardown: `2 to destroy`.
+Expected plan: `2 to add`.
+
+Check: **Security > Administrators** lists group_reader on the **Roles** tab and practice_users_set on the **Resources** tab.
+
+Teardown: `2 to destroy`.
 
 <details>
 <summary>Answer</summary>

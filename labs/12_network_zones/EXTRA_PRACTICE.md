@@ -5,15 +5,29 @@ You finished the basics in [BASICS.md](BASICS.md). This page is optional practic
 ## How every exercise works
 
 - Write the exercise's blocks into `test-tenant/practice.tf`, below its first line. Edit no other file. The `linkedin` exercise also adds one line to `terraform.tfvars`, and its teardown removes it.
-- Do one exercise at a time. To tear it down, delete every line below the first line of `practice.tf`, run `terraform plan` and check it destroys exactly the exercise's count, then run `terraform apply`. One at a time, so the destroy count proves only that exercise goes.
-- Each exercise names only its own blocks, `okta_group.practice_users`, the three test users and the root variables `var.org_name` and `var.base_url`, so its answer works after every later lab.
+- Do one exercise at a time, so the destroy count proves only that exercise goes.
+- To tear an exercise down:
+  1. Delete every line below the first line of `practice.tf`.
+  2. Run `terraform plan`. Check it destroys exactly the exercise's count.
+  3. Run `terraform apply`.
+- Each exercise names only its own blocks, `okta_group.practice_users`, the three test users, `var.org_name` and `var.base_url`.
 - Every scope is already granted from [Setup](../01_setup/BASICS.md).
 
 ## linkedin
 
 Ticket: marketing shares one LinkedIn company login.
 
-Build `variable "linkedin_shared_password"`, marked `sensitive`, and `okta_app_shared_credentials.linkedin` (label `LinkedIn`, URL `https://linkedin.example.com/login`, button `btn-login`, username field `txtbox-username`, password field `txtbox-password`, shared username `marketing-team`, shared password from the variable). Both go in `practice.tf`. Then add this to `terraform.tfvars`, on its own line, once:
+Build `variable "linkedin_shared_password"`, marked `sensitive`, and `okta_app_shared_credentials.linkedin`. Both go in `practice.tf`. The app takes:
+
+- label `LinkedIn`
+- URL `https://linkedin.example.com/login`
+- button `btn-login`
+- username field `txtbox-username`
+- password field `txtbox-password`
+- shared username `marketing-team`
+- shared password from the variable
+
+Then add this to `terraform.tfvars`, on its own line, once:
 
 ```
 linkedin_shared_password = "practice-only-not-a-real-password"
@@ -25,7 +39,11 @@ Guard: the URL and password are placeholders, and no one is assigned the app.
 
 `plan` shows `(sensitive value)`, but the [state file](../../docs/glossary.md#state-file) still holds the password in plain text. After the teardown, `terraform.tfstate.backup` still holds it too, until the next `apply` that changes state. This is why the password must be a placeholder.
 
-Expected plan: `1 to add`. Teardown: when you delete the lines in `practice.tf`, also delete the `linkedin_shared_password` line from `terraform.tfvars`, before you run `plan`. Left in, it makes Terraform warn about a value for an undeclared variable. Then `plan` shows `1 to destroy`.
+Expected plan: `1 to add`.
+
+Teardown: when you delete the lines in `practice.tf`, also delete the `linkedin_shared_password` line from `terraform.tfvars`. Do it before you run `plan`. Then `plan` shows `1 to destroy`.
+
+Left in, the `linkedin_shared_password` line makes Terraform warn about a value for an undeclared variable.
 
 <details>
 <summary>Answer</summary>
@@ -60,7 +78,11 @@ Provider page: [`okta_trusted_origin`](https://github.com/okta/terraform-provide
 
 Guard: no web page calls Okta from this address.
 
-Expected plan: `1 to add`. Try next: add a second `scopes` block with `type = "REDIRECT"`, and `plan` shows `1 to change`. Teardown: `1 to destroy`.
+Expected plan: `1 to add`.
+
+Try next: add a second `scopes` block with `type = "REDIRECT"`. `plan` shows `1 to change`.
+
+Teardown: `1 to destroy`.
 
 <details>
 <summary>Answer</summary>
@@ -93,9 +115,13 @@ Provider page: [`okta_behavior_velocity`](https://github.com/okta/terraform-prov
 
 Guard: no policy rule uses them, so nothing acts on what they detect. Their names differ from Okta's built-in behaviors.
 
-The provider documents no import for these four, so if state is lost, delete them by hand under **Security > Behavior Detection**.
+The provider documents no import for these four. If state is lost, delete them by hand under **Security > Behavior Detection**.
 
-Expected plan: `4 to add`. Try next: `velocity_kph = 1000`, `1 to change`. Teardown: `4 to destroy`.
+Expected plan: `4 to add`.
+
+Try next: `velocity_kph = 1000`, `1 to change`.
+
+Teardown: `4 to destroy`.
 
 <details>
 <summary>Answer</summary>
@@ -145,15 +171,23 @@ resource "okta_behavior_velocity" "impossible_travel" {
 
 Ticket: the identity team prepares a token hook and a user-created event hook before the receiving service exists.
 
-Build `okta_hook_key.hook_signing_key` (a key the provider documents for use with Okta inline hooks; this exercise does not connect it to the inline hook), `okta_inline_hook.token_enrichment_hook` (type `com.okta.oauth2.tokens.transform`, version `1.0.0`, URI `https://example.com/hooks/token`, method `POST`) and `okta_event_hook.user_created_hook` (event `user.lifecycle.create`, URI `https://example.com/hooks/user-created`). Each takes `name` equal to its label. Okta refuses some placeholder hosts, such as `hooks.example.com`, with `Invalid URL provided`.
+Build these, each with `name` equal to its label:
+
+- `okta_hook_key.hook_signing_key`: a key the provider documents for use with Okta inline hooks. This exercise does not connect it to the inline hook.
+- `okta_inline_hook.token_enrichment_hook`: type `com.okta.oauth2.tokens.transform`, version `1.0.0`, URI `https://example.com/hooks/token`, method `POST`.
+- `okta_event_hook.user_created_hook`: event `user.lifecycle.create`, URI `https://example.com/hooks/user-created`.
+
+Okta refuses some placeholder hosts, such as `hooks.example.com`, with `Invalid URL provided`.
 
 Provider page: [`okta_hook_key`](https://github.com/okta/terraform-provider-okta/blob/v8.0.0/docs/resources/hook_key.md), [`okta_inline_hook`](https://github.com/okta/terraform-provider-okta/blob/v8.0.0/docs/resources/inline_hook.md), [`okta_event_hook`](https://github.com/okta/terraform-provider-okta/blob/v8.0.0/docs/resources/event_hook.md).
 
 Guard: Okta sends no events until an event hook is verified, and this exercise never verifies it. Nothing in Okta calls the inline hook.
 
-`channel` is an argument written `channel = { ... }`, not a block. The inline hook's channel takes `version`, `uri` and `method`; the event hook's takes `type = "HTTP"`, `version` and `uri`.
+`channel` is an argument written `channel = { ... }`, not a block. The inline hook's channel takes `version`, `uri` and `method`. The event hook's takes `type = "HTTP"`, `version` and `uri`.
 
-Expected plan: `3 to add`. Teardown: `3 to destroy`.
+Expected plan: `3 to add`.
+
+Teardown: `3 to destroy`.
 
 <details>
 <summary>Answer</summary>
@@ -204,7 +238,11 @@ Provider page: [`okta_policy_device_assurance_ios`](https://github.com/okta/terr
 
 Guard: no app sign-on policy rule uses them, so they check no device.
 
-Expected plan: `4 to add`. Try next: `jailbreak = true` on iOS, `1 to change`. Teardown: `4 to destroy`.
+Expected plan: `4 to add`.
+
+Try next: `jailbreak = true` on iOS, `1 to change`.
+
+Teardown: `4 to destroy`.
 
 <details>
 <summary>Answer</summary>
