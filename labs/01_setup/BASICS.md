@@ -53,10 +53,10 @@ Goal: `terraform plan` in `test-tenant/` reads your configuration and reports no
 
    Expected result: an Admin Console at a URL like `https://integrator-1234567-admin.okta.com`.
 
-4. **Create the Terraform service app.** Terraform signs in as this [service app](../../docs/glossary.md#service-app). In the Admin Console:
+4. **Create the okta-terraform-101 service app.** Terraform signs in as this [service app](../../docs/glossary.md#service-app). In the Admin Console:
 
    1. Open **Applications and Resources > Applications**. Click **Create App Integration**. Select **API Services**. Click **Next**. Not on an Integrator Free Plan org? The path is **Create App Integration > Classic experience**.
-   2. Name it `Terraform`. Click **Save**.
+   2. Name it `okta-terraform-101`. Click **Save**.
    3. On the **General** tab, in **Client Credentials**, click **Edit**. Select **Public key / Private key**.
    4. Click **Add key**. Click **Generate new key**. In **Private key**, click **PEM**. Okta shows the [private key](../../docs/glossary.md#private-key) only once. Do not click **Done** yet.
    5. **Save the private key before you close the dialog.** In a plain-text editor, paste the whole key, from the `-----BEGIN` line to the `-----END` line. Save it as `okta.pem` in the `test-tenant/` folder of your copy of the repo.
@@ -128,7 +128,7 @@ Goal: `terraform plan` in `test-tenant/` reads your configuration and reports no
    |---|---|---|
    | `org_name` | `integrator-1234567` | The part of the tenant URL before the first dot. Leave out `-admin`: it is part of the Admin Console URL, not the org name. |
    | `base_url` | `okta.com` | The part of the tenant URL after the org name and its dot. |
-   | `client_id` | the app's client ID | Applications and Resources > Applications > your service app > General > Client Credentials. |
+   | `client_id` | the app's client ID | Applications and Resources > Applications > okta-terraform-101 > General > Client Credentials. |
    | `private_key_id` | the key's ID (KID) | The **Public Keys** list on the same General tab, next to the key you generated. |
 
    Expected result: `org_name` reads `integrator-` followed by your tenant's number.
@@ -164,7 +164,7 @@ Goal: `terraform plan` in `test-tenant/` reads your configuration and reports no
 
 ## Check
 
-In the Admin Console, open **Applications and Resources > Applications** and select **Terraform**. **Okta API Scopes** shows every scope in `providers.tf` as granted, and **Admin roles** shows Super Administrator.
+In the Admin Console, open **Applications and Resources > Applications** and select **okta-terraform-101**. **Okta API Scopes** shows every scope in `providers.tf` as granted, and **Admin roles** shows Super Administrator.
 
 ## What you learned
 

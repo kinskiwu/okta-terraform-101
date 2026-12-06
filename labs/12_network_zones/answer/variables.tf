@@ -11,7 +11,7 @@ variable "base_url" {
 }
 
 variable "client_id" {
-  description = "Client ID of the Terraform service app"
+  description = "Client ID of the okta-terraform-101 service app"
   type        = string
 }
 
