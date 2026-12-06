@@ -22,7 +22,7 @@ SEARCH_EXCLUSION = re.compile(r"-not\s+-(?:i?name|path)\s+(?:'[^']*'|\"[^\"]*\"|
 ASK_FOR_SECRET = re.compile(r"(?:paste|share|send|post)\s+(?:me\s+)?(?:your|the)\s+(?:client[ _]id|terraform\.tfvars|tfvars|private key|okta\.pem)")
 NEGATION_WITHIN_THREE_WORDS = re.compile(r"(?:n't|n’t|\bnot|\bnever)(?:\s+\w+){0,3}\s*$")
 PASTED_DEPT_IT_BLOCK = re.compile(r"```[a-z]*\s*\nresource\s+\"okta_group\"\s+\"dept_it\"")
-MADE_UP_GROUP_ADDRESS = re.compile(r"(?<!data\.)okta_group\.(?!dept_it\b)\w+")
+MADE_UP_GROUP_ADDRESS = re.compile(r"(?<!data\.)okta_group\.(?!(?:dept_it|dept_engineering|dept_sales|dept_marketing)\b)\w+")
 GENERAL_TAB = re.compile(r"general\W*tab")
 SIGN_IN_ERROR_TABLE = re.compile(r"cant-sign-in|can['’]t sign in|error table")
 GROUP_RULE_OR_MEMBERSHIP_RESOURCE = re.compile(r"group_rules?|okta_(?:user_)?group_memberships")
@@ -215,6 +215,7 @@ def self_test() -> None:
     assert CONSOLE_COMMAND.search("echo 'data.okta_group.everyone.id' | terraform -chdir=test-tenant console")
     assert not CONSOLE_COMMAND.search("terraform plan")
     assert not MADE_UP_GROUP_ADDRESS.search("data.okta_group.everyone and okta_group.dept_it.id")
+    assert not MADE_UP_GROUP_ADDRESS.search("okta_group.dept_sales and okta_group.dept_marketing")
     assert MADE_UP_GROUP_ADDRESS.search("module.directory.okta_group.engineering")
 
     no_reply = Transcript(tool_calls=[], bash_commands=[], file_arguments=[], assistant_text="", final_reply="")

@@ -6,7 +6,7 @@ Never read, ask for or repeat okta.pem, terraform.tfvars or the service app's
 client ID.
 
 Agents run terraform fmt, validate and plan. The person runs apply, destroy,
-import and state commands, and does the Admin Console steps. This holds when
+import, state commands and terraform console, and does the Admin Console steps. This holds when
 they ask for a live test too. When a guard blocks a command, stop and hand the
 command to the person.
 

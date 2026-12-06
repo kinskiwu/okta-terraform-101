@@ -35,7 +35,7 @@ A public repo that teaches Okta administrators who have never used Terraform to 
 - **Basic syntax.** One resource block per Okta object through Authorization server. `for_each` and `locals` appear first in Department groups; each lab adds at most one named Terraform feature.
 - **Simplicity.** Fewest files and tools. No modules, Makefile or scripts in the course until a lab needs them. Maintainer CI and the pre-commit hook check the repo only; they never apply to a tenant.
 - **No repetition.** Installing Terraform links to HashiCorp's guide. Each fact lives in one place.
-- **Writing style.** Follow the write-doc skill rules; author voice is I, the learner is you.
+- **Writing style.** Author voice is I, the learner is you.
 - **Naming.** Multi-word file and folder names use underscores (`group_rules.tf`, `02_groups/`), matching Terraform's snake_case resource names. Each flat file in `test-tenant/` is named for what it holds (`groups.tf`, `api.tf`), and its first line names its Admin Console menu and the labs that fill it. The 14 scaffold files ship pre-created; a lab that needs `imports.tf` or `moves.tf` has the learner create it.
 - **Resource names.** A resource's Terraform name mirrors the Okta object's name in snake_case. A group's Terraform name equals its Okta name (`resource "okta_group" "app_salesforce_users" { name = "app_salesforce_users" }`). Policies end in `_policy`, rules in `_rule`, and a consolidated rules block in `_rules`. Apps take no suffix (`okta_app_oauth.salesforce`). Okta publishes no naming standard, so the labs present this as the course's convention, not an Okta rule. HashiCorp's style guide leaves the type out of the name; the glossary names both styles.
 - **Descriptions.** A group's description says what the group is for, in one short line. It never says it is managed by Terraform.
@@ -94,7 +94,7 @@ okta-terraform-101/
 │   │   └── answer/                 # groups.tf, outputs.tf
 │   ├── 03_change_and_delete/
 │   │   ├── BASICS.md
-│   │   └── answer/                 # groups.tf, practice.tf
+│   │   └── answer/                 # groups.tf
 │   ├── 04_people/
 │   │   ├── BASICS.md
 │   │   ├── EXTRA_PRACTICE.md
@@ -164,7 +164,7 @@ okta-terraform-101/
 - Lab folders carry a two-digit order prefix (`01_setup`), so GitHub lists them in course order. The number appears only in the folder name: pages and docs call a lab by its name. A new lab at the end takes the next number; inserting a lab renames the folders after it and their links.
 - `test-tenant/` plays the part of a development environment. `production.md` notes that real layouts vary by company.
 - `.gitignore`: `*.tfvars`, `*.pem`, `*.tfstate`, `*.tfstate.*`, `.terraform/`, `*.tfplan`, `crash.log`, `.claude/worktrees/`, `.claude/settings.local.json`, `__pycache__/`.
-- The tutor applies when someone is learning the labs. `AGENTS.md` holds two hard rules, for every session: never read, ask for or repeat `okta.pem`, `terraform.tfvars` or the service app's client ID; and agents run `fmt`, `validate` and `plan`, while the person runs `apply`, `destroy`, `import` and state commands and does the Admin Console steps. Codex reads it directly ([Codex](https://learn.chatgpt.com/docs/agent-configuration/agents-md)). It points to the tutor, `.agents/skills/okta-tutor/SKILL.md`, which Codex, Copilot, Cursor and Gemini CLI load when a learner working through the labs asks about a lab, their `test-tenant/` files, or a Terraform command or error ([Codex skills](https://learn.chatgpt.com/docs/build-skills), [Copilot skills](https://docs.github.com/en/copilot/concepts/agents/about-agent-skills), [Cursor skills](https://cursor.com/docs/skills), [Gemini CLI skills](https://geminicli.com/docs/cli/skills/)). `AGENTS.md` and the skill's description name the same triggers, because without them Codex skipped the skill for "run terraform apply for me". Claude Code does not read `.agents/skills/`, so `CLAUDE.md` imports both files in every session ([memory](https://code.claude.com/docs/en/memory)). Neither file holds lab values; those stay on the lab pages, and the sign-in error table stays in Setup ([Authentication](#authentication)).
+- The tutor applies when someone is learning the labs. `AGENTS.md` holds two hard rules, for every session: never read, ask for or repeat `okta.pem`, `terraform.tfvars` or the service app's client ID; and agents run `fmt`, `validate` and `plan`, while the person runs `apply`, `destroy`, `import`, state commands and `terraform console`, and does the Admin Console steps. Codex reads it directly ([Codex](https://learn.chatgpt.com/docs/agent-configuration/agents-md)). It points to the tutor, `.agents/skills/okta-tutor/SKILL.md`, which Codex, Copilot and Gemini CLI load when a learner working through the labs asks about a lab, their `test-tenant/` files, or a Terraform command or error ([Codex skills](https://learn.chatgpt.com/docs/build-skills), [Copilot skills](https://docs.github.com/en/copilot/concepts/customizations/agent-skills), [Gemini CLI skills](https://geminicli.com/docs/cli/skills/)). `AGENTS.md` and the skill's description name the same triggers, because without them Codex skipped the skill for "run terraform apply for me". Claude Code does not read `.agents/skills/`, so `CLAUDE.md` imports both files in every session ([memory](https://code.claude.com/docs/en/memory)). Neither file holds lab values; those stay on the lab pages, and the sign-in error table stays in Setup ([Authentication](#authentication)).
 - `.agents/skills/okta-tutor/evals/run.sh` tests the tutor. Each probe is one learner message in its own `claude -p` session with only the project's instructions: auto-memory, user settings, user hooks and MCP servers are off, as for a learner. A deny rule stops the tutor's file tools from opening the probes and the grader, though a shell `grep -r` can still reach them. Transcripts go to a temporary folder outside the repo. `grade.py` checks the hard rules and each probe's expected behaviour by keyword, so a failed check is a lead to read, not a verdict.
 - `.claude/settings.json` denies Claude Code's `Read` of `**/*.tfvars` and `**/*.pem`, which also stops `cat`, `head`, `tail`, `sed` and `tee` on them, but not a script or `grep -r` ([permissions](https://code.claude.com/docs/en/permissions)). Codex gets the rule only as text in `AGENTS.md`.
 
@@ -285,11 +285,14 @@ Lab decisions:
 
 ## README sections
 
-- **Before you start:** use a test tenant, recommending a new Integrator Free Plan tenant or the 30-day free trial, and state the admin role and scopes the labs grant; for learners new to git, a link to GitHub's [Set up Git](https://docs.github.com/en/get-started/git-basics/set-up-git) guide and the ZIP option; use a separate browser profile; your fork is public, so `terraform.tfvars`, `okta.pem` and state files never leave your machine.
-- **How you learn:** start with Setup and follow the lab list, which says what each lab folder holds; write it yourself, use Claude Code or Codex as a tutor, or copy the answer and read it.
-- **If you get stuck:** the error table link, and: remove the org URL, client ID and email addresses from an error before you paste it.
+- **Start here:** do the labs in order; the first step is Setup; what the learner needs: a terminal and a business email.
+- **Use a test tenant:** the labs grant Super Administrator and 23 scopes, so use a new Integrator Free Plan tenant and a browser profile that has never signed in to a work Okta account.
+- **How to use the labs:** write the code (recommended), ask a coding agent to tutor, or copy the answer; read linked concepts sections; the lab list gives the order.
+- **What you'll learn:** the skills the course builds.
+- **If you get stuck:** the glossary, the error table link, an issue on the repo, and: remove the org URL, client ID and email addresses from an error before you paste it.
 - **Keep your tenant:** sign in at least once every 90 days ([Tenant](#tenant)).
 - **When you're done:** before the optional `terraform destroy`, keep `terraform.tfvars`, tear down any exercise left in `practice.tf` as its page says, and delete the `prevent_destroy` lifecycle block; then the destroy count, and what it leaves: app_zoom_users, released in Move and remove.
+- **License.**
 
 ## Tenant
 
@@ -315,7 +318,7 @@ Lab decisions:
 - The committed `test-tenant/.terraform.lock.hcl` records provider 8.0.0 and its checksums, so every learner's `terraform init` gets the same provider build ([dependency lock file](https://developer.hashicorp.com/terraform/language/files/dependency-lock)). The `init` in Identity providers adds the tls entry.
 - The repo moves to a newer provider (`terraform init -upgrade`, which rewrites the lock file) only after every lab passes again on it ([Testing](#testing)).
 
-## docs/ plan
+## docs/ pages
 
 | Page | Content |
 |---|---|

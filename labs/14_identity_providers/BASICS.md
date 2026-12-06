@@ -72,7 +72,7 @@ resource "okta_idp_saml" "partner_saml_idp" {
 
 - The `x5c` line: copy it as it is. It strips the certificate's header, footer and line breaks, which Okta's `x5c` field rejects.
 - The tls private key lands in the state file in plain text. Here it signs nothing. At work, keep state in a protected backend ([state and secrets](../../docs/production.md#state-and-secrets)).
-- An IdP signing key can't be updated in place, and can't be removed while an IdP uses it. When `x5c` changes, the provider creates a new key and moves every IdP that uses the old one to it, including IdPs Terraform does not manage.
+- An IdP signing key can't be updated in place, and can't be removed while an IdP uses it. When `x5c` changes, the provider creates a new key and moves every IdP that uses the old one to it, including IdPs Terraform does not manage ([`okta_idp_saml_key`](https://github.com/okta/terraform-provider-okta/blob/v8.0.0/docs/resources/idp_saml_key.md)).
 
 | Resource | Required arguments |
 |---|---|
@@ -106,7 +106,7 @@ The tls resources are on HashiCorp's pages: [`tls_private_key`](https://registry
    terraform plan
    ```
 
-   Expected result: `Error: Inconsistent dependency lock file`, saying `hashicorp/tls` is `required by this configuration but no version is selected`, and asking you to run `terraform init`. Terraform has not downloaded the new provider yet. Nothing changes.
+   Expected result: `Error: Inconsistent dependency lock file`, saying `hashicorp/tls` is `required by this configuration but no version is selected`, and suggesting `terraform init -upgrade`. Terraform has not downloaded the new provider yet. Nothing changes. Run plain `terraform init` in step 3 instead: `-upgrade` can move okta to a newer 8.x than the 8.0.0 these labs were tested on.
 
 3. **Download the new provider.**
 

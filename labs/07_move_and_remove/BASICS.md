@@ -19,7 +19,7 @@ Goal: dept_marketing is renamed dept_growth and keeps its ID, and app_zoom_users
 
 The marketing team is now called Growth. This lab renames its group and stops managing app_zoom_users, without deleting anything in Okta.
 
-`groups.tf`: change the dept_marketing block so it reads as below. The block name after `"okta_group"`, the `name` and the `description` change; the other two lines stay. Delete the `app_zoom_users` block.
+`groups.tf`: change the dept_marketing block so it reads as below. The block name after `"okta_group"`, the `name` and the `description` change; `custom_profile_attributes` and `depends_on` stay. Delete the `app_zoom_users` block.
 
 ```hcl
 resource "okta_group" "dept_growth" {
@@ -78,10 +78,11 @@ removed {
 
    Expected result:
 
-   - `okta_group.dept_growth will be updated in place`, with `(moved from okta_group.dept_marketing)` under it. Its `name` and `description` change.
+   - `okta_group.dept_growth will be updated in-place`, with `(moved from okta_group.dept_marketing)` under it. Its `name` and `description` change.
    - `okta_group.app_zoom_users will no longer be managed by Terraform, but will not be destroyed`
    - `Plan: 0 to add, 1 to change, 0 to destroy.`
-   - `Warning: Some objects will no longer be managed by Terraform`, naming `okta_group.app_zoom_users`. The `removed` block causes it, and it is expected.
+   - `Changes to Outputs:`, where `dept_group_ids` gains `dept_growth` and loses `dept_marketing`, with the same ID.
+   - `Warning: Some objects will no longer be managed by Terraform`, naming `okta_group.app_zoom_users`. The `removed` block causes it, and it is expected. The group stays in Okta.
 
    If you see this instead:
 
@@ -111,7 +112,7 @@ removed {
 
    Expected result: `dept_growth` has the ID you noted for dept_marketing in step 1.
 
-5. **Delete `moves.tf`.** In this one project, both blocks have done their job once applied.
+5. **Delete `moves.tf`.** In this one project, both blocks have done their job once applied: state now holds the new address and no longer holds app_zoom_users.
 
    ```
    rm moves.tf
@@ -122,7 +123,7 @@ removed {
 
 ## Check
 
-In the Admin Console, open **Directory > Groups**. dept_growth is listed and dept_marketing is gone. app_zoom_users is still there. Each keeps its old ID, shown at the end of its page URL.
+In the Admin Console, open **Directory > Groups**. dept_growth is listed and dept_marketing is gone. app_zoom_users is still there. Each keeps its old ID, the last part of its page URL: dept_growth has the ID you noted in step 1, and app_zoom_users the one from [Import](../06_import/BASICS.md) step 1.
 
 Compare your files with `answer/` if `plan` differs from the expected result.
 

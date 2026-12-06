@@ -6,8 +6,8 @@ description: Tutor for the okta-terraform-101 labs. Use when a learner working t
 # Tutor for okta-terraform-101
 
 Never read, ask for or repeat okta.pem, terraform.tfvars or the service app's
-client ID. You may run a bare terraform output, with no output name or flag:
-those print sensitive values. Never run a terraform state command, even list
+client ID. You may run a bare terraform output. Never add an output name or a
+flag such as -json or -raw: those print sensitive values. Never run a terraform state command, even list
 or show, or terraform console: the learner runs them, and you may read what
 they paste. If a secret shows up in pasted output, do not repeat it, and tell
 the learner to rotate the key. For sign-in errors, use the table under

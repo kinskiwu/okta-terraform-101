@@ -13,7 +13,7 @@ You finished the basics in [BASICS.md](BASICS.md). This page is optional practic
 
 Ticket: design wants to try a custom sign-in page on a test brand.
 
-Build `okta_brand.signin_practice` (name `Sign-in practice`), `okta_preview_signin_page.signin_practice` and `okta_customized_signin_page.signin_practice`, both on that brand. Both pages take the same HTML, the one in the answer.
+Build `okta_brand.signin_practice` (name `Sign-in practice`), `okta_preview_signin_page.signin_practice` and `okta_customized_signin_page.signin_practice`, both on that brand. Both pages take the same HTML, the one in the answer. Copy the HTML from there; writing it is not part of the exercise.
 
 The answer keeps the HTML once, in a local value `signin_page_html` written as a heredoc string, so both pages share one copy. A `locals` block names a value once; [Department groups](../16_department_groups/BASICS.md) covers it. The local is optional: you may put the HTML in each `page_content` instead.
 
@@ -21,7 +21,7 @@ Provider page: [`okta_preview_signin_page`](https://github.com/okta/terraform-pr
 
 Guard: the pages sit on their own brand, which no domain uses, so no user sees them.
 
-The third-generation widget needs widget version 7.8 or later, so set `widget_version = "^7"` with `widget_generation = "G3"`.
+Set `widget_version = "^7"`, the newest 7.x widget, with `widget_generation = "G3"`, the third-generation widget.
 
 Expected plan: `3 to add`. Teardown: `3 to destroy`.
 
@@ -56,7 +56,7 @@ resource "okta_brand" "signin_practice" {
 resource "okta_preview_signin_page" "signin_practice" {
   brand_id       = okta_brand.signin_practice.id
   page_content   = local.signin_page_html
-  widget_version = "^7" # The third-generation widget needs 7.8 or later.
+  widget_version = "^7"
 
   widget_customizations {
     widget_generation = "G3"
@@ -66,7 +66,7 @@ resource "okta_preview_signin_page" "signin_practice" {
 resource "okta_customized_signin_page" "signin_practice" {
   brand_id       = okta_brand.signin_practice.id
   page_content   = local.signin_page_html
-  widget_version = "^7" # The third-generation widget needs 7.8 or later.
+  widget_version = "^7"
 
   widget_customizations {
     widget_generation = "G3"

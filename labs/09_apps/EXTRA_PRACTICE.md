@@ -91,7 +91,7 @@ resource "okta_app_group_assignments" "zendesk" {
 
 ## intranet
 
-Ticket: everyone wants a dashboard link to the intranet.
+Ticket: staff want a dashboard link to the intranet. Start with practice_users, so no real user sees it.
 
 Build `okta_app_bookmark.intranet` (label `Intranet`, URL `https://intranet.example.com`) and `okta_app_group_assignment.intranet`, which assigns it to `okta_group.practice_users`. The singular resource assigns one group per resource.
 
@@ -101,7 +101,7 @@ Guard: a link only, assigned to practice_users.
 
 Use `okta_app_group_assignment` or `okta_app_group_assignments` for an app, not both ([At work](BASICS.md#at-work)).
 
-Expected plan: `2 to add`. Teardown: `2 to destroy`.
+Expected plan: `2 to add`. Check: **Applications and Resources > Applications > Intranet > Assignments** lists practice_users. Teardown: `2 to destroy`.
 
 <details>
 <summary>Answer</summary>
@@ -178,7 +178,7 @@ resource "okta_app_basic_auth" "jenkins" {
 
 Ticket: payroll signs in to ADP with a username, a password and a company code.
 
-Build `okta_app_three_field.adp` (label `ADP`, URL `https://adp.example.com/login`, button `btn-login`, username `txtbox-username`, password `txtbox-password`, extra field `txtbox-company` with value `example`).
+Build `okta_app_three_field.adp` (label `ADP`, URL `https://adp.example.com/login`, button selector `btn-login`, username selector `txtbox-username`, password selector `txtbox-password`, extra field selector `txtbox-company` with value `example`).
 
 Provider page: [`okta_app_three_field`](https://github.com/okta/terraform-provider-okta/blob/v8.0.0/docs/resources/app_three_field.md).
 
@@ -209,7 +209,9 @@ resource "okta_app_three_field" "adp" {
 
 Ticket: the design team signs in to Box with credentials Okta replays.
 
-Build `okta_app_auto_login.box` (label `Box`, login URL `https://box.example.com/login`, post-login redirect URL `https://box.example.com`).
+Build `okta_app_auto_login.box` (label `Box`, sign-on URL `https://box.example.com/login`, sign-on redirect URL `https://box.example.com`).
+
+Like workday, Okta signs the user in with a stored username and password, but here the arguments name only the pages, not the form fields.
 
 Provider page: [`okta_app_auto_login`](https://github.com/okta/terraform-provider-okta/blob/v8.0.0/docs/resources/app_auto_login.md).
 
@@ -283,7 +285,7 @@ Guard: no AWS account is connected, and no one is assigned.
 
 `$${accountid}` and `$${role}` are Okta templates, escaped as in [zendesk](#zendesk). `settings` is JSON, built with `jsonencode`.
 
-Expected plan: `2 to add`. Teardown: `2 to destroy`.
+Expected plan: `2 to add`. Check: **Applications and Resources > Applications** lists Amazon Web Services. Teardown: `2 to destroy`.
 
 <details>
 <summary>Answer</summary>
@@ -313,7 +315,7 @@ resource "okta_app_saml_app_settings" "aws" {
 
 ## expense_portal
 
-Ticket: the in-house Expense Portal is a browser app that needs the user's department in its token.
+Ticket: the in-house Expense Portal is a browser app that needs the user's department in its token. Type `browser` is the app the Admin Console calls a Single-Page Application.
 
 Build `okta_app_oauth.expense_portal` (label `Expense Portal`, type `browser`, grant type `authorization_code`, response type `code`, redirect URI `https://expense-portal.example.com/callback`, `token_endpoint_auth_method = "none"`, `pkce_required = true`) and `okta_app_federated_claim.expense_portal_department` (claim name `department`, expression `user.profile.department`).
 
@@ -321,7 +323,7 @@ Provider pages: [`okta_app_oauth`](https://github.com/okta/terraform-provider-ok
 
 Guard: no one is assigned, and the redirect URI is a placeholder.
 
-Expected plan: `2 to add`. Teardown: `2 to destroy`.
+Expected plan: `2 to add`. Check: **Applications and Resources > Applications** lists Expense Portal. Teardown: `2 to destroy`.
 
 <details>
 <summary>Answer</summary>
@@ -364,7 +366,7 @@ Guard: `omit_secret = true` keeps the secret out of state and no one holds it, s
 
 The provider page lists `default_percentage` under Read-Only, but provider 8.0.0 accepts it as an optional argument.
 
-Expected plan: `3 to add`. Teardown: `3 to destroy`.
+Expected plan: `3 to add`. Check: **Applications and Resources > Applications > Reporting service > Okta API Scopes** shows `okta.users.read` as granted. Teardown: `3 to destroy`.
 
 <details>
 <summary>Answer</summary>
@@ -396,7 +398,7 @@ resource "okta_principal_rate_limits" "reporting_service" {
 
 ## bamboohr
 
-Ticket: HR wants Jordan Lee assigned to BambooHR, and an employee ID attribute added to the app's user profile.
+Ticket: HR wants Jordan Lee assigned to BambooHR, an employee ID attribute added to the app's user profile, and the app's built-in `userName` attribute made required.
 
 Build:
 
@@ -411,7 +413,7 @@ Guard: Jordan Lee is a staged test user, and the app is a placeholder.
 
 Okta recommends assigning apps to groups; this exercise assigns one user only to show the resource ([what belongs in Terraform](../../docs/production.md#what-belongs-in-terraform-at-work)).
 
-Expected plan: `4 to add`. Teardown: `4 to destroy`.
+Expected plan: `4 to add`. Check: **Applications and Resources > Applications > BambooHR > Assignments** lists Jordan Lee. Teardown: `4 to destroy`.
 
 <details>
 <summary>Answer</summary>

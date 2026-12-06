@@ -16,7 +16,7 @@ Goal: an IP network zone, office_zone, takes its range from a variable you set i
 
 ## What to build
 
-A network zone matters only when a policy rule names it, so a zone nothing uses is safe to create and change. This one takes its IP range from a variable, so the range lives in `terraform.tfvars` and not in a `.tf` file.
+A zone with `usage = "POLICY"`, like this one, matters only when a policy rule names it, so one that nothing uses is safe to create and change. A blocklist zone is different: it blocks its range for the whole org, with no rule. This one takes its IP range from a variable, so the range lives in `terraform.tfvars` and not in a `.tf` file.
 
 `variables.tf`: at the end, add:
 
@@ -34,7 +34,7 @@ variable "office_cidr" {
 
 - `type` rejects a value of the wrong kind.
 - `description` shows when Terraform asks you for a value.
-- `validation` checks the value before any change ([custom validation rules](https://developer.hashicorp.com/terraform/language/block/variable#validation)). `can(cidrnetmask(...))` is true only for an IPv4 range in CIDR form.
+- `validation` checks the value before any change ([custom validation rules](https://developer.hashicorp.com/terraform/language/block/variable#validation)). CIDR form is an address, a slash and the number of fixed leading bits: `203.0.113.0/24` covers `203.0.113.0` to `203.0.113.255`. [`cidrnetmask`](https://developer.hashicorp.com/terraform/language/functions/cidrnetmask) fails on anything else, and `can` turns that failure into `false`, so `can(cidrnetmask(...))` is true only for an IPv4 range in CIDR form.
 
 `networks.tf`: below the first line, add:
 
@@ -76,7 +76,7 @@ See [`okta_network_zone`](https://github.com/okta/terraform-provider-okta/blob/v
    cp ../labs/12_network_zones/answer/networks.tf .
    ```
 
-2. **Set the value.** Open `terraform.tfvars` and add this as a new line:
+2. **Set the value.** Open `terraform.tfvars` and add this on its own line, once:
 
    ```
    office_cidr = "203.0.113.0/24"
@@ -116,7 +116,7 @@ See [`okta_network_zone`](https://github.com/okta/terraform-provider-okta/blob/v
    terraform plan -var "office_cidr=203.0.113.0"
    ```
 
-   Expected result: `Error: Invalid value for variable`, then the `error_message` text. Nothing changes.
+   Expected result: `Error: Invalid value for variable`, then the `error_message` text. Nothing changes. The error can take a few seconds: Terraform reads every object from Okta first.
 
 7. **Confirm nothing is left to do.**
 

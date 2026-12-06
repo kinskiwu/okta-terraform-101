@@ -74,7 +74,7 @@ Terraform sets `redirect_uris` when it creates the app. After that, `plan` ignor
 
    Expected result: `No changes. Your infrastructure matches the configuration.`
 
-   If you see this instead: `Plan: 0 to add, 1 to change, 0 to destroy.`, with a change that removes the URI. The `lifecycle` block is missing or names another argument. Do not apply; fix the block and run `plan` again.
+   If you see this instead: `Plan: 0 to add, 1 to change, 0 to destroy.` The change removes the URI you added in the console. The `lifecycle` block is missing or names another argument. Do not apply; fix the block and run `plan` again.
 
 ## Check
 

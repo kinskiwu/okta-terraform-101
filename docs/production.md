@@ -14,7 +14,7 @@ A common flow: a pull request runs `terraform fmt -check`, `terraform validate` 
 
 ## State and secrets
 
-- Shared projects keep state in a [remote backend](https://developer.hashicorp.com/terraform/language/backend) with [state locking](https://developer.hashicorp.com/terraform/language/state/locking). State holds secrets in plain text ([sensitive data](https://developer.hashicorp.com/terraform/language/state/sensitive-data)). Keys Terraform generates, such as the tls key in the Identity providers lab, are in state too.
+- Shared projects keep state in a [remote backend](https://developer.hashicorp.com/terraform/language/backend) with [state locking](https://developer.hashicorp.com/terraform/language/state/locking). State holds secrets in plain text ([sensitive data](https://developer.hashicorp.com/terraform/language/manage-sensitive-data)). Keys Terraform generates, such as the tls key in the Identity providers lab, are in state too.
 - The service app's private key goes in a secrets manager or the CI system's secret store, not a file. The provider reads it from environment variables such as `OKTA_API_PRIVATE_KEY` ([provider docs](https://github.com/okta/terraform-provider-okta/blob/v8.0.0/docs/index.md)).
 
 ## Custom least-privilege roles

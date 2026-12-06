@@ -96,7 +96,7 @@ See [`okta_app_oauth`](https://github.com/okta/terraform-provider-okta/blob/v8.0
    terraform plan
    ```
 
-   Expected result: `Plan: 3 to add, 0 to change, 0 to destroy.` The plan reads `data.okta_group.everyone` but does not count it as a change.
+   Expected result: `Plan: 3 to add, 0 to change, 0 to destroy.` The plan reads `data.okta_group.everyone` but does not count it as a change. Under `Changes to Outputs:`, it adds `everyone_group_id`.
 
 3. **Create the group, the app and its assignment.**
 
@@ -118,7 +118,7 @@ See [`okta_app_oauth`](https://github.com/okta/terraform-provider-okta/blob/v8.0
 
    Expected result: the Everyone group's ID in quotes, the same value as `everyone_group_id`, then `"Salesforce"`. The console evaluates any expression against your files and state, and changes nothing.
 
-   If you see this instead: `Reference to undeclared resource` after `okta_group.everyone.id`. The `data.` prefix is missing; Terraform reads data sources as `data.<type>.<name>`.
+   If you see this instead: `Reference to undeclared resource` after `okta_group.everyone.id`, with `Did you mean the data resource data.okta_group.everyone?`. The `data.` prefix is missing; Terraform reads data sources as `data.<type>.<name>`.
 
 ## Check
 

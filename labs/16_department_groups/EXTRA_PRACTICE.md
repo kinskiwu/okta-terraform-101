@@ -16,7 +16,7 @@ Ticket: two app groups made by hand, app_slack_users and app_github_users, shoul
 Build it in this order:
 
 1. In the Admin Console, **Directory > Groups**, create app_slack_users and app_github_users, with no description, because `okta_group.app_groups` sets none: a description would show as `2 to change`.
-2. Write a `locals` map from each group name to its Okta ID, one `import` block with `for_each` over the map, and `okta_group.app_groups` with `for_each` over the same map. Paste each group's ID into the map: open the group, and the page URL ends in its ID, as in [Import](../06_import/BASICS.md).
+2. Write a `locals` map from each group name to its Okta ID, one `import` block with `for_each` over the map, and `okta_group.app_groups` with `for_each` over the same map. In the `import` block, `to = okta_group.app_groups[each.key]` and `id = each.value`. Paste each group's ID into the map: open the group, and the page URL ends in its ID, as in [Import](../06_import/BASICS.md).
 3. Run `terraform plan`, then `terraform apply`.
 
 Provider page: [import block](https://developer.hashicorp.com/terraform/language/block/import). `for_each` in an `import` block needs Terraform 1.7 or later; the course requires 1.8.5.
