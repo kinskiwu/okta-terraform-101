@@ -160,4 +160,4 @@ Optional: [EXTRA_PRACTICE.md](EXTRA_PRACTICE.md) has importing several console-m
 
 ## Next lab
 
-[Organize by console menu](../17_organize_by_console_menu/BASICS.md) is optional. If you skip it, you have finished the labs. See [When you're done](../../README.md#when-youre-done).
+You have finished the labs. See [When you're done](../../README.md#when-youre-done).

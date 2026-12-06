@@ -74,10 +74,6 @@ A `locals` block names a value used inside the configuration, such as the depart
 
 `.terraform.lock.hcl` records the exact provider version `init` installed and its checksums, which prove a download is the expected file. `providers.tf` allows a range of versions ([provider](#provider)); the lock file records which one. The repo includes it in `test-tenant/`, so every learner gets the same build. [Identity providers](../labs/14_identity_providers/BASICS.md) adds the tls provider, and `init` records it here. Introduced in [Setup](../labs/01_setup/BASICS.md). See [Dependency lock file](https://developer.hashicorp.com/terraform/language/files/dependency-lock).
 
-### Module
-
-A folder of `.tf` files that the root folder calls with a `module` block; other blocks read its values only through its outputs, as `module.<name>.<output>`. Introduced in [Organize by console menu](../labs/17_organize_by_console_menu/BASICS.md). See [Modules](https://developer.hashicorp.com/terraform/language/modules).
-
 ### Moved block
 
 A `moved` block tells Terraform that an object's [resource address](#resource-address) changed. `plan` then shows a move, and the Okta object keeps its ID. Without the block, Terraform deletes the object and creates a new one. Introduced in [Move and remove](../labs/07_move_and_remove/BASICS.md). See [moved](https://developer.hashicorp.com/terraform/language/block/moved).

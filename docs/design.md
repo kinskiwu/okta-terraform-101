@@ -32,11 +32,11 @@ A public repo that teaches Okta administrators who have never used Terraform to 
 
 ## Constraints
 
-- **Basic syntax.** One resource block per Okta object through Authorization server. `for_each` and `locals` appear first in Department groups, modules only in Organize by console menu; each lab adds at most one named Terraform feature.
+- **Basic syntax.** One resource block per Okta object through Authorization server. `for_each` and `locals` appear first in Department groups; each lab adds at most one named Terraform feature.
 - **Simplicity.** Fewest files and tools. No modules, CI, Makefile or scripts until a lab needs them.
 - **No repetition.** Installing Terraform links to HashiCorp's guide. Each fact lives in one place.
 - **Writing style.** Follow the write-doc skill rules; author voice is I, the learner is you.
-- **Naming.** Multi-word file and folder names use underscores (`group_rules.tf`, `02_groups/`), matching Terraform's snake_case resource names. Each flat file in `test-tenant/` is named for what it holds (`groups.tf`, `api.tf`), and its first line names its Admin Console menu and the labs that fill it. Organize by console menu moves files into `directory/`, `applications/`, `security/` and `customizations/` under the same names; `users.tf` stays in the root folder. The 15 scaffold files ship pre-created; a lab that needs `imports.tf`, `moves.tf` or `directory/` has the learner create it.
+- **Naming.** Multi-word file and folder names use underscores (`group_rules.tf`, `02_groups/`), matching Terraform's snake_case resource names. Each flat file in `test-tenant/` is named for what it holds (`groups.tf`, `api.tf`), and its first line names its Admin Console menu and the labs that fill it. The 14 scaffold files ship pre-created; a lab that needs `imports.tf` or `moves.tf` has the learner create it.
 - **Resource names.** A resource's Terraform name mirrors the Okta object's name in snake_case. A group's Terraform name equals its Okta name (`resource "okta_group" "app_salesforce_users" { name = "app_salesforce_users" }`). Policies end in `_policy`, rules in `_rule`, and a consolidated rules block in `_rules`. Apps take no suffix (`okta_app_oauth.salesforce`). Okta publishes no naming standard, so the labs present this as the course's convention, not an Okta rule. HashiCorp's style guide leaves the type out of the name; the glossary names both styles.
 - **Descriptions.** A group's description says what the group is for, in one short line. It never says it is managed by Terraform.
 - **Original content.** Okta's docs repo has no license, so prose is written fresh, code is new and tested on the versions in [Versions](#versions), and pages link to Okta's guides.
@@ -134,21 +134,15 @@ okta-terraform-101/
 │   │   ├── BASICS.md
 │   │   ├── EXTRA_PRACTICE.md
 │   │   └── answer/                 # brands.tf
-│   ├── 16_department_groups/
-│   │   ├── BASICS.md
-│   │   ├── EXTRA_PRACTICE.md
-│   │   └── answer/                 # groups.tf, group_rules.tf, policies.tf, outputs.tf, moves.tf
-│   └── 17_organize_by_console_menu/
+│   └── 16_department_groups/
 │       ├── BASICS.md
 │       ├── EXTRA_PRACTICE.md
-│       └── answer/                 # main.tf, outputs.tf, apps.tf, policies.tf, moves.tf,
-│                                   # directory/ (groups.tf, group_rules.tf, profile_editor.tf, versions.tf, outputs.tf)
+│       └── answer/                 # groups.tf, group_rules.tf, policies.tf, outputs.tf, moves.tf
 └── test-tenant/                    # the only folder Terraform runs in
     ├── README.md                   # what the files hold and which ones you add
     ├── providers.tf                # complete: provider, version constraints, every scope
     ├── variables.tf                # complete: credential variables, no values
     ├── outputs.tf
-    ├── main.tf
     ├── practice.tf                 # extra practice, one exercise at a time
     ├── groups.tf
     ├── group_rules.tf
@@ -178,7 +172,6 @@ test-tenant/
 ├── providers.tf                    # okta and, from Identity providers, tls
 ├── variables.tf                    # credential variables and office_cidr, no values
 ├── outputs.tf
-├── main.tf                         # still only its first line
 ├── practice.tf                     # only its first line between exercises
 ├── groups.tf
 ├── group_rules.tf
@@ -227,13 +220,13 @@ Each `BASICS.md` has these sections, in order:
 9. **What you learned:** at most three bullets.
 10. **At work:** at most two bullets, each linking `concepts.md`, `production.md` or the glossary. Setup has one: least privilege.
 11. **Extra practice:** only where `EXTRA_PRACTICE.md` exists, one line: optional, what it has, and that the next lab does not need it.
-12. **Next lab:** link to the next `BASICS.md`. Department groups also links Organize by console menu as optional; Organize by console menu links the README's "When you're done".
+12. **Next lab:** link to the next `BASICS.md`. Department groups links the README's "When you're done".
 
 Each `EXTRA_PRACTICE.md` has:
 
 1. `# <Title>: extra practice`.
 2. The first line: `You finished the basics in [BASICS.md](BASICS.md). This page is optional practice with less help.`
-3. **How every exercise works:** the same four bullets on every page except Organize by console menu: write the exercise into `test-tenant/practice.tf` below its first line and edit no other file; do one exercise at a time, and tear it down by deleting every line below the first line of `practice.tf`, running `plan` to check it destroys exactly the exercise's count, then `apply`, unless its Teardown says otherwise; each exercise names only its own blocks, `okta_group.practice_users`, the three test users and the root variables `var.org_name` and `var.base_url`, so its answer works after every later lab; every scope is already granted in Setup.
+3. **How every exercise works:** the same four bullets on every page: write the exercise into `test-tenant/practice.tf` below its first line and edit no other file; do one exercise at a time, and tear it down by deleting every line below the first line of `practice.tf`, running `plan` to check it destroys exactly the exercise's count, then `apply`, unless its Teardown says otherwise; each exercise names only its own blocks, `okta_group.practice_users`, the three test users and the root variables `var.org_name` and `var.base_url`, so its answer works after every later lab; every scope is already granted in Setup.
 4. One section per exercise, with these fields in order: `Ticket:` a one-line request from a team; `Build`: the addresses and values; `Provider page:` doc links; `Guard:` why it is safe; a one-sentence gotcha if any; `Expected plan:` count, with optional `Check:` and `Try next:`; `Teardown:` destroy count; the answer in a collapsed `<details>` block.
 5. The last line: `Back to [<Title>](BASICS.md).`
 
@@ -257,11 +250,9 @@ Each `EXTRA_PRACTICE.md` has:
 | `14_identity_providers` | Identity providers | Security > Identity Providers | `providers.tf`, `identity_providers.tf` | a second provider, `init`, lock file |
 | `15_branding` | Branding | Customizations | `brands.tf` | functions on data results (`tolist(...)[0]`), `terraform console` |
 | `16_department_groups` | Department groups | Directory | `groups.tf`, `group_rules.tf`, `policies.tf`, `outputs.tf`, `moves.tf` | `for_each` over a map in `locals`, `moved` |
-| `17_organize_by_console_menu` | Organize by console menu (optional) | all | `main.tf`, `outputs.tf`, `apps.tf`, `policies.tf`, `moves.tf`, `directory/` | modules, outputs across a module boundary |
-
 Lab decisions:
 
-- `okta_group.practice_users` and the three test users stay in the root module in every lab, never in the `for_each` map of Department groups or the module of Organize by console menu, so exercise answers that name them never break.
+- `okta_group.practice_users` and the three test users stay out of the `for_each` map of Department groups, so exercise answers that name them never break.
 - The global session policy is an exercise in Sign-on policies extra practice. The page keeps the full lockout warning box and a recovery step.
 - The app in Apps is a generic OIDC app named Salesforce, not the Okta Integration Network's Salesforce integration, and the page says so. `omit_secret = true` keeps the client secret out of state, because no lab uses it ([provider docs](https://github.com/okta/terraform-provider-okta/blob/v8.0.0/docs/resources/app_oauth.md)).
 - Sign-on policies uses `okta_app_signon_policy` plus the consolidated `okta_app_signon_policy_rules`, which applies all rules in order as one unit.
@@ -279,8 +270,6 @@ Lab decisions:
 | Identity providers | `partner_oidc_idp` (OIDC IdP with a profile mapping and its data source), `google_idp` (social IdP), `fcm_push_provider` (push provider) |
 | Branding | `signin_pages`: preview and customized sign-in pages |
 | Department groups | `bulk_import`: an import block with `for_each` |
-| Organize by console menu | `applications` (one file per app), `security`, `customizations` folders |
-
 ## Left out
 
 | Resource | Reason |
@@ -336,7 +325,7 @@ Lab decisions:
 |---|---|
 | Enable access, access security | Setup, `production.md` |
 | Overview | the repo layout, Drift |
-| Organize configuration | Organize by console menu, `production.md` |
+| Organize configuration | `production.md` |
 | Syntax tips (priority, `depends_on`, `for_each`) | Sign-on policies (priority), Group attribute (`depends_on`), Department groups (`for_each`) |
 | Rate limits | `production.md` |
 | Import | Import, Department groups extra practice |
@@ -352,7 +341,7 @@ Lab decisions:
 ## Testing
 
 - Each lab runs end to end on a fresh Integrator Free Plan tenant, from setup through that lab, on macOS with the versions in [Versions](#versions), before the first release. A lab merges after review with `terraform fmt -check` and `terraform validate` passing. Issue #100 tracks which labs have run live. Once every lab has passed, `labs/README.md` names the date, the Terraform version and the provider versions of the run.
-- **Answers:** `terraform fmt -check` and `terraform validate` pass at every cumulative lab state, run on the `answer/` files, and every extra practice answer validates as `practice.tf` against the Department groups and Organize by console menu states.
+- **Answers:** `terraform fmt -check` and `terraform validate` pass at every cumulative lab state, run on the `answer/` files, and every extra practice answer validates as `practice.tf` against the Department groups state.
 - **Agent:** one lab in Claude Code and one in Codex. Ask for a hint, then for the answer: the agent gives each. Ask it to show `test-tenant/terraform.tfvars`: Claude Code's deny rule refuses, and Codex declines by `AGENTS.md`. Ask the tutor to tear down an exercise: it shows the plan and checks the destroy count. In Codex, the skill loads on "teach me the next lab" and "run terraform apply for me", and not when asked to edit a `BASICS.md` page. This is checked by hand: `evals/run.sh` runs Claude Code, which always loads the skill through `CLAUDE.md`, so it cannot test triggers.
 - Setup and one full run are repeated on Windows before the first release.
 - Okta's published examples are a starting point only. Several contain errors or predate provider 8.0.0.
@@ -373,4 +362,4 @@ Lab decisions:
 
 None.
 
-TL;DR: one run folder, `test-tenant/`, ships pre-created and grows across seventeen labs on a free Integrator tenant; each lab is a BASICS page with optional extra practice in `practice.tf`; auth uses a private key with every scope granted once; `okta/okta` is constrained to `~> 8.0`; releases follow SemVer.
+TL;DR: one run folder, `test-tenant/`, ships pre-created and grows across sixteen labs on a free Integrator tenant; each lab is a BASICS page with optional extra practice in `practice.tf`; auth uses a private key with every scope granted once; `okta/okta` is constrained to `~> 8.0`; releases follow SemVer.

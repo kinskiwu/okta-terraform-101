@@ -1,4 +1,4 @@
-# Directory > Groups. Labs that fill it: Groups; Change and delete; Group attribute; Import; Move and remove; Apps; Department groups; Organize by console menu.
+# Directory > Groups. Labs that fill it: Groups; Change and delete; Group attribute; Import; Move and remove; Apps; Department groups.
 
 # Okta needs the attribute in the group profile before a group can set it, so every group depends_on the schema property.
 
