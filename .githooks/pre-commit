@@ -1,0 +1,14 @@
+#!/usr/bin/env bash
+# Codex reads AGENTS.md and .agents/skills/ itself; Claude Code only reads what CLAUDE.md imports.
+set -euo pipefail
+
+cd "$(git rev-parse --show-toplevel)"
+
+{
+  echo "@AGENTS.md"
+  for skill in .agents/skills/*/SKILL.md; do
+    echo "@${skill}"
+  done
+} >CLAUDE.md
+
+git add CLAUDE.md
