@@ -285,7 +285,7 @@ Lab decisions:
 
 ## README sections
 
-- **Start here:** do the labs in order; the first step is Setup; what the learner needs: a terminal and a business email.
+- **Start here:** do the labs in order; a learning-path map shows the 16 labs in six stages, one SVG each for light and dark mode in `docs/images/`; the first step is Setup; what the learner needs: a terminal and a business email.
 - **Use a test tenant:** the labs grant Super Administrator and 23 scopes, so use a new Integrator Free Plan tenant and a browser profile that has never signed in to a work Okta account.
 - **How to use the labs:** write the code (recommended), ask a coding agent to tutor, or copy the answer; read linked concepts sections; the lab list gives the order.
 - **What you'll learn:** the skills the course builds.
