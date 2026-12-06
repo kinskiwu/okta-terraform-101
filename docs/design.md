@@ -363,7 +363,7 @@ Lab decisions:
 - **MINOR:** changes that break no one: a new extra practice exercise, a new optional lab at the end or the removal of one, a new doc.
 - **PATCH:** typos, wrong expected counts, broken links, clearer wording.
 - **Release flow for a MAJOR:** merge its stacked PRs in one sitting; tag `vX.0.0-rc.1` as a GitHub pre-release; the owner runs the labs live; fixes ship as `rc.2` and on; tag `vX.0.0` and publish the release after a clean run.
-- **Release notes:** what the course is, the lab list, what changed, and which tag to stay on if partway through. Links point at the tag (`blob/vX.Y.Z/...`). No CHANGELOG file.
+- **Release notes:** follow [Common Changelog](https://common-changelog.org/): a one-sentence notice that links the README and the lab list, then `### Changed`, `### Added`, `### Removed` and `### Fixed`, in that order, leaving out empty ones. Breaking entries come first in each category, start with **Breaking:**, and say which tag to stay on if partway through. Links point at the tag (`blob/vX.Y.Z/...`). No CHANGELOG file.
 - Tags and releases are published only when the owner asks.
 - **History:** v1.0.0 (2026-12-05) is the 13-lab course. v2.0.0 is the 17-lab course.
 
