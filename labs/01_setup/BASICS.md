@@ -132,7 +132,7 @@ Goal: `terraform plan` in `test-tenant/` reads your configuration and reports no
     ls
     ```
 
-    Expected result: `ls` lists `okta.pem` and `terraform.tfvars` next to the 15 `.tf` files and `README.md`. PowerShell also lists `.terraform.lock.hcl`.
+    Expected result: `ls` lists `okta.pem` and `terraform.tfvars` next to the 14 `.tf` files and `README.md`. PowerShell also lists `.terraform.lock.hcl`.
 
 11. **Download the provider.**
 

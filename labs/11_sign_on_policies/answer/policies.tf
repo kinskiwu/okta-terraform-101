@@ -1,4 +1,4 @@
-# Security > Authentication Policies. Labs that fill it: Sign-on policies; Department groups; Organize by console menu.
+# Security > Authentication Policies. Labs that fill it: Sign-on policies; Department groups.
 
 resource "okta_app_signon_policy" "salesforce_policy" {
   name        = "Salesforce policy"

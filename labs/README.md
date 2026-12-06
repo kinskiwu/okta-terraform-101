@@ -6,10 +6,9 @@ Copying every lab's `answer/` in order does not do these steps for you:
 
 - Do Setup and Drift in full: they have no `answer/`.
 - In Import, create app_zoom_users in the Admin Console and paste its ID into `imports.tf`, then delete `imports.tf` after `apply`.
-- In Move and remove, Department groups and Organize by console menu, delete `moves.tf` after `apply`.
+- In Move and remove and Department groups, delete `moves.tf` after `apply`.
 - In Network zones, add the `office_cidr` line to `terraform.tfvars`.
 - In Identity providers, run `terraform init`.
-- In Organize by console menu, run `mkdir directory`, copy the files in `answer/directory/` into it, delete `groups.tf`, `group_rules.tf` and `profile_editor.tf`, and run `terraform init`.
 
 | Lab | What you see when it works |
 |---|---|
@@ -29,6 +28,4 @@ Copying every lab's `answer/` in order does not do these steps for you:
 | [Identity providers](14_identity_providers/BASICS.md) | A SAML IdP with a test certificate exists, and no routing rule uses it. |
 | [Branding](15_branding/BASICS.md) | A new brand has its own theme colors, and no domain uses it. |
 | [Department groups](16_department_groups/BASICS.md) | One block makes the four department groups, and `plan` shows only moves. |
-| [Organize by console menu](17_organize_by_console_menu/BASICS.md) (optional) | The Directory files move into a `directory/` module, and `plan` shows only moves. |
-
 When you finish, see [When you're done](../README.md#when-youre-done).

@@ -60,7 +60,7 @@ To delete everything the labs made, work in `test-tenant/`. Keep `terraform.tfva
 
 1. Tear down any exercise still in `practice.tf`, as its page says, so that `destroy` deletes only what the labs made. Most exercises tear down when you delete every line below the first line of `practice.tf`, run `terraform plan`, check the destroy count, and run `terraform apply`. The profile_enrollment exercise in Sign-on policies extra practice uses a [removed block](docs/glossary.md#removed-block) instead. Afterwards, `practice.tf` holds only its first line.
 
-2. Open `api.tf` (or `security/api.tf` if you did the [Organize by console menu extra practice](labs/17_organize_by_console_menu/EXTRA_PRACTICE.md)) and delete the [lifecycle block](docs/glossary.md#lifecycle-block) that holds `prevent_destroy`. Otherwise `destroy` stops with `Instance cannot be destroyed`.
+2. Open `api.tf` and delete the [lifecycle block](docs/glossary.md#lifecycle-block) that holds `prevent_destroy`. Otherwise `destroy` stops with `Instance cannot be destroyed`.
 
 3. Preview what would be deleted. This changes nothing ([destroy](https://developer.hashicorp.com/terraform/cli/commands/destroy)).
 
