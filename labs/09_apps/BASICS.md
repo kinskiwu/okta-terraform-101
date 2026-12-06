@@ -50,7 +50,8 @@ Why the code looks this way:
 - `app_id = ...` is an argument. It has `=` and sets one value.
 - `group { ... }` is a nested block. It has no `=`, and you repeat it once per group.
 - Provider pages list nested blocks under "Nested Schema".
-- The app is a generic OIDC web app named Salesforce, not the Okta Integration Network's Salesforce integration. It signs no one in to Salesforce.
+- The app is a generic OIDC web app named Salesforce, not the Okta Integration Network's Salesforce integration.
+- The app signs no one in to Salesforce.
 - `grant_types = ["authorization_code"]` and `response_types = ["code"]` set the authorization code flow. Okta recommends it for web apps ([Okta guide](https://developer.okta.com/docs/guides/implement-grant-type/authcode/main/)).
 - `redirect_uris` is where Okta sends the user back with the code. `localhost` works because the lab runs no real app.
 - Okta generates a client secret for the app. By default the provider stores it in the [state file](../../docs/glossary.md#state-file) in plain text.

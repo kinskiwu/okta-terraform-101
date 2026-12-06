@@ -141,14 +141,14 @@ See [`okta_group`](https://github.com/okta/terraform-provider-okta/blob/v8.0.0/d
 
    Expected result: no output, or the names of the files `fmt` changed.
 
-   Short on time or stuck? Copy the answers instead:
+   Short on time or stuck? Copy the answers instead. Run them from `test-tenant/`. Each copy replaces the whole file, dept_it included.
 
    ```
    cp ../labs/02_groups/answer/groups.tf .
    cp ../labs/02_groups/answer/outputs.tf .
    ```
 
-   Run the copies from `test-tenant/`. Each copy replaces the whole file, dept_it included. Then run `terraform fmt`.
+   Then run `terraform fmt`.
 
 8. **Preview the change.**
 

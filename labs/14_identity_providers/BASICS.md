@@ -118,7 +118,9 @@ In the Admin Console, the IdP's arguments show as:
 
    Nothing changes. Terraform has not downloaded the new provider yet.
 
-   **Do not run `terraform init -upgrade`.** It can move okta to a newer 8.x than the 8.0.0 these labs were tested on. Step 3 runs plain `terraform init`.
+   **Do not run `terraform init -upgrade`.**
+
+   It can move okta to a newer 8.x than the 8.0.0 these labs were tested on. Step 3 runs plain `terraform init`.
 
 3. **Download the new provider.**
 

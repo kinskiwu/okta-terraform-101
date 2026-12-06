@@ -140,7 +140,7 @@ Goal: `terraform plan` in `test-tenant/` reads your configuration and reports no
     ls
     ```
 
-    Expected result: no output, or the names of the files `fmt` changed, such as `terraform.tfvars`. `ls` lists `okta.pem` and `terraform.tfvars` next to the 14 `.tf` files and `README.md`. PowerShell also lists `.terraform.lock.hcl`.
+    Expected result: `fmt` prints nothing, or the names of the files it changed, such as `terraform.tfvars`. `ls` lists `okta.pem` and `terraform.tfvars` next to the 14 `.tf` files and `README.md`. PowerShell also lists `.terraform.lock.hcl`.
 
 11. **Download the provider.**
 

@@ -155,7 +155,9 @@ You create practice_users in `groups.tf`, change it and replace it. Then you cre
 
    If you see this instead: a destroy of any other address, `okta_group.practice_users` included.
 
-   **Stop. Do not type `yes`.** Restore the lines you deleted.
+   **Stop. Do not type `yes`.**
+
+   Restore the lines you deleted.
 
    Deleting a block tells Terraform the object should not exist. This time you expect the destroy.
 
