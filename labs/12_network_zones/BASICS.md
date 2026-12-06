@@ -1,6 +1,6 @@
 # Network zones
 
-Start here. This page is the lab: do every step. [EXTRA_PRACTICE.md](EXTRA_PRACTICE.md) is optional and comes after.
+Do every step. [EXTRA_PRACTICE.md](EXTRA_PRACTICE.md) is optional and comes after.
 
 Goal: an IP network zone, office_zone, takes its range from a variable you set in `terraform.tfvars`, and nothing uses it.
 
@@ -16,7 +16,9 @@ Goal: an IP network zone, office_zone, takes its range from a variable you set i
 
 ## What to build
 
-A zone with `usage = "POLICY"`, like this one, matters only when a policy rule names it, so one that nothing uses is safe to create and change. A blocklist zone is different: it blocks its range for the whole org, with no rule. This one takes its IP range from a variable, so the range lives in `terraform.tfvars` and not in a `.tf` file.
+A zone with `usage = "POLICY"`, like this one, matters only when a policy rule names it. One that nothing uses is safe to create and change. A blocklist zone is different: it blocks its range for the whole org, with no rule.
+
+This one takes its IP range from a variable. The range lives in `terraform.tfvars`, not in a `.tf` file.
 
 `variables.tf`: at the end, add:
 
@@ -34,7 +36,10 @@ variable "office_cidr" {
 
 - `type` rejects a value of the wrong kind.
 - `description` shows when Terraform asks you for a value.
-- `validation` checks the value before any change ([custom validation rules](https://developer.hashicorp.com/terraform/language/block/variable#validation)). CIDR form is an address, a slash and the number of fixed leading bits: `203.0.113.0/24` covers `203.0.113.0` to `203.0.113.255`. [`cidrnetmask`](https://developer.hashicorp.com/terraform/language/functions/cidrnetmask) fails on anything else, and `can` turns that failure into `false`, so `can(cidrnetmask(...))` is true only for an IPv4 range in CIDR form.
+- `validation` checks the value before any change ([custom validation rules](https://developer.hashicorp.com/terraform/language/block/variable#validation)).
+- CIDR form is an address, a slash and the number of fixed leading bits: `203.0.113.0/24` covers `203.0.113.0` to `203.0.113.255`.
+- [`cidrnetmask`](https://developer.hashicorp.com/terraform/language/functions/cidrnetmask) fails on anything else. `can` turns that failure into `false`.
+- `can(cidrnetmask(...))` is therefore true only for an IPv4 range in CIDR form.
 
 `networks.tf`: below the first line, add:
 
@@ -48,20 +53,22 @@ resource "okta_network_zone" "office_zone" {
 }
 ```
 
-`203.0.113.0/24` and `198.51.100.0/24` are reserved for documentation (RFC 5737), so no real traffic comes from them.
-
 | `okta_network_zone` argument | Required | In the Admin Console |
 |---|---|---|
 | `name` | yes | Zone name |
 | `type` | yes | IP Zone or Dynamic Zone |
-| `usage` | no | `POLICY` (the default) or `BLOCKLIST`. Never use `BLOCKLIST` here: it blocks sign-in from the zone |
+| `usage` | no | `POLICY` (the default) or `BLOCKLIST` |
 | `gateways` | no | Gateway IPs (ranges in CIDR form, as here) |
+
+**Never use `BLOCKLIST` here: it blocks sign-in from the zone.**
 
 See [`okta_network_zone`](https://github.com/okta/terraform-provider-okta/blob/v8.0.0/docs/resources/network_zone.md) for every argument.
 
+`203.0.113.0/24` and `198.51.100.0/24` are reserved for documentation (RFC 5737). No real traffic comes from them.
+
 ## Steps
 
-1. **Write the code.** In a text editor, add the variable to `test-tenant/variables.tf` and the zone to `networks.tf`. Then, in `test-tenant/`:
+1. **Write the code.** In a text editor, add the variable to `test-tenant/variables.tf`. Add the zone to `networks.tf`. Then, in `test-tenant/`:
 
    ```
    terraform fmt
@@ -92,7 +99,7 @@ See [`okta_network_zone`](https://github.com/okta/terraform-provider-okta/blob/v
 
    Expected result: `Plan: 1 to add, 0 to change, 0 to destroy.`
 
-   If you see this instead: a prompt `var.office_cidr` asking for a value. `terraform.tfvars` has no `office_cidr` line. Press Ctrl+C and do step 2.
+   If you see this instead: a prompt `var.office_cidr` asking for a value. `terraform.tfvars` has no `office_cidr` line: you skipped step 2. Press Ctrl+C and do step 2.
 
 4. **Create the zone.**
 

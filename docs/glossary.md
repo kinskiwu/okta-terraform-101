@@ -1,6 +1,6 @@
 # Glossary
 
-Terms the labs use, in Admin Console words, in alphabetical order. Each entry names the lab that introduces it. Any page that uses a term before its lab links here.
+Terms the labs use, in Admin Console words and alphabetical order. Each entry names the lab that introduces it.
 
 ### Argument
 
@@ -12,7 +12,7 @@ An Okta object that issues OAuth tokens for your own APIs, with scopes, claims a
 
 ### Block
 
-A section of a `.tf` file that starts with a keyword, such as `resource`, and holds [arguments](#argument) inside braces `{ }`. A block can hold a nested block, such as `group { }`, which has no `=` before its braces and repeats once per item. Introduced in [Groups](../labs/02_groups/BASICS.md). Nested blocks first appear in [Apps](../labs/09_apps/BASICS.md). See [Configuration syntax](https://developer.hashicorp.com/terraform/language/syntax/configuration).
+A section of a `.tf` file that starts with a keyword, such as `resource`, and holds [arguments](#argument) inside braces `{ }`. A block can hold a nested block, such as `group { }`. A nested block has no `=` before its braces and repeats once per item. Introduced in [Groups](../labs/02_groups/BASICS.md). Nested blocks first appear in [Apps](../labs/09_apps/BASICS.md). See [Configuration syntax](https://developer.hashicorp.com/terraform/language/syntax/configuration).
 
 ### Custom attribute
 
@@ -28,7 +28,14 @@ Makes Terraform create one block's object only after another's, when no [referen
 
 ### destroy
 
-To destroy is to delete a real object. Deleting a resource block destroys its object on the next `apply`, and `terraform destroy` deletes every object the configuration manages, after you type `yes`. For a user, Terraform deactivates the account, then deletes it, and Okta can't undo the deletion ([Okta docs](https://help.okta.com/oie/en-us/content/topics/users-groups-profiles/usgp-deactivate-user-account.htm)). Deleting an `okta_user` block does the same on the next `apply`. In the labs that is three staged test users; on a real org, it is real people. Introduced in [Change and delete](../labs/03_change_and_delete/BASICS.md). Used in [When you're done](../README.md#when-youre-done). See [destroy](https://developer.hashicorp.com/terraform/cli/commands/destroy).
+To delete a real object.
+
+- Deleting a resource block destroys its object on the next `apply`.
+- `terraform destroy` deletes every object the configuration manages, after you type `yes`.
+- For a user, either way deactivates the account, then deletes it. Okta can't undo the deletion ([Okta docs](https://help.okta.com/oie/en-us/content/topics/users-groups-profiles/usgp-deactivate-user-account.htm)).
+- In the labs that is three staged test users. **On a real org, it is real people.**
+
+Introduced in [Change and delete](../labs/03_change_and_delete/BASICS.md). Used in [When you're done](../README.md#when-youre-done). See [destroy](https://developer.hashicorp.com/terraform/cli/commands/destroy).
 
 ### Drift
 
@@ -40,7 +47,7 @@ A `\"` inside a Terraform string. The backslash marks the quote as text, such as
 
 ### for_each
 
-Makes one object per entry of a map or set; each is addressed `type.label["key"]`. Introduced in [Department groups](../labs/16_department_groups/BASICS.md). See [for_each](https://developer.hashicorp.com/terraform/language/meta-arguments/for_each).
+Makes one object per entry of a map or set. Each is addressed `type.label["key"]`. Introduced in [Department groups](../labs/16_department_groups/BASICS.md). See [for_each](https://developer.hashicorp.com/terraform/language/meta-arguments/for_each).
 
 ### Function
 
@@ -64,7 +71,7 @@ An `import` block brings an existing Okta object under Terraform. It names the o
 
 ### Lifecycle block
 
-A `lifecycle` block inside a resource changes how Terraform treats it: `ignore_changes` leaves listed arguments to the console ([Console-owned settings](../labs/10_console_owned_settings/BASICS.md)), `prevent_destroy` refuses any plan that deletes the object ([Authorization server](../labs/13_authorization_server/BASICS.md)). Deleting the block removes the guard. Introduced in [Console-owned settings](../labs/10_console_owned_settings/BASICS.md). See [lifecycle](https://developer.hashicorp.com/terraform/language/meta-arguments/lifecycle).
+A `lifecycle` block inside a resource changes how Terraform treats it. `ignore_changes` leaves listed arguments to the console ([Console-owned settings](../labs/10_console_owned_settings/BASICS.md)). `prevent_destroy` refuses any plan that deletes the object ([Authorization server](../labs/13_authorization_server/BASICS.md)). Deleting the block removes the guard. Introduced in [Console-owned settings](../labs/10_console_owned_settings/BASICS.md). See [lifecycle](https://developer.hashicorp.com/terraform/language/meta-arguments/lifecycle).
 
 ### Locals
 
@@ -72,7 +79,14 @@ A `locals` block names a value used inside the configuration, such as the depart
 
 ### Lock file
 
-`.terraform.lock.hcl` records the exact provider version `init` installed and its checksums, which prove a download is the expected file. `providers.tf` allows a range of versions ([provider](#provider)); the lock file records which one. The repo includes it in `test-tenant/`, so every learner gets the same build. [Identity providers](../labs/14_identity_providers/BASICS.md) adds the tls provider, and `init` records it here. Introduced in [Setup](../labs/01_setup/BASICS.md). See [Dependency lock file](https://developer.hashicorp.com/terraform/language/files/dependency-lock).
+`.terraform.lock.hcl` records the exact provider version `init` installed, with its checksums.
+
+- The checksums prove a download is the expected file.
+- `providers.tf` allows a range of versions ([provider](#provider)). The lock file records which one.
+- The repo includes it in `test-tenant/` to give every learner the same build.
+- When a lab adds a [provider](#provider), `init` records it here.
+
+Introduced in [Setup](../labs/01_setup/BASICS.md). See [Dependency lock file](https://developer.hashicorp.com/terraform/language/files/dependency-lock).
 
 ### Moved block
 
@@ -112,7 +126,7 @@ A `removed` block stops Terraform from managing an object. With `destroy = false
 
 ### Replace
 
-Terraform deletes the object and creates a new one with a new ID; [Read a plan before you apply](concepts.md#read-a-plan-before-you-apply) gives its plan symbol. `terraform apply "-replace=<address>"` asks for it. Introduced in [Change and delete](../labs/03_change_and_delete/BASICS.md). See [plan](https://developer.hashicorp.com/terraform/cli/commands/plan).
+Terraform deletes the object and creates a new one with a new ID. [Read a plan before you apply](concepts.md#read-a-plan-before-you-apply) gives its plan symbol. `terraform apply "-replace=<address>"` asks for it. Introduced in [Change and delete](../labs/03_change_and_delete/BASICS.md). See [plan](https://developer.hashicorp.com/terraform/cli/commands/plan).
 
 ### Resource
 
@@ -120,7 +134,13 @@ A `resource` block describes one Okta object that Terraform manages, such as a g
 
 ### Resource address
 
-The name Terraform tracks an object by: its type and name, such as `okta_group.dept_it`. `terraform state list` prints the addresses. In the labs the name matches the Okta object's name, and policy and rule names end in `_policy`, `_rule` or `_rules`. HashiCorp's [style guide](https://developer.hashicorp.com/terraform/language/style) leaves the type out, such as `okta_group.admins`, so expect both styles in other code. Introduced in [Move and remove](../labs/07_move_and_remove/BASICS.md). See [Resource addressing](https://developer.hashicorp.com/terraform/cli/state/resource-addressing).
+The name Terraform tracks an object by: its type and name, such as `okta_group.dept_it`.
+
+- `terraform state list` prints the addresses.
+- In the labs the name matches the Okta object's name. Policy and rule names end in `_policy`, `_rule` or `_rules`.
+- HashiCorp's [style guide](https://developer.hashicorp.com/terraform/language/style) leaves the type out, such as `okta_group.admins`. Expect both styles in other code.
+
+Introduced in [Move and remove](../labs/07_move_and_remove/BASICS.md). See [Resource addressing](https://developer.hashicorp.com/terraform/cli/state/resource-addressing).
 
 ### SAML
 
@@ -136,11 +156,18 @@ An API Services app integration that Terraform signs in as, through the OAuth 2.
 
 ### Set
 
-A collection with no order, so `[0]` does not work on it; `tolist` turns it into a list. Introduced in [Branding](../labs/15_branding/BASICS.md). See [Types](https://developer.hashicorp.com/terraform/language/expressions/types).
+A collection with no order, so `[0]` does not work on it. `tolist` turns it into a list. Introduced in [Branding](../labs/15_branding/BASICS.md). See [Types](https://developer.hashicorp.com/terraform/language/expressions/types).
 
 ### State file
 
-`terraform.tfstate`, Terraform's record of which Okta object belongs to each [resource address](#resource-address). `apply` writes it. It holds object details in plain text, including secrets such as an app's client secret, so `.gitignore` keeps it out of git. Keys Terraform generates, such as the tls key in [Identity providers](../labs/14_identity_providers/BASICS.md), are stored here too. Marking a value `sensitive` does not keep it out of the state file ([Sensitive data](https://developer.hashicorp.com/terraform/language/manage-sensitive-data)). Introduced in [Groups](../labs/02_groups/BASICS.md). See [State](https://developer.hashicorp.com/terraform/language/state).
+`terraform.tfstate`, Terraform's record of which Okta object belongs to each [resource address](#resource-address).
+
+- `apply` writes it.
+- It holds object details in plain text, including secrets such as an app's client secret. `.gitignore` keeps it out of git.
+- Keys Terraform generates, such as the tls key in [Identity providers](../labs/14_identity_providers/BASICS.md), are stored here too.
+- Marking a value `sensitive` does not keep it out of the state file ([Sensitive data](https://developer.hashicorp.com/terraform/language/manage-sensitive-data)).
+
+Introduced in [Groups](../labs/02_groups/BASICS.md). See [State](https://developer.hashicorp.com/terraform/language/state).
 
 ### Terraform
 
@@ -148,7 +175,7 @@ A tool that reads `.tf` files describing how Okta should look, then changes Okta
 
 ### terraform console
 
-An interactive prompt that evaluates an expression, such as `data.okta_group.everyone.id`, against your files and state; it changes nothing. `exit` leaves it. Introduced in [Apps](../labs/09_apps/BASICS.md). See [console](https://developer.hashicorp.com/terraform/cli/commands/console).
+An interactive prompt that evaluates an expression, such as `data.okta_group.everyone.id`, against your files and state. It changes nothing. `exit` leaves it. Introduced in [Apps](../labs/09_apps/BASICS.md). See [console](https://developer.hashicorp.com/terraform/cli/commands/console).
 
 ### Validation
 

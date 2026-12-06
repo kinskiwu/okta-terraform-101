@@ -1,6 +1,6 @@
 # Production
 
-The labs use one tenant, local files and a broad admin role, so you can start fast. Production setups differ by company. This page names the ideas worth looking up; the labs build none of them.
+This page names production ideas worth looking up. The labs build none of them: they use one tenant, local files and a broad admin role, so you can start fast.
 
 ## Environments
 
@@ -14,7 +14,7 @@ A common flow: a pull request runs `terraform fmt -check`, `terraform validate` 
 
 ## State and secrets
 
-- Shared projects keep state in a [remote backend](https://developer.hashicorp.com/terraform/language/backend) with [state locking](https://developer.hashicorp.com/terraform/language/state/locking). State holds secrets in plain text ([sensitive data](https://developer.hashicorp.com/terraform/language/manage-sensitive-data)). Keys Terraform generates, such as the tls key in the Identity providers lab, are in state too.
+- Shared projects keep state in a [remote backend](https://developer.hashicorp.com/terraform/language/backend) with [state locking](https://developer.hashicorp.com/terraform/language/state/locking). State holds secrets in plain text, including keys Terraform generates ([sensitive data](https://developer.hashicorp.com/terraform/language/manage-sensitive-data), [state file](glossary.md#state-file)).
 - The service app's private key goes in a secrets manager or the CI system's secret store, not a file. The provider reads it from environment variables such as `OKTA_API_PRIVATE_KEY` ([provider docs](https://github.com/okta/terraform-provider-okta/blob/v8.0.0/docs/index.md)).
 
 ## Custom least-privilege roles
@@ -23,7 +23,9 @@ The labs grant every scope in `providers.tf` at once so no lab stops for a scope
 
 ## Rate limits
 
-Every `plan` and `apply` reads each managed object from Okta, so a large configuration can reach a rate limit. See Okta's [rate limit guide](https://developer.okta.com/docs/guides/terraform-design-rate-limits/main/) and `max_api_capacity` in the [provider docs](https://github.com/okta/terraform-provider-okta/blob/v8.0.0/docs/index.md). The guide's apply step prints `-refresh-false`; the flag is `-refresh=false` ([plan](https://developer.hashicorp.com/terraform/cli/commands/plan)). Skip the refresh only when nothing else changes the objects Terraform manages.
+Every `plan` and `apply` reads each managed object from Okta, so a large configuration can reach a rate limit. See Okta's [rate limit guide](https://developer.okta.com/docs/guides/terraform-design-rate-limits/main/) and `max_api_capacity` in the [provider docs](https://github.com/okta/terraform-provider-okta/blob/v8.0.0/docs/index.md). Skip the refresh only when nothing else changes the objects Terraform manages.
+
+The guide's apply step prints `-refresh-false`; the flag is `-refresh=false` ([plan](https://developer.hashicorp.com/terraform/cli/commands/plan)).
 
 ## What belongs in Terraform at work
 

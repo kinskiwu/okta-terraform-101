@@ -1,6 +1,6 @@
 # Import
 
-Start here. This page is the lab: do every step.
+Do every step.
 
 Goal: a group made by hand in the Admin Console comes under Terraform, and `plan` then shows no changes.
 
@@ -16,7 +16,7 @@ Goal: a group made by hand in the Admin Console comes under Terraform, and `plan
 
 ## What to build
 
-`imports.tf` (new): an `import` block with the group's ID. It tells Terraform which existing Okta object a resource block should take over:
+`imports.tf` (new) holds an `import` block with the group's ID. The block tells Terraform which existing Okta object a resource block should take over:
 
 ```hcl
 import {
@@ -29,7 +29,7 @@ import {
 
 ## Steps
 
-1. **Create the group by hand.** In the Admin Console, open **Directory > Groups** and click **Add group**. Name it `app_zoom_users`, leave the description empty, and save.
+1. **Create the group by hand.** In the Admin Console, open **Directory > Groups**. Click **Add group**. Name it `app_zoom_users`, leave the description empty, and save.
 
    Expected result: `app_zoom_users` is in the group list. Click it. The page URL ends in the group ID, which starts with `00g`.
 
@@ -39,44 +39,52 @@ import {
 
    Expected result: `imports.tf` reads `id = "00g..."`, with your group ID inside the quotes.
 
-3. **Let Terraform write the block for you.** The file name must not exist yet.
+3. **Let Terraform write the block for you.** The file name must not exist yet. The quotes keep PowerShell from splitting the argument at the dot.
 
    ```
    terraform plan "-generate-config-out=generated.tf"
    ```
 
-   The quotes keep PowerShell from splitting the argument at the dot.
-
    Expected result: `Plan: 1 to import, 0 to add, 0 to change, 0 to destroy.`, and a new file, `generated.tf`.
 
-   If you see this instead: `Cannot import non-existent remote object`. The ID in `imports.tf` is wrong. Copy it from the group's URL again. For sign-in errors, see [If Terraform can't sign in](../01_setup/BASICS.md#if-terraform-cant-sign-in).
+   If you see this instead: `Cannot import non-existent remote object`. The ID in `imports.tf` is wrong. Copy it from the group's URL again.
+
+   For sign-in errors, see [If Terraform can't sign in](../01_setup/BASICS.md#if-terraform-cant-sign-in).
 
 4. **Read `generated.tf`.** Open it in a text editor.
 
-   Expected result: one `okta_group` block named `app_zoom_users` with `name = "app_zoom_users"`, plus `description = null` and `custom_profile_attributes = jsonencode({})`. `null` means the argument is left out, so its default applies ([types and values](https://developer.hashicorp.com/terraform/language/expressions/types)).
+   Expected result: one `okta_group` block named `app_zoom_users` with `name = "app_zoom_users"`, plus `description = null` and `custom_profile_attributes = jsonencode({})`.
 
-5. **Paste the block into `groups.tf`, and delete `generated.tf`.** Keeping both declares the group twice.
+   `null` means the argument is left out. Its default applies ([types and values](https://developer.hashicorp.com/terraform/language/expressions/types)).
 
-   Open `groups.tf` in a text editor. At the end, paste the `resource` block from `generated.tf`, without the `# __generated__` comment lines above it. Inside its braces, delete every line except `name = "app_zoom_users"`, so the block reads:
+5. **Paste the block into `groups.tf`, and delete `generated.tf`.**
 
-   ```hcl
-   resource "okta_group" "app_zoom_users" {
-     name = "app_zoom_users"
-   }
-   ```
+   - Open `groups.tf` in a text editor. At the end, paste the `resource` block from `generated.tf`, without the `# __generated__` comment lines above it.
+   - Inside its braces, delete every line except `name = "app_zoom_users"`, so the block reads:
 
-   The deleted lines held only empty values, the same as the group has in Okta, so leaving them out changes nothing; step 6 confirms it. This group gets no Managed by Terraform attribute, because [Move and remove](../07_move_and_remove/BASICS.md) stops managing it.
+     ```hcl
+     resource "okta_group" "app_zoom_users" {
+       name = "app_zoom_users"
+     }
+     ```
 
-   Then run `terraform fmt`, and:
+     The deleted lines held only empty values, the same as the group has in Okta. Leaving them out changes nothing. Step 6 confirms it.
 
-   ```
-   rm generated.tf
-   ls
-   ```
+   - Run `terraform fmt`.
+   - Delete `generated.tf`, and list the files:
+
+     ```
+     rm generated.tf
+     ls
+     ```
+
+     Keeping both declares the group twice.
 
    Short on time or stuck? Copy the answer instead: `cp ../labs/06_import/answer/groups.tf .`
 
    Expected result: `ls` lists `imports.tf` and no `generated.tf`.
+
+   This group gets no Managed by Terraform attribute, because [Move and remove](../07_move_and_remove/BASICS.md) stops managing it.
 
 6. **Preview until only the import is left.**
 
@@ -86,7 +94,12 @@ import {
 
    Expected result: `Plan: 1 to import, 0 to add, 0 to change, 0 to destroy.`, with no line marked `~`.
 
-   If you see this instead: `1 to change`. The `~` line names an argument in the app_zoom_users block that differs from the group in Okta. Change that line in `groups.tf` to the value Okta has, or delete it if the group has none, and run `plan` again. Otherwise `apply` changes the group in Okta to match the block.
+   If you see this instead: `1 to change`.
+
+   - The `~` line names an argument in the app_zoom_users block that differs from the group in Okta.
+   - Change that line in `groups.tf` to the value Okta has, or delete it if the group has none.
+   - Run `plan` again.
+   - **Without the fix, `apply` changes the group in Okta to match the block.**
 
 7. **Import the group.**
 
@@ -122,7 +135,7 @@ Compare your files with `answer/` if `plan` differs from the expected result.
 ## What you learned
 
 - An `import` block brings an existing object under Terraform without recreating it.
-- `-generate-config-out` drafts the resource block. You paste the tidied block into `groups.tf` and delete the draft.
+- `-generate-config-out` drafts the resource block.
 - Run `plan` until it shows only the import, before you `apply`.
 
 ## At work

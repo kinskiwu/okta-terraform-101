@@ -1,6 +1,6 @@
 # Branding
 
-Start here. This page is the lab: do every step. [EXTRA_PRACTICE.md](EXTRA_PRACTICE.md) is optional and comes after.
+Do every step. [EXTRA_PRACTICE.md](EXTRA_PRACTICE.md) is optional and comes after.
 
 Goal: a new brand, Partner portal, has its own theme colors, and no domain uses it.
 
@@ -17,11 +17,7 @@ Goal: a new brand, Partner portal, has its own theme colors, and no domain uses 
 
 ## What to build
 
-Okta makes one theme with every brand. `okta_theme` takes over that theme instead of creating one: the theme API only reads and updates, so `theme_id` is required in practice. A data source, `okta_themes`, reads the brand's themes to find that ID.
-
-`data.okta_themes.partner_portal.themes` is a set ("Set of Object" on the provider page). A set has no order, so `[0]` fails on it. `tolist` turns it into a list, and `[0]` takes the first item ([tolist](https://developer.hashicorp.com/terraform/language/functions/tolist)). The brand has one theme, so the first item is the only one.
-
-`brands.tf`: below the first line, add:
+In `brands.tf`, below the first line, add:
 
 ```hcl
 # No domain uses this brand, so its theme reaches no user.
@@ -48,6 +44,10 @@ resource "okta_theme" "partner_portal" {
   email_template_touch_point_variant     = "FULL_THEME"
 }
 ```
+
+- Okta makes one theme with every brand. `okta_theme` takes over that theme instead of creating one. The theme API only reads and updates, which makes `theme_id` required in practice.
+- The data source `okta_themes` reads the brand's themes to find that ID.
+- `data.okta_themes.partner_portal.themes` is a set ("Set of Object" on the provider page). A set has no order, so `[0]` fails on it. [tolist](https://developer.hashicorp.com/terraform/language/functions/tolist) turns it into a list, and `[0]` takes the first item, the only one the brand has.
 
 | Argument | Required | In the Admin Console |
 |---|---|---|
@@ -81,7 +81,9 @@ See [`okta_brand`](https://github.com/okta/terraform-provider-okta/blob/v8.0.0/d
    terraform plan
    ```
 
-   Expected result: `Plan: 2 to add, 0 to change, 0 to destroy.` The plan says `data.okta_themes.partner_portal will be read during apply`, and its values show `(known after apply)`, because the brand does not exist yet.
+   Expected result: `Plan: 2 to add, 0 to change, 0 to destroy.` The plan also says `data.okta_themes.partner_portal will be read during apply`.
+
+   The data source's values show `(known after apply)` because the brand does not exist yet.
 
 3. **Create the brand.**
 
@@ -105,7 +107,7 @@ See [`okta_brand`](https://github.com/okta/terraform-provider-okta/blob/v8.0.0/d
    exit
    ```
 
-   Expected result: the first line prints a set of one theme, which starts with `toset([`. The second prints one quoted ID, and `exit` leaves the prompt.
+   Expected result: the first line prints a set of one theme, which starts with `toset([`. The second prints one quoted ID. `exit` leaves the prompt.
 
 5. **Confirm nothing is left to do.**
 
@@ -117,7 +119,7 @@ See [`okta_brand`](https://github.com/okta/terraform-provider-okta/blob/v8.0.0/d
 
 ## Check
 
-In the Admin Console, **Customizations > Brands** lists Partner portal with no domain. Open it: the **Theme** tab shows the primary color #1662dd.
+In the Admin Console, open **Customizations > Brands**. Partner portal is listed with no domain. Select **Partner portal**. The **Theme** tab shows the primary color #1662dd.
 
 Compare your files with `answer/` if `plan` differs from the expected result.
 
@@ -129,8 +131,8 @@ Compare your files with `answer/` if `plan` differs from the expected result.
 
 ## At work
 
-- Brand changes reach users only through a domain or the default brand; change those on a test brand first.
-- Theme and brand settings Okta made for you can be adopted the same way: read them with a [data source](../../docs/glossary.md#data-source), then manage them.
+- Brand changes reach users only through a domain or the default brand. Try them on a test brand first.
+- Adopt theme and brand settings Okta made for you the same way: read them with a [data source](../../docs/glossary.md#data-source), then manage them.
 
 ## Extra practice
 

@@ -1,6 +1,6 @@
 # Drift
 
-Start here. This page is the lab: do every step.
+Do every step.
 
 Goal: a console edit to a group Terraform manages shows in `plan`, and `apply` puts it back.
 
@@ -12,8 +12,7 @@ Goal: a console edit to a group Terraform manages shows in `plan`, and `apply` p
 
 - [Move and remove](../07_move_and_remove/BASICS.md) done.
 - `test-tenant/` holds the files from the earlier labs.
-
-This lab changes no file. [Desired state, not a script](../../docs/concepts.md#desired-state-not-a-script) explains why `apply` undoes a console edit.
+- No file changes in this lab.
 
 ## Steps
 
@@ -27,7 +26,9 @@ This lab changes no file. [Desired state, not a script](../../docs/concepts.md#d
    terraform plan
    ```
 
-   Expected result: `Plan: 0 to add, 1 to change, 0 to destroy.` On `okta_group.dept_sales`, `description` goes from `"Edited in the console"` back to `"Sales department members"`.
+   Expected result: `Plan: 0 to add, 1 to change, 0 to destroy.`
+
+   On `okta_group.dept_sales`, `description` goes from `"Edited in the console"` back to `"Sales department members"`.
 
    If you see this instead:
 
@@ -40,7 +41,9 @@ This lab changes no file. [Desired state, not a script](../../docs/concepts.md#d
    terraform apply
    ```
 
-   Type `yes` when asked. Expected result: `Apply complete! Resources: 0 added, 1 changed, 0 destroyed.`
+   Type `yes` when asked.
+
+   Expected result: `Apply complete! Resources: 0 added, 1 changed, 0 destroyed.`
 
 4. **Confirm Terraform and Okta agree.**
 
@@ -56,14 +59,13 @@ In the Admin Console, open **Directory > Groups > dept_sales**. The description 
 
 ## What you learned
 
-- Drift is a change made in Okta outside Terraform. `plan` shows it.
-- `apply` makes Okta match the configuration, undoing console edits.
+- Drift is a change made in Okta outside Terraform. `plan` shows it. `apply` undoes it by making Okta match the configuration ([Desired state, not a script](../../docs/concepts.md#desired-state-not-a-script)).
 - **A Terraform-managed object is changed only through Terraform.**
 
 ## At work
 
-- If the console edit was right, copy it into the code instead. `plan` then shows no changes.
-- When another team owns an argument, `ignore_changes` tells Terraform to leave it alone: see [Console-owned settings](../10_console_owned_settings/BASICS.md).
+- Copy a correct console edit into the code instead: `plan` then shows no changes.
+- Use `ignore_changes` so Terraform leaves alone an argument another team owns: see [Console-owned settings](../10_console_owned_settings/BASICS.md).
 
 ## Next lab
 

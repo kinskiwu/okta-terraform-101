@@ -5,23 +5,31 @@ You finished the basics in [BASICS.md](BASICS.md). This page is optional practic
 ## How every exercise works
 
 - Write the exercise's blocks into `test-tenant/practice.tf`, below its first line. Edit no other file.
-- Do one exercise at a time. To tear it down, delete every line below the first line of `practice.tf`, run `terraform plan` and check it destroys exactly the exercise's count, then run `terraform apply`. One at a time, so the destroy count proves only that exercise goes.
-- Each exercise names only its own blocks, `okta_group.practice_users`, the three test users and the root variables `var.org_name` and `var.base_url`, so its answer works after every later lab.
+- Do one exercise at a time, so the destroy count proves only that exercise goes.
+- To tear an exercise down:
+  1. Delete every line below the first line of `practice.tf`.
+  2. Run `terraform plan`. Check it destroys exactly the exercise's count.
+  3. Run `terraform apply`.
+- Each exercise names only its own blocks, `okta_group.practice_users`, the three test users, `var.org_name` and `var.base_url`.
 - Every scope is already granted from [Setup](../01_setup/BASICS.md).
 
 ## practice_policy_rule
 
-Ticket: security wants to try one app sign-on rule as its own resource, the way older projects at work write rules.
+Ticket: security wants one app sign-on rule as its own resource, as older projects write rules.
 
 Build `okta_app_signon_policy.practice_policy` (name `Practice policy`, description `Sign-on rules for practice_users only, used by no app`) and `okta_app_signon_policy_rule.practice_two_factor_rule` in it (name `Practice two factor rule`, `status = "INACTIVE"`, `priority = 1`, `access = "ALLOW"`, `factor_mode = "2FA"`, `groups_included` holding the id of `okta_group.practice_users`).
 
 Provider pages: [`okta_app_signon_policy`](https://github.com/okta/terraform-provider-okta/blob/v8.0.0/docs/resources/app_signon_policy.md), [`okta_app_signon_policy_rule`](https://github.com/okta/terraform-provider-okta/blob/v8.0.0/docs/resources/app_signon_policy_rule.md).
 
-Guard: no app uses the policy, the rule is inactive, and it is scoped to practice_users, which has no members, so it reaches no one.
+Guard: no app uses the policy. The rule is inactive and scoped to practice_users, which has no members. It reaches no one.
 
-To move single rules into the consolidated resource from the basics, release them with `removed` blocks first, so one policy's rules are never managed by both resource types. Set `priority` explicitly, because the single-rule resource keeps `priority = 0` in state when it is left out ([migration from `okta_app_signon_policy_rule`](https://github.com/okta/terraform-provider-okta/blob/v8.0.0/docs/resources/app_signon_policy_rules.md#migration-from-okta_app_signon_policy_rule)).
+Expected plan: `2 to add`.
 
-Expected plan: `2 to add`. Check: **Security > Authentication Policies > App sign-in policies** lists Practice policy, with Practice two factor rule shown as Inactive. Teardown: `2 to destroy`.
+Check: **Security > Authentication Policies > App sign-in policies** lists Practice policy, with Practice two factor rule shown as Inactive.
+
+Teardown: `2 to destroy`.
+
+To move single rules into the consolidated resource from the basics, release them with `removed` blocks first. That way, no policy's rules are managed by both resource types. Set `priority` explicitly: the single-rule resource keeps `priority = 0` in state when it is left out ([migration from `okta_app_signon_policy_rule`](https://github.com/okta/terraform-provider-okta/blob/v8.0.0/docs/resources/app_signon_policy_rules.md#migration-from-okta_app_signon_policy_rule)).
 
 <details>
 <summary>Answer</summary>
@@ -66,7 +74,10 @@ Build:
 
 [Which Okta policy applies](../../docs/concepts.md#which-okta-policy-applies) explains how the two policy types and their priorities work.
 
-The first rule asks for multifactor authentication (MFA) off network, and again once `mfa_lifetime` has passed. Okta refuses `network_connection = "OFF_NETWORK"` in an org with more than one network zone: `You cannot use the connection type: OFF_NETWORK when the feature: MULTIPLE_NETWORK_ZONES is enabled.` So the rule says off network another way: any zone except `LegacyIpZone`. The second rule covers every other sign-in. Terraform ignores `priority` when it orders creates ([Okta syntax tips](https://developer.okta.com/docs/guides/terraform-syntax-tips/main/)), so `depends_on` makes the second rule wait for the first.
+- The first rule asks for multifactor authentication (MFA) off network, and again once `mfa_lifetime` has passed.
+- Okta refuses `network_connection = "OFF_NETWORK"` in an org with more than one network zone: `You cannot use the connection type: OFF_NETWORK when the feature: MULTIPLE_NETWORK_ZONES is enabled.` So the rule says off network another way: any zone except `LegacyIpZone`.
+- The second rule covers every other sign-in.
+- Terraform ignores `priority` when it orders creates ([Okta syntax tips](https://developer.okta.com/docs/guides/terraform-syntax-tips/main/)). `depends_on` makes the second rule wait for the first.
 
 | `okta_policy_signon` argument | Required | In the Admin Console |
 |---|---|---|
@@ -108,7 +119,7 @@ Guard: the scope in the lockout warning above.
 
    Expected result: the same ID as in `groups_included`.
 
-   If you see this instead: `groups_included` holds a different ID, or more than one. Stop. Do not apply; fix the block and run `plan` again.
+   If you see this instead: `groups_included` holds a different ID, or more than one. Stop. Do not apply. Fix the block and run `plan` again.
 
 3. **Create the policy and rules.**
 
@@ -120,7 +131,7 @@ Guard: the scope in the lockout warning above.
 
 4. **Confirm you can still sign in.** Keep the Admin Console open, and sign in to it again in a private window.
 
-   Expected result: you reach the Admin Console as before. practice_users has no members, so this proves only that the policy did not catch your account.
+   Expected result: you reach the Admin Console as before. practice_users has no members. This proves only that the policy did not catch your account.
 
    If sign-in fails: in `test-tenant/`, delete every line below the first line of `practice.tf`, then run:
 
@@ -130,9 +141,17 @@ Guard: the scope in the lockout warning above.
 
    Type `yes` when asked. Expected result: `Apply complete! Resources: 0 added, 0 changed, 3 destroyed.`
 
-   This works while you are locked out. The policy governs how a user signs in to Okta ([Okta policies](https://developer.okta.com/docs/concepts/policies/)), and Terraform signs in with the client credentials flow, which has no user ([Okta service app guide](https://developer.okta.com/docs/guides/implement-oauth-for-okta-serviceapp/main/)).
+   This works while you are locked out. The policy governs how a user signs in to Okta ([Okta policies](https://developer.okta.com/docs/concepts/policies/)). Terraform signs in with the client credentials flow, which has no user ([Okta service app guide](https://developer.okta.com/docs/guides/implement-oauth-for-okta-serviceapp/main/)).
 
-Expected plan: `3 to add`. Check: in **Security > Global Session Policy**, Practice session policy is at priority 1, above Default Policy. Its rules read, top to bottom: Practice off network rule, Practice anywhere rule, Default Rule. **Assigned to groups** shows practice_users only. Teardown: `3 to destroy`.
+Expected plan: `3 to add`.
+
+Check: in **Security > Global Session Policy**:
+
+- Practice session policy is at priority 1, above Default Policy.
+- Its rules read, top to bottom: Practice off network rule, Practice anywhere rule, Default Rule.
+- **Assigned to groups** shows practice_users only.
+
+Teardown: `3 to destroy`.
 
 <details>
 <summary>Answer</summary>
@@ -191,16 +210,24 @@ Ticket: security drafts an authenticator enrollment policy before turning it on.
 
 Build:
 
-- `okta_policy_mfa.practice_mfa_policy` (name `Practice MFA policy`, description `Authenticator enrollment rules for practice_users only`, `status = "INACTIVE"`, `is_oie = true` because the policy uses Identity Engine authenticators instead of factors, `groups_included` holding the id of `okta_group.practice_users`), with `okta_password` and `okta_verify` set to `enroll = "REQUIRED"` and `okta_email` set to `enroll = "NOT_ALLOWED"`. These three are arguments whose value is a map, so they take `=`, as in `okta_password = { enroll = "REQUIRED" }`. They are not nested blocks.
+- `okta_policy_mfa.practice_mfa_policy` (name `Practice MFA policy`, description `Authenticator enrollment rules for practice_users only`, `status = "INACTIVE"`, `is_oie = true`, `groups_included` holding the id of `okta_group.practice_users`), with `okta_password` and `okta_verify` set to `enroll = "REQUIRED"` and `okta_email` set to `enroll = "NOT_ALLOWED"`.
 - `okta_policy_rule_mfa.practice_mfa_rule` in that policy (name `Practice MFA rule`, `status = "INACTIVE"`, `enroll = "LOGIN"`).
+
+`is_oie = true` because the policy uses Identity Engine authenticators instead of factors.
+
+`okta_password`, `okta_verify` and `okta_email` take a map, not a nested block. Write them with `=`, as in `okta_password = { enroll = "REQUIRED" }`.
 
 Provider pages: [`okta_policy_mfa`](https://github.com/okta/terraform-provider-okta/blob/v8.0.0/docs/resources/policy_mfa.md), [`okta_policy_rule_mfa`](https://github.com/okta/terraform-provider-okta/blob/v8.0.0/docs/resources/policy_rule_mfa.md).
 
-Guard: `status = "INACTIVE"` on both, so Okta applies them to no one, and the policy is scoped to practice_users. This course never activates an MFA policy.
+Guard: both have `status = "INACTIVE"`. Okta applies them to no one. The policy is scoped to practice_users. This course never activates an MFA policy.
 
-Email can't be offered for enrollment when the org keeps it for recovery only, and Okta rejects a policy that leaves no multifactor authenticator enabled.
+The org keeps email for recovery only. Okta rejects a policy with no multifactor authenticator enabled.
 
-Expected plan: `2 to add`. Check: **Security > Authenticators > Enrollment** lists Practice MFA policy, Inactive. Teardown: `2 to destroy`.
+Expected plan: `2 to add`.
+
+Check: **Security > Authenticators > Enrollment** lists Practice MFA policy, Inactive.
+
+Teardown: `2 to destroy`.
 
 <details>
 <summary>Answer</summary>
@@ -247,7 +274,7 @@ This exercise has two phases and its own teardown.
 
 Provider pages: [`okta_policy_profile_enrollment`](https://github.com/okta/terraform-provider-okta/blob/v8.0.0/docs/resources/policy_profile_enrollment.md), [`okta_policy_profile_enrollment_apps`](https://github.com/okta/terraform-provider-okta/blob/v8.0.0/docs/resources/policy_profile_enrollment_apps.md), [`okta_ui_schema`](https://github.com/okta/terraform-provider-okta/blob/v8.0.0/docs/resources/ui_schema.md), [`okta_policy_rule_profile_enrollment`](https://github.com/okta/terraform-provider-okta/blob/v8.0.0/docs/resources/policy_rule_profile_enrollment.md).
 
-Guard: `unknown_user_action = "DENY"` stops self-registration. Until phase 2, the rule keeps Okta's default; the app has no users and its redirect URI is a placeholder.
+Guard: `unknown_user_action = "DENY"` stops self-registration. Until phase 2, the rule keeps Okta's default. The app has no users, and its redirect URI is a placeholder.
 
 Keep `access = "ALLOW"`: Okta refuses `DENY` there once the policy exists. `unknown_user_action = "DENY"` is the setting that turns sign-up off. Deleting the rule resource deletes the rule in Okta, so the teardown uses a `removed` block.
 
@@ -260,9 +287,11 @@ Build:
 - `okta_policy_profile_enrollment_apps.signup_portal_policy`, which puts `okta_app_oauth.signup_portal` on that policy.
 - `okta_ui_schema.signup_form`, a form labeled `Signup form` with button `Submit` and one `First name` field for `#/properties/firstName`.
 
-Expected plan: `4 to add`. Apply it before phase 2: run `terraform apply` and type `yes`. Expected result: `Apply complete! Resources: 4 added, 0 changed, 0 destroyed.`
+Expected plan: `4 to add`.
 
-Do phase 2 right away. Until then, the policy's Catch-all Rule lets anyone who opens Signup Portal register.
+Apply it before phase 2: run `terraform apply` and type `yes`. Expected result: `Apply complete! Resources: 4 added, 0 changed, 0 destroyed.`
+
+**Do phase 2 right away. Until then, the policy's Catch-all Rule lets anyone who opens Signup Portal register.**
 
 <details>
 <summary>Answer, phase 1</summary>
@@ -306,7 +335,7 @@ resource "okta_ui_schema" "signup_form" {
 
 ### Phase 2: adopt the Catch-all Rule
 
-Okta created the policy's Catch-all Rule with the policy and allows only one rule. Without an import block, Terraform tries to create a second rule, and Okta refuses it. Adopt the rule with an import block, as in [Import](../06_import/BASICS.md).
+Okta created the policy's Catch-all Rule with the policy. Okta allows only one rule. Without an import block, Terraform tries to create a second rule, and Okta refuses it. Adopt the rule with an import block, as in [Import](../06_import/BASICS.md).
 
 1. **Find the policy ID.** Run `terraform console`, type `okta_policy_profile_enrollment.signup_portal_policy.id`, then `exit`.
 
@@ -318,7 +347,7 @@ Okta created the policy's Catch-all Rule with the policy and allows only one rul
 
    If you see this instead: a sign-in page, or JSON with an `errorCode`. Check the org name, base URL and policy ID in the address. If it still fails, stop here and use the phase 1 case in [Teardown](#teardown).
 
-3. **Write the code.** Below the phase 1 blocks, copy the `import` block and the `okta_policy_rule_profile_enrollment.signup_portal_catch_all_rule` resource from the answer. The resource's settings must match the rule Okta made. In the import `id`, replace `paste-rule-id-here` with the rule ID from step 2; the policy ID part fills itself in. Check the resource sets `unknown_user_action = "DENY"`.
+3. **Write the code.** Below the phase 1 blocks, copy the `import` block and the `okta_policy_rule_profile_enrollment.signup_portal_catch_all_rule` resource from the answer. The resource's settings must match the rule Okta made. In the import `id`, replace `paste-rule-id-here` with the rule ID from step 2. The policy ID part fills itself in. Check the resource sets `unknown_user_action = "DENY"`.
 
 4. **Preview the import.**
 
@@ -328,11 +357,11 @@ Okta created the policy's Catch-all Rule with the policy and allows only one rul
 
    Expected result: `Plan: 1 to import, 0 to add, 1 to change, 0 to destroy.` The one change is `unknown_user_action`, from `"REGISTER"` to `"DENY"`, which turns sign-up off.
 
-   If you see this instead: a change to a `profile_attributes` block. The resource's attributes differ from the rule's; compare them with the JSON from step 2.
+   If you see this instead: a change to a `profile_attributes` block. The resource's attributes differ from the rule's. Compare them with the JSON from step 2.
 
 5. **Apply.** Run `terraform apply` and type `yes`. Expected result: `Apply complete! Resources: 1 imported, 0 added, 1 changed, 0 destroyed.`
 
-Try next (optional): set `ui_schema_id = okta_ui_schema.signup_form.id` inside `profile_enrollment`, and run `plan`: `1 to change`. Do not apply it; the teardown assumes the rule has no form. Remove the line again before the teardown.
+Try next (optional): set `ui_schema_id = okta_ui_schema.signup_form.id` inside `profile_enrollment`, and run `plan`: `1 to change`. Do not apply it. The teardown assumes the rule has no form. Remove the line again before the teardown.
 
 <details>
 <summary>Answer, phase 2: add below the phase 1 blocks</summary>
@@ -390,9 +419,9 @@ resource "okta_policy_rule_profile_enrollment" "signup_portal_catch_all_rule" {
 
 ### Teardown
 
-If you stopped after phase 1, no rule is in state: use the usual teardown, delete every line below the first line of `practice.tf`, and `plan` shows `4 to destroy`.
+If you stopped after phase 1, no rule is in state. Use the usual teardown: delete every line below the first line of `practice.tf`, and `plan` shows `4 to destroy`.
 
-After phase 2, this teardown differs from the other exercises. Deleting the policy deletes its rule in Okta, so Terraform must stop managing the rule rather than destroy it.
+After phase 2, this teardown differs from the other exercises. Deleting the policy deletes its rule in Okta. Terraform must stop managing the rule rather than destroy it.
 
 1. Replace every line below the first line of `practice.tf` with only:
 

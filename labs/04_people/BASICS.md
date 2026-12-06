@@ -1,6 +1,6 @@
 # People
 
-Start here. This page is the lab: do every step. [EXTRA_PRACTICE.md](EXTRA_PRACTICE.md) is optional and comes after.
+Do every step. [EXTRA_PRACTICE.md](EXTRA_PRACTICE.md) is optional and comes after.
 
 Goal: three staged test users with a department appear under Directory > People, and a group rule puts the Engineering user in dept_engineering.
 
@@ -32,8 +32,14 @@ resource "okta_user" "alex_rivera" {
 
 Write the other two the same way:
 
-- `sam_patel`: Sam Patel, `sam.patel@example.com` as login and email, department `Sales`.
-- `jordan_lee`: Jordan Lee, `jordan.lee@example.com` as login and email, department `Marketing`.
+| Terraform name | Name | Login and email | Department |
+|---|---|---|---|
+| `sam_patel` | Sam Patel | `sam.patel@example.com` | `Sales` |
+| `jordan_lee` | Jordan Lee | `jordan.lee@example.com` | `Marketing` |
+
+- `example.com` is reserved for documentation: no email reaches a real person.
+- Staged users get no activation email: Okta sends it only when a user is activated ([activate users](https://help.okta.com/oie/en-us/content/topics/users-groups-profiles/usgp-activate-user-account.htm)).
+- Three users stay well inside the Integrator Free Plan's limit of 10 active users ([org defaults](https://developer.okta.com/docs/reference/org-defaults/)).
 
 | `okta_user` argument | Required | In the Admin Console |
 |---|---|---|
@@ -44,10 +50,6 @@ Write the other two the same way:
 | `status` | no | Status: `ACTIVE` (the default), `STAGED`, `SUSPENDED` or `DEPROVISIONED` |
 
 See [`okta_user`](https://github.com/okta/terraform-provider-okta/blob/v8.0.0/docs/resources/user.md) for every argument.
-
-- `example.com` is reserved for documentation, so no email reaches a real person.
-- Okta sends the activation email only when a user is activated, so staged users get none ([activate users](https://help.okta.com/oie/en-us/content/topics/users-groups-profiles/usgp-activate-user-account.htm)).
-- Three users stay well inside the Integrator Free Plan's limit of 10 active users ([org defaults](https://developer.okta.com/docs/reference/org-defaults/)).
 
 `group_rules.tf`: the dept_engineering_rule group rule, below the file's first line:
 
@@ -61,7 +63,9 @@ resource "okta_group_rule" "dept_engineering_rule" {
 }
 ```
 
-`okta_group.dept_engineering.id` is a reference: it reads the ID of the dept_engineering group, so Terraform creates the group before the rule. `expression_value` is an Okta Expression Language condition inside an [HCL](../../docs/glossary.md#hcl) string. The quotes around `Engineering` are written `\"` so they do not end the string. For other `user.` attributes, see the [Okta Expression Language reference](https://developer.okta.com/docs/reference/okta-expression-language/).
+- `okta_group.dept_engineering.id` is a reference: it reads the ID of the dept_engineering group. Terraform therefore creates the group before the rule.
+- `expression_value` is an Okta Expression Language condition inside an [HCL](../../docs/glossary.md#hcl) string. For other `user.` attributes, see the [Okta Expression Language reference](https://developer.okta.com/docs/reference/okta-expression-language/).
+- The quotes around `Engineering` are written `\"` so they do not end the string.
 
 | `okta_group_rule` argument | Required | In the Admin Console |
 |---|---|---|
@@ -76,7 +80,9 @@ See [`okta_group_rule`](https://github.com/okta/terraform-provider-okta/blob/v8.
 
 ## Steps
 
-1. **Write the users.** In a text editor, add the three users to `test-tenant/users.tf`. Then, in `test-tenant/`:
+1. **Write the users.** In a text editor, add the three users to `test-tenant/users.tf`.
+
+   Then, in `test-tenant/`, run:
 
    ```
    terraform fmt
@@ -104,7 +110,13 @@ See [`okta_group_rule`](https://github.com/okta/terraform-provider-okta/blob/v8.
 
    If you see this instead: a `403` error. See [If Terraform can't sign in](../01_setup/BASICS.md#if-terraform-cant-sign-in).
 
-4. **Write the rule.** Add the rule to `test-tenant/group_rules.tf`. Then run `terraform fmt`.
+4. **Write the rule.** Add the rule to `test-tenant/group_rules.tf`.
+
+   Then run:
+
+   ```
+   terraform fmt
+   ```
 
    Expected result: no output, or `group_rules.tf` if `fmt` changed its layout.
 
@@ -146,12 +158,12 @@ Compare your files with `answer/` if `plan` differs from the expected result.
 
 ## At work
 
-- Removing an `okta_user` block deactivates and deletes the user in one `apply`, and Okta can't undo a deletion. Deprovision a user first ([deprovision first](../../docs/production.md#deprovision-users-before-you-delete-them)).
-- Deleting a rule, or changing its target group, leaves existing members in the group: `remove_assigned_users` defaults to `false`, and a new `group_assignments` replaces the rule ([provider source](https://github.com/okta/terraform-provider-okta/blob/v8.0.0/okta/services/idaas/resource_okta_group_rule.go)). Removing a rule-managed user from the group by hand adds them to the rule's exceptions ([Okta docs](https://help.okta.com/oie/en-us/content/topics/users-groups-profiles/usgp-create-group-rules.htm)).
+- Removing an `okta_user` block deactivates and deletes the user in one `apply`. Okta can't undo a deletion. Deprovision a user first ([deprovision first](../../docs/production.md#deprovision-users-before-you-delete-them)).
+- Deleting a rule, or changing its target group, leaves existing members in the group. `remove_assigned_users` defaults to `false`. A new `group_assignments` replaces the rule ([provider source](https://github.com/okta/terraform-provider-okta/blob/v8.0.0/okta/services/idaas/resource_okta_group_rule.go)). Removing a rule-managed user from the group by hand adds them to the rule's exceptions ([Okta docs](https://help.okta.com/oie/en-us/content/topics/users-groups-profiles/usgp-create-group-rules.htm)).
 
 ## Extra practice
 
-Optional: [EXTRA_PRACTICE.md](EXTRA_PRACTICE.md) has group memberships and linked objects. Skip it if you like; the next lab does not need it.
+Optional: [EXTRA_PRACTICE.md](EXTRA_PRACTICE.md) has group memberships and linked objects. Skip it if you like. The next lab does not need it.
 
 ## Next lab
 

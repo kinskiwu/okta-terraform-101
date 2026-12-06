@@ -1,6 +1,6 @@
 # Change and delete
 
-Start here. This page is the lab: do every step.
+Do every step.
 
 Goal: you change, replace and delete a group and read each plan symbol, and practice_users is ready for extra practice.
 
@@ -16,7 +16,10 @@ Goal: you change, replace and delete a group and read each plan symbol, and prac
 
 ## What to build
 
-practice_users is an empty group that every extra practice exercise is scoped to. It lives in `groups.tf`, not `practice.tf`, so a teardown never deletes it. You create it, change it and replace it, then create and delete a throwaway group in `practice.tf`. [Read a plan before you apply](../../docs/concepts.md#read-a-plan-before-you-apply) lists every plan symbol this lab shows.
+You create practice_users in `groups.tf`, change it and replace it. Then you create and delete a throwaway group in `practice.tf`.
+
+- practice_users is an empty group that every extra practice exercise is scoped to.
+- A teardown never deletes it: it lives in `groups.tf`, not `practice.tf`.
 
 ## Steps
 
@@ -59,15 +62,19 @@ practice_users is an empty group that every extra practice exercise is scoped to
    }
    ```
 
-   Short on time or stuck? Copy the answer instead of typing the block: `cp ../labs/03_change_and_delete/answer/groups.tf .` It replaces the whole `groups.tf`.
-
    Then run:
 
    ```
    terraform plan
    ```
 
-   Expected result: `okta_group.practice_users will be updated in-place`, with `+ description = "Empty group that extra practice objects are scoped to"` inside it, and `Plan: 0 to add, 1 to change, 0 to destroy.` A `+` inside a `~` block adds an argument that had no value. The group is still updated in place.
+   Expected result:
+
+   - `okta_group.practice_users will be updated in-place`
+   - `+ description = "Empty group that extra practice objects are scoped to"` inside it
+   - `Plan: 0 to add, 1 to change, 0 to destroy.`
+
+   A `+` inside a `~` block adds an argument that had no value. The group is still updated in place.
 
    ```
    terraform apply
@@ -75,15 +82,15 @@ practice_users is an empty group that every extra practice exercise is scoped to
 
    Type `yes` when asked. Expected result: `Apply complete! Resources: 0 added, 1 changed, 0 destroyed.`
 
-   In the Admin Console, open **Directory > Groups > practice_users** and note the ID, the last part of the page URL. Step 5 compares it with the new one.
+   **Note the ID.** In the Admin Console, open **Directory > Groups > practice_users**. The ID is the last part of the page URL. Step 5 compares it with the new one.
 
-4. **Preview a replacement (`-/+`).**
+   Short on time or stuck? Copy the answer instead: `cp ../labs/03_change_and_delete/answer/groups.tf .` It replaces the whole `groups.tf`.
+
+4. **Preview a replacement (`-/+`).** Keep the quotes: they stop PowerShell splitting the argument at the dot, and other terminals accept them.
 
    ```
    terraform plan "-replace=okta_group.practice_users"
    ```
-
-   The quotes keep PowerShell from splitting the argument at the dot. Other terminals accept them too.
 
    Expected result: `okta_group.practice_users will be replaced, as requested`, marked `-/+`, and `Plan: 1 to add, 0 to change, 1 to destroy.`
 
@@ -114,9 +121,19 @@ practice_users is an empty group that every extra practice exercise is scoped to
    }
    ```
 
-   Run `terraform plan`. Expected result: `Plan: 1 to add, 0 to change, 0 to destroy.`
+   Then run:
 
-   Run `terraform apply` and type `yes`. Expected result: `Apply complete! Resources: 1 added, 0 changed, 0 destroyed.`
+   ```
+   terraform plan
+   ```
+
+   Expected result: `Plan: 1 to add, 0 to change, 0 to destroy.`
+
+   ```
+   terraform apply
+   ```
+
+   Type `yes` when asked. Expected result: `Apply complete! Resources: 1 added, 0 changed, 0 destroyed.`
 
 8. **Delete it (`-`).** In `practice.tf`, delete every line below the first line. Then run:
 
@@ -126,9 +143,13 @@ practice_users is an empty group that every extra practice exercise is scoped to
 
    Expected result: `okta_group.practice_teardown will be destroyed`, with `(because okta_group.practice_teardown is not in configuration)`, and `Plan: 0 to add, 0 to change, 1 to destroy.`
 
-   Deleting a block tells Terraform the object should not exist. This time you expect the destroy, so check that the plan destroys exactly one address, `okta_group.practice_teardown`.
+   Check that the plan destroys exactly one address, `okta_group.practice_teardown`.
 
-   If you see this instead: a destroy of any other address, `okta_group.practice_users` included. Stop, do not type `yes`, and restore the lines you deleted.
+   If you see this instead: a destroy of any other address, `okta_group.practice_users` included.
+
+   **Stop. Do not type `yes`.** Restore the lines you deleted.
+
+   Deleting a block tells Terraform the object should not exist. This time you expect the destroy.
 
 9. **Apply the teardown.**
 

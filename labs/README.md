@@ -8,7 +8,9 @@ Each lab folder holds:
 
 - `BASICS.md`: the lab.
 - `EXTRA_PRACTICE.md`, in most labs: optional exercises with less help.
-- `answer/`, in labs that change files: the finished files. The lab step that writes the code ends with the `cp` lines that copy them into [`test-tenant/`](../test-tenant/README.md). Copying an answer is safe, but it replaces your version.
+- `answer/`, in labs that change files: the finished files.
+  - The lab step that writes the code ends with the `cp` lines that copy them into [`test-tenant/`](../test-tenant/README.md).
+  - Copying an answer is safe, but it replaces your version.
 
 | Lab | What you see when it works |
 |---|---|

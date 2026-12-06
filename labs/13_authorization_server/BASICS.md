@@ -1,8 +1,8 @@
 # Authorization server
 
-Start here. This page is the lab: do every step. [EXTRA_PRACTICE.md](EXTRA_PRACTICE.md) is optional and comes after.
+Do every step. [EXTRA_PRACTICE.md](EXTRA_PRACTICE.md) is optional and comes after.
 
-Goal: a custom authorization server, Expense API, with a scope, a claim, a policy and a rule exists, and Terraform refuses to delete the server.
+Goal: Terraform refuses to delete Expense API, a custom authorization server with a scope, a claim, a policy and a rule.
 
 ## New words
 
@@ -16,9 +16,13 @@ Goal: a custom authorization server, Expense API, with a scope, a claim, a polic
 
 ## What to build
 
-An authorization server issues tokens for one API. Its scope, claim, policy and rule are children: each names the server's ID, so Terraform creates the server first. The `lifecycle` block with `prevent_destroy` makes Terraform refuse any plan that would delete the server.
+An authorization server issues tokens for one API. Its scope, claim, policy and rule are children.
 
-`api.tf`: below the first line, add:
+Each child names the server's ID. That reference makes Terraform create the server first.
+
+The `lifecycle` block with `prevent_destroy` makes Terraform refuse any plan that would delete the server.
+
+In `test-tenant/api.tf`, below the first line, add:
 
 ```hcl
 resource "okta_auth_server" "expense_api" {
@@ -73,7 +77,11 @@ The required arguments of each resource, from the provider pages:
 | [`okta_auth_server_policy`](https://github.com/okta/terraform-provider-okta/blob/v8.0.0/docs/resources/auth_server_policy.md) | `auth_server_id`, `client_whitelist`, `description`, `name`, `priority` |
 | [`okta_auth_server_policy_rule`](https://github.com/okta/terraform-provider-okta/blob/v8.0.0/docs/resources/auth_server_policy_rule.md) | `auth_server_id`, `grant_type_whitelist`, `name`, `policy_id`, `priority` |
 
-In the Admin Console, `claim_type = "RESOURCE"` shows in the **Claims** list as **Type** `access`, `client_whitelist = ["ALL_CLIENTS"]` on the policy as **Assigned to clients: All Clients**, and `grant_type_whitelist = ["authorization_code"]` in the rule as the **Authorization Code** grant type.
+In the Admin Console, these values show as:
+
+- `claim_type = "RESOURCE"`: **Type** `access` in the **Claims** list.
+- `client_whitelist = ["ALL_CLIENTS"]`: **Assigned to clients: All Clients** on the policy.
+- `grant_type_whitelist = ["authorization_code"]`: the **Authorization Code** grant type in the rule.
 
 ## Steps
 
@@ -105,7 +113,9 @@ In the Admin Console, `claim_type = "RESOURCE"` shows in the **Claims** list as 
    terraform apply
    ```
 
-   Type `yes` when asked. Expected result: `Apply complete! Resources: 5 added, 0 changed, 0 destroyed.` The output shows `okta_auth_server.expense_api: Creation complete` before the other four start: references set the order, parent first.
+   Type `yes` when asked. Expected result: `Apply complete! Resources: 5 added, 0 changed, 0 destroyed.`
+
+   The output shows `okta_auth_server.expense_api: Creation complete` before the other four start. References set the order: parent first.
 
 4. **Try to delete everything.** `-destroy` plans to delete every object Terraform manages.
 
@@ -117,25 +127,48 @@ In the Admin Console, `claim_type = "RESOURCE"` shows in the **Claims** list as 
 
    Terraform also prints a `Plan:` line with `to destroy` above the error. The error is what matters: it stops the plan.
 
-   If you see this instead: a `Plan:` line and no error. The `lifecycle` block is missing. Do not apply; add the block to `okta_auth_server.expense_api` and run the plan again.
+   If you see this instead: a `Plan:` line and no error. The `lifecycle` block is missing.
 
-5. **Watch the destroy order.** Cut the `okta_auth_server_policy` and `okta_auth_server_policy_rule` blocks out of `api.tf`, with the comment line above the rule, and keep them in a note. Then run:
+   **Do not apply.**
 
-   ```
-   terraform plan
-   ```
+   Add the block to `okta_auth_server.expense_api`, then run the plan again.
 
-   Expected result: `Plan: 0 to add, 0 to change, 2 to destroy.` `prevent_destroy` does not stop this, because it guards only the server. If the count is not 2, stop: do not apply, and compare `api.tf` with the answer. Deleting the server's own block would delete its guard with it, so `prevent_destroy` would not stop that either.
+5. **Watch the destroy order.**
 
-   Run `terraform apply` and type `yes`.
+   - Cut the `okta_auth_server_policy` and `okta_auth_server_policy_rule` blocks out of `api.tf`, with the comment line above the rule.
+   - Keep the cut blocks in a note.
+   - Run:
 
-   Expected result: `Apply complete! Resources: 0 added, 0 changed, 2 destroyed.` Above it, `okta_auth_server_policy_rule.practice_users_rule: Destruction complete` comes before `okta_auth_server_policy.expense_api_policy: Destroying...`: children go first.
+     ```
+     terraform plan
+     ```
 
-6. **Put them back.** Paste the two blocks back into `api.tf`, or copy the answer again. Run `terraform plan`.
+     Expected result: `Plan: 0 to add, 0 to change, 2 to destroy.`
 
-   Expected result: `Plan: 2 to add, 0 to change, 0 to destroy.` Run `terraform apply` and type `yes`. Expected result: `Apply complete! Resources: 2 added, 0 changed, 0 destroyed.`
+     `prevent_destroy` does not stop this, because it guards only the server.
 
-   The guard stays for the rest of the course, so every `plan -destroy` fails until you remove it. [When you're done](../../README.md#when-youre-done) removes it first.
+     **If the count is not 2, stop. Do not apply.** Compare `api.tf` with the answer.
+
+   - Run `terraform apply` and type `yes`.
+
+     Expected result: `Apply complete! Resources: 0 added, 0 changed, 2 destroyed.`
+
+     Above it, `okta_auth_server_policy_rule.practice_users_rule: Destruction complete` comes before `okta_auth_server_policy.expense_api_policy: Destroying...`: children go first.
+
+   Deleting the server's own block would delete its guard with it. `prevent_destroy` would not stop that delete either.
+
+6. **Put them back.**
+
+   - Paste the two blocks back into `api.tf`, or copy the answer again.
+   - Run `terraform plan`.
+
+     Expected result: `Plan: 2 to add, 0 to change, 0 to destroy.`
+
+   - Run `terraform apply` and type `yes`.
+
+     Expected result: `Apply complete! Resources: 2 added, 0 changed, 0 destroyed.`
+
+   The guard stays for the rest of the course. Every `plan -destroy` fails until you remove it. [When you're done](../../README.md#when-youre-done) removes it first.
 
 ## Check
 
@@ -151,7 +184,7 @@ Compare your files with `answer/` if `plan` differs from the expected result.
 
 - Terraform creates a parent before its children, and destroys children before the parent.
 - `prevent_destroy` makes any plan that deletes the object fail.
-- Deleting the whole resource block removes the guard with it, so `prevent_destroy` does not stop that delete.
+- Deleting the whole resource block removes the guard with it. `prevent_destroy` does not stop that delete.
 
 ## At work
 
@@ -160,7 +193,7 @@ Compare your files with `answer/` if `plan` differs from the expected result.
 
 ## Extra practice
 
-Optional: [EXTRA_PRACTICE.md](EXTRA_PRACTICE.md) has a custom admin role and resource set that are never assigned. Skip it if you like; the next lab does not need it.
+Optional: [EXTRA_PRACTICE.md](EXTRA_PRACTICE.md) has a custom admin role and resource set that are never assigned. Skip it if you like. The next lab does not need it.
 
 ## Next lab
 

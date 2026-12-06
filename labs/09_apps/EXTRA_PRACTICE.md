@@ -5,8 +5,12 @@ You finished the basics in [BASICS.md](BASICS.md). This page is optional practic
 ## How every exercise works
 
 - Write the exercise's blocks into `test-tenant/practice.tf`, below its first line. Edit no other file.
-- Do one exercise at a time. To tear it down, delete every line below the first line of `practice.tf`, run `terraform plan` and check it destroys exactly the exercise's count, then run `terraform apply`. One at a time, so the destroy count proves only that exercise goes.
-- Each exercise names only its own blocks, `okta_group.practice_users`, the three test users and the root variables `var.org_name` and `var.base_url`, so its answer works after every later lab.
+- Do one exercise at a time, so the destroy count proves only that exercise goes.
+- To tear an exercise down:
+  1. Delete every line below the first line of `practice.tf`.
+  2. Run `terraform plan`. Check it destroys exactly the exercise's count.
+  3. Run `terraform apply`.
+- Each exercise names only its own blocks, `okta_group.practice_users`, the three test users, `var.org_name` and `var.base_url`.
 - Every scope is already granted from [Setup](../01_setup/BASICS.md).
 
 Each exercise starts from the provider page's Required list. Write those arguments first, then the optional ones the exercise gives.
@@ -30,13 +34,26 @@ digest_algorithm         = "SHA256"
 authn_context_class_ref  = "urn:oasis:names:tc:SAML:2.0:ac:classes:PasswordProtectedTransport"
 ```
 
-`subject_name_id_template` is the one value left. `${...}` in a string inserts a Terraform value, as `"${path.module}/okta.pem"` does in `providers.tf`. Zendesk needs Okta's own template `${user.userName}`, which Terraform would read as its own. Try it: write `subject_name_id_template = "${user.userName}"` and run `terraform validate`. Expected result:
+`subject_name_id_template` is the one value left.
+
+- `${...}` in a string inserts a Terraform value, as `"${path.module}/okta.pem"` does in `providers.tf`.
+- Zendesk needs Okta's own template `${user.userName}`. Terraform would read it as its own.
+
+Try it: write `subject_name_id_template = "${user.userName}"`, then run:
+
+```
+terraform validate
+```
+
+Expected result:
 
 ```
 Error: Reference to undeclared resource
 ```
 
-with `A managed resource "user" "userName" has not been declared in the root module.` Write `$${user.userName}`: the extra `$` passes `${...}` to Okta unchanged ([strings](https://developer.hashicorp.com/terraform/language/expressions/strings)).
+The error also says `A managed resource "user" "userName" has not been declared in the root module.`
+
+Fix: write `$${user.userName}`. The extra `$` passes `${...}` to Okta unchanged ([strings](https://developer.hashicorp.com/terraform/language/expressions/strings)).
 
 | `okta_app_saml` argument | Required | In the Admin Console |
 |---|---|---|
@@ -54,11 +71,15 @@ with `A managed resource "user" "userName" has not been declared in the root mod
 
 Provider pages: [`okta_app_saml`](https://github.com/okta/terraform-provider-okta/blob/v8.0.0/docs/resources/app_saml.md), [`okta_app_group_assignments`](https://github.com/okta/terraform-provider-okta/blob/v8.0.0/docs/resources/app_group_assignments.md).
 
-Guard: the service provider URLs are placeholders on `example.com`, so the app signs no one in to Zendesk, and it is assigned only to practice_users.
+Guard: the service provider URLs are placeholders on `example.com`. The app signs no one in to Zendesk. It is assigned only to practice_users.
 
-If `apply` shows this instead: `You do not have permission to access the feature you are requesting`. Your org lacks the `ADVANCED_SSO` feature flag. Email `dev-inquiries@okta.com` to request it ([`okta_app_saml`](https://github.com/okta/terraform-provider-okta/blob/v8.0.0/docs/resources/app_saml.md)). Until then, skip this exercise: delete every line below the first line of `practice.tf`.
+If `apply` shows this instead: `You do not have permission to access the feature you are requesting`. Your org lacks the `ADVANCED_SSO` feature flag. Email `dev-inquiries@okta.com` to request it. Until then, skip this exercise: delete every line below the first line of `practice.tf`.
 
-Expected plan: `2 to add`. Check: **Applications and Resources > Applications > Zendesk > Sign On** shows SAML 2.0. Teardown: `2 to destroy`.
+Expected plan: `2 to add`.
+
+Check: **Applications and Resources > Applications > Zendesk > Sign On** shows SAML 2.0.
+
+Teardown: `2 to destroy`.
 
 <details>
 <summary>Answer</summary>
@@ -101,7 +122,11 @@ Guard: a link only, assigned to practice_users.
 
 Use `okta_app_group_assignment` or `okta_app_group_assignments` for an app, not both ([At work](BASICS.md#at-work)).
 
-Expected plan: `2 to add`. Check: **Applications and Resources > Applications > Intranet > Assignments** lists practice_users. Teardown: `2 to destroy`.
+Expected plan: `2 to add`.
+
+Check: **Applications and Resources > Applications > Intranet > Assignments** lists practice_users.
+
+Teardown: `2 to destroy`.
 
 <details>
 <summary>Answer</summary>
@@ -132,7 +157,11 @@ Guard: the URL is a placeholder, and no one is assigned.
 
 Only `label` is Required. The other four are Optional, but without them the app cannot fill in the sign-in form.
 
-Expected plan: `1 to add`. Check: **Applications and Resources > Applications > Workday > Sign On** shows Secure Web Authentication. Teardown: `1 to destroy`.
+Expected plan: `1 to add`.
+
+Check: **Applications and Resources > Applications > Workday > Sign On** shows Secure Web Authentication.
+
+Teardown: `1 to destroy`.
 
 <details>
 <summary>Answer</summary>
@@ -159,7 +188,11 @@ Provider page: [`okta_app_basic_auth`](https://github.com/okta/terraform-provide
 
 Guard: the URLs are placeholders, and no one is assigned.
 
-Expected plan: `1 to add`. Check: **Applications and Resources > Applications > Jenkins > Sign On** shows Basic Authentication. Teardown: `1 to destroy`.
+Expected plan: `1 to add`.
+
+Check: **Applications and Resources > Applications > Jenkins > Sign On** shows Basic Authentication.
+
+Teardown: `1 to destroy`.
 
 <details>
 <summary>Answer</summary>
@@ -184,9 +217,13 @@ Provider page: [`okta_app_three_field`](https://github.com/okta/terraform-provid
 
 Guard: the URL is a placeholder, and no one is assigned.
 
-Seven arguments are Required here, against two for a bookmark. The provider page is the only way to know that. The argument names also differ from workday's (`*_selector` here, `*_field` there); take them from the provider page.
+Seven arguments are Required here, against two for a bookmark. The provider page is the only way to know that. The argument names also differ from workday's (`*_selector` here, `*_field` there). Take them from the provider page.
 
-Expected plan: `1 to add`. Try next: change `extra_field_value`, and `plan` shows `1 to change`. Teardown: `1 to destroy`.
+Expected plan: `1 to add`.
+
+Try next: change `extra_field_value`. Then `plan` shows `1 to change`.
+
+Teardown: `1 to destroy`.
 
 <details>
 <summary>Answer</summary>
@@ -211,13 +248,15 @@ Ticket: the design team signs in to Box with credentials Okta replays.
 
 Build `okta_app_auto_login.box` (label `Box`, sign-on URL `https://box.example.com/login`, sign-on redirect URL `https://box.example.com`).
 
-Like workday, Okta signs the user in with a stored username and password, but here the arguments name only the pages, not the form fields.
+Like workday, Okta signs the user in with a stored username and password. Here the arguments name only the pages, not the form fields.
 
 Provider page: [`okta_app_auto_login`](https://github.com/okta/terraform-provider-okta/blob/v8.0.0/docs/resources/app_auto_login.md).
 
 Guard: the URLs are placeholders, and no one is assigned.
 
-Expected plan: `1 to add`. Teardown: `1 to destroy`.
+Expected plan: `1 to add`.
+
+Teardown: `1 to destroy`.
 
 <details>
 <summary>Answer</summary>
@@ -242,7 +281,9 @@ Provider page: [`okta_app_secure_password_store`](https://github.com/okta/terraf
 
 Guard: the URL is a placeholder, no one is assigned, and no password is stored.
 
-Expected plan: `1 to add`. Teardown: `1 to destroy`.
+Expected plan: `1 to add`.
+
+Teardown: `1 to destroy`.
 
 <details>
 <summary>Answer</summary>
@@ -277,7 +318,7 @@ settings = jsonencode({
 })
 ```
 
-Copy `groupFilter` from here, not from the provider page: its example writes `\\\\d`, which sends Okta a literal backslash. Here `\\d` reaches Okta as `\d`.
+Copy `groupFilter` from here, not from the provider page. The page's example writes `\\\\d`, which sends Okta a literal backslash. Here `\\d` reaches Okta as `\d`.
 
 Provider pages: [`okta_app_saml`](https://github.com/okta/terraform-provider-okta/blob/v8.0.0/docs/resources/app_saml.md), [`okta_app_saml_app_settings`](https://github.com/okta/terraform-provider-okta/blob/v8.0.0/docs/resources/app_saml_app_settings.md).
 
@@ -285,7 +326,11 @@ Guard: no AWS account is connected, and no one is assigned.
 
 `$${accountid}` and `$${role}` are Okta templates, escaped as in [zendesk](#zendesk). `settings` is JSON, built with `jsonencode`.
 
-Expected plan: `2 to add`. Check: **Applications and Resources > Applications** lists Amazon Web Services. Teardown: `2 to destroy`.
+Expected plan: `2 to add`.
+
+Check: **Applications and Resources > Applications** lists Amazon Web Services.
+
+Teardown: `2 to destroy`.
 
 <details>
 <summary>Answer</summary>
@@ -315,15 +360,21 @@ resource "okta_app_saml_app_settings" "aws" {
 
 ## expense_portal
 
-Ticket: the in-house Expense Portal is a browser app that needs the user's department in its token. Type `browser` is the app the Admin Console calls a Single-Page Application.
+Ticket: the in-house Expense Portal is a browser app that needs the user's department in its token.
 
 Build `okta_app_oauth.expense_portal` (label `Expense Portal`, type `browser`, grant type `authorization_code`, response type `code`, redirect URI `https://expense-portal.example.com/callback`, `token_endpoint_auth_method = "none"`, `pkce_required = true`) and `okta_app_federated_claim.expense_portal_department` (claim name `department`, expression `user.profile.department`).
+
+Type `browser` is the app the Admin Console calls a Single-Page Application.
 
 Provider pages: [`okta_app_oauth`](https://github.com/okta/terraform-provider-okta/blob/v8.0.0/docs/resources/app_oauth.md), [`okta_app_federated_claim`](https://github.com/okta/terraform-provider-okta/blob/v8.0.0/docs/resources/app_federated_claim.md).
 
 Guard: no one is assigned, and the redirect URI is a placeholder.
 
-Expected plan: `2 to add`. Check: **Applications and Resources > Applications** lists Expense Portal. Teardown: `2 to destroy`.
+Expected plan: `2 to add`.
+
+Check: **Applications and Resources > Applications** lists Expense Portal.
+
+Teardown: `2 to destroy`.
 
 <details>
 <summary>Answer</summary>
@@ -360,13 +411,17 @@ Build:
 
 Provider pages: [`okta_app_oauth`](https://github.com/okta/terraform-provider-okta/blob/v8.0.0/docs/resources/app_oauth.md), [`okta_app_oauth_api_scope`](https://github.com/okta/terraform-provider-okta/blob/v8.0.0/docs/resources/app_oauth_api_scope.md), [`okta_principal_rate_limits`](https://github.com/okta/terraform-provider-okta/blob/v8.0.0/docs/resources/prinicipal_rate_limits.md).
 
-Guard: `omit_secret = true` keeps the secret out of state and no one holds it, so nothing can call as this app. It gets read-only `okta.users.read`.
+Guard: `omit_secret = true` keeps the secret out of state, and no one holds it. Nothing can call as this app. It gets read-only `okta.users.read`.
 
 `issuer` uses `${var.org_name}` and `${var.base_url}`: Terraform's own `${}` from [zendesk](#zendesk), with no extra `$`.
 
 The provider page lists `default_percentage` under Read-Only, but provider 8.0.0 accepts it as an optional argument.
 
-Expected plan: `3 to add`. Check: **Applications and Resources > Applications > Reporting service > Okta API Scopes** shows `okta.users.read` as granted. Teardown: `3 to destroy`.
+Expected plan: `3 to add`.
+
+Check: **Applications and Resources > Applications > Reporting service > Okta API Scopes** shows `okta.users.read` as granted.
+
+Teardown: `3 to destroy`.
 
 <details>
 <summary>Answer</summary>
@@ -411,9 +466,13 @@ Provider pages: [`okta_app_swa`](https://github.com/okta/terraform-provider-okta
 
 Guard: Jordan Lee is a staged test user, and the app is a placeholder.
 
-Okta recommends assigning apps to groups; this exercise assigns one user only to show the resource ([what belongs in Terraform](../../docs/production.md#what-belongs-in-terraform-at-work)).
+Okta recommends assigning apps to groups. This exercise assigns one user only to show the resource ([what belongs in Terraform](../../docs/production.md#what-belongs-in-terraform-at-work)).
 
-Expected plan: `4 to add`. Check: **Applications and Resources > Applications > BambooHR > Assignments** lists Jordan Lee. Teardown: `4 to destroy`.
+Expected plan: `4 to add`.
+
+Check: **Applications and Resources > Applications > BambooHR > Assignments** lists Jordan Lee.
+
+Teardown: `4 to destroy`.
 
 <details>
 <summary>Answer</summary>
