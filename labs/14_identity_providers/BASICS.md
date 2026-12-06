@@ -136,7 +136,7 @@ The tls resources are on HashiCorp's pages: [`tls_private_key`](https://registry
 
 ## Check
 
-In the Admin Console, **Security > Identity Providers** lists Partner SAML IdP as a SAML 2.0 IdP. No rule under **Security > Identity Providers > Routing Rules** names it.
+In the Admin Console, **Security > Identity Providers** lists Partner SAML IdP with the type Saml2. No rule under **Security > Identity Providers > Routing rules** names it.
 
 Compare your files with `answer/` if `plan` differs from the expected result.
 

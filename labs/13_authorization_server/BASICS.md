@@ -73,7 +73,7 @@ The required arguments of each resource, from the provider pages:
 | [`okta_auth_server_policy`](https://github.com/okta/terraform-provider-okta/blob/v8.0.0/docs/resources/auth_server_policy.md) | `auth_server_id`, `client_whitelist`, `description`, `name`, `priority` |
 | [`okta_auth_server_policy_rule`](https://github.com/okta/terraform-provider-okta/blob/v8.0.0/docs/resources/auth_server_policy_rule.md) | `auth_server_id`, `grant_type_whitelist`, `name`, `policy_id`, `priority` |
 
-In the Admin Console, `claim_type = "RESOURCE"` shows as **Include in token type: Access Token**, `client_whitelist = ["ALL_CLIENTS"]` as **Assign to: All clients**, and `grant_type_whitelist = ["authorization_code"]` as the **Authorization Code** grant type.
+In the Admin Console, `claim_type = "RESOURCE"` shows in the **Claims** list as **Type** `access`, `client_whitelist = ["ALL_CLIENTS"]` on the policy as **Assigned to clients: All Clients**, and `grant_type_whitelist = ["authorization_code"]` in the rule as the **Authorization Code** grant type.
 
 ## Steps
 

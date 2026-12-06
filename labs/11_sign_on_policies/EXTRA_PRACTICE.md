@@ -21,7 +21,7 @@ Guard: no app uses the policy, the rule is inactive, and it is scoped to practic
 
 To move single rules into the consolidated resource from the basics, release them with `removed` blocks first, so one policy's rules are never managed by both resource types. Set `priority` explicitly, because the single-rule resource keeps `priority = 0` in state when it is left out ([migration from `okta_app_signon_policy_rule`](https://github.com/okta/terraform-provider-okta/blob/v8.0.0/docs/resources/app_signon_policy_rules.md#migration-from-okta_app_signon_policy_rule)).
 
-Expected plan: `2 to add`. Check: **Security > Authentication Policies > App sign-in** lists Practice policy, with Practice two factor rule shown as Inactive. Teardown: `2 to destroy`.
+Expected plan: `2 to add`. Check: **Security > Authentication Policies > App sign-in policies** lists Practice policy, with Practice two factor rule shown as Inactive. Teardown: `2 to destroy`.
 
 <details>
 <summary>Answer</summary>
