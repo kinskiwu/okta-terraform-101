@@ -292,6 +292,7 @@ Lab decisions:
 - **If you get stuck:** the glossary, the error table link, an issue on the repo, and: remove the org URL, client ID and email addresses from an error before you paste it.
 - **Keep your tenant:** sign in at least once every 90 days ([Tenant](#tenant)).
 - **When you're done:** before the optional `terraform destroy`, keep `terraform.tfvars`, tear down any exercise left in `practice.tf` as its page says, and delete the `prevent_destroy` lifecycle block; then the destroy count, and what it leaves: app_zoom_users, released in Move and remove.
+- **Disclaimer:** for learning in a free test tenant only, not for production; not affiliated with or endorsed by Okta or HashiCorp; no warranty.
 - **License.**
 
 ## Tenant

@@ -87,6 +87,10 @@ Terraform deactivates the three test users, then deletes them. Okta can't undo a
 
 5. Delete the app_zoom_users group yourself under **Directory > Groups**. Terraform stopped tracking it in [Move and remove](labs/07_move_and_remove/BASICS.md). The bulk_import exercise's teardown already deleted app_slack_users and app_github_users.
 
+## Disclaimer
+
+For learning in a free test tenant only, not for production. Not affiliated with or endorsed by Okta or HashiCorp. Provided as is, with no warranty.
+
 ## License
 
 [MIT](LICENSE)
