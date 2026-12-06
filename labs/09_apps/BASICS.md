@@ -43,13 +43,14 @@ Goal: an OpenID Connect (OIDC) web app named Salesforce is assigned to a new gro
   }
   ```
 
+Why the code looks this way:
+
 - The app is not assigned to Everyone.
 - A `data` block only reads. Terraform never changes or deletes the Everyone group.
 - `app_id = ...` is an argument. It has `=` and sets one value.
 - `group { ... }` is a nested block. It has no `=`, and you repeat it once per group.
 - Provider pages list nested blocks under "Nested Schema".
-- The app is a generic OIDC web app named Salesforce. It is not the Okta Integration Network's Salesforce integration.
-- The app signs no one in to Salesforce.
+- The app is a generic OIDC web app named Salesforce, not the Okta Integration Network's Salesforce integration. It signs no one in to Salesforce.
 - `grant_types = ["authorization_code"]` and `response_types = ["code"]` set the authorization code flow. Okta recommends it for web apps ([Okta guide](https://developer.okta.com/docs/guides/implement-grant-type/authcode/main/)).
 - `redirect_uris` is where Okta sends the user back with the code. `localhost` works because the lab runs no real app.
 - Okta generates a client secret for the app. By default the provider stores it in the [state file](../../docs/glossary.md#state-file) in plain text.
@@ -81,7 +82,7 @@ See [`okta_app_oauth`](https://github.com/okta/terraform-provider-okta/blob/v8.0
    terraform fmt
    ```
 
-   Expected result: `fmt` prints the name of each file it reformatted, or nothing if every file was already formatted.
+   Expected result: no output, or the names of the files `fmt` changed.
 
    Short on time or stuck? Copy the answers instead:
 
@@ -123,11 +124,9 @@ See [`okta_app_oauth`](https://github.com/okta/terraform-provider-okta/blob/v8.0
 
    Expected result: the Everyone group's ID in quotes, the same value as `everyone_group_id`, then `"Salesforce"`.
 
-   The console evaluates any expression against your files and state.
+   The console evaluates any expression against your files and state. It changes nothing.
 
-   The console changes nothing.
-
-   If you see this instead: `Reference to undeclared resource` after `okta_group.everyone.id`, with `Did you mean the data resource data.okta_group.everyone?`. The `data.` prefix is missing; Terraform reads data sources as `data.<type>.<name>`.
+   If you see this instead: `Reference to undeclared resource` after `okta_group.everyone.id`, with `Did you mean the data resource data.okta_group.everyone?`. The `data.` prefix is missing. Terraform reads data sources as `data.<type>.<name>`.
 
 ## Check
 
@@ -141,7 +140,7 @@ Compare your files with `answer/` if `plan` differs from the expected result.
 ## What you learned
 
 - A [reference](../../docs/glossary.md#reference) such as `okta_app_oauth.salesforce.id` connects resources and sets the order Terraform creates them in.
-- Nested blocks such as `group {}` repeat once per item; arguments take `=`.
+- Nested blocks such as `group {}` repeat once per item. Arguments take `=`.
 - A data source reads an object Terraform does not manage.
 
 ## At work
@@ -150,7 +149,7 @@ Compare your files with `answer/` if `plan` differs from the expected result.
 
 ## Extra practice
 
-Optional: [EXTRA_PRACTICE.md](EXTRA_PRACTICE.md) has SAML, bookmark, SWA and other app types, an AWS app from the Okta Integration Network, and a service app. Skip it if you like; the next lab does not need it.
+Optional: [EXTRA_PRACTICE.md](EXTRA_PRACTICE.md) has SAML, bookmark, SWA and other app types, an AWS app from the Okta Integration Network, and a service app. Skip it if you like. The next lab does not need it.
 
 ## Next lab
 

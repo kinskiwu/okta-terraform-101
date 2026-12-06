@@ -37,7 +37,7 @@ You create practice_users in `groups.tf`, change it and replace it. Then you cre
    terraform fmt
    ```
 
-   Expected result: no output, or `groups.tf` if `fmt` changed its layout.
+   Expected result: no output, or the names of the files `fmt` changed, such as `groups.tf`.
 
 2. **Create it (`+`).**
 
@@ -62,6 +62,14 @@ You create practice_users in `groups.tf`, change it and replace it. Then you cre
    }
    ```
 
+   Short on time or stuck? Copy the answer instead:
+
+   ```
+   cp ../labs/03_change_and_delete/answer/groups.tf .
+   ```
+
+   It replaces the whole `groups.tf`.
+
    Then run:
 
    ```
@@ -84,8 +92,6 @@ You create practice_users in `groups.tf`, change it and replace it. Then you cre
 
    **Note the ID.** In the Admin Console, open **Directory > Groups > practice_users**. The ID is the last part of the page URL. Step 5 compares it with the new one.
 
-   Short on time or stuck? Copy the answer instead: `cp ../labs/03_change_and_delete/answer/groups.tf .` It replaces the whole `groups.tf`.
-
 4. **Preview a replacement (`-/+`).** Keep the quotes: they stop PowerShell splitting the argument at the dot, and other terminals accept them.
 
    ```
@@ -102,7 +108,9 @@ You create practice_users in `groups.tf`, change it and replace it. Then you cre
    terraform apply "-replace=okta_group.practice_users"
    ```
 
-   Type `yes` when asked. Expected result: `Apply complete! Resources: 1 added, 0 changed, 1 destroyed.` Open **Directory > Groups > practice_users** again: the last part of the page URL is a different ID from the one you noted in step 3.
+   Type `yes` when asked. Expected result: `Apply complete! Resources: 1 added, 0 changed, 1 destroyed.`
+
+   Open **Directory > Groups > practice_users** again. The last part of the page URL is a different ID from the one you noted in step 3.
 
 6. **Check the plan is clean.**
 

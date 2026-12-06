@@ -34,6 +34,8 @@ variable "office_cidr" {
 }
 ```
 
+Why the code looks this way:
+
 - `type` rejects a value of the wrong kind.
 - `description` shows when Terraform asks you for a value.
 - `validation` checks the value before any change ([custom validation rules](https://developer.hashicorp.com/terraform/language/block/variable#validation)).
@@ -74,7 +76,7 @@ See [`okta_network_zone`](https://github.com/okta/terraform-provider-okta/blob/v
    terraform fmt
    ```
 
-   Expected result: `fmt` prints the name of each file it reformatted, or nothing if every file was already formatted.
+   Expected result: no output, or the names of the files `fmt` changed.
 
    Short on time or stuck? Copy the answers instead:
 
@@ -99,7 +101,7 @@ See [`okta_network_zone`](https://github.com/okta/terraform-provider-okta/blob/v
 
    Expected result: `Plan: 1 to add, 0 to change, 0 to destroy.`
 
-   If you see this instead: a prompt `var.office_cidr` asking for a value. `terraform.tfvars` has no `office_cidr` line: you skipped step 2. Press Ctrl+C and do step 2.
+   If you see this instead: a prompt `var.office_cidr` asking for a value. `terraform.tfvars` has no `office_cidr` line. Press Ctrl+C and do step 2.
 
 4. **Create the zone.**
 
@@ -115,7 +117,11 @@ See [`okta_network_zone`](https://github.com/okta/terraform-provider-okta/blob/v
    terraform plan -var "office_cidr=198.51.100.0/24"
    ```
 
-   Expected result: `~ gateways` and `Plan: 0 to add, 1 to change, 0 to destroy.` Do not apply. `-var` beats `terraform.tfvars` for that run only.
+   Expected result: `~ gateways` and `Plan: 0 to add, 1 to change, 0 to destroy.`
+
+   **Do not apply.**
+
+   `-var` beats `terraform.tfvars` for that run only.
 
 6. **Try a bad value.** The range below has no `/24`, so it is not in CIDR form.
 
@@ -152,7 +158,7 @@ Compare your files with `answer/` if `plan` differs from the expected result.
 
 ## Extra practice
 
-Optional: [EXTRA_PRACTICE.md](EXTRA_PRACTICE.md) has a shared-login app with a sensitive variable, a trusted origin, behavior detections, hooks and device assurance policies. Skip it if you like; the next lab does not need it.
+Optional: [EXTRA_PRACTICE.md](EXTRA_PRACTICE.md) has a shared-login app with a sensitive variable, a trusted origin, behavior detections, hooks and device assurance policies. Skip it if you like. The next lab does not need it.
 
 ## Next lab
 

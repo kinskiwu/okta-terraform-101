@@ -18,10 +18,6 @@ Goal: Terraform refuses to delete Expense API, a custom authorization server wit
 
 An authorization server issues tokens for one API. Its scope, claim, policy and rule are children.
 
-Each child names the server's ID. That reference makes Terraform create the server first.
-
-The `lifecycle` block with `prevent_destroy` makes Terraform refuse any plan that would delete the server.
-
 In `test-tenant/api.tf`, below the first line, add:
 
 ```hcl
@@ -67,6 +63,10 @@ resource "okta_auth_server_policy_rule" "practice_users_rule" {
 }
 ```
 
+Why the code looks this way:
+
+- Each child names the server's ID. That reference makes Terraform create the server first.
+
 The required arguments of each resource, from the provider pages:
 
 | Resource | Required arguments |
@@ -91,7 +91,7 @@ In the Admin Console, these values show as:
    terraform fmt
    ```
 
-   Expected result: `fmt` prints the name of each file it reformatted, or nothing if every file was already formatted.
+   Expected result: no output, or the names of the files `fmt` changed.
 
    Short on time or stuck? Copy the answer instead:
 
@@ -147,15 +147,13 @@ In the Admin Console, these values show as:
 
      `prevent_destroy` does not stop this, because it guards only the server.
 
-     **If the count is not 2, stop. Do not apply.** Compare `api.tf` with the answer.
+     **If the count is not 2, stop. Do not apply.**
 
-   - Run `terraform apply` and type `yes`.
+     Compare `api.tf` with the answer.
 
-     Expected result: `Apply complete! Resources: 0 added, 0 changed, 2 destroyed.`
+   - Run `terraform apply`. Type `yes` when asked. Expected result: `Apply complete! Resources: 0 added, 0 changed, 2 destroyed.`
 
      Above it, `okta_auth_server_policy_rule.practice_users_rule: Destruction complete` comes before `okta_auth_server_policy.expense_api_policy: Destroying...`: children go first.
-
-   Deleting the server's own block would delete its guard with it. `prevent_destroy` would not stop that delete either.
 
 6. **Put them back.**
 
@@ -164,9 +162,7 @@ In the Admin Console, these values show as:
 
      Expected result: `Plan: 2 to add, 0 to change, 0 to destroy.`
 
-   - Run `terraform apply` and type `yes`.
-
-     Expected result: `Apply complete! Resources: 2 added, 0 changed, 0 destroyed.`
+   - Run `terraform apply`. Type `yes` when asked. Expected result: `Apply complete! Resources: 2 added, 0 changed, 0 destroyed.`
 
    The guard stays for the rest of the course. Every `plan -destroy` fails until you remove it. [When you're done](../../README.md#when-youre-done) removes it first.
 

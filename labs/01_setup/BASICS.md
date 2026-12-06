@@ -19,9 +19,9 @@ Goal: `terraform plan` in `test-tenant/` reads your configuration and reports no
 
 1. **Fork this repo on GitHub, and clone your fork.**
 
-   1. On GitHub, click **Fork** on this repo's page.
+   A fork of a public repo is always public ([GitHub docs](https://docs.github.com/en/pull-requests/reference/forks)). For private work, skip the fork and download the ZIP instead (**Code > Download ZIP**). Move the unzipped `okta-terraform-101-main` folder to your home folder.
 
-      A fork of a public repo is always public ([GitHub docs](https://docs.github.com/en/pull-requests/reference/forks)). For private work, skip the fork and download the ZIP instead (**Code > Download ZIP**). Move the unzipped `okta-terraform-101-main` folder to your home folder.
+   1. On GitHub, click **Fork** on this repo's page.
    2. Install [git](https://git-scm.com/downloads). Open a terminal (see You need) and run:
 
       ```
@@ -55,16 +55,16 @@ Goal: `terraform plan` in `test-tenant/` reads your configuration and reports no
 
 4. **Create the Terraform service app.** Terraform signs in as this [service app](../../docs/glossary.md#service-app). In the Admin Console:
 
-   1. Open **Applications and Resources > Applications**. Click **Create App Integration**, select **API Services**, and click **Next**. Not on an Integrator Free Plan org? The path is **Create App Integration > Classic experience**.
-   2. Name it `Terraform` and click **Save**.
-   3. On the **General** tab, in **Client Credentials**, click **Edit** and select **Public key / Private key**.
-   4. Click **Add key**, then **Generate new key**. In **Private key**, click **PEM**. Okta shows the [private key](../../docs/glossary.md#private-key) only once. Do not click **Done** yet.
+   1. Open **Applications and Resources > Applications**. Click **Create App Integration**. Select **API Services**. Click **Next**. Not on an Integrator Free Plan org? The path is **Create App Integration > Classic experience**.
+   2. Name it `Terraform`. Click **Save**.
+   3. On the **General** tab, in **Client Credentials**, click **Edit**. Select **Public key / Private key**.
+   4. Click **Add key**. Click **Generate new key**. In **Private key**, click **PEM**. Okta shows the [private key](../../docs/glossary.md#private-key) only once. Do not click **Done** yet.
    5. **Save the private key before you close the dialog.** In a plain-text editor, paste the whole key, from the `-----BEGIN` line to the `-----END` line. Save it as `okta.pem` in the `test-tenant/` folder of your copy of the repo.
 
-      Keep this dialog open. Do step 5 now: it checks the file and has tips for TextEdit and Notepad. Then come back to sub-step 6.
-   6. Click **Done**, **Save**, and then **Save** again.
+      Step 5 checks the file and has tips for TextEdit and Notepad.
+   6. Click **Done**. Click **Save**. Click **Save** again.
    7. In a text editor, open `test-tenant/providers.tf` in your copy of the repo. Find the `scopes` list: 23 scopes in all. On the **Okta API Scopes** tab, click **Grant** next to every [scope](../../docs/glossary.md#scope) in that list. Confirm with **Grant Scope** if asked. Each `.manage` scope includes read access.
-   8. On the **Admin roles** tab, click **Edit assignments**, then **Add assignment**. Select the role **Super Administrator** and click **Save Changes**.
+   8. On the **Admin roles** tab, click **Edit assignments**. Click **Add assignment**. Select the role **Super Administrator**. Click **Save Changes**.
 
       Organization Administrator cannot manage the app sign-on policies that [Sign-on policies](../11_sign_on_policies/BASICS.md) creates ([admin role comparison](https://help.okta.com/oie/en-us/content/topics/security/administrators-admin-comparison.htm)). Granting scopes also needs Super Administrator. The account that created the tenant has it.
 
@@ -140,7 +140,7 @@ Goal: `terraform plan` in `test-tenant/` reads your configuration and reports no
     ls
     ```
 
-    Expected result: `fmt` prints nothing, or `terraform.tfvars` if it changed that file's layout. `ls` lists `okta.pem` and `terraform.tfvars` next to the 14 `.tf` files and `README.md`. PowerShell also lists `.terraform.lock.hcl`.
+    Expected result: no output, or the names of the files `fmt` changed, such as `terraform.tfvars`. `ls` lists `okta.pem` and `terraform.tfvars` next to the 14 `.tf` files and `README.md`. PowerShell also lists `.terraform.lock.hcl`.
 
 11. **Download the provider.**
 

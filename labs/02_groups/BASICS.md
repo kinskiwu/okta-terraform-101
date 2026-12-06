@@ -51,7 +51,7 @@ See [`okta_group`](https://github.com/okta/terraform-provider-okta/blob/v8.0.0/d
    terraform fmt
    ```
 
-   Expected result: no output, or `groups.tf` if `fmt` changed its layout.
+   Expected result: no output, or the names of the files `fmt` changed, such as `groups.tf`.
 
    If you see this instead: `Invalid multi-line string`, `Unclosed configuration block` or `Invalid character`. A quote or brace is missing or extra. Compare the block with What to build.
 
@@ -98,7 +98,7 @@ See [`okta_group`](https://github.com/okta/terraform-provider-okta/blob/v8.0.0/d
 
    To see that ID in the Admin Console, open **Directory > Groups > dept_it**. The last part of the page URL is the same `id`.
 
-   `apply` wrote `terraform.tfstate`, the state file: Terraform's record of which Okta object each resource is. Without it, Terraform would create the group again.
+   `apply` wrote `terraform.tfstate`, the state file: Terraform's record of which Okta object each resource is. Without it, Terraform would create the group again. The provider version comes from the [lock file](../../docs/glossary.md#lock-file), as in [Setup](../01_setup/BASICS.md) step 7.
 
 7. **Write three more groups and the output.** In `groups.tf`, keep dept_it as it is and add three blocks below it:
 
@@ -141,12 +141,14 @@ See [`okta_group`](https://github.com/okta/terraform-provider-okta/blob/v8.0.0/d
 
    Expected result: no output, or the names of the files `fmt` changed.
 
-   Short on time or stuck? Copy the answers instead, from `test-tenant/`, then run `terraform fmt`. Each copy replaces the whole file, dept_it included:
+   Short on time or stuck? Copy the answers instead:
 
    ```
    cp ../labs/02_groups/answer/groups.tf .
    cp ../labs/02_groups/answer/outputs.tf .
    ```
+
+   Run the copies from `test-tenant/`. Each copy replaces the whole file, dept_it included. Then run `terraform fmt`.
 
 8. **Preview the change.**
 

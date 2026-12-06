@@ -45,6 +45,8 @@ resource "okta_theme" "partner_portal" {
 }
 ```
 
+Why the code looks this way:
+
 - Okta makes one theme with every brand. `okta_theme` takes over that theme instead of creating one. The theme API only reads and updates, which makes `theme_id` required in practice.
 - The data source `okta_themes` reads the brand's themes to find that ID.
 - `data.okta_themes.partner_portal.themes` is a set ("Set of Object" on the provider page). A set has no order, so `[0]` fails on it. [tolist](https://developer.hashicorp.com/terraform/language/functions/tolist) turns it into a list, and `[0]` takes the first item, the only one the brand has.
@@ -67,7 +69,7 @@ See [`okta_brand`](https://github.com/okta/terraform-provider-okta/blob/v8.0.0/d
    terraform fmt
    ```
 
-   Expected result: `fmt` prints the name of each file it reformatted, or nothing if every file was already formatted.
+   Expected result: no output, or the names of the files `fmt` changed.
 
    Short on time or stuck? Copy the answer instead:
 
@@ -136,7 +138,7 @@ Compare your files with `answer/` if `plan` differs from the expected result.
 
 ## Extra practice
 
-Optional: [EXTRA_PRACTICE.md](EXTRA_PRACTICE.md) has a preview and a customized sign-in page on a brand of their own. Skip it if you like; the next lab does not need it.
+Optional: [EXTRA_PRACTICE.md](EXTRA_PRACTICE.md) has a preview and a customized sign-in page on a brand of their own. Skip it if you like. The next lab does not need it.
 
 ## Next lab
 

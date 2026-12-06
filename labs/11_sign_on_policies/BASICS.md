@@ -24,6 +24,8 @@ Goal: Salesforce uses its own app sign-on policy with two ordered rules, and the
 
 [Which Okta policy applies](../../docs/concepts.md#which-okta-policy-applies) explains how app sign-on policies relate to the default policy.
 
+Why the code looks this way:
+
 - `okta_app_signon_policy_rules` holds every rule of the policy and applies them as one unit ([Okta guide](https://developer.okta.com/docs/guides/terraform-migrate-consolidated-app-sign-on-policy-rules/main/)).
 - Okta checks the rule with the lowest `priority` number first, whatever the order of the `rule` blocks in the file. Set it on every rule: without one, Okta assigns a number and can shift it when rules change ([Priority Behavior](https://github.com/okta/terraform-provider-okta/blob/v8.0.0/docs/resources/app_signon_policy_rules.md#priority-behavior)).
 - Every policy has a built-in Catch-all Rule at priority 99 ([provider docs](https://github.com/okta/terraform-provider-okta/blob/v8.0.0/docs/resources/app_signon_policy_rules.md)).
@@ -49,6 +51,8 @@ See [`okta_app_signon_policy`](https://github.com/okta/terraform-provider-okta/b
 
 `apps.tf`: in the Salesforce app block, after `omit_secret` and before `lifecycle`, add one line, `authentication_policy = okta_app_signon_policy.salesforce_policy.id`.
 
+Why the line is safe:
+
 - The line attaches the policy to Salesforce only ([`okta_app_oauth`](https://github.com/okta/terraform-provider-okta/blob/v8.0.0/docs/resources/app_oauth.md)).
 - This is safe: only Salesforce uses the policy. dept_engineering and dept_sales hold only staged users, who cannot sign in.
 
@@ -60,7 +64,7 @@ See [`okta_app_signon_policy`](https://github.com/okta/terraform-provider-okta/b
    terraform fmt
    ```
 
-   Expected result: `fmt` prints the name of each file it reformatted, or nothing if every file was already formatted.
+   Expected result: no output, or the names of the files `fmt` changed.
 
    Short on time or stuck? Copy the answers instead:
 
@@ -89,7 +93,7 @@ See [`okta_app_signon_policy`](https://github.com/okta/terraform-provider-okta/b
 
 ## Check
 
-Check in the Admin Console only: `@example.com` users cannot sign in. Open **Security > Authentication Policies > App sign-in policies > Salesforce policy**.
+Check in the Admin Console only. The `@example.com` test users cannot sign in to try it. Open **Security > Authentication Policies > App sign-in policies > Salesforce policy**.
 
 - The sign-in rules read, top to bottom: Engineering two factor rule, Sales one factor rule, Catch-all Rule.
 - A second list, which starts "After device signals are collected, determine how users can identify themselves", holds only its own Catch-all Rule. Okta manages that list. This lab does not change it.
@@ -111,7 +115,7 @@ Compare your files with `answer/` if `plan` differs from the expected result.
 
 ## Extra practice
 
-Optional: [EXTRA_PRACTICE.md](EXTRA_PRACTICE.md) has one app sign-on rule and three more policy types, scoped to reach no one. Skip it if you like; the next lab does not need it.
+Optional: [EXTRA_PRACTICE.md](EXTRA_PRACTICE.md) has a single app sign-on rule, a global session policy, an MFA enrollment policy and a profile enrollment policy, all scoped so they reach no one. Skip it if you like. The next lab does not need it.
 
 ## Next lab
 
