@@ -5,5 +5,5 @@ resource "okta_group_rule" "dept_engineering_rule" {
   status            = "ACTIVE"
   group_assignments = [okta_group.dept_engineering.id]
   expression_type   = "urn:okta:expression:1.0"
-  expression_value  = "user.department == \"Engineering\""
+  expression_value  = "String.toLowerCase(user.department) == \"engineering\""
 }

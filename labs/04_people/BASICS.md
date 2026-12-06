@@ -61,7 +61,7 @@ resource "okta_group_rule" "dept_engineering_rule" {
   status            = "ACTIVE"
   group_assignments = [okta_group.dept_engineering.id]
   expression_type   = "urn:okta:expression:1.0"
-  expression_value  = "user.department == \"Engineering\""
+  expression_value  = "String.toLowerCase(user.department) == \"engineering\""
 }
 ```
 
@@ -69,7 +69,8 @@ Why the code looks this way:
 
 - `okta_group.dept_engineering.id` is a reference: it reads the ID of the dept_engineering group. Terraform therefore creates the group before the rule.
 - `expression_value` is an Okta Expression Language condition inside an [HCL](../../docs/glossary.md#hcl) string. For other `user.` attributes, see the [Okta Expression Language reference](https://developer.okta.com/docs/reference/okta-expression-language/).
-- The quotes around `Engineering` are written `\"` so they do not end the string.
+- `String.toLowerCase` lowercases the department before the match. `Engineering`, `engineering` and `ENGINEERING` all match.
+- The quotes around `engineering` are written `\"` so they do not end the string.
 
 | `okta_group_rule` argument | Required | In the Admin Console |
 |---|---|---|
@@ -128,7 +129,7 @@ See [`okta_group_rule`](https://github.com/okta/terraform-provider-okta/blob/v8.
 
    Expected result: no output, or the names of the files `fmt` changed, such as `group_rules.tf`.
 
-   If you see this instead: an error at the `expression_value` line, such as `Missing newline after argument`. A `\"` around `Engineering` is missing its backslash. Compare the line with What to build.
+   If you see this instead: an error at the `expression_value` line, such as `Missing newline after argument`. A `\"` around `engineering` is missing its backslash. Compare the line with What to build.
 
    Short on time or stuck? Copy the answer instead:
 
