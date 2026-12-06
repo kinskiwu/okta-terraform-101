@@ -351,7 +351,7 @@ Lab decisions:
 
 - Semantic Versioning, MAJOR.MINOR.PATCH ([semver.org](https://semver.org/)), with "breaking" judged from a learner partway through the course.
 - **MAJOR:** a learner partway through breaks: lab order, folder or file names change, answer files no longer stack, or tenant setup (scopes, role) changes; or a provider major version changes answer files.
-- **MINOR:** additions that break no one: a new extra practice exercise, a new optional lab at the end, a new doc.
+- **MINOR:** changes that break no one: a new extra practice exercise, a new optional lab at the end or the removal of one, a new doc.
 - **PATCH:** typos, wrong expected counts, broken links, clearer wording.
 - **Release flow for a MAJOR:** merge its stacked PRs in one sitting; tag `vX.0.0-rc.1` as a GitHub pre-release; the owner runs the labs live; fixes ship as `rc.2` and on; tag `vX.0.0` and publish the release after a clean run.
 - **Release notes:** what the course is, the lab list, what changed, and which tag to stay on if partway through. Links point at the tag (`blob/vX.Y.Z/...`). No CHANGELOG file.
