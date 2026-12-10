@@ -1,8 +1,12 @@
 # Okta Terraform 101
 
-When I started managing Okta with Terraform, I couldn't find much written for beginners. So I made the labs I wish I'd had.
+When I was learning how to manage Okta with Terraform, I couldn't find much written for beginners. So I made the labs I wish I'd had.
 
 They're for Okta admins who know their way around the Admin Console. Each lab takes a change you'd normally click through in the console and makes it with [Terraform](docs/glossary.md#terraform) instead, in your own free Okta tenant.
+
+I made a video to walk you through the repo and one lab.
+
+https://github.com/user-attachments/assets/1f12657b-74be-4b37-b361-2a154d83987c
 
 ## Start here
 
