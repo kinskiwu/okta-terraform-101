@@ -41,6 +41,13 @@ Each lab page tells you what to write in `test-tenant/`. Labs that change files 
 - **Ask a coding agent to tutor you.** Open the repo folder in Claude Code or Codex and say "teach me the next lab".
 - **Copy the answer and read it** if you're short on time.
 
+<details>
+<summary>Watch: working on a lab in the Claude desktop app (1 min)</summary>
+
+https://github.com/user-attachments/assets/0403b050-9a21-4a52-96ed-d3a223bdc4ad
+
+</details>
+
 When a lab links to a section of [concepts](docs/concepts.md), read that section before you go on. The [lab list](labs/README.md) gives the order and what each lab folder holds.
 
 ## What you'll learn
