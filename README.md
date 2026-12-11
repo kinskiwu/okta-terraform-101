@@ -100,7 +100,7 @@ Terraform deactivates the three test users, then deletes them. Okta can't undo a
 
 ## Disclaimer
 
-For learning in a free test tenant only, not for production. Not affiliated with or endorsed by Okta or HashiCorp. Provided as is, with no warranty.
+For learning in a free test tenant only, not for production. Not affiliated with or endorsed by Okta, HashiCorp or Anthropic. Provided as is, with no warranty.
 
 ## License
 
