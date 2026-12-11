@@ -78,6 +78,9 @@ To delete everything the labs made, work in `test-tenant/`. Keep `terraform.tfva
 
 Terraform deactivates the three test users, then deletes them. Okta can't undo a user deletion ([Okta docs](https://help.okta.com/oie/en-us/content/topics/users-groups-profiles/usgp-deactivate-user-account.htm)), so never run `terraform destroy` in a folder that manages real users.
 
+<details>
+<summary>Show the teardown steps</summary>
+
 1. Tear down any exercise still in `practice.tf`, as its page says, so that `destroy` deletes only what the labs made. Most exercises tear down when you delete every line below the first line of `practice.tf`, run `terraform plan`, check the destroy count, and run `terraform apply`. The profile_enrollment exercise in Sign-on policies extra practice uses a [removed block](docs/glossary.md#removed-block) instead. Afterwards, `practice.tf` holds only its first line.
 
 2. Open `api.tf` and delete the [lifecycle block](docs/glossary.md#lifecycle-block) that holds `prevent_destroy`. Save the file. Otherwise `destroy` stops with `Instance cannot be destroyed`.
@@ -97,6 +100,8 @@ Terraform deactivates the three test users, then deletes them. Okta can't undo a
    You should see `Destroy complete! Resources: 27 destroyed.`
 
 5. Delete the app_zoom_users group yourself under **Directory > Groups**. Terraform stopped tracking it in [Move and remove](labs/07_move_and_remove/BASICS.md). The bulk_import exercise's teardown already deleted app_slack_users and app_github_users.
+
+</details>
 
 ## Disclaimer
 
