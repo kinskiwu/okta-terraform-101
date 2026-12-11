@@ -42,7 +42,7 @@ Each lab page tells you what to write in `test-tenant/`. Labs that change files 
 - **Copy the answer and read it** if you're short on time.
 
 <details>
-<summary>Watch: working on a lab in the Claude desktop app (1 min)</summary>
+<summary>Watch: working on a lab in the Claude desktop app</summary>
 
 https://github.com/user-attachments/assets/0403b050-9a21-4a52-96ed-d3a223bdc4ad
 
