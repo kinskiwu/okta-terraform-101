@@ -4,11 +4,7 @@ Each lab links to the section it needs.
 
 ## Desired state, not a script
 
-Your `.tf` files describe how Okta should end up, not the steps to get there ([What is Terraform?](https://developer.hashicorp.com/terraform/intro)). On each `plan`, Terraform compares your files, its [state file](glossary.md#state-file) and Okta, then `apply` changes only the difference. So:
-
-- An Admin Console edit to a managed object is [drift](glossary.md#drift). The next `apply` puts it back.
-- Removing a block means the object should not exist. The next `apply` deletes it.
-- Running `apply` twice in a row changes nothing the second time.
+Your `.tf` files describe how Okta should end up, not the steps to get there ([What is Terraform?](https://developer.hashicorp.com/terraform/intro)). On each `plan`, Terraform compares your files, its [state file](glossary.md#state-file) and Okta, then `apply` changes only the difference. An Admin Console edit to a managed object is [drift](glossary.md#drift).
 
 ## Read a plan before you apply
 
@@ -32,15 +28,15 @@ In Okta, a replacement is a new object with a new ID, so anything set up outside
 
 - **Deleting a resource block** plans a destroy of its object.
 - **Removing a `for_each` key** plans a destroy of the object that key made ([for_each](https://developer.hashicorp.com/terraform/language/meta-arguments/for_each)).
-- **Renaming a resource block**, such as `okta_group.dept_sales` to `okta_group.sales`, changes the object's [resource address](glossary.md#resource-address), so Terraform plans to delete the object and create a new one with a new ID. A [moved block](glossary.md#moved-block) turns that into a move ([moved](https://developer.hashicorp.com/terraform/language/block/moved)).
-- **`prevent_destroy`** in a `lifecycle` block does not help when you delete the block itself: the setting goes with it ([lifecycle](https://developer.hashicorp.com/terraform/language/meta-arguments/lifecycle)). [Authorization server](../labs/13_authorization_server/BASICS.md) sets it.
+- **Renaming a resource block**, such as `okta_group.dept_sales` to `okta_group.sales`, changes the object's [resource address](glossary.md#resource-address), so Terraform plans a delete and a create. A [moved block](glossary.md#moved-block) turns that into a move ([moved](https://developer.hashicorp.com/terraform/language/block/moved)).
+- **A [`lifecycle` block](glossary.md#lifecycle-block)** with `prevent_destroy` goes with the block when you delete it ([lifecycle](https://developer.hashicorp.com/terraform/language/meta-arguments/lifecycle)).
 - **Users** are deleted for good: Okta can't undo a user deletion (see [destroy](glossary.md#destroy)).
 
 ## When something goes wrong
 
 - **An apply fails partway.** Terraform records what finished in the state file and does not roll back the rest ([HashiCorp apply tutorial](https://developer.hashicorp.com/terraform/tutorials/cli/apply)). Run `plan` again and apply what it shows.
 - **The state file is lost.** Terraform no longer knows the objects exist, so it plans to create them again ([Purpose of state](https://developer.hashicorp.com/terraform/language/state/purpose)). Bring each one back under Terraform with an [import block](glossary.md#import-block), as in the [Import](../labs/06_import/BASICS.md) lab.
-- **You want to undo a change.** Terraform has no undo command. Change the code back, then run `plan` and `apply`. Objects that were deleted and created again get new IDs. Deleted users can't come back.
+- **You want to undo a change.** Terraform has no undo command. Change the code back, then run `plan` and `apply`. Objects that were deleted and created again get new IDs.
 
 ## Which Okta policy applies
 
