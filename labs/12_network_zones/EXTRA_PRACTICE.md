@@ -24,7 +24,7 @@ Then add this to `terraform.tfvars`, on its own line, once:
 linkedin_shared_password = "practice-only-not-a-real-password"
 ```
 
-Provider page: [`okta_app_shared_credentials`](https://github.com/okta/terraform-provider-okta/blob/v8.0.0/docs/resources/app_shared_credentials.md), and [sensitive variables](https://developer.hashicorp.com/terraform/language/block/variable#sensitive).
+Provider page: [`okta_app_shared_credentials`](https://registry.terraform.io/providers/okta/okta/8.0.0/docs/resources/app_shared_credentials), and [sensitive variables](https://developer.hashicorp.com/terraform/language/block/variable#sensitive).
 
 Guard: the URL and password are placeholders, and no one is assigned the app.
 
@@ -65,7 +65,7 @@ Ticket: a partner portal will call Okta from its own web address.
 
 Build `okta_trusted_origin.partner_portal` (name `partner_portal`, origin `https://partner-portal.example.com`) with one `scopes` block whose `type` is `CORS`. `scopes` is a block ([Apps](../09_apps/BASICS.md)).
 
-Provider page: [`okta_trusted_origin`](https://github.com/okta/terraform-provider-okta/blob/v8.0.0/docs/resources/trusted_origin.md).
+Provider page: [`okta_trusted_origin`](https://registry.terraform.io/providers/okta/okta/8.0.0/docs/resources/trusted_origin).
 
 Guard: no web page calls Okta from this address.
 
@@ -102,7 +102,7 @@ Build four behavior detections, each with a `settings` block:
 - `okta_behavior_anomalous_device.unfamiliar_device` (`max_events_used_for_evaluation = 20`)
 - `okta_behavior_velocity.impossible_travel` (`velocity_kph = 805`)
 
-Provider page: [`okta_behavior_velocity`](https://github.com/okta/terraform-provider-okta/blob/v8.0.0/docs/resources/behavior_velocity.md). The other three follow the same shape. Each also needs `name`, equal to its Terraform name, and `type`: `ANOMALOUS_LOCATION`, `ANOMALOUS_IP`, `ANOMALOUS_DEVICE` or `VELOCITY`.
+Provider page: [`okta_behavior_velocity`](https://registry.terraform.io/providers/okta/okta/8.0.0/docs/resources/behavior_velocity). The other three follow the same shape. Each also needs `name`, equal to its Terraform name, and `type`: `ANOMALOUS_LOCATION`, `ANOMALOUS_IP`, `ANOMALOUS_DEVICE` or `VELOCITY`.
 
 Guard: no policy rule uses them, so nothing acts on what they detect.
 
@@ -170,7 +170,7 @@ Build these, each with `name` equal to its label:
 
 Okta refuses some placeholder hosts, such as `hooks.example.com`, with `Invalid URL provided`.
 
-Provider pages: [`okta_hook_key`](https://github.com/okta/terraform-provider-okta/blob/v8.0.0/docs/resources/hook_key.md), [`okta_inline_hook`](https://github.com/okta/terraform-provider-okta/blob/v8.0.0/docs/resources/inline_hook.md), [`okta_event_hook`](https://github.com/okta/terraform-provider-okta/blob/v8.0.0/docs/resources/event_hook.md).
+Provider pages: [`okta_hook_key`](https://registry.terraform.io/providers/okta/okta/8.0.0/docs/resources/hook_key), [`okta_inline_hook`](https://registry.terraform.io/providers/okta/okta/8.0.0/docs/resources/inline_hook), [`okta_event_hook`](https://registry.terraform.io/providers/okta/okta/8.0.0/docs/resources/event_hook).
 
 Guard: Okta sends no events until an event hook is verified, and this exercise never verifies it. Nothing in Okta calls the inline hook.
 
@@ -225,7 +225,7 @@ Build one device assurance policy per platform:
 - `okta_policy_device_assurance_macos.macos_baseline_policy` (`secure_hardware_present = true`)
 - `okta_policy_device_assurance_windows.windows_baseline_policy` (`secure_hardware_present = true`)
 
-Provider page: [`okta_policy_device_assurance_ios`](https://github.com/okta/terraform-provider-okta/blob/v8.0.0/docs/resources/policy_device_assurance_ios.md). Each needs `name`, equal to its Terraform name, and `platform`, which must match its resource type: `ANDROID`, `IOS`, `MACOS` or `WINDOWS`.
+Provider page: [`okta_policy_device_assurance_ios`](https://registry.terraform.io/providers/okta/okta/8.0.0/docs/resources/policy_device_assurance_ios). Each needs `name`, equal to its Terraform name, and `platform`, which must match its resource type: `ANDROID`, `IOS`, `MACOS` or `WINDOWS`.
 
 Guard: no app sign-on policy rule uses them, so they check no device.
 

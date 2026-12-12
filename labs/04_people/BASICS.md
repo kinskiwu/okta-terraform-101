@@ -48,7 +48,7 @@ Why the code looks this way:
 | `department` | no | Department |
 | `status` | no | Status: `ACTIVE` (the default), `STAGED`, `SUSPENDED` or `DEPROVISIONED` |
 
-See [`okta_user`](https://github.com/okta/terraform-provider-okta/blob/v8.0.0/docs/resources/user.md) for every argument.
+See [`okta_user`](https://registry.terraform.io/providers/okta/okta/8.0.0/docs/resources/user) for every argument.
 
 `group_rules.tf` holds the dept_engineering_rule group rule:
 
@@ -77,7 +77,7 @@ Why the code looks this way:
 | `status` | no | `ACTIVE` (the default) or `INACTIVE` |
 | `remove_assigned_users` | no | Whether deleting the rule also removes the users it added. Default `false` |
 
-See [`okta_group_rule`](https://github.com/okta/terraform-provider-okta/blob/v8.0.0/docs/resources/group_rule.md) for every argument.
+See [`okta_group_rule`](https://registry.terraform.io/providers/okta/okta/8.0.0/docs/resources/group_rule) for every argument.
 
 ## Steps
 
