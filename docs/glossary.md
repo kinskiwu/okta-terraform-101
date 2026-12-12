@@ -204,7 +204,7 @@ Introduced in [Setup](../labs/01_setup/BASICS.md).
 
 A plugin that lets Terraform work with one product's API.
 
-`~> 8.0` allows any 8.x version.
+These labs use `okta/okta` with `~> 8.0`, which allows any 8.x version. [Identity providers](../labs/14_identity_providers/BASICS.md) adds `hashicorp/tls`.
 
 Introduced in [Setup](../labs/01_setup/BASICS.md). See [Providers](https://developer.hashicorp.com/terraform/language/providers).
 
