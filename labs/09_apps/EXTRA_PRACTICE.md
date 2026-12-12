@@ -58,7 +58,7 @@ Fix: write `$${user.userName}`. The extra `$` passes `${...}` to Okta unchanged 
 
 "For a custom app" means no `preconfigured_app` is set.
 
-Provider pages: [`okta_app_saml`](https://github.com/okta/terraform-provider-okta/blob/v8.0.0/docs/resources/app_saml.md), [`okta_app_group_assignments`](https://github.com/okta/terraform-provider-okta/blob/v8.0.0/docs/resources/app_group_assignments.md).
+Provider pages: [`okta_app_saml`](https://registry.terraform.io/providers/okta/okta/8.0.0/docs/resources/app_saml), [`okta_app_group_assignments`](https://registry.terraform.io/providers/okta/okta/8.0.0/docs/resources/app_group_assignments).
 
 Guard: the URLs are placeholders on `example.com`, and only practice_users is assigned.
 
@@ -105,7 +105,7 @@ Ticket: staff want a dashboard link to the intranet.
 
 Build `okta_app_bookmark.intranet` (label `Intranet`, URL `https://intranet.example.com`) and `okta_app_group_assignment.intranet`, which assigns it to `okta_group.practice_users`. The singular resource assigns one group per resource.
 
-Provider pages: [`okta_app_bookmark`](https://github.com/okta/terraform-provider-okta/blob/v8.0.0/docs/resources/app_bookmark.md), [`okta_app_group_assignment`](https://github.com/okta/terraform-provider-okta/blob/v8.0.0/docs/resources/app_group_assignment.md).
+Provider pages: [`okta_app_bookmark`](https://registry.terraform.io/providers/okta/okta/8.0.0/docs/resources/app_bookmark), [`okta_app_group_assignment`](https://registry.terraform.io/providers/okta/okta/8.0.0/docs/resources/app_group_assignment).
 
 Guard: a link only, assigned to practice_users.
 
@@ -140,7 +140,7 @@ Ticket: HR signs in to Workday with a username and password that Okta fills in.
 
 Build `okta_app_swa.workday` (label `Workday`, URL `https://workday.example.com/login`, button `btn-login`, username field `txtbox-username`, password field `txtbox-password`).
 
-Provider page: [`okta_app_swa`](https://github.com/okta/terraform-provider-okta/blob/v8.0.0/docs/resources/app_swa.md).
+Provider page: [`okta_app_swa`](https://registry.terraform.io/providers/okta/okta/8.0.0/docs/resources/app_swa).
 
 Guard: the URL is a placeholder, and no one is assigned.
 
@@ -173,7 +173,7 @@ Ticket: the build team signs in to Jenkins with a browser login prompt.
 
 Build `okta_app_basic_auth.jenkins` (label `Jenkins`, URL `https://jenkins.example.com/login`, auth URL `https://jenkins.example.com/auth`).
 
-Provider page: [`okta_app_basic_auth`](https://github.com/okta/terraform-provider-okta/blob/v8.0.0/docs/resources/app_basic_auth.md).
+Provider page: [`okta_app_basic_auth`](https://registry.terraform.io/providers/okta/okta/8.0.0/docs/resources/app_basic_auth).
 
 Guard: the URLs are placeholders, and no one is assigned.
 
@@ -202,7 +202,7 @@ Ticket: payroll signs in to ADP with a username, a password and a company code.
 
 Build `okta_app_three_field.adp` (label `ADP`, URL `https://adp.example.com/login`, button selector `btn-login`, username selector `txtbox-username`, password selector `txtbox-password`, extra field selector `txtbox-company` with value `example`).
 
-Provider page: [`okta_app_three_field`](https://github.com/okta/terraform-provider-okta/blob/v8.0.0/docs/resources/app_three_field.md).
+Provider page: [`okta_app_three_field`](https://registry.terraform.io/providers/okta/okta/8.0.0/docs/resources/app_three_field).
 
 Guard: the URL is a placeholder, and no one is assigned.
 
@@ -237,7 +237,7 @@ Build `okta_app_auto_login.box` (label `Box`, sign-on URL `https://box.example.c
 
 Okta signs in with a stored username and password. The arguments name only the pages: `sign_on_url` and `sign_on_redirect_url`.
 
-Provider page: [`okta_app_auto_login`](https://github.com/okta/terraform-provider-okta/blob/v8.0.0/docs/resources/app_auto_login.md).
+Provider page: [`okta_app_auto_login`](https://registry.terraform.io/providers/okta/okta/8.0.0/docs/resources/app_auto_login).
 
 Guard: the URLs are placeholders, and no one is assigned.
 
@@ -264,7 +264,7 @@ Ticket: finance stores its Dropbox password in Okta.
 
 Build `okta_app_secure_password_store.dropbox` (label `Dropbox`, URL `https://dropbox.example.com/login`, username field `txtbox-username`, password field `txtbox-password`).
 
-Provider page: [`okta_app_secure_password_store`](https://github.com/okta/terraform-provider-okta/blob/v8.0.0/docs/resources/app_secure_password_store.md).
+Provider page: [`okta_app_secure_password_store`](https://registry.terraform.io/providers/okta/okta/8.0.0/docs/resources/app_secure_password_store).
 
 Guard: the URL is a placeholder, no one is assigned, and no password is stored.
 
@@ -305,7 +305,7 @@ settings = jsonencode({
 })
 ```
 
-Provider pages: [`okta_app_saml`](https://github.com/okta/terraform-provider-okta/blob/v8.0.0/docs/resources/app_saml.md), [`okta_app_saml_app_settings`](https://github.com/okta/terraform-provider-okta/blob/v8.0.0/docs/resources/app_saml_app_settings.md).
+Provider pages: [`okta_app_saml`](https://registry.terraform.io/providers/okta/okta/8.0.0/docs/resources/app_saml), [`okta_app_saml_app_settings`](https://registry.terraform.io/providers/okta/okta/8.0.0/docs/resources/app_saml_app_settings).
 
 Guard: no AWS account is connected, and no one is assigned.
 
@@ -353,7 +353,7 @@ Ticket: the in-house Expense Portal is a browser app that needs the user's depar
 
 Build `okta_app_oauth.expense_portal` (label `Expense Portal`, type `browser` (a Single-Page Application in the console), grant type `authorization_code`, response type `code`, redirect URI `https://expense-portal.example.com/callback`, `token_endpoint_auth_method = "none"`, `pkce_required = true`) and `okta_app_federated_claim.expense_portal_department` (claim name `department`, expression `user.profile.department`).
 
-Provider pages: [`okta_app_oauth`](https://github.com/okta/terraform-provider-okta/blob/v8.0.0/docs/resources/app_oauth.md), [`okta_app_federated_claim`](https://github.com/okta/terraform-provider-okta/blob/v8.0.0/docs/resources/app_federated_claim.md).
+Provider pages: [`okta_app_oauth`](https://registry.terraform.io/providers/okta/okta/8.0.0/docs/resources/app_oauth), [`okta_app_federated_claim`](https://registry.terraform.io/providers/okta/okta/8.0.0/docs/resources/app_federated_claim).
 
 Guard: no one is assigned, and the redirect URI is a placeholder.
 
@@ -396,7 +396,7 @@ Build:
 - `okta_app_oauth_api_scope.reporting_service`, granting `okta.users.read` on your org, `https://<org_name>.<base_url>`.
 - `okta_principal_rate_limits.reporting_service` (principal type `OAUTH_CLIENT`, `default_percentage = 50`).
 
-Provider pages: [`okta_app_oauth`](https://github.com/okta/terraform-provider-okta/blob/v8.0.0/docs/resources/app_oauth.md), [`okta_app_oauth_api_scope`](https://github.com/okta/terraform-provider-okta/blob/v8.0.0/docs/resources/app_oauth_api_scope.md), [`okta_principal_rate_limits`](https://github.com/okta/terraform-provider-okta/blob/v8.0.0/docs/resources/prinicipal_rate_limits.md).
+Provider pages: [`okta_app_oauth`](https://registry.terraform.io/providers/okta/okta/8.0.0/docs/resources/app_oauth), [`okta_app_oauth_api_scope`](https://registry.terraform.io/providers/okta/okta/8.0.0/docs/resources/app_oauth_api_scope), [`okta_principal_rate_limits`](https://registry.terraform.io/providers/okta/okta/8.0.0/docs/resources/prinicipal_rate_limits).
 
 Guard: `omit_secret = true` keeps the secret out of state. The app gets only the read scope `okta.users.read`.
 
@@ -449,7 +449,7 @@ Build:
 - `okta_app_user_base_schema_property.bamboohr_username` (index `userName`, title `Username`, type `string`, `master = "PROFILE_MASTER"`, `required = true`).
 - `okta_app_user.bamboohr_jordan_lee`, assigning `okta_user.jordan_lee` with username `jordan.lee@example.com`.
 
-Provider pages: [`okta_app_swa`](https://github.com/okta/terraform-provider-okta/blob/v8.0.0/docs/resources/app_swa.md), [`okta_app_user_schema_property`](https://github.com/okta/terraform-provider-okta/blob/v8.0.0/docs/resources/app_user_schema_property.md), [`okta_app_user_base_schema_property`](https://github.com/okta/terraform-provider-okta/blob/v8.0.0/docs/resources/app_user_base_schema_property.md), [`okta_app_user`](https://github.com/okta/terraform-provider-okta/blob/v8.0.0/docs/resources/app_user.md).
+Provider pages: [`okta_app_swa`](https://registry.terraform.io/providers/okta/okta/8.0.0/docs/resources/app_swa), [`okta_app_user_schema_property`](https://registry.terraform.io/providers/okta/okta/8.0.0/docs/resources/app_user_schema_property), [`okta_app_user_base_schema_property`](https://registry.terraform.io/providers/okta/okta/8.0.0/docs/resources/app_user_base_schema_property), [`okta_app_user`](https://registry.terraform.io/providers/okta/okta/8.0.0/docs/resources/app_user).
 
 Guard: Jordan Lee is a staged test user, and the app is a placeholder.
 

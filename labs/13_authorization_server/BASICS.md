@@ -70,11 +70,11 @@ The required arguments of each resource, from the provider pages:
 
 | Resource | Required arguments |
 |---|---|
-| [`okta_auth_server`](https://github.com/okta/terraform-provider-okta/blob/v8.0.0/docs/resources/auth_server.md) | `name`, `audiences` (Okta supports one value) |
-| [`okta_auth_server_scope`](https://github.com/okta/terraform-provider-okta/blob/v8.0.0/docs/resources/auth_server_scope.md) | `auth_server_id`, `name` |
-| [`okta_auth_server_claim`](https://github.com/okta/terraform-provider-okta/blob/v8.0.0/docs/resources/auth_server_claim.md) | `auth_server_id`, `claim_type`, `name`, `value` |
-| [`okta_auth_server_policy`](https://github.com/okta/terraform-provider-okta/blob/v8.0.0/docs/resources/auth_server_policy.md) | `auth_server_id`, `client_whitelist`, `description`, `name`, `priority` |
-| [`okta_auth_server_policy_rule`](https://github.com/okta/terraform-provider-okta/blob/v8.0.0/docs/resources/auth_server_policy_rule.md) | `auth_server_id`, `grant_type_whitelist`, `name`, `policy_id`, `priority` |
+| [`okta_auth_server`](https://registry.terraform.io/providers/okta/okta/8.0.0/docs/resources/auth_server) | `name`, `audiences` (Okta supports one value) |
+| [`okta_auth_server_scope`](https://registry.terraform.io/providers/okta/okta/8.0.0/docs/resources/auth_server_scope) | `auth_server_id`, `name` |
+| [`okta_auth_server_claim`](https://registry.terraform.io/providers/okta/okta/8.0.0/docs/resources/auth_server_claim) | `auth_server_id`, `claim_type`, `name`, `value` |
+| [`okta_auth_server_policy`](https://registry.terraform.io/providers/okta/okta/8.0.0/docs/resources/auth_server_policy) | `auth_server_id`, `client_whitelist`, `description`, `name`, `priority` |
+| [`okta_auth_server_policy_rule`](https://registry.terraform.io/providers/okta/okta/8.0.0/docs/resources/auth_server_policy_rule) | `auth_server_id`, `grant_type_whitelist`, `name`, `policy_id`, `priority` |
 
 In the Admin Console, these values show as:
 

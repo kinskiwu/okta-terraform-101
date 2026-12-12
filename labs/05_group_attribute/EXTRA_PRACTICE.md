@@ -14,7 +14,7 @@ Build:
   - `firstName` already exists in every user profile. The base property takes over Okta's existing one for the Contractor type.
   - Terraform can change only its permissions, `required` on `firstName` and `lastName`, or a `login` pattern. Set `title` and `type` to Okta's current values.
 
-Provider pages: [`okta_user_type`](https://github.com/okta/terraform-provider-okta/blob/v8.0.0/docs/resources/user_type.md), [`okta_user_schema_property`](https://github.com/okta/terraform-provider-okta/blob/v8.0.0/docs/resources/user_schema_property.md), [`okta_user_base_schema_property`](https://github.com/okta/terraform-provider-okta/blob/v8.0.0/docs/resources/user_base_schema_property.md).
+Provider pages: [`okta_user_type`](https://registry.terraform.io/providers/okta/okta/8.0.0/docs/resources/user_type), [`okta_user_schema_property`](https://registry.terraform.io/providers/okta/okta/8.0.0/docs/resources/user_schema_property), [`okta_user_base_schema_property`](https://registry.terraform.io/providers/okta/okta/8.0.0/docs/resources/user_base_schema_property).
 
 Guard: no user has the Contractor type.
 
