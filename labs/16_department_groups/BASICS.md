@@ -1,6 +1,6 @@
 # Department groups
 
-Do every step. [EXTRA_PRACTICE.md](EXTRA_PRACTICE.md) is optional and comes after.
+Do every step.
 
 Goal: one block makes all four department groups, and `plan` shows only moves.
 
@@ -13,7 +13,6 @@ Goal: one block makes all four department groups, and `plan` shows only moves.
 ## You need
 
 - [Branding](../15_branding/BASICS.md) done.
-- `test-tenant/` holds the files from the earlier labs.
 
 ## What to build
 
@@ -92,9 +91,7 @@ Change the seven references that still name the old addresses, as this table sho
    terraform fmt
    ```
 
-   Expected result: no output, or the names of the files `fmt` changed.
-
-   Short on time or stuck? Copy the answers instead:
+   Stuck? Copy the answer:
 
    ```
    cp ../labs/16_department_groups/answer/groups.tf .
@@ -134,7 +131,7 @@ Change the seven references that still name the old addresses, as this table sho
    terraform apply
    ```
 
-   Type `yes` when asked. Expected result: `Apply complete! Resources: 0 added, 0 changed, 0 destroyed.`
+   Expected result: `Apply complete! Resources: 0 added, 0 changed, 0 destroyed.`
 
 6. **See the new addresses.**
 
@@ -159,8 +156,6 @@ In the Admin Console, open **Directory > Groups**. It still lists the four depar
 
 Run `terraform output dept_group_ids`. It prints the same four IDs you kept in step 1. Okta kept every group.
 
-Compare your files with `answer/` if `plan` differs from the expected result.
-
 ## What you learned
 
 - `for_each` makes one object per map entry, addressed `type.label["key"]`.
@@ -174,7 +169,7 @@ Compare your files with `answer/` if `plan` differs from the expected result.
 
 ## Extra practice
 
-Optional: [EXTRA_PRACTICE.md](EXTRA_PRACTICE.md) has importing several console-made groups with one block. Skip it if you like.
+Optional: [EXTRA_PRACTICE.md](EXTRA_PRACTICE.md) has importing several console-made groups with one block.
 
 ## Next lab
 

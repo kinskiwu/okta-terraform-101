@@ -1,6 +1,6 @@
 # Sign-on policies
 
-Do every step. [EXTRA_PRACTICE.md](EXTRA_PRACTICE.md) is optional and comes after.
+Do every step.
 
 Goal: Salesforce uses its own app sign-on policy with two ordered rules, and the policy's page shows them in that order.
 
@@ -11,7 +11,6 @@ Goal: Salesforce uses its own app sign-on policy with two ordered rules, and the
 ## You need
 
 - [Console-owned settings](../10_console_owned_settings/BASICS.md) done.
-- `test-tenant/` holds the files from the earlier labs.
 
 ## What to build
 
@@ -64,9 +63,7 @@ Why the line is safe:
    terraform fmt
    ```
 
-   Expected result: no output, or the names of the files `fmt` changed.
-
-   Short on time or stuck? Copy the answers instead:
+   Stuck? Copy the answers:
 
    ```
    cp ../labs/11_sign_on_policies/answer/policies.tf .
@@ -87,7 +84,7 @@ Why the line is safe:
    terraform apply
    ```
 
-   Type `yes` when asked. Expected result: `Apply complete! Resources: 2 added, 1 changed, 0 destroyed.`
+   Expected result: `Apply complete! Resources: 2 added, 1 changed, 0 destroyed.`
 
    If you see this instead: a 403 error. See [If Terraform can't sign in](../01_setup/BASICS.md#if-terraform-cant-sign-in).
 
@@ -99,8 +96,6 @@ Check in the Admin Console only. The `@example.com` test users cannot sign in to
 - A second list, which starts "After device signals are collected, determine how users can identify themselves", holds only its own Catch-all Rule. Okta manages that list. This lab does not change it.
 - The **Applications** tab lists only Salesforce.
 - **Applications and Resources > Applications > Salesforce > General** still shows both redirect URIs from [Console-owned settings](../10_console_owned_settings/BASICS.md).
-
-Compare your files with `answer/` if `plan` differs from the expected result.
 
 ## What you learned
 
@@ -115,7 +110,7 @@ Compare your files with `answer/` if `plan` differs from the expected result.
 
 ## Extra practice
 
-Optional: [EXTRA_PRACTICE.md](EXTRA_PRACTICE.md) has a single app sign-on rule, a global session policy, an MFA enrollment policy and a profile enrollment policy, all scoped so they reach no one. Skip it if you like. The next lab does not need it.
+Optional: [EXTRA_PRACTICE.md](EXTRA_PRACTICE.md) has a single app sign-on rule, a global session policy, an MFA enrollment policy and a profile enrollment policy, all scoped so they reach no one.
 
 ## Next lab
 

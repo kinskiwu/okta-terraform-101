@@ -1,17 +1,6 @@
 # People: extra practice
 
-You finished the basics in [BASICS.md](BASICS.md). This page is optional practice with less help.
-
-## How every exercise works
-
-- Write the exercise's blocks into `test-tenant/practice.tf`, below its first line. Edit no other file.
-- Do one exercise at a time, so the destroy count proves only that exercise goes.
-- To tear an exercise down:
-  1. Delete every line below the first line of `practice.tf`.
-  2. Run `terraform plan`. Check it destroys exactly the exercise's count.
-  3. Run `terraform apply`.
-- Each exercise names only its own blocks, `okta_group.practice_users`, the three test users and the root variables `var.org_name` and `var.base_url`. That keeps its answer working after every later lab.
-- Every scope is already granted from [Setup](../01_setup/BASICS.md).
+Every exercise follows [How extra practice works](../README.md#how-extra-practice-works).
 
 ## group_memberships
 

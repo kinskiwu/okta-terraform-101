@@ -1,6 +1,6 @@
 # Apps
 
-Do every step. [EXTRA_PRACTICE.md](EXTRA_PRACTICE.md) is optional and comes after.
+Do every step.
 
 Goal: an OpenID Connect (OIDC) web app named Salesforce is assigned to a new group, app_salesforce_users, and an output prints the ID of a group Terraform does not manage.
 
@@ -13,7 +13,6 @@ Goal: an OpenID Connect (OIDC) web app named Salesforce is assigned to a new gro
 ## You need
 
 - [Drift](../08_drift/BASICS.md) done.
-- `test-tenant/` holds the files from the earlier labs.
 
 ## What to build
 
@@ -83,9 +82,7 @@ See [`okta_app_oauth`](https://github.com/okta/terraform-provider-okta/blob/v8.0
    terraform fmt
    ```
 
-   Expected result: no output, or the names of the files `fmt` changed.
-
-   Short on time or stuck? Copy the answers instead:
+   Stuck? Copy the answers:
 
    ```
    cp ../labs/09_apps/answer/groups.tf .
@@ -107,7 +104,7 @@ See [`okta_app_oauth`](https://github.com/okta/terraform-provider-okta/blob/v8.0
    terraform apply
    ```
 
-   Type `yes` when asked. Expected result: `Apply complete! Resources: 3 added, 0 changed, 0 destroyed.` and `everyone_group_id` with an ID starting `00g`.
+   Expected result: `Apply complete! Resources: 3 added, 0 changed, 0 destroyed.` and `everyone_group_id` with an ID starting `00g`.
 
    If you see this instead: a 403 error. See [If Terraform can't sign in](../01_setup/BASICS.md#if-terraform-cant-sign-in).
 
@@ -136,8 +133,6 @@ In the Admin Console:
 - Open **Applications and Resources > Applications > Salesforce > Assignments**. app_salesforce_users is the only assigned group.
 - Open **Directory > Groups > Everyone**. The ID at the end of the page address matches `everyone_group_id`.
 
-Compare your files with `answer/` if `plan` differs from the expected result.
-
 ## What you learned
 
 - A [reference](../../docs/glossary.md#reference) such as `okta_app_oauth.salesforce.id` connects resources and sets the order Terraform creates them in.
@@ -150,7 +145,7 @@ Compare your files with `answer/` if `plan` differs from the expected result.
 
 ## Extra practice
 
-Optional: [EXTRA_PRACTICE.md](EXTRA_PRACTICE.md) has SAML, bookmark, SWA and other app types, an AWS app from the Okta Integration Network, and a service app. Skip it if you like. The next lab does not need it.
+Optional: [EXTRA_PRACTICE.md](EXTRA_PRACTICE.md) has SAML, bookmark, SWA and other app types, an AWS app from the Okta Integration Network, and a service app.
 
 ## Next lab
 

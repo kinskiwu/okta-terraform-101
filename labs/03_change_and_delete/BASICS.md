@@ -12,7 +12,6 @@ Goal: you change, replace and delete a group and read each plan symbol, and prac
 ## You need
 
 - [Groups](../02_groups/BASICS.md) done.
-- `test-tenant/` holds the files from the earlier labs.
 
 ## What to build
 
@@ -37,8 +36,6 @@ You create practice_users in `groups.tf`, change it and replace it. Then you cre
    terraform fmt
    ```
 
-   Expected result: no output, or the names of the files `fmt` changed, such as `groups.tf`.
-
 2. **Create it (`+`).**
 
    ```
@@ -51,7 +48,7 @@ You create practice_users in `groups.tf`, change it and replace it. Then you cre
    terraform apply
    ```
 
-   Type `yes` when asked. Expected result: `Apply complete! Resources: 1 added, 0 changed, 0 destroyed.`
+   Expected result: `Apply complete! Resources: 1 added, 0 changed, 0 destroyed.`
 
 3. **Change it (`~`).** Add a description, so the block reads:
 
@@ -62,7 +59,7 @@ You create practice_users in `groups.tf`, change it and replace it. Then you cre
    }
    ```
 
-   Short on time or stuck? Copy the answer instead:
+   Stuck? Copy the answer:
 
    ```
    cp ../labs/03_change_and_delete/answer/groups.tf .
@@ -88,7 +85,7 @@ You create practice_users in `groups.tf`, change it and replace it. Then you cre
    terraform apply
    ```
 
-   Type `yes` when asked. Expected result: `Apply complete! Resources: 0 added, 1 changed, 0 destroyed.`
+   Expected result: `Apply complete! Resources: 0 added, 1 changed, 0 destroyed.`
 
    **Note the ID.** In the Admin Console, open **Directory > Groups > practice_users**. The ID is the last part of the page URL. Step 5 compares it with the new one.
 
@@ -108,7 +105,7 @@ You create practice_users in `groups.tf`, change it and replace it. Then you cre
    terraform apply "-replace=okta_group.practice_users"
    ```
 
-   Type `yes` when asked. Expected result: `Apply complete! Resources: 1 added, 0 changed, 1 destroyed.`
+   Expected result: `Apply complete! Resources: 1 added, 0 changed, 1 destroyed.`
 
    Open **Directory > Groups > practice_users** again. The last part of the page URL is a different ID from the one you noted in step 3.
 
@@ -141,7 +138,7 @@ You create practice_users in `groups.tf`, change it and replace it. Then you cre
    terraform apply
    ```
 
-   Type `yes` when asked. Expected result: `Apply complete! Resources: 1 added, 0 changed, 0 destroyed.`
+   Expected result: `Apply complete! Resources: 1 added, 0 changed, 0 destroyed.`
 
 8. **Delete it (`-`).** In `practice.tf`, delete every line below the first line. Then run:
 
@@ -167,15 +164,13 @@ You create practice_users in `groups.tf`, change it and replace it. Then you cre
    terraform apply
    ```
 
-   Type `yes` when asked. Expected result: `Apply complete! Resources: 0 added, 0 changed, 1 destroyed.`
+   Expected result: `Apply complete! Resources: 0 added, 0 changed, 1 destroyed.`
 
    Every extra practice page tears an exercise down this way.
 
 ## Check
 
 In the Admin Console, open **Directory > Groups**. practice_users is listed with 0 people and the description Empty group that extra practice objects are scoped to. practice_teardown is gone.
-
-Compare your files with `answer/` if `plan` differs from the expected result.
 
 ## What you learned
 
