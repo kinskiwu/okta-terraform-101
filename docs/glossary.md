@@ -183,7 +183,7 @@ The folder that holds the `.tf` file the expression is in.
 
 `providers.tf` uses `"${path.module}/okta.pem"` to find the key file next to the `.tf` files ([references](https://developer.hashicorp.com/terraform/language/expressions/references)).
 
-You read `providers.tf` in [Setup](../labs/01_setup/BASICS.md).
+Introduced in [Setup](../labs/01_setup/BASICS.md).
 
 ### Priority
 
@@ -257,7 +257,7 @@ Security Assertion Markup Language, a standard for single sign-on.
 
 Okta sends the app an assertion, a message that says who the user is ([Okta SAML overview](https://developer.okta.com/docs/concepts/saml/)).
 
-Introduced in [Identity providers](../labs/14_identity_providers/BASICS.md).
+Introduced in [Apps extra practice](../labs/09_apps/EXTRA_PRACTICE.md).
 
 ### Scope
 

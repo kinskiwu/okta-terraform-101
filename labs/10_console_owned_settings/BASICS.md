@@ -87,7 +87,7 @@ In the Admin Console, **Applications and Resources > Applications > Salesforce >
 
 ## At work
 
-- List only arguments another team owns. `ignore_changes` also hides your own mistakes on them ([lifecycle block](../../docs/glossary.md#lifecycle-block)).
+- List only arguments another team owns ([lifecycle block](../../docs/glossary.md#lifecycle-block)).
 
 ## Next lab
 

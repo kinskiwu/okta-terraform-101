@@ -129,7 +129,7 @@ In the Admin Console, open **Directory > Groups > app_zoom_users**. The group is
 
 ## At work
 
-- Use `import` blocks rather than the `terraform import` command, so each import shows in a plan someone can review ([terraform import](https://developer.hashicorp.com/terraform/cli/commands/import)).
+- Use `import` blocks rather than the `terraform import` command, so each import shows in a plan someone can review ([import a single resource](https://developer.hashicorp.com/terraform/language/import/single-resource)).
 - `-generate-config-out` is experimental, so treat its file as a draft ([generating configuration](https://developer.hashicorp.com/terraform/language/import/generating-configuration)).
 
 ## Next lab
