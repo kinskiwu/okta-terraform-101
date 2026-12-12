@@ -17,7 +17,7 @@ Guard: no app uses the policy. The rule is inactive. practice_users has no membe
 
 Expected plan: `2 to add`.
 
-Check: **Security > Authentication Policies > App sign-in policies** lists Practice policy, with Practice two factor rule shown as Inactive.
+Check: **Security > Authentication Policies > App sign-in** lists Practice policy, with Practice two factor rule shown as Inactive.
 
 Teardown: `2 to destroy`.
 
@@ -144,7 +144,7 @@ Check: in **Security > Global Session Policy**:
 
 - Practice session policy is at priority 1, above Default Policy.
 - Its rules read, top to bottom: Practice off network rule, Practice anywhere rule, Default Rule.
-- **Assigned to groups** shows practice_users only.
+- **Assign to Groups** shows practice_users only.
 
 Teardown: `3 to destroy`.
 
@@ -431,7 +431,7 @@ After phase 2, this teardown differs from the other exercises. Terraform must st
    }
    ```
 
-2. Run `terraform plan`. Expected result: `okta_policy_rule_profile_enrollment.signup_portal_catch_all_rule will no longer be managed by Terraform` and `Plan: 0 to add, 0 to change, 4 to destroy.`
+2. Run `terraform plan`. Expected result: `okta_policy_rule_profile_enrollment.signup_portal_catch_all_rule will no longer be managed by Terraform, but will not be destroyed` and `Plan: 0 to add, 0 to change, 4 to destroy.`
 3. Run `terraform apply`. Expected result: `Apply complete! Resources: 0 added, 0 changed, 4 destroyed.`
 4. Delete the `removed` block too, and run `terraform plan`. Expected result: `No changes.`
 

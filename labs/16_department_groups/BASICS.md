@@ -78,7 +78,7 @@ Change the seven references the table lists.
    terraform output dept_group_ids
    ```
 
-   Expected result: four lines such as `"dept_it" = "00g..."`, one per department group. Keep them in a note.
+   Expected result: a map in braces with one line per department group, such as `"dept_it" = "00g..."`. Keep them in a note.
 
 2. **Write the changes.** Edit `groups.tf`, `group_rules.tf`, `policies.tf` and `outputs.tf` in `test-tenant/`, and create `moves.tf`. Then, in `test-tenant/`:
 
@@ -114,11 +114,11 @@ Change the seven references the table lists.
 
    Expected result: one line per group, such as `okta_group.dept_it has moved to okta_group.departments["dept_it"]`, and `Plan: 0 to add, 0 to change, 0 to destroy.`
 
-   If you see this instead: any `to add` or `to destroy`. `moves.tf` is missing. Terraform would delete the four groups and create new ones.
+   If you see this instead: any `to add` or `to destroy`. `moves.tf` is missing, or a `from` or `to` address in it is wrong. Terraform would delete the four groups and create new ones.
 
-   **Do not apply.**
+   **Stop. Do not apply.**
 
-   Create `moves.tf` and run `plan` again.
+   Fix `moves.tf` and run `plan` again.
 
 5. **Record the moves.**
 

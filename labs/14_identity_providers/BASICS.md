@@ -74,20 +74,17 @@ Why the code looks this way:
 - Copy the `x5c` line as it is. It strips the certificate's header, footer and line breaks, which Okta's `x5c` field rejects.
 - A signing key can't be updated in place, or removed while an IdP uses it. A changed `x5c` makes a new key and moves every IdP on the old one to it, even IdPs Terraform does not manage ([`okta_idp_saml_key`](https://github.com/okta/terraform-provider-okta/blob/v8.0.0/docs/resources/idp_saml_key.md)).
 
-| Resource | Required arguments |
-|---|---|
-| [`okta_idp_saml`](https://github.com/okta/terraform-provider-okta/blob/v8.0.0/docs/resources/idp_saml.md) | `issuer`, `kid`, `name`, `sso_url` |
-| [`okta_idp_saml_key`](https://github.com/okta/terraform-provider-okta/blob/v8.0.0/docs/resources/idp_saml_key.md) | `x5c` |
+| Argument | Required | In the Admin Console |
+|---|---|---|
+| `okta_idp_saml` `name` | yes | **Name** |
+| `okta_idp_saml` `issuer` | yes | **IdP Issuer URI** |
+| `okta_idp_saml` `sso_url` | yes | **IdP Single Sign-On URL** |
+| `okta_idp_saml` `kid` | yes | **IdP Signature Certificate**: the key `okta_idp_saml_key` makes |
+| `okta_idp_saml` `username_template` | no | **IdP username** |
+| `okta_idp_saml` `sso_destination` | no | None: set it equal to `sso_url` |
+| `okta_idp_saml_key` `x5c` | yes | The certificate under **IdP Signature Certificate** |
 
-The tls resources are on HashiCorp's pages: [`tls_private_key`](https://registry.terraform.io/providers/hashicorp/tls/latest/docs/resources/private_key) and [`tls_self_signed_cert`](https://registry.terraform.io/providers/hashicorp/tls/latest/docs/resources/self_signed_cert).
-
-In the Admin Console, the IdP's arguments show as:
-
-- `name`: **Name**
-- `issuer`: **IdP Issuer URI**
-- `sso_url`: **IdP Single Sign-On URL**
-- `kid`: **IdP Signature Certificate**
-- `username_template`: **IdP username**
+See [`okta_idp_saml`](https://github.com/okta/terraform-provider-okta/blob/v8.0.0/docs/resources/idp_saml.md) and [`okta_idp_saml_key`](https://github.com/okta/terraform-provider-okta/blob/v8.0.0/docs/resources/idp_saml_key.md) for every argument. The tls resources are on HashiCorp's pages: [`tls_private_key`](https://registry.terraform.io/providers/hashicorp/tls/latest/docs/resources/private_key) and [`tls_self_signed_cert`](https://registry.terraform.io/providers/hashicorp/tls/latest/docs/resources/self_signed_cert).
 
 ## Steps
 
