@@ -10,8 +10,8 @@ Build `okta_brand.signin_practice` (name `Sign-in practice`), `okta_preview_sign
 
 Provider page:
 
-- [`okta_preview_signin_page`](https://github.com/okta/terraform-provider-okta/blob/v8.0.0/docs/resources/preview_signin_page.md)
-- [`okta_customized_signin_page`](https://github.com/okta/terraform-provider-okta/blob/v8.0.0/docs/resources/customized_signin_page.md)
+- [`okta_preview_signin_page`](https://registry.terraform.io/providers/okta/okta/8.0.0/docs/resources/preview_signin_page)
+- [`okta_customized_signin_page`](https://registry.terraform.io/providers/okta/okta/8.0.0/docs/resources/customized_signin_page)
 
 Guard: the pages sit on their own brand, which no domain uses, so no user sees them.
 

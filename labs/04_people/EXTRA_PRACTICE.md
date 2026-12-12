@@ -8,7 +8,7 @@ Ticket: the team wants Jordan Lee in practice_users without a rule.
 
 Build `okta_group_memberships.practice_users`, with `group_id` set to practice_users' ID and `users` a list holding Jordan Lee's ID.
 
-Provider page: [`okta_group_memberships`](https://github.com/okta/terraform-provider-okta/blob/v8.0.0/docs/resources/group_memberships.md).
+Provider page: [`okta_group_memberships`](https://registry.terraform.io/providers/okta/okta/8.0.0/docs/resources/group_memberships).
 
 Guard: it adds a staged test user to an empty group. The teardown empties the group again.
 
@@ -38,7 +38,7 @@ Ticket: Sam Patel needs to join practice_users from the user's side.
 
 Build `okta_user_group_memberships.sam_patel`, with `user_id` set to Sam Patel's ID and `groups` a list holding practice_users' ID.
 
-Provider page: [`okta_user_group_memberships`](https://github.com/okta/terraform-provider-okta/blob/v8.0.0/docs/resources/user_group_memberships.md).
+Provider page: [`okta_user_group_memberships`](https://registry.terraform.io/providers/okta/okta/8.0.0/docs/resources/user_group_memberships).
 
 Guard: it adds a staged test user to an empty group. The teardown empties the group again.
 
@@ -71,7 +71,7 @@ Build:
   - Associated: `mentee`, title `Mentee`, description `Newer colleague a mentor guides`.
 - `okta_link_value.alex_rivera_mentor`, with Alex Rivera as the primary user and Sam Patel as the associated user.
 
-Provider pages: [`okta_link_definition`](https://github.com/okta/terraform-provider-okta/blob/v8.0.0/docs/resources/link_definition.md), [`okta_link_value`](https://github.com/okta/terraform-provider-okta/blob/v8.0.0/docs/resources/link_value.md).
+Provider pages: [`okta_link_definition`](https://registry.terraform.io/providers/okta/okta/8.0.0/docs/resources/link_definition), [`okta_link_value`](https://registry.terraform.io/providers/okta/okta/8.0.0/docs/resources/link_value).
 
 Guard: it links only staged test users.
 

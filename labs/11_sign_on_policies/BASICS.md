@@ -26,8 +26,8 @@ Goal: Salesforce uses its own app sign-on policy with two ordered rules, and the
 Why the code looks this way:
 
 - `okta_app_signon_policy_rules` holds every rule of the policy and applies them as one unit ([Okta guide](https://developer.okta.com/docs/guides/terraform-migrate-consolidated-app-sign-on-policy-rules/main/)).
-- Okta checks the rule with the lowest `priority` number first, whatever the order of the `rule` blocks in the file. Set it on every rule. Without one, Okta assigns a number that can shift when rules change ([Priority Behavior](https://github.com/okta/terraform-provider-okta/blob/v8.0.0/docs/resources/app_signon_policy_rules.md#priority-behavior)).
-- Every policy has a built-in Catch-all Rule at priority 99 ([provider docs](https://github.com/okta/terraform-provider-okta/blob/v8.0.0/docs/resources/app_signon_policy_rules.md)).
+- Okta checks the rule with the lowest `priority` number first, whatever the order of the `rule` blocks in the file. Set it on every rule. Without one, Okta assigns a number that can shift when rules change ([Priority Behavior](https://registry.terraform.io/providers/okta/okta/8.0.0/docs/resources/app_signon_policy_rules#priority-behavior)).
+- Every policy has a built-in Catch-all Rule at priority 99 ([provider docs](https://registry.terraform.io/providers/okta/okta/8.0.0/docs/resources/app_signon_policy_rules)).
   - Okta manages it. Do not declare it or give a rule priority 99.
   - In a new policy it allows access with any two factor types ([Okta help](https://help.okta.com/oie/en-us/content/topics/identity-engine/policies/add-app-sign-on-policy-rule.htm)). A user no rule matches can still sign in.
   - The console's **Priority** column numbers rules by their place in the list. It shows the Catch-all Rule last, after your rules.
@@ -46,13 +46,13 @@ Why the code looks this way:
 | `factor_mode` | no | User must authenticate with: `1FA`, `2FA` (the default) or `2FA_If_Possible` |
 | `groups_included` | no | User's group membership includes |
 
-See [`okta_app_signon_policy`](https://github.com/okta/terraform-provider-okta/blob/v8.0.0/docs/resources/app_signon_policy.md) and [`okta_app_signon_policy_rules`](https://github.com/okta/terraform-provider-okta/blob/v8.0.0/docs/resources/app_signon_policy_rules.md) for every argument.
+See [`okta_app_signon_policy`](https://registry.terraform.io/providers/okta/okta/8.0.0/docs/resources/app_signon_policy) and [`okta_app_signon_policy_rules`](https://registry.terraform.io/providers/okta/okta/8.0.0/docs/resources/app_signon_policy_rules) for every argument.
 
 `apps.tf`: in the Salesforce app block, after `omit_secret` and before `lifecycle`, add one line, `authentication_policy = okta_app_signon_policy.salesforce_policy.id`.
 
 Why the line is safe:
 
-- Only Salesforce uses the policy ([`okta_app_oauth`](https://github.com/okta/terraform-provider-okta/blob/v8.0.0/docs/resources/app_oauth.md)).
+- Only Salesforce uses the policy ([`okta_app_oauth`](https://registry.terraform.io/providers/okta/okta/8.0.0/docs/resources/app_oauth)).
 - dept_engineering and dept_sales hold only staged users, who cannot sign in.
 
 ## Steps
@@ -104,7 +104,7 @@ Check in the Admin Console only. The `@example.com` test users cannot sign in to
 
 ## At work
 
-- `okta_app_signon_policy` works only on Identity Engine orgs ([`okta_app_signon_policy`](https://github.com/okta/terraform-provider-okta/blob/v8.0.0/docs/resources/app_signon_policy.md)).
+- `okta_app_signon_policy` works only on Identity Engine orgs ([`okta_app_signon_policy`](https://registry.terraform.io/providers/okta/okta/8.0.0/docs/resources/app_signon_policy)).
 - How a new policy's priority shifts existing policies: [which Okta policy applies](../../docs/concepts.md#which-okta-policy-applies).
 
 ## Extra practice

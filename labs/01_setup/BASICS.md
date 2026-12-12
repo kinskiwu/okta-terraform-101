@@ -75,7 +75,7 @@ Goal: `terraform plan` in `test-tenant/` reads your configuration and reports no
 
    Expected result: the file's first line starts with `-----BEGIN` and its last line starts with `-----END`.
 
-   Okta's [guide](https://developer.okta.com/docs/guides/terraform-enable-org-access/main/) converts the key to PKCS#1. Skip that: provider 8.0.0 reads both `BEGIN RSA PRIVATE KEY` and `BEGIN PRIVATE KEY` keys ([provider docs](https://github.com/okta/terraform-provider-okta/blob/v8.0.0/docs/index.md)).
+   Okta's [guide](https://developer.okta.com/docs/guides/terraform-enable-org-access/main/) converts the key to PKCS#1. Skip that: provider 8.0.0 reads both `BEGIN RSA PRIVATE KEY` and `BEGIN PRIVATE KEY` keys ([provider docs](https://registry.terraform.io/providers/okta/okta/8.0.0/docs)).
 
 6. **Open a terminal in `test-tenant/`.** A new terminal starts in your home folder, where step 1 put the project. Downloaded the ZIP? Use `okta-terraform-101-main` in the `cd`.
 
@@ -96,7 +96,7 @@ Goal: `terraform plan` in `test-tenant/` reads your configuration and reports no
    - The [lock file](../../docs/glossary.md#lock-file) in `test-tenant/` pins 8.0.0, the version these labs were tested on.
    - The `provider "okta"` block says how to sign in: your org, its domain, the service app's client ID and key ID, and the key file. `var.` reads a variable. [`path.module`](../../docs/glossary.md#pathmodule) is this folder.
 
-   See the provider's [configuration docs](https://github.com/okta/terraform-provider-okta/blob/v8.0.0/docs/index.md) for every argument.
+   See the provider's [configuration docs](https://registry.terraform.io/providers/okta/okta/8.0.0/docs) for every argument.
 
 8. **Read `variables.tf`.** Open it in a text editor. Do not change it.
 

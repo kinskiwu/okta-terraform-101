@@ -8,11 +8,11 @@ Ticket: security wants one app sign-on rule as its own resource, as older projec
 
 Build `okta_app_signon_policy.practice_policy` (name `Practice policy`, description `Sign-on rules for practice_users only, used by no app`) and `okta_app_signon_policy_rule.practice_two_factor_rule` in it (name `Practice two factor rule`, `status = "INACTIVE"`, `priority = 1`, `access = "ALLOW"`, `factor_mode = "2FA"`, `groups_included` holding the id of `okta_group.practice_users`).
 
-Provider pages: [`okta_app_signon_policy`](https://github.com/okta/terraform-provider-okta/blob/v8.0.0/docs/resources/app_signon_policy.md), [`okta_app_signon_policy_rule`](https://github.com/okta/terraform-provider-okta/blob/v8.0.0/docs/resources/app_signon_policy_rule.md).
+Provider pages: [`okta_app_signon_policy`](https://registry.terraform.io/providers/okta/okta/8.0.0/docs/resources/app_signon_policy), [`okta_app_signon_policy_rule`](https://registry.terraform.io/providers/okta/okta/8.0.0/docs/resources/app_signon_policy_rule).
 
 Guard: no app uses the policy. The rule is inactive. practice_users has no members.
 
-- Set `priority` explicitly: the single-rule resource keeps `priority = 0` in state when it is left out ([migration from `okta_app_signon_policy_rule`](https://github.com/okta/terraform-provider-okta/blob/v8.0.0/docs/resources/app_signon_policy_rules.md#migration-from-okta_app_signon_policy_rule)).
+- Set `priority` explicitly: the single-rule resource keeps `priority = 0` in state when it is left out ([migration from `okta_app_signon_policy_rule`](https://registry.terraform.io/providers/okta/okta/8.0.0/docs/resources/app_signon_policy_rules#migration-from-okta_app_signon_policy_rule)).
 - To move single rules into the consolidated resource from the basics, release them with `removed` blocks first. That way, no policy's rules are managed by both resource types.
 
 Expected plan: `2 to add`.
@@ -88,7 +88,7 @@ Why the code looks this way:
 | `mfa_required`, `mfa_prompt`, `mfa_lifetime` | no | Multifactor authentication (MFA) is, and Users will be prompted for MFA |
 | `session_lifetime` | no | Maximum Okta global session lifetime, in minutes. Default `120` |
 
-Provider pages: [`okta_policy_signon`](https://github.com/okta/terraform-provider-okta/blob/v8.0.0/docs/resources/policy_signon.md), [`okta_policy_rule_signon`](https://github.com/okta/terraform-provider-okta/blob/v8.0.0/docs/resources/policy_rule_signon.md).
+Provider pages: [`okta_policy_signon`](https://registry.terraform.io/providers/okta/okta/8.0.0/docs/resources/policy_signon), [`okta_policy_rule_signon`](https://registry.terraform.io/providers/okta/okta/8.0.0/docs/resources/policy_rule_signon).
 
 Guard: the scope in the lockout warning above.
 
@@ -212,7 +212,7 @@ Build:
 
 `okta_password`, `okta_verify` and `okta_email` take a map, not a nested block. Write them with `=`, as in `okta_password = { enroll = "REQUIRED" }`.
 
-Provider pages: [`okta_policy_mfa`](https://github.com/okta/terraform-provider-okta/blob/v8.0.0/docs/resources/policy_mfa.md), [`okta_policy_rule_mfa`](https://github.com/okta/terraform-provider-okta/blob/v8.0.0/docs/resources/policy_rule_mfa.md).
+Provider pages: [`okta_policy_mfa`](https://registry.terraform.io/providers/okta/okta/8.0.0/docs/resources/policy_mfa), [`okta_policy_rule_mfa`](https://registry.terraform.io/providers/okta/okta/8.0.0/docs/resources/policy_rule_mfa).
 
 Guard: both have `status = "INACTIVE"`. Okta applies them to no one. This course never activates an MFA policy.
 
@@ -265,7 +265,7 @@ Ticket: the Signup Portal must never let strangers register.
 
 This exercise has two phases and its own teardown.
 
-Provider pages: [`okta_policy_profile_enrollment`](https://github.com/okta/terraform-provider-okta/blob/v8.0.0/docs/resources/policy_profile_enrollment.md), [`okta_policy_profile_enrollment_apps`](https://github.com/okta/terraform-provider-okta/blob/v8.0.0/docs/resources/policy_profile_enrollment_apps.md), [`okta_ui_schema`](https://github.com/okta/terraform-provider-okta/blob/v8.0.0/docs/resources/ui_schema.md), [`okta_policy_rule_profile_enrollment`](https://github.com/okta/terraform-provider-okta/blob/v8.0.0/docs/resources/policy_rule_profile_enrollment.md).
+Provider pages: [`okta_policy_profile_enrollment`](https://registry.terraform.io/providers/okta/okta/8.0.0/docs/resources/policy_profile_enrollment), [`okta_policy_profile_enrollment_apps`](https://registry.terraform.io/providers/okta/okta/8.0.0/docs/resources/policy_profile_enrollment_apps), [`okta_ui_schema`](https://registry.terraform.io/providers/okta/okta/8.0.0/docs/resources/ui_schema), [`okta_policy_rule_profile_enrollment`](https://registry.terraform.io/providers/okta/okta/8.0.0/docs/resources/policy_rule_profile_enrollment).
 
 Guard: `unknown_user_action = "DENY"` stops self-registration. Until phase 2, the rule keeps Okta's default. The app has no users, and its redirect URI is a placeholder.
 
