@@ -12,7 +12,7 @@ Provider page: [`okta_group_memberships`](https://github.com/okta/terraform-prov
 
 Guard: it adds a staged test user to an empty group. The teardown empties the group again.
 
-**Manage a group's members with one resource type only: this one or `okta_user_group_memberships`, never both at once.**
+`okta_group_memberships` tracks only the users you list. Other members of the group do not show as drift.
 
 Expected plan: `1 to add`.
 
@@ -41,8 +41,6 @@ Build `okta_user_group_memberships.sam_patel`, with `user_id` set to Sam Patel's
 Provider page: [`okta_user_group_memberships`](https://github.com/okta/terraform-provider-okta/blob/v8.0.0/docs/resources/user_group_memberships.md).
 
 Guard: it adds a staged test user to an empty group. The teardown empties the group again.
-
-**Manage a group's members with one resource type only, never both at once.**
 
 Expected plan: `1 to add`.
 
