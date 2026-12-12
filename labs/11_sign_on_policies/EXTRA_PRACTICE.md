@@ -17,7 +17,7 @@ Guard: no app uses the policy. The rule is inactive. practice_users has no membe
 
 Expected plan: `2 to add`.
 
-Check: **Security > Authentication Policies > App sign-in** lists Practice policy, with Practice two factor rule shown as Inactive.
+Check: **Security > Authentication Policies > App sign-in policies** lists Practice policy, with Practice two factor rule shown as Inactive.
 
 Teardown: `2 to destroy`.
 
