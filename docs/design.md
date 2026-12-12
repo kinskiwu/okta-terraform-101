@@ -211,29 +211,31 @@ terraform apply
 - **Every lab page states the exact names and text:** resource type, Terraform name, Okta name or label, and the description word for word. Later pages refer to these names, so a learner's own name breaks `validate`, and copying a later answer file shows it as changes in `plan`. In the first labs the page shows whole blocks in code blocks, or one block and the values for the rest; later pages list the values without the shape, and the argument table and doc link carry the rest. The first time a new shape appears, such as `depends_on`, a nested block or a `data` block, the page shows it in a code block. Answer files keep their "why" comments.
 - At Import, the page has the learner paste the tidied block from `generated.tf` into `groups.tf`. In Move and remove and Group attribute, the page names the blocks that change and what changes in each.
 - Labs build on each other and none ends with `destroy`.
+- **A routine is taught once.** Groups explains the `fmt` result and typing `yes` at the `apply` prompt. Later labs give the command and the `plan` count only. An idea a page or the glossary already owns is a link on later pages, never a new sentence.
 
 Each `BASICS.md` has these sections, in order:
 
 1. `# <Title>`: plain words, sentence case, no number.
-2. The first line: `Do every step.`, followed by `[EXTRA_PRACTICE.md](EXTRA_PRACTICE.md) is optional and comes after.` in labs that have one.
+2. The first line: `Do every step.`
 3. `Goal:` one sentence, one checkable outcome.
 4. **New words:** at most three glossary links.
-5. **You need:** the previous lab, and "`test-tenant/` holds the files from the earlier labs."
-6. **What to build:** per file, what to add and where, with the exact values; an argument table (Argument, Required, In the Admin Console) for each new resource type; the type's v8.0.0 provider doc link. Why the code looks as it does follows the code where the reader can do without it first, one fact a bullet, after a lead line such as "Why the code looks this way:".
-7. **Steps:** bold lead sentence, exact command, `Expected result:`, and `If you see this instead:` where an error is likely, written as the output, then its cause, then its fix, linking "If Terraform can't sign in" in Setup for sign-in errors. The part of a step that writes the code ends with "Short on time or stuck? Copy the answer instead:" and the `cp` lines in a code block, after the `fmt` result and before any `plan` or `apply` in that step. A warning not to apply is bold, on its own line: "**Stop. Do not apply.**" **`plan` matching the expected result is the learner's check that the code is right.**
-8. **Check:** the Admin Console path and what to see there, then "Compare your files with `answer/` if `plan` differs from the expected result." (not in Setup or Drift). It does not repeat the last step's output.
-9. **What you learned:** at most three bullets.
+5. **You need:** the previous lab.
+6. **What to build:** per file, what to add and where, with the exact values; an argument table (Argument, Required, In the Admin Console) for each new resource type; the type's v8.0.0 provider doc link. Why the code looks as it does follows the code where the reader can do without it first, one fact a bullet, after a lead line such as "Why the code looks this way:". Each bullet is a fact about this lab's code; a definition the glossary owns is a link.
+7. **Steps:** bold lead sentence, exact command, `Expected result:`, and `If you see this instead:` where an error is likely, written as the output, then its cause, then its fix, linking "If Terraform can't sign in" in Setup for sign-in errors. The part of a step that writes the code ends with "Stuck? Copy the answer:" and the `cp` lines in a code block, before any `plan` or `apply` in that step. A warning not to apply is bold, on its own line: "**Stop. Do not apply.**" **`plan` matching the expected result is the learner's check that the code is right.**
+8. **Check:** the Admin Console path and what to see there (not in Setup or Drift). It does not repeat the last step's output.
+9. **What you learned:** at most three bullets, each naming a skill. A bullet repeats no "Why the code looks this way" bullet and no glossary definition.
 10. **At work:** at most two bullets, each linking `concepts.md`, `production.md` or the glossary. Setup has one: least privilege.
-11. **Extra practice:** only where `EXTRA_PRACTICE.md` exists, one line: optional, what it has, and that the next lab does not need it.
+11. **Extra practice:** only where `EXTRA_PRACTICE.md` exists, one line: optional, and what it has.
 12. **Next lab:** link to the next `BASICS.md`. Department groups links the README's "When you're done".
 
 Each `EXTRA_PRACTICE.md` has:
 
 1. `# <Title>: extra practice`.
-2. The first line: `You finished the basics in [BASICS.md](BASICS.md). This page is optional practice with less help.`
-3. **How every exercise works:** the same bullets on every page, then any page-specific bullet: write the exercise into `test-tenant/practice.tf` below its first line and edit no other file; do one exercise at a time; the three teardown steps (delete every line below the first line of `practice.tf`, run `plan` to check it destroys exactly the exercise's count, then `apply`), unless its Teardown says otherwise; each exercise names only its own blocks, `okta_group.practice_users`, the three test users and the root variables `var.org_name` and `var.base_url`, so its answer works after every later lab; every scope is already granted in Setup.
-4. One section per exercise, with these fields in order: `Ticket:` a one-line request from a team; `Build`: the addresses and values; `Provider page:` doc links; `Guard:` why it is safe; gotchas, if any, as bullets; `Expected plan:` count, with optional `Apply:`, `Check:`, `Try it:` and `Try next:`; `Teardown:` destroy count; the answer in a collapsed `<details>` block. Each field starts its own line.
-5. The last line: `Back to [<Title>](BASICS.md).`
+2. The first line: `Every exercise follows [How extra practice works](../README.md#how-extra-practice-works).` Then any page-specific bullet, such as an exercise that also edits `terraform.tfvars`.
+3. One section per exercise, with these fields in order: `Ticket:` a one-line request from a team; `Build`: the addresses and values; `Provider page:` doc links; `Guard:` why it is safe; gotchas, if any, as bullets; `Expected plan:` count, with optional `Apply:`, `Check:`, `Try it:` and `Try next:`; `Teardown:` destroy count; the answer in a collapsed `<details>` block. Each field starts its own line.
+4. The last line: `Back to [<Title>](BASICS.md).`
+
+"How extra practice works" in `labs/README.md` owns the rules every exercise shares: `practice.tf` only, one exercise at a time, the three teardown steps, the names an exercise may use, and scopes granted in Setup. An exercise names only its own blocks, `okta_group.practice_users`, the three test users and `var.org_name` and `var.base_url`, so its answer works after every later lab.
 
 ## Writing rules
 
