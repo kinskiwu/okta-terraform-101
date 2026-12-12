@@ -8,7 +8,7 @@ Ticket: design wants to try a custom sign-in page on a test brand.
 
 Build `okta_brand.signin_practice` (name `Sign-in practice`), `okta_preview_signin_page.signin_practice` and `okta_customized_signin_page.signin_practice`, both on that brand. Both pages take the same HTML. Copy it from the answer: writing it is not part of the exercise.
 
-The answer keeps one copy of the HTML in a local value, `signin_page_html`, written as a heredoc string. A `locals` block names a value once, and [Department groups](../16_department_groups/BASICS.md) covers it. The local is optional: you may put the HTML in each `page_content` instead.
+The answer keeps the HTML in a local value, `signin_page_html` ([Department groups](../16_department_groups/BASICS.md) covers `locals`). Putting it in each `page_content` also works.
 
 Provider page:
 
@@ -19,7 +19,7 @@ Provider page:
 
 Guard: the pages sit on their own brand, which no domain uses, so no user sees them.
 
-Set `widget_version = "^7"`, the newest 7.x widget, with `widget_generation = "G3"`, the third-generation widget.
+- Set `widget_version = "^7"` (the newest 7.x) and `widget_generation = "G3"`.
 
 Expected plan: `3 to add`.
 

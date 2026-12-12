@@ -7,7 +7,6 @@ Goal: an admin adds a redirect URI to Salesforce in the Admin Console, and `plan
 ## New words
 
 - [lifecycle block](../../docs/glossary.md#lifecycle-block)
-- [drift](../../docs/glossary.md#drift)
 
 ## You need
 
@@ -15,9 +14,9 @@ Goal: an admin adds a redirect URI to Salesforce in the Admin Console, and `plan
 
 ## What to build
 
-The Salesforce team adds its own redirect URIs in the Admin Console. Here the console owns that one argument on purpose. In [Drift](../08_drift/BASICS.md), `plan` showed a console edit to a managed argument, and `apply` changed it back.
+The Salesforce team adds its own redirect URIs in the Admin Console. Here the console owns that one argument on purpose, unlike in [Drift](../08_drift/BASICS.md).
 
-In `apps.tf`, add the comment and `lifecycle` block after `omit_secret` in `okta_app_oauth.salesforce`. Leave a blank line before them. The app block then reads:
+The comment and `lifecycle` block go after `omit_secret`, with a blank line before them. The app block then reads:
 
 ```hcl
 resource "okta_app_oauth" "salesforce" {
@@ -85,12 +84,10 @@ In the Admin Console, **Applications and Resources > Applications > Salesforce >
 ## What you learned
 
 - `ignore_changes` hands one argument to the console on purpose.
-- Everything else on the app stays under Terraform.
 
 ## At work
 
 - List only arguments another team owns. `ignore_changes` also hides your own mistakes on them ([lifecycle block](../../docs/glossary.md#lifecycle-block)).
-- A Terraform-managed object is still changed through Terraform for every other argument ([what belongs in Terraform](../../docs/production.md#what-belongs-in-terraform-at-work)).
 
 ## Next lab
 

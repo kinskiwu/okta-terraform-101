@@ -25,7 +25,7 @@ authn_context_class_ref  = "urn:oasis:names:tc:SAML:2.0:ac:classes:PasswordProte
 
 `subject_name_id_template` is the one value left.
 
-- `${...}` in a string inserts a Terraform value, as `"${path.module}/okta.pem"` does in `providers.tf`.
+- `${...}` in a string inserts a Terraform value, as in `"${path.module}/okta.pem"` ([path.module](../../docs/glossary.md#pathmodule)).
 - Zendesk needs Okta's own template `${user.userName}`. Terraform would read it as its own.
 
 Try it: write `subject_name_id_template = "${user.userName}"`, then run:
@@ -60,7 +60,7 @@ Fix: write `$${user.userName}`. The extra `$` passes `${...}` to Okta unchanged 
 
 Provider pages: [`okta_app_saml`](https://github.com/okta/terraform-provider-okta/blob/v8.0.0/docs/resources/app_saml.md), [`okta_app_group_assignments`](https://github.com/okta/terraform-provider-okta/blob/v8.0.0/docs/resources/app_group_assignments.md).
 
-Guard: the service provider URLs are placeholders on `example.com`. The app signs no one in to Zendesk. It is assigned only to practice_users.
+Guard: the URLs are placeholders on `example.com`, and only practice_users is assigned.
 
 Expected plan: `2 to add`.
 
@@ -101,8 +101,7 @@ resource "okta_app_group_assignments" "zendesk" {
 
 ## intranet
 
-Ticket: staff want a dashboard link to the intranet. Start with practice_users, so no real user sees it.
-
+Ticket: staff want a dashboard link to the intranet.
 Build `okta_app_bookmark.intranet` (label `Intranet`, URL `https://intranet.example.com`) and `okta_app_group_assignment.intranet`, which assigns it to `okta_group.practice_users`. The singular resource assigns one group per resource.
 
 Provider pages: [`okta_app_bookmark`](https://github.com/okta/terraform-provider-okta/blob/v8.0.0/docs/resources/app_bookmark.md), [`okta_app_group_assignment`](https://github.com/okta/terraform-provider-okta/blob/v8.0.0/docs/resources/app_group_assignment.md).
@@ -144,7 +143,7 @@ Provider page: [`okta_app_swa`](https://github.com/okta/terraform-provider-okta/
 
 Guard: the URL is a placeholder, and no one is assigned.
 
-Only `label` is Required. The other four are Optional, but without them the app cannot fill in the sign-in form.
+Only `label` is Required, but without the other four the app cannot fill in the sign-in form.
 
 Expected plan: `1 to add`.
 
@@ -206,11 +205,9 @@ Provider page: [`okta_app_three_field`](https://github.com/okta/terraform-provid
 
 Guard: the URL is a placeholder, and no one is assigned.
 
-Seven arguments are Required here, against two for a bookmark. The provider page is the only way to know that. The argument names also differ from workday's (`*_selector` here, `*_field` there). Take them from the provider page.
+Seven arguments are Required, against two for a bookmark. The names differ from workday's (`*_selector` here, `*_field` there).
 
 Expected plan: `1 to add`.
-
-Try next: change `extra_field_value`. Then `plan` shows `1 to change`.
 
 Teardown: `1 to destroy`.
 
@@ -237,7 +234,7 @@ Ticket: the design team signs in to Box with credentials Okta replays.
 
 Build `okta_app_auto_login.box` (label `Box`, sign-on URL `https://box.example.com/login`, sign-on redirect URL `https://box.example.com`).
 
-Like workday, Okta signs the user in with a stored username and password. Here the arguments name only the pages, not the form fields.
+Okta signs in with a stored username and password. The arguments name only the pages: `sign_on_url` and `sign_on_redirect_url`.
 
 Provider page: [`okta_app_auto_login`](https://github.com/okta/terraform-provider-okta/blob/v8.0.0/docs/resources/app_auto_login.md).
 
@@ -307,13 +304,13 @@ settings = jsonencode({
 })
 ```
 
-Copy `groupFilter` from here, not from the provider page. The page's example writes `\\\\d`, which sends Okta a literal backslash. Here `\\d` reaches Okta as `\d`.
-
 Provider pages: [`okta_app_saml`](https://github.com/okta/terraform-provider-okta/blob/v8.0.0/docs/resources/app_saml.md), [`okta_app_saml_app_settings`](https://github.com/okta/terraform-provider-okta/blob/v8.0.0/docs/resources/app_saml_app_settings.md).
 
 Guard: no AWS account is connected, and no one is assigned.
 
-`$${accountid}` and `$${role}` are Okta templates, escaped as in [zendesk](#zendesk). `settings` is JSON, built with `jsonencode`.
+`$${accountid}` and `$${role}` are Okta templates, escaped as in [zendesk](#zendesk).
+
+Copy `groupFilter` from here, not from the provider page, whose `\\\\d` sends Okta a literal backslash.
 
 Expected plan: `2 to add`.
 
@@ -351,9 +348,7 @@ resource "okta_app_saml_app_settings" "aws" {
 
 Ticket: the in-house Expense Portal is a browser app that needs the user's department in its token.
 
-Build `okta_app_oauth.expense_portal` (label `Expense Portal`, type `browser`, grant type `authorization_code`, response type `code`, redirect URI `https://expense-portal.example.com/callback`, `token_endpoint_auth_method = "none"`, `pkce_required = true`) and `okta_app_federated_claim.expense_portal_department` (claim name `department`, expression `user.profile.department`).
-
-Type `browser` is the app the Admin Console calls a Single-Page Application.
+Build `okta_app_oauth.expense_portal` (label `Expense Portal`, type `browser` (a Single-Page Application in the console), grant type `authorization_code`, response type `code`, redirect URI `https://expense-portal.example.com/callback`, `token_endpoint_auth_method = "none"`, `pkce_required = true`) and `okta_app_federated_claim.expense_portal_department` (claim name `department`, expression `user.profile.department`).
 
 Provider pages: [`okta_app_oauth`](https://github.com/okta/terraform-provider-okta/blob/v8.0.0/docs/resources/app_oauth.md), [`okta_app_federated_claim`](https://github.com/okta/terraform-provider-okta/blob/v8.0.0/docs/resources/app_federated_claim.md).
 
@@ -402,7 +397,7 @@ Provider pages: [`okta_app_oauth`](https://github.com/okta/terraform-provider-ok
 
 Guard: `omit_secret = true` keeps the secret out of state, and no one holds it. Nothing can call as this app. It gets read-only `okta.users.read`.
 
-`issuer` uses `${var.org_name}` and `${var.base_url}`: Terraform's own `${}` from [zendesk](#zendesk), with no extra `$`.
+`issuer` uses Terraform's own `${var.org_name}` and `${var.base_url}`, so no extra `$`.
 
 The provider page lists `default_percentage` under Read-Only, but provider 8.0.0 accepts it as an optional argument.
 
@@ -442,7 +437,7 @@ resource "okta_principal_rate_limits" "reporting_service" {
 
 ## bamboohr
 
-Ticket: HR wants Jordan Lee assigned to BambooHR, an employee ID attribute added to the app's user profile, and the app's built-in `userName` attribute made required.
+Ticket: HR wants Jordan Lee on BambooHR with an employee ID and a required username.
 
 Build:
 
@@ -455,7 +450,7 @@ Provider pages: [`okta_app_swa`](https://github.com/okta/terraform-provider-okta
 
 Guard: Jordan Lee is a staged test user, and the app is a placeholder.
 
-Okta recommends assigning apps to groups. This exercise assigns one user only to show the resource ([what belongs in Terraform](../../docs/production.md#what-belongs-in-terraform-at-work)).
+Okta recommends assigning apps to groups ([what belongs in Terraform](../../docs/production.md#what-belongs-in-terraform-at-work)). This exercise assigns one user only to show the resource.
 
 Expected plan: `4 to add`.
 

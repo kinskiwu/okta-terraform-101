@@ -26,12 +26,12 @@ Goal: Salesforce uses its own app sign-on policy with two ordered rules, and the
 Why the code looks this way:
 
 - `okta_app_signon_policy_rules` holds every rule of the policy and applies them as one unit ([Okta guide](https://developer.okta.com/docs/guides/terraform-migrate-consolidated-app-sign-on-policy-rules/main/)).
-- Okta checks the rule with the lowest `priority` number first, whatever the order of the `rule` blocks in the file. Set it on every rule: without one, Okta assigns a number and can shift it when rules change ([Priority Behavior](https://github.com/okta/terraform-provider-okta/blob/v8.0.0/docs/resources/app_signon_policy_rules.md#priority-behavior)).
+- Okta checks the rule with the lowest `priority` number first, whatever the order of the `rule` blocks in the file. Set it on every rule. Without one, Okta assigns a number that can shift when rules change ([Priority Behavior](https://github.com/okta/terraform-provider-okta/blob/v8.0.0/docs/resources/app_signon_policy_rules.md#priority-behavior)).
 - Every policy has a built-in Catch-all Rule at priority 99 ([provider docs](https://github.com/okta/terraform-provider-okta/blob/v8.0.0/docs/resources/app_signon_policy_rules.md)).
   - Okta manages it. Do not declare it or give a rule priority 99.
   - In a new policy it allows access with any two factor types ([Okta help](https://help.okta.com/oie/en-us/content/topics/identity-engine/policies/add-app-sign-on-policy-rule.htm)). A user no rule matches can still sign in.
   - The console's **Priority** column numbers rules by their place in the list. It shows the Catch-all Rule last, after your rules.
-- A policy's Terraform name mirrors its Okta name and ends in `_policy`. The rules block ends in `_rules`.
+- By course convention, a policy's Terraform name ends in `_policy` and its rules block in `_rules`.
 
 | `okta_app_signon_policy` argument | Required | In the Admin Console |
 |---|---|---|
@@ -52,8 +52,8 @@ See [`okta_app_signon_policy`](https://github.com/okta/terraform-provider-okta/b
 
 Why the line is safe:
 
-- The line attaches the policy to Salesforce only ([`okta_app_oauth`](https://github.com/okta/terraform-provider-okta/blob/v8.0.0/docs/resources/app_oauth.md)).
-- Only Salesforce uses the policy. dept_engineering and dept_sales hold only staged users, who cannot sign in.
+- Only Salesforce uses the policy ([`okta_app_oauth`](https://github.com/okta/terraform-provider-okta/blob/v8.0.0/docs/resources/app_oauth.md)).
+- dept_engineering and dept_sales hold only staged users, who cannot sign in.
 
 ## Steps
 
@@ -76,7 +76,7 @@ Why the line is safe:
    terraform plan
    ```
 
-   Expected result: `Plan: 2 to add, 1 to change, 0 to destroy.` The change is `authentication_policy` on `okta_app_oauth.salesforce`, shown as `(known after apply)`. The policy's ID exists only once Okta creates it.
+   Expected result: `Plan: 2 to add, 1 to change, 0 to destroy.` The change is `authentication_policy` on `okta_app_oauth.salesforce`, shown as `(known after apply)`.
 
 3. **Create the policy and attach it.**
 
@@ -93,24 +93,23 @@ Why the line is safe:
 Check in the Admin Console only. The `@example.com` test users cannot sign in to try it. Open **Security > Authentication Policies > App sign-in policies > Salesforce policy**.
 
 - The sign-in rules read, top to bottom: Engineering two factor rule, Sales one factor rule, Catch-all Rule.
-- A second list, which starts "After device signals are collected, determine how users can identify themselves", holds only its own Catch-all Rule. Okta manages that list. This lab does not change it.
+- A second list holds only its own Catch-all Rule. Okta manages it. This lab does not change it.
 - The **Applications** tab lists only Salesforce.
 - **Applications and Resources > Applications > Salesforce > General** still shows both redirect URIs from [Console-owned settings](../10_console_owned_settings/BASICS.md).
 
 ## What you learned
 
 - An app sign-on policy controls sign-in to every app it is attached to.
-- Okta checks rules lowest priority number first. Set every priority explicitly.
-- The `okta_app_signon_policy_rules` resource keeps every rule's order in one block.
+- Set every priority explicitly.
 
 ## At work
 
 - `okta_app_signon_policy` works only on Identity Engine orgs ([`okta_app_signon_policy`](https://github.com/okta/terraform-provider-okta/blob/v8.0.0/docs/resources/app_signon_policy.md)).
-- A new policy at a priority already in use moves existing policies down ([which Okta policy applies](../../docs/concepts.md#which-okta-policy-applies)).
+- How a new policy's priority shifts existing policies: [which Okta policy applies](../../docs/concepts.md#which-okta-policy-applies).
 
 ## Extra practice
 
-Optional: [EXTRA_PRACTICE.md](EXTRA_PRACTICE.md) has a single app sign-on rule, a global session policy, an MFA enrollment policy and a profile enrollment policy, all scoped so they reach no one.
+Optional: [EXTRA_PRACTICE.md](EXTRA_PRACTICE.md) has a single app sign-on rule, a global session policy, an MFA enrollment policy and a profile enrollment policy.
 
 ## Next lab
 

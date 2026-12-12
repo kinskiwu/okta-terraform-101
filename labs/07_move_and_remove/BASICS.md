@@ -16,11 +16,11 @@ Goal: dept_marketing is renamed dept_growth and keeps its ID, and app_zoom_users
 
 ## What to build
 
-Marketing is now Growth. Rename its group, and stop managing app_zoom_users without deleting it.
+Marketing is now Growth.
 
 `groups.tf`:
 
-- Change the dept_marketing block so it reads as below. The block name after `"okta_group"`, the `name` and the `description` change. `custom_profile_attributes` and `depends_on` stay.
+- Change the dept_marketing block to this:
 - Delete the `app_zoom_users` block.
 
 ```hcl
@@ -50,9 +50,6 @@ removed {
   }
 }
 ```
-
-- `moved` tells Terraform the old and new addresses are the same group. Terraform keeps it and updates it in place ([moved block](https://developer.hashicorp.com/terraform/language/block/moved)).
-- `removed` with `destroy = false` stops Terraform tracking app_zoom_users and leaves it in Okta ([removed block](https://developer.hashicorp.com/terraform/language/block/removed)).
 
 ## Steps
 
@@ -92,7 +89,7 @@ removed {
 
    If you see this instead:
 
-   - A `to destroy` count above 0. It would delete a group ([what deletes a real object](../../docs/concepts.md#what-deletes-a-real-object)). A step 1 change is missing. Check the `moved` block, the new block name and the `removed` block for app_zoom_users. Compare your files with `answer/`.
+   - A `to destroy` count above 0. It would delete a group ([what deletes a real object](../../docs/concepts.md#what-deletes-a-real-object)). Check the `moved` and `removed` blocks.
 
      **Stop. Do not apply.**
 
@@ -130,21 +127,23 @@ removed {
 
    Expected result: `No changes. Your infrastructure matches the configuration.`
 
-   In this one project, both blocks have done their job once applied. State now holds the new address and no longer holds app_zoom_users.
+   Both blocks are spent once applied.
 
 ## Check
 
-In the Admin Console, open **Directory > Groups**. dept_growth is listed. dept_marketing is gone. app_zoom_users is still there. Each keeps its old ID, the last part of its page URL. dept_growth has the ID you noted in step 1. app_zoom_users has the ID from [Import](../06_import/BASICS.md) step 1.
+- Open **Directory > Groups**.
+- dept_growth is listed. dept_marketing is gone. app_zoom_users is still there.
+- app_zoom_users keeps the ID from [Import](../06_import/BASICS.md) step 1, the last part of its page URL.
 
 ## What you learned
 
-- A resource address is how Terraform names an object. Changing it without `moved` is one of the [changes that delete a real object](../../docs/concepts.md#what-deletes-a-real-object).
+- Renaming a resource block without `moved` deletes the object ([what deletes a real object](../../docs/concepts.md#what-deletes-a-real-object)).
 - `moved` changes an address and keeps the Okta object and its ID.
 - `removed` with `destroy = false` stops tracking an object and leaves it in Okta.
 
 ## At work
 
-- In code that several environments share, keep a `moved` block until every environment has applied it ([environments](../../docs/production.md#environments)).
+- Shared code keeps a `moved` block until every environment has applied it ([environments](../../docs/production.md#environments)).
 
 ## Next lab
 

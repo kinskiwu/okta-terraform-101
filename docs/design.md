@@ -222,7 +222,7 @@ Each `BASICS.md` has these sections, in order:
 5. **You need:** the previous lab.
 6. **What to build:** per file, what to add and where, with the exact values; an argument table (Argument, Required, In the Admin Console) for each new resource type; the type's v8.0.0 provider doc link. Why the code looks as it does follows the code where the reader can do without it first, one fact a bullet, after a lead line such as "Why the code looks this way:". Each bullet is a fact about this lab's code; a definition the glossary owns is a link.
 7. **Steps:** bold lead sentence, exact command, `Expected result:`, and `If you see this instead:` where an error is likely, written as the output, then its cause, then its fix, linking "If Terraform can't sign in" in Setup for sign-in errors. The part of a step that writes the code ends with "Stuck? Copy the answer:" ("answers" for more than one file) and the `cp` lines in a code block, before any `plan` or `apply` in that step. A warning not to apply is bold, on its own line: "**Stop. Do not apply.**" **`plan` matching the expected result is the learner's check that the code is right.**
-8. **Check:** the Admin Console path and what to see there (not in Setup or Drift). It does not repeat the last step's output.
+8. **Check:** the Admin Console path and what to see there. It does not repeat the last step's output.
 9. **What you learned:** at most three bullets, each naming a skill. A bullet repeats no "Why the code looks this way" bullet and no glossary definition.
 10. **At work:** at most two bullets, each linking `concepts.md`, `production.md` or the glossary. Setup has one: least privilege.
 11. **Extra practice:** only where `EXTRA_PRACTICE.md` exists, one line: optional, and what it has.
