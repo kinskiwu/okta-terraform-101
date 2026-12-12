@@ -44,24 +44,18 @@ Goal: an OpenID Connect (OIDC) web app named Salesforce is assigned to a new gro
 
 Why the code looks this way:
 
-- The app is not assigned to Everyone.
-- A `data` block only reads. Terraform never changes or deletes the Everyone group.
-- `app_id = ...` is an argument. It has `=` and sets one value.
-- `group { ... }` is a nested block. It has no `=`, and you repeat it once per group.
-- Provider pages list nested blocks under "Nested Schema".
-- The app is a generic OIDC web app named Salesforce, not the Okta Integration Network's Salesforce integration.
-- The app signs no one in to Salesforce.
+- Provider pages list nested blocks, such as `group { ... }`, under "Nested Schema".
+- The app is a generic OIDC web app named Salesforce, not the Okta Integration Network's Salesforce integration, so it signs no one in to Salesforce.
 - `grant_types = ["authorization_code"]` and `response_types = ["code"]` set the authorization code flow. Okta recommends it for web apps ([Okta guide](https://developer.okta.com/docs/guides/implement-grant-type/authcode/main/)).
 - `redirect_uris` is where Okta sends the user back with the code. `localhost` works because the lab runs no real app.
-- Okta generates a client secret for the app. By default the provider stores it in the [state file](../../docs/glossary.md#state-file) in plain text.
-- `omit_secret = true` keeps the secret out of state. This lab never uses the secret.
+- `omit_secret = true` keeps the app's client secret out of the [state file](../../docs/glossary.md#state-file). This lab never uses it.
 
 | `okta_app_oauth` argument | Required | In the Admin Console |
 |---|---|---|
 | `label` | yes | App integration name |
 | `type` | yes, unless the app comes from the catalog | The application type you pick when you create the app, here Web Application |
 | `grant_types` | no | Grant type, on the General tab |
-| `response_types` | no | No console field. Set to `code` for the authorization code grant |
+| `response_types` | no | No console field |
 | `redirect_uris` | yes, for every type except a service app | Sign-in redirect URIs |
 | `omit_secret` | no | No console field. Default `false` |
 
@@ -122,9 +116,7 @@ See [`okta_app_oauth`](https://github.com/okta/terraform-provider-okta/blob/v8.0
 
    Expected result: the Everyone group's ID in quotes, the same value as `everyone_group_id`, then `"Salesforce"`.
 
-   The console evaluates any expression against your files and state. It changes nothing.
-
-   If you see this instead: `Reference to undeclared resource` after `okta_group.everyone.id`, with `Did you mean the data resource data.okta_group.everyone?`. The `data.` prefix is missing. Terraform reads data sources as `data.<type>.<name>`.
+   If you see this instead: `Reference to undeclared resource` with `Did you mean the data resource data.okta_group.everyone?`. Add the `data.` prefix: Terraform reads data sources as `data.<type>.<name>`.
 
 ## Check
 
@@ -135,13 +127,12 @@ In the Admin Console:
 
 ## What you learned
 
-- A [reference](../../docs/glossary.md#reference) such as `okta_app_oauth.salesforce.id` connects resources and sets the order Terraform creates them in.
 - Nested blocks such as `group {}` repeat once per item. Arguments take `=`.
 - A data source reads an object Terraform does not manage.
 
 ## At work
 
-- `okta_app_group_assignments` owns every group assigned to the app. A group someone adds in the console shows in `plan`. Then `apply` removes it ([`okta_app_group_assignments`](https://github.com/okta/terraform-provider-okta/blob/v8.0.0/docs/resources/app_group_assignments.md)). Assign the app in Terraform or in the console, not both ([what belongs in Terraform](../../docs/production.md#what-belongs-in-terraform-at-work)).
+- `okta_app_group_assignments` owns every group assigned to the app. A group added in the console is [drift](../08_drift/BASICS.md): `plan` shows it and `apply` removes it. Assign the app in Terraform or in the console, not both ([what belongs in Terraform](../../docs/production.md#what-belongs-in-terraform-at-work)).
 
 ## Extra practice
 

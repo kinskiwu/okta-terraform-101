@@ -1,7 +1,5 @@
 # Labs
 
-Do the labs in folder order. Each builds on the one before.
-
 Every lab and extra practice exercise ran end to end on an Integrator Free Plan tenant on 2026-12-05, with Terraform 1.17.2, okta/okta 8.0.0 and hashicorp/tls 4.4.2.
 
 Each lab folder holds:
@@ -10,7 +8,6 @@ Each lab folder holds:
 - `EXTRA_PRACTICE.md`, in most labs: optional exercises with less help.
 - `answer/`, in labs that change files: the finished files.
   - The lab step that writes the code ends with the `cp` lines that copy them into [`test-tenant/`](../test-tenant/README.md).
-  - Copying an answer is safe, but it replaces your version.
 
 | Lab | What you see when it works |
 |---|---|
@@ -51,5 +48,3 @@ Copying every lab's `answer/` in order skips these steps. Do them yourself:
 - In Move and remove and Department groups, delete `moves.tf` after `apply`.
 - In Network zones, add the `office_cidr` line to `terraform.tfvars`.
 - In Identity providers, run `terraform init`.
-
-When you finish, see [When you're done](../README.md#when-youre-done).

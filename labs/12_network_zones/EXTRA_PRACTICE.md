@@ -30,13 +30,11 @@ Guard: the URL and password are placeholders, and no one is assigned the app.
 
 **Use only the placeholder password.**
 
-`plan` shows `(sensitive value)`, but the [state file](../../docs/glossary.md#state-file) still holds it in plain text. After the teardown, `terraform.tfstate.backup` still holds it too, until the next `apply` that changes state.
+Marking it `sensitive` does not keep it out of the [state file](../../docs/glossary.md#state-file). After the teardown, `terraform.tfstate.backup` still holds it until the next `apply` that changes state.
 
 Expected plan: `1 to add`.
 
-Teardown: when you delete the lines in `practice.tf`, also delete the `linkedin_shared_password` line from `terraform.tfvars`. Do it before you run `plan`. Then `plan` shows `1 to destroy`.
-
-Left in, the `linkedin_shared_password` line makes Terraform warn about a value for an undeclared variable.
+Teardown: also delete the `linkedin_shared_password` line from `terraform.tfvars`. Left in, it makes Terraform warn about an undeclared variable. `plan` shows `1 to destroy`.
 
 <details>
 <summary>Answer</summary>
@@ -65,7 +63,7 @@ resource "okta_app_shared_credentials" "linkedin" {
 
 Ticket: a partner portal will call Okta from its own web address.
 
-Build `okta_trusted_origin.partner_portal` (name `partner_portal`, origin `https://partner-portal.example.com`) with one `scopes` block whose `type` is `CORS`. `scopes` is a block, as taught in [Apps](../09_apps/BASICS.md).
+Build `okta_trusted_origin.partner_portal` (name `partner_portal`, origin `https://partner-portal.example.com`) with one `scopes` block whose `type` is `CORS`. `scopes` is a block ([Apps](../09_apps/BASICS.md)).
 
 Provider page: [`okta_trusted_origin`](https://github.com/okta/terraform-provider-okta/blob/v8.0.0/docs/resources/trusted_origin.md).
 
@@ -106,7 +104,7 @@ Build four behavior detections, each with a `settings` block:
 
 Provider page: [`okta_behavior_velocity`](https://github.com/okta/terraform-provider-okta/blob/v8.0.0/docs/resources/behavior_velocity.md). The other three follow the same shape. Each also needs `name`, equal to its Terraform name, and `type`: `ANOMALOUS_LOCATION`, `ANOMALOUS_IP`, `ANOMALOUS_DEVICE` or `VELOCITY`.
 
-Guard: no policy rule uses them, so nothing acts on what they detect. Their names differ from Okta's built-in behaviors.
+Guard: no policy rule uses them, so nothing acts on what they detect.
 
 The provider documents no import for these four. If state is lost, delete them by hand under **Security > Behavior Detection**.
 
@@ -172,11 +170,11 @@ Build these, each with `name` equal to its label:
 
 Okta refuses some placeholder hosts, such as `hooks.example.com`, with `Invalid URL provided`.
 
-Provider page: [`okta_hook_key`](https://github.com/okta/terraform-provider-okta/blob/v8.0.0/docs/resources/hook_key.md), [`okta_inline_hook`](https://github.com/okta/terraform-provider-okta/blob/v8.0.0/docs/resources/inline_hook.md), [`okta_event_hook`](https://github.com/okta/terraform-provider-okta/blob/v8.0.0/docs/resources/event_hook.md).
+Provider pages: [`okta_hook_key`](https://github.com/okta/terraform-provider-okta/blob/v8.0.0/docs/resources/hook_key.md), [`okta_inline_hook`](https://github.com/okta/terraform-provider-okta/blob/v8.0.0/docs/resources/inline_hook.md), [`okta_event_hook`](https://github.com/okta/terraform-provider-okta/blob/v8.0.0/docs/resources/event_hook.md).
 
 Guard: Okta sends no events until an event hook is verified, and this exercise never verifies it. Nothing in Okta calls the inline hook.
 
-`channel` is an argument written `channel = { ... }`, not a block. The inline hook's channel takes `version`, `uri` and `method`. The event hook's takes `type = "HTTP"`, `version` and `uri`.
+`channel` is an argument written `channel = { ... }`, not a block. The inline hook's channel takes `version`, `uri` and `method`. The event hook's takes `type`, `version` and `uri`.
 
 Expected plan: `3 to add`.
 

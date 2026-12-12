@@ -8,16 +8,16 @@ Ticket: two app groups made by hand, app_slack_users and app_github_users, shoul
 
 Build it in this order:
 
-1. In the Admin Console, open **Directory > Groups**. Click **Add group**. Name it app_slack_users. Leave the description empty. Click **Save**. Repeat for app_github_users. `okta_group.app_groups` sets no description. A description would show as `2 to change`.
+1. Make both groups in the Admin Console as in [Import](../06_import/BASICS.md) step 1: names app_slack_users and app_github_users, no description. `okta_group.app_groups` sets no description. A description would show as `2 to change`.
 2. Write these blocks:
    - a `locals` map from each group name to its Okta ID
    - one `import` block with `for_each` over the map, where `to = okta_group.app_groups[each.key]` and `id = each.value`
    - `okta_group.app_groups` with `for_each` over the same map
 
-   Paste each group's ID into the map. Open the group: the page URL ends in its ID, as in [Import](../06_import/BASICS.md).
+   Paste each group's ID into the map. Copy each ID as in [Import](../06_import/BASICS.md).
 3. Run `terraform plan`, then `terraform apply`.
 
-Provider page: [import block](https://developer.hashicorp.com/terraform/language/block/import). `for_each` in an `import` block needs Terraform 1.7 or later. The course requires 1.8.5.
+Provider page: [import block](https://developer.hashicorp.com/terraform/language/block/import).
 
 Guard: both groups are new and empty.
 
@@ -25,7 +25,7 @@ Expected plan: `Plan: 2 to import, 0 to add, 0 to change, 0 to destroy.`
 
 Apply: `2 imported`.
 
-Teardown: `2 to destroy`. It deletes both groups from Okta. They exist only for this exercise.
+Teardown: `2 to destroy`.
 
 <details>
 <summary>Answer</summary>

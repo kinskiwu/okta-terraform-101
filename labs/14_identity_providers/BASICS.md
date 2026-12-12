@@ -6,7 +6,7 @@ Goal: the Admin Console lists Partner SAML IdP, signed by a test certificate Ter
 
 ## New words
 
-- [provider](../../docs/glossary.md#provider)
+- [SAML](../../docs/glossary.md#saml)
 - [init](../../docs/glossary.md#init)
 - [lock file](../../docs/glossary.md#lock-file)
 
@@ -16,7 +16,7 @@ Goal: the Admin Console lists Partner SAML IdP, signed by a test certificate Ter
 
 ## What to build
 
-A SAML IdP in Okta needs the partner's signing certificate. This lab has no partner. Terraform makes a throwaway key and certificate with a second provider, `hashicorp/tls`, which runs on your machine and calls no service.
+A SAML IdP in Okta needs the partner's signing certificate. This lab has no partner. Terraform makes a throwaway key and certificate with a second provider, `hashicorp/tls`. It runs locally.
 
 `providers.tf`: add the `tls` entry after `okta` in `required_providers`. The block then reads:
 
@@ -69,12 +69,6 @@ resource "okta_idp_saml" "partner_saml_idp" {
 }
 ```
 
-Why the code looks this way:
-
-- Copy the `x5c` line as it is. It strips the certificate's header, footer and line breaks, which Okta's `x5c` field rejects.
-- The tls private key sits in the state file in plain text. Here it signs nothing.
-- A signing key can't be updated in place, or removed while an IdP uses it. A changed `x5c` makes a new key and moves every IdP on the old one to it, even IdPs Terraform does not manage ([`okta_idp_saml_key`](https://github.com/okta/terraform-provider-okta/blob/v8.0.0/docs/resources/idp_saml_key.md)).
-
 | Resource | Required arguments |
 |---|---|
 | [`okta_idp_saml`](https://github.com/okta/terraform-provider-okta/blob/v8.0.0/docs/resources/idp_saml.md) | `issuer`, `kid`, `name`, `sso_url` |
@@ -92,7 +86,7 @@ In the Admin Console, the IdP's arguments show as:
 
 ## Steps
 
-1. **Write the code.** In a text editor, add the `tls` entry to `test-tenant/providers.tf` and the four blocks to `identity_providers.tf`. Then, in `test-tenant/`:
+1. **Write the code.** Add the `tls` entry and the four blocks. Then, in `test-tenant/`:
 
    ```
    terraform fmt
@@ -113,11 +107,11 @@ In the Admin Console, the IdP's arguments show as:
 
    Expected result: `Error: Inconsistent dependency lock file`. It says `hashicorp/tls` is `required by this configuration but no version is selected`, and suggests `terraform init -upgrade`.
 
-   Nothing changes. Terraform has not downloaded the new provider yet.
+   Terraform has not downloaded the new provider yet.
 
    **Do not run `terraform init -upgrade`.**
 
-   It can move okta to a newer 8.x than the 8.0.0 these labs were tested on. Step 3 runs plain `terraform init`.
+   It can move okta to a newer 8.x than the 8.0.0 these labs were tested on.
 
 3. **Download the new provider.**
 
@@ -127,7 +121,7 @@ In the Admin Console, the IdP's arguments show as:
 
    Expected result: a line that it installed `hashicorp/tls`, then `Terraform has been successfully initialized!`
 
-   Open `.terraform.lock.hcl` in `test-tenant/` from your text editor's file list. Its leading dot makes it a hidden file. It now has a `provider "registry.terraform.io/hashicorp/tls"` block next to okta's.
+   Open `.terraform.lock.hcl` in `test-tenant/`. Its leading dot makes it a hidden file. It now has a `provider "registry.terraform.io/hashicorp/tls"` block next to okta's.
 
 4. **Preview the change again.**
 
@@ -158,7 +152,6 @@ In the Admin Console, **Security > Identity Providers** lists Partner SAML IdP w
 ## At work
 
 - Keys usually come from a secrets manager, not from Terraform. Keep state in a protected backend ([state and secrets](../../docs/production.md#state-and-secrets)).
-- An IdP takes effect only through a routing rule; test one on a test group first.
 
 ## Extra practice
 

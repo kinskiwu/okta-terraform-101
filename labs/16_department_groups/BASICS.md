@@ -19,11 +19,7 @@ Goal: one block makes all four department groups, and `plan` shows only moves.
 The four department groups differ only in name and description.
 
 - A map holds `key = value` pairs inside `{ }`, like the `dept_group_ids` output.
-- A `locals` block names a map of those two values.
-- `for_each` makes one group per map entry.
-- `local.departments` is the map, a value in your files.
-- `okta_group.departments` is the four groups Terraform makes from it.
-- Each group's address becomes `okta_group.departments["<key>"]`.
+- A `locals` block names the map. `for_each` makes one group per entry.
 - `moved` blocks tell Terraform the old and new addresses are the same groups.
 
 `groups.tf`: replace the four department blocks, `dept_it`, `dept_engineering`, `dept_sales` and `dept_growth`, with this. Put it after the file's comments, above `practice_users`:
@@ -51,9 +47,8 @@ resource "okta_group" "departments" {
 
 Why the code looks this way:
 
-- `each.key` is the map key, such as `dept_it`.
-- `each.value` is its description.
-- `practice_users` and `app_salesforce_users` stay as they are. `practice_users` keeps its own block because extra practice answers name it.
+- `each.key` is the Okta name, such as `dept_it`. `each.value` is the description.
+- `practice_users` and `app_salesforce_users` stay as separate blocks.
 
 `moves.tf` (new): one `moved` block per group. The one for `dept_it` is:
 
@@ -66,7 +61,7 @@ moved {
 
 Write the same for `dept_engineering`, `dept_sales` and `dept_growth`.
 
-Change the seven references that still name the old addresses, as this table shows. One is in `group_rules.tf`, two are in `policies.tf` and four are in `outputs.tf`.
+Change the seven references the table lists.
 
 | File | Old | New |
 |---|---|---|
@@ -77,7 +72,7 @@ Change the seven references that still name the old addresses, as this table sho
 
 ## Steps
 
-1. **Record the IDs.** Print the groups' IDs first. The Check compares them before and after. In `test-tenant/`:
+1. **Record the IDs.** Print the groups' IDs. In `test-tenant/`:
 
    ```
    terraform output dept_group_ids
@@ -85,7 +80,7 @@ Change the seven references that still name the old addresses, as this table sho
 
    Expected result: four lines such as `"dept_it" = "00g..."`, one per department group. Keep them in a note.
 
-2. **Write the changes.** In a text editor, make the changes above. Edit `test-tenant/groups.tf`, `group_rules.tf`, `policies.tf` and `outputs.tf`. Create `moves.tf` in `test-tenant/`. Then, in `test-tenant/`:
+2. **Write the changes.** Make the changes above in `test-tenant/`. Then, in `test-tenant/`:
 
    ```
    terraform fmt
@@ -101,7 +96,7 @@ Change the seven references that still name the old addresses, as this table sho
    cp ../labs/16_department_groups/answer/moves.tf .
    ```
 
-3. **Check every reference.** `terraform validate` checks the files for mistakes without contacting Okta. One such mistake is a reference to a block that does not exist.
+3. **Check every reference.** `terraform validate` finds a reference to a block that does not exist.
 
    ```
    terraform validate
@@ -133,15 +128,7 @@ Change the seven references that still name the old addresses, as this table sho
 
    Expected result: `Apply complete! Resources: 0 added, 0 changed, 0 destroyed.`
 
-6. **See the new addresses.**
-
-   ```
-   terraform state list
-   ```
-
-   Expected result: `okta_group.departments["dept_it"]` and the other three department groups, with no `okta_group.dept_it`.
-
-7. **Delete `moves.tf`.** State now holds the new addresses. The `moved` blocks have done their job.
+6. **Delete `moves.tf`.**
 
    ```
    rm moves.tf
@@ -154,13 +141,13 @@ Change the seven references that still name the old addresses, as this table sho
 
 In the Admin Console, open **Directory > Groups**. It still lists the four department groups.
 
-Run `terraform output dept_group_ids`. It prints the same four IDs you kept in step 1. Okta kept every group.
+Run `terraform output dept_group_ids`. It prints the same four IDs you kept in step 1.
 
 ## What you learned
 
-- `for_each` makes one object per map entry, addressed `type.label["key"]`.
-- `locals` names a value used inside the configuration.
-- `moved` turns an address change into no change in Okta.
+- One `for_each` block replaces four blocks that differ only in name and description.
+- A `moved` block per old address keeps each group's ID.
+- Delete `moves.tf` after one apply.
 
 ## At work
 
@@ -169,8 +156,8 @@ Run `terraform output dept_group_ids`. It prints the same four IDs you kept in s
 
 ## Extra practice
 
-Optional: [EXTRA_PRACTICE.md](EXTRA_PRACTICE.md) has importing several console-made groups with one block.
+Optional: [EXTRA_PRACTICE.md](EXTRA_PRACTICE.md) has one exercise that imports two console-made groups with one `import` block.
 
 ## Next lab
 
-You have finished the labs. See [When you're done](../../README.md#when-youre-done).
+See [When you're done](../../README.md#when-youre-done).

@@ -40,7 +40,7 @@ See [`okta_group_schema_property`](https://github.com/okta/terraform-provider-ok
 
 In `groups.tf`, add a comment once, after the first line. Terraform ignores a line that starts with `#`.
 
-Then add two lines inside each of the five group blocks: the four department groups and practice_users. dept_it then reads:
+Add two lines inside each of the five group blocks, practice_users included. dept_it then reads:
 
 ```hcl
 # Okta needs the attribute in the group profile before a group can set it, so every group depends_on the schema property.
@@ -53,8 +53,8 @@ resource "okta_group" "dept_it" {
 }
 ```
 
-- `custom_profile_attributes` takes JSON ([`okta_group`](https://github.com/okta/terraform-provider-okta/blob/v8.0.0/docs/resources/group.md)). `jsonencode` turns `{ managedByTerraform = true }` from HCL into JSON.
-- Okta needs the attribute in the group profile before a group can set it ([group schema API](https://developer.okta.com/docs/api/openapi/okta-management/management/tags/schema/other/updategroupschema)). No reference links the blocks, so `depends_on` forces the order.
+- `custom_profile_attributes` takes a JSON string ([`okta_group`](https://github.com/okta/terraform-provider-okta/blob/v8.0.0/docs/resources/group.md)). `jsonencode` builds it.
+- Okta's rule for the order: [group schema API](https://developer.okta.com/docs/api/openapi/okta-management/management/tags/schema/other/updategroupschema).
 
 ## Steps
 
@@ -77,9 +77,9 @@ resource "okta_group" "dept_it" {
    terraform plan
    ```
 
-   Expected result: `Plan: 1 to add, 5 to change, 0 to destroy.` The schema property is added. Each of the five groups is updated in-place.
+   Expected result: `Plan: 1 to add, 5 to change, 0 to destroy.`
 
-   Each group shows `~ custom_profile_attributes`, not `+`, because the attribute already held an empty value, `jsonencode({})`.
+   Each group shows `~ custom_profile_attributes`: it already held `jsonencode({})`.
 
 3. **Add the attribute and set it.**
 
@@ -89,7 +89,7 @@ resource "okta_group" "dept_it" {
 
    Expected result: `Apply complete! Resources: 1 added, 5 changed, 0 destroyed.`
 
-   If you see this instead: an error that the attribute does not exist in the group profile. A group block without its `depends_on` line let Terraform set the attribute before creating it. Add the line and run `terraform apply` again.
+   If you see this instead: an error that the attribute does not exist. A group block lacks its `depends_on` line. Add it and run `terraform apply` again.
 
 4. **Confirm Terraform and Okta agree.**
 
@@ -106,13 +106,11 @@ resource "okta_group" "dept_it" {
 
 ## What you learned
 
-- A custom group attribute can record who manages a group, leaving the description for its purpose.
-- `jsonencode` is a function that builds the JSON `custom_profile_attributes` takes.
-- `depends_on` sets the order when no reference does.
+- A custom attribute records who manages a group.
 
 ## At work
 
-- A least-privilege custom role needs permission to change the group profile, as well as the `okta.schemas.manage` scope ([production](../../docs/production.md#custom-least-privilege-roles)).
+- Grant only the scope and role permission this resource needs ([custom least-privilege roles](../../docs/production.md#custom-least-privilege-roles)).
 - The attribute is a label, not a lock. Admins can still edit a managed group in the console. [Drift](../08_drift/BASICS.md) shows it.
 
 ## Extra practice
