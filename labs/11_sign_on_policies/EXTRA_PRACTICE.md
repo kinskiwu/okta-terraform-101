@@ -13,6 +13,7 @@ Provider pages: [`okta_app_signon_policy`](https://github.com/okta/terraform-pro
 Guard: no app uses the policy. The rule is inactive. practice_users has no members.
 
 - Set `priority` explicitly: the single-rule resource keeps `priority = 0` in state when it is left out ([migration from `okta_app_signon_policy_rule`](https://github.com/okta/terraform-provider-okta/blob/v8.0.0/docs/resources/app_signon_policy_rules.md#migration-from-okta_app_signon_policy_rule)).
+- To move single rules into the consolidated resource from the basics, release them with `removed` blocks first. That way, no policy's rules are managed by both resource types.
 
 Expected plan: `2 to add`.
 
@@ -186,6 +187,7 @@ resource "okta_policy_rule_signon" "practice_anywhere_rule" {
   network_connection = "ANYWHERE"
   session_lifetime   = 480
 
+  # Terraform ignores priority when ordering creates, so this creates rule 1 first.
   depends_on = [okta_policy_rule_signon.practice_off_network_rule]
 }
 ```

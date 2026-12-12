@@ -54,7 +54,7 @@ resource "okta_group" "dept_it" {
 ```
 
 - `custom_profile_attributes` takes a JSON string ([`okta_group`](https://github.com/okta/terraform-provider-okta/blob/v8.0.0/docs/resources/group.md)). `jsonencode` builds it.
-- Okta's rule for the order: [group schema API](https://developer.okta.com/docs/api/openapi/okta-management/management/tags/schema/other/updategroupschema).
+- Okta needs the attribute in the group profile before a group can set it, so each group has `depends_on` ([group schema API](https://developer.okta.com/docs/api/openapi/okta-management/management/tags/schema/other/updategroupschema)).
 
 ## Steps
 
@@ -107,10 +107,12 @@ resource "okta_group" "dept_it" {
 ## What you learned
 
 - A custom attribute records who manages a group.
+- `jsonencode` builds the JSON that `custom_profile_attributes` takes.
+- `depends_on` sets the order when no reference does.
 
 ## At work
 
-- Grant only the scope and role permission this resource needs ([custom least-privilege roles](../../docs/production.md#custom-least-privilege-roles)).
+- A least-privilege custom role needs permission to change the group profile, as well as the `okta.schemas.manage` scope ([production](../../docs/production.md#custom-least-privilege-roles)).
 - The attribute is a label, not a lock. Admins can still edit a managed group in the console. [Drift](../08_drift/BASICS.md) shows it.
 
 ## Extra practice
