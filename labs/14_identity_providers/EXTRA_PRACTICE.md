@@ -9,7 +9,7 @@ Every exercise follows [How extra practice works](../README.md#how-extra-practic
 
 Ticket: a partner signs in with its own OIDC provider, and its first name fills the Okta profile.
 
-Build `okta_idp_oidc.partner_oidc_idp` (name `Partner OIDC IdP`, scope `openid`, placeholder client ID and secret), `data.okta_user_profile_mapping_source.okta_user`, and `okta_profile_mapping.partner_oidc_idp` from the IdP to the Okta user profile, mapping `firstName`.
+Build `okta_idp_oidc.partner_oidc_idp` (name `Partner OIDC IdP`, endpoints on `https://oidc-idp.example.com`, scope `openid`, placeholder client ID and secret), `data.okta_user_profile_mapping_source.okta_user`, and `okta_profile_mapping.partner_oidc_idp` from the IdP to the Okta user profile, mapping `firstName`.
 
 Provider page: [`okta_idp_oidc`](https://github.com/okta/terraform-provider-okta/blob/v8.0.0/docs/resources/idp_oidc.md), [`okta_profile_mapping`](https://github.com/okta/terraform-provider-okta/blob/v8.0.0/docs/resources/profile_mapping.md), data source [`okta_user_profile_mapping_source`](https://github.com/okta/terraform-provider-okta/blob/v8.0.0/docs/data-sources/user_profile_mapping_source.md).
 

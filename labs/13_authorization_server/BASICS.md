@@ -144,7 +144,9 @@ In the Admin Console, these values show as:
 
      `prevent_destroy` does not stop this, because it guards only the server.
 
-     **If the count is not 2, stop. Do not apply.** Compare `api.tf` with the answer.
+     **If the count is not 2, stop. Do not apply.**
+
+     Compare `api.tf` with the answer.
 
    - Run `terraform apply`. Expected result: `Apply complete! Resources: 0 added, 0 changed, 2 destroyed.`
 
@@ -159,7 +161,7 @@ In the Admin Console, these values show as:
 
    - Run `terraform apply`. Expected result: `Apply complete! Resources: 2 added, 0 changed, 0 destroyed.`
 
-   The guard stays. [When you're done](../../README.md#when-youre-done) removes it first.
+   The guard stays. Every `plan -destroy` fails until you remove it. [When you're done](../../README.md#when-youre-done) removes it first.
 
 ## Check
 
@@ -177,6 +179,7 @@ In the Admin Console, **Security > API > Authorization Servers** lists Expense A
 ## At work
 
 - Put `prevent_destroy` on objects whose loss breaks sign-in for many apps, such as an authorization server ([what deletes a real object](../../docs/concepts.md#what-deletes-a-real-object)).
+- Never manage the org's default authorization server in a lab project.
 
 ## Extra practice
 

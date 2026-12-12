@@ -102,6 +102,7 @@ resource "okta_app_group_assignments" "zendesk" {
 ## intranet
 
 Ticket: staff want a dashboard link to the intranet.
+
 Build `okta_app_bookmark.intranet` (label `Intranet`, URL `https://intranet.example.com`) and `okta_app_group_assignment.intranet`, which assigns it to `okta_group.practice_users`. The singular resource assigns one group per resource.
 
 Provider pages: [`okta_app_bookmark`](https://github.com/okta/terraform-provider-okta/blob/v8.0.0/docs/resources/app_bookmark.md), [`okta_app_group_assignment`](https://github.com/okta/terraform-provider-okta/blob/v8.0.0/docs/resources/app_group_assignment.md).
