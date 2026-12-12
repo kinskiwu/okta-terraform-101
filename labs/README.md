@@ -33,9 +33,9 @@ Each lab folder holds:
 
 ## How extra practice works
 
-- Write the exercise's blocks into `test-tenant/practice.tf`, below its first line. Edit no other file.
+- Write the exercise's blocks into `test-tenant/practice.tf`, below its first line. Edit no other file unless the exercise says so.
 - Do one exercise at a time, so the destroy count proves only that exercise goes.
-- To tear an exercise down:
+- To tear an exercise down, unless its Teardown says otherwise:
   1. Delete every line below the first line of `practice.tf`.
   2. Run `terraform plan`. Check it destroys exactly the exercise's count.
   3. Run `terraform apply`.
