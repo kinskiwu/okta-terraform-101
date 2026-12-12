@@ -18,7 +18,7 @@ Goal: four department groups appear in the Admin Console, and an output prints t
 
 A group is a named set of users. Okta assigns apps and policies to groups.
 
-`groups.tf`: four department groups, below the file's first line, a comment that lists the labs that fill the file. The first one, dept_it:
+`groups.tf` holds four department groups, below its first-line comment. The first is dept_it:
 
 ```hcl
 resource "okta_group" "dept_it" {
@@ -68,9 +68,9 @@ See [`okta_group`](https://github.com/okta/terraform-provider-okta/blob/v8.0.0/d
    terraform plan
    ```
 
-   Expected result: `Plan: 1 to add, 0 to change, 0 to destroy.` with `okta_group.dept_it will be created`. [Read a plan before you apply](../../docs/concepts.md#read-a-plan-before-you-apply) explains the symbols.
+   Expected result: `Plan: 1 to add, 0 to change, 0 to destroy.` with `okta_group.dept_it will be created`.
 
-   With no state yet, this `plan` does not sign in to your tenant. A clean plan does not yet prove your credentials work. Step 5 does.
+   This `plan` does not sign in to your tenant, so a clean plan does not yet prove your credentials work.
 
 5. **Create the group.** Terraform signs in to your tenant for the first time.
 
@@ -80,7 +80,7 @@ See [`okta_group`](https://github.com/okta/terraform-provider-okta/blob/v8.0.0/d
 
    Type `yes` when asked. Expected result: `Apply complete! Resources: 1 added, 0 changed, 0 destroyed.`
 
-   If you see this instead: an error such as `invalid private key`, `invalid_client` or a 403. See [If Terraform can't sign in](../01_setup/BASICS.md#if-terraform-cant-sign-in).
+   If you see this instead: a sign-in error. See [If Terraform can't sign in](../01_setup/BASICS.md#if-terraform-cant-sign-in).
 
 6. **List what Terraform manages, and show the group.**
 
@@ -92,12 +92,9 @@ See [`okta_group`](https://github.com/okta/terraform-provider-okta/blob/v8.0.0/d
    Expected result:
 
    - `state list` prints `okta_group.dept_it`.
-   - `state show` prints the group's `id`, `name` and `description`.
-   - `state show` also prints `custom_profile_attributes` and `skip_users`. This lab does not set them, so you can ignore them.
+   - `state show` prints the group's `id`, `name` and `description`, plus `custom_profile_attributes` and `skip_users`, which this lab does not set.
 
-   To see that ID in the Admin Console, open **Directory > Groups > dept_it**. The last part of the page URL is the same `id`.
-
-   `apply` wrote `terraform.tfstate`, the state file: Terraform's record of which Okta object each resource is. Without it, Terraform would create the group again. The provider version comes from the [lock file](../../docs/glossary.md#lock-file), as in [Setup](../01_setup/BASICS.md) step 7.
+   `apply` wrote `terraform.tfstate`, the state file: Terraform's record of which Okta object each resource is. Without it, Terraform would create the group again.
 
 7. **Write three more groups and the output.** In `groups.tf`, keep dept_it as it is and add three blocks below it:
 
@@ -118,7 +115,7 @@ See [`okta_group`](https://github.com/okta/terraform-provider-okta/blob/v8.0.0/d
    }
    ```
 
-   In `outputs.tf`, below its first line, add an output that prints each department group's ID. `okta_group.dept_engineering.id` reads the ID Okta gave that group.
+   In `outputs.tf`, below its first line, add an output that prints each group's ID (`okta_group.dept_engineering.id` is the ID Okta gave that group):
 
    ```hcl
    output "dept_group_ids" {
@@ -140,14 +137,12 @@ See [`okta_group`](https://github.com/okta/terraform-provider-okta/blob/v8.0.0/d
 
    Expected result: no output, or the names of the files `fmt` changed.
 
-   Stuck? Copy the answers. Run them from `test-tenant/`. Each copy replaces the whole file, dept_it included.
+   Stuck? Copy the answers. Run them from `test-tenant/`.
 
    ```
    cp ../labs/02_groups/answer/groups.tf .
    cp ../labs/02_groups/answer/outputs.tf .
    ```
-
-   Then run `terraform fmt`.
 
 8. **Preview the change.**
 
@@ -157,7 +152,7 @@ See [`okta_group`](https://github.com/okta/terraform-provider-okta/blob/v8.0.0/d
 
    Expected result: `Plan: 3 to add, 0 to change, 0 to destroy.` The new groups are `okta_group.dept_engineering`, `okta_group.dept_sales` and `okta_group.dept_marketing`. `Changes to Outputs:` lists `dept_group_ids`.
 
-   dept_it is not in the plan. State already records it, and nothing about it changed. A resource with no change gets no line.
+   dept_it is not in the plan: nothing about it changed.
 
 9. **Create the groups.**
 
@@ -173,7 +168,7 @@ See [`okta_group`](https://github.com/okta/terraform-provider-okta/blob/v8.0.0/d
     terraform output dept_group_ids
     ```
 
-    Expected result: the same four names and IDs, as a map in braces with one line per group, such as `"dept_it" = "00g..."`.
+    Expected result: the four IDs from step 9, one `"dept_it" = "00g..."` line per group.
 
 ## Check
 
@@ -182,13 +177,11 @@ See [`okta_group`](https://github.com/okta/terraform-provider-okta/blob/v8.0.0/d
 ## What you learned
 
 - A resource block describes one Okta object.
-- `fmt` and `validate` catch layout and syntax mistakes. `plan` previews the change. `apply` makes it.
-- The state file maps each resource to its Okta object.
+- `validate` checks the configuration, `plan` previews the change and `apply` makes it.
 
 ## At work
 
-- Read every plan for `-` and `-/+` before you type `yes`. A destroy or replacement you did not expect is a reason to stop ([read a plan](../../docs/concepts.md#read-a-plan-before-you-apply)).
-- Renaming a block deletes the group and creates a new one with a new ID, unless you add a `moved` block ([what deletes a real object](../../docs/concepts.md#what-deletes-a-real-object)).
+- A destroy or replacement you did not expect is a reason to stop ([read a plan](../../docs/concepts.md#read-a-plan-before-you-apply)).
 
 ## Next lab
 

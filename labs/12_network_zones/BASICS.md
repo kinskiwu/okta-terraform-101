@@ -15,7 +15,7 @@ Goal: an IP network zone, office_zone, takes its range from a variable you set i
 
 ## What to build
 
-A zone with `usage = "POLICY"`, like this one, matters only when a policy rule names it. One that nothing uses is safe to create and change. A blocklist zone is different: it blocks its range for the whole org, with no rule.
+A zone with `usage = "POLICY"`, like this one, matters only when a policy rule names it. One that nothing uses is safe to create and change.
 
 This one takes its IP range from a variable. The range lives in `terraform.tfvars`, not in a `.tf` file.
 
@@ -37,10 +37,8 @@ Why the code looks this way:
 
 - `type` rejects a value of the wrong kind.
 - `description` shows when Terraform asks you for a value.
-- `validation` checks the value before any change ([custom validation rules](https://developer.hashicorp.com/terraform/language/block/variable#validation)).
 - CIDR form is an address, a slash and the number of fixed leading bits: `203.0.113.0/24` covers `203.0.113.0` to `203.0.113.255`.
 - [`cidrnetmask`](https://developer.hashicorp.com/terraform/language/functions/cidrnetmask) fails on anything else. `can` turns that failure into `false`.
-- `can(cidrnetmask(...))` is therefore true only for an IPv4 range in CIDR form.
 
 `networks.tf`: below the first line, add:
 
@@ -64,8 +62,6 @@ resource "okta_network_zone" "office_zone" {
 **Never use `BLOCKLIST` here: it blocks sign-in from the zone.**
 
 See [`okta_network_zone`](https://github.com/okta/terraform-provider-okta/blob/v8.0.0/docs/resources/network_zone.md) for every argument.
-
-`203.0.113.0/24` and `198.51.100.0/24` are reserved for documentation (RFC 5737). No real traffic comes from them.
 
 ## Steps
 
@@ -118,7 +114,7 @@ See [`okta_network_zone`](https://github.com/okta/terraform-provider-okta/blob/v
 
    **Do not apply.**
 
-   `-var` beats `terraform.tfvars` for that run only.
+   `-var` beats `terraform.tfvars` for that run only. Both ranges in this lab are reserved for documentation (RFC 5737), so no real traffic uses them.
 
 6. **Try a bad value.** The range below has no `/24`, so it is not in CIDR form.
 
@@ -134,17 +130,16 @@ See [`okta_network_zone`](https://github.com/okta/terraform-provider-okta/blob/v
    terraform plan
    ```
 
-   Expected result: `No changes.` Without `-var`, Terraform reads the range from `terraform.tfvars` again.
+   Expected result: `No changes.`
 
 ## Check
 
-In the Admin Console, **Security > Networks** lists office_zone as an IP zone with the range 203.0.113.0/24. No policy uses it.
+In the Admin Console, **Security > Networks** lists office_zone as an IP zone with the range 203.0.113.0/24.
 
 ## What you learned
 
 - A variable with `type`, `description` and `validation` checks its value before any change.
 - `terraform.tfvars` sets a variable, and `-var` overrides it for one run.
-- An object that nothing uses is safe to practice on.
 
 ## At work
 

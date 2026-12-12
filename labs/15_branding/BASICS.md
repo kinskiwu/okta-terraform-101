@@ -48,7 +48,7 @@ Why the code looks this way:
 
 - Okta makes one theme with every brand. `okta_theme` takes over that theme instead of creating one. The theme API only reads and updates, which makes `theme_id` required in practice.
 - The data source `okta_themes` reads the brand's themes to find that ID.
-- `data.okta_themes.partner_portal.themes` is a set ("Set of Object" on the provider page). A set has no order, so `[0]` fails on it. [tolist](https://developer.hashicorp.com/terraform/language/functions/tolist) turns it into a list, and `[0]` takes the first item, the only one the brand has.
+- `data.okta_themes.partner_portal.themes` is a set ("Set of Object" on the provider page). `[0]` fails on it. [tolist](https://developer.hashicorp.com/terraform/language/functions/tolist) makes it a list. The brand has one theme, so `[0]` is that theme.
 
 | Argument | Required | In the Admin Console |
 |---|---|---|
@@ -62,7 +62,7 @@ See [`okta_brand`](https://github.com/okta/terraform-provider-okta/blob/v8.0.0/d
 
 ## Steps
 
-1. **Write the code.** In a text editor, add the three blocks to `test-tenant/brands.tf`. Then, in `test-tenant/`:
+1. **Write the code.** Add the three blocks to `test-tenant/brands.tf`. Then, in `test-tenant/`:
 
    ```
    terraform fmt
@@ -92,7 +92,7 @@ See [`okta_brand`](https://github.com/okta/terraform-provider-okta/blob/v8.0.0/d
 
    Expected result: `Apply complete! Resources: 2 added, 0 changed, 0 destroyed.`
 
-4. **Explore the result.** `terraform console` opens a prompt that evaluates what you type and changes nothing.
+4. **Explore the result.** Open [`terraform console`](../../docs/glossary.md#terraform-console) again.
 
    ```
    terraform console
@@ -123,12 +123,11 @@ In the Admin Console, open **Customizations > Brands**. Partner portal is listed
 ## What you learned
 
 - A function such as `tolist` turns a value into the shape another argument needs.
-- A data source can read an object Okta created for you.
 - `terraform console` lets you try an expression before you write it.
 
 ## At work
 
-- Brand changes reach users only through a domain or the default brand. Try them on a test brand first.
+- Brand changes reach users only through a domain or the default brand. Try them on a test brand first ([environments](../../docs/production.md#environments)).
 - Adopt theme and brand settings Okta made for you the same way: read them with a [data source](../../docs/glossary.md#data-source), then manage them.
 
 ## Extra practice

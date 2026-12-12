@@ -2,7 +2,7 @@
 
 Do every step.
 
-Goal: three staged test users with a department appear under Directory > People, and a group rule puts the Engineering user in dept_engineering.
+Goal: three staged test users appear under Directory > People, and a group rule puts the Engineering user in dept_engineering.
 
 ## New words
 
@@ -16,7 +16,7 @@ Goal: three staged test users with a department appear under Directory > People,
 
 ## What to build
 
-`users.tf`: three staged users, below the file's first line. The first one:
+`users.tf` holds three staged users. The first one:
 
 ```hcl
 resource "okta_user" "alex_rivera" {
@@ -38,9 +38,7 @@ Write the other two the same way:
 
 Why the code looks this way:
 
-- `example.com` is reserved for documentation: no email reaches a real person.
 - Staged users get no activation email: Okta sends it only when a user is activated ([activate users](https://help.okta.com/oie/en-us/content/topics/users-groups-profiles/usgp-activate-user-account.htm)).
-- Three users stay well inside the Integrator Free Plan's limit of 10 active users ([org defaults](https://developer.okta.com/docs/reference/org-defaults/)).
 
 | `okta_user` argument | Required | In the Admin Console |
 |---|---|---|
@@ -52,7 +50,7 @@ Why the code looks this way:
 
 See [`okta_user`](https://github.com/okta/terraform-provider-okta/blob/v8.0.0/docs/resources/user.md) for every argument.
 
-`group_rules.tf`: the dept_engineering_rule group rule, below the file's first line:
+`group_rules.tf` holds the dept_engineering_rule group rule:
 
 ```hcl
 resource "okta_group_rule" "dept_engineering_rule" {
@@ -66,10 +64,9 @@ resource "okta_group_rule" "dept_engineering_rule" {
 
 Why the code looks this way:
 
-- `okta_group.dept_engineering.id` is a reference: it reads the ID of the dept_engineering group. Terraform therefore creates the group before the rule.
-- `expression_value` is an Okta Expression Language condition inside an [HCL](../../docs/glossary.md#hcl) string. For other `user.` attributes, see the [Okta Expression Language reference](https://developer.okta.com/docs/reference/okta-expression-language/).
+- `okta_group.dept_engineering.id` is a [reference](../../docs/glossary.md#reference) to the dept_engineering group's ID.
+- `expression_value` holds an Okta Expression Language condition in an [HCL](../../docs/glossary.md#hcl) string. Its inner quotes are escaped as `\"`. For other `user.` attributes, see the [Okta Expression Language reference](https://developer.okta.com/docs/reference/okta-expression-language/).
 - `String.toLowerCase` lowercases the department before the match. `Engineering`, `engineering` and `ENGINEERING` all match.
-- The quotes around `engineering` are written `\"` so they do not end the string.
 
 | `okta_group_rule` argument | Required | In the Admin Console |
 |---|---|---|
@@ -116,7 +113,7 @@ See [`okta_group_rule`](https://github.com/okta/terraform-provider-okta/blob/v8.
 
    If you see this instead: a `403` error. See [If Terraform can't sign in](../01_setup/BASICS.md#if-terraform-cant-sign-in).
 
-4. **Write the rule.** Add the rule to `test-tenant/group_rules.tf`.
+4. **Write the rule.** Add it to `group_rules.tf`.
 
    Then run:
 
@@ -158,14 +155,12 @@ In the Admin Console:
 
 ## What you learned
 
-- An argument sets one attribute of the Okta object.
 - A reference reads another block's value, and it sets the order in which Terraform creates them.
-- An Okta expression goes inside an HCL string, with inner quotes escaped as `\"`.
 
 ## At work
 
-- Removing an `okta_user` block deactivates and deletes the user in one `apply`. Okta can't undo a deletion. Deprovision a user first ([deprovision first](../../docs/production.md#deprovision-users-before-you-delete-them)).
-- Deleting a rule, or changing its target group, leaves existing members in the group. `remove_assigned_users` defaults to `false`. A new `group_assignments` replaces the rule ([provider source](https://github.com/okta/terraform-provider-okta/blob/v8.0.0/okta/services/idaas/resource_okta_group_rule.go)). Removing a rule-managed user from the group by hand adds them to the rule's exceptions ([Okta docs](https://help.okta.com/oie/en-us/content/topics/users-groups-profiles/usgp-create-group-rules.htm)).
+- Set `status = "DEPROVISIONED"` and apply before you remove a user block ([deprovision first](../../docs/production.md#deprovision-users-before-you-delete-them)).
+- Deleting a rule, or changing its target group, leaves existing members in the group. Changing `group_assignments` deletes and recreates the rule ([provider source](https://github.com/okta/terraform-provider-okta/blob/v8.0.0/okta/services/idaas/resource_okta_group_rule.go)). Removing a rule-managed user from the group by hand adds them to the rule's exceptions ([Okta docs](https://help.okta.com/oie/en-us/content/topics/users-groups-profiles/usgp-create-group-rules.htm)).
 
 ## Extra practice
 

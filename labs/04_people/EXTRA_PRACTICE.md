@@ -36,8 +36,6 @@ resource "okta_group_memberships" "practice_users" {
 
 Ticket: Sam Patel needs to join practice_users from the user's side.
 
-Tear down the group_memberships exercise first.
-
 Build `okta_user_group_memberships.sam_patel`, with `user_id` set to Sam Patel's ID and `groups` a list holding practice_users' ID.
 
 Provider page: [`okta_user_group_memberships`](https://github.com/okta/terraform-provider-okta/blob/v8.0.0/docs/resources/user_group_memberships.md).
@@ -79,10 +77,8 @@ Provider pages: [`okta_link_definition`](https://github.com/okta/terraform-provi
 
 Guard: it links only staged test users.
 
-- The primary side is the mentor, Alex Rivera. The associated side is the mentee, Sam Patel.
 - `associated_user_ids` is a list, even for one user.
-- A link definition cannot be changed, only replaced.
-- Set `primary_name` in the value to a reference to the definition's `primary_name`. Terraform then creates the definition first.
+- Set `primary_name` in the value to a reference to the definition's `primary_name`.
 
 Expected plan: `2 to add`.
 
