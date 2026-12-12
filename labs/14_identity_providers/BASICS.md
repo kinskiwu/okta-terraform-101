@@ -1,6 +1,6 @@
 # Identity providers
 
-Do every step. [EXTRA_PRACTICE.md](EXTRA_PRACTICE.md) is optional and comes after.
+Do every step.
 
 Goal: the Admin Console lists Partner SAML IdP, signed by a test certificate Terraform makes, and no routing rule points at it.
 
@@ -13,7 +13,6 @@ Goal: the Admin Console lists Partner SAML IdP, signed by a test certificate Ter
 ## You need
 
 - [Authorization server](../13_authorization_server/BASICS.md) done.
-- `test-tenant/` holds the files from the earlier labs.
 
 ## What to build
 
@@ -99,9 +98,7 @@ In the Admin Console, the IdP's arguments show as:
    terraform fmt
    ```
 
-   Expected result: no output, or the names of the files `fmt` changed.
-
-   Short on time or stuck? Copy the answers instead:
+   Stuck? Copy the answers:
 
    ```
    cp ../labs/14_identity_providers/answer/providers.tf .
@@ -146,13 +143,11 @@ In the Admin Console, the IdP's arguments show as:
    terraform apply
    ```
 
-   Type `yes` when asked. Expected result: `Apply complete! Resources: 4 added, 0 changed, 0 destroyed.`
+   Expected result: `Apply complete! Resources: 4 added, 0 changed, 0 destroyed.`
 
 ## Check
 
 In the Admin Console, **Security > Identity Providers** lists Partner SAML IdP with the type Saml2. No rule under **Security > Identity Providers > Routing rules** names it.
-
-Compare your files with `answer/` if `plan` differs from the expected result.
 
 ## What you learned
 
@@ -167,7 +162,7 @@ Compare your files with `answer/` if `plan` differs from the expected result.
 
 ## Extra practice
 
-Optional: [EXTRA_PRACTICE.md](EXTRA_PRACTICE.md) has an OIDC IdP with a profile mapping, a Google IdP and a push provider. Skip it if you like. The next lab does not need it.
+Optional: [EXTRA_PRACTICE.md](EXTRA_PRACTICE.md) has an OIDC IdP with a profile mapping, a Google IdP and a push provider.
 
 ## Next lab
 

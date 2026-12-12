@@ -13,7 +13,6 @@ Goal: dept_marketing is renamed dept_growth and keeps its ID, and app_zoom_users
 ## You need
 
 - [Import](../06_import/BASICS.md) done.
-- `test-tenant/` holds the files from the earlier labs.
 
 ## What to build
 
@@ -69,9 +68,7 @@ removed {
    terraform fmt
    ```
 
-   Expected result: no output, or the names of the files `fmt` changed.
-
-   Short on time or stuck? Copy the answers instead:
+   Stuck? Copy the answers:
 
    ```
    cp ../labs/07_move_and_remove/answer/groups.tf .
@@ -108,7 +105,7 @@ removed {
    terraform apply
    ```
 
-   Type `yes` when asked. Expected result: `Apply complete! Resources: 0 added, 1 changed, 0 destroyed.`
+   Expected result: `Apply complete! Resources: 0 added, 1 changed, 0 destroyed.`
 
 4. **Check the new addresses.**
 
@@ -138,8 +135,6 @@ removed {
 ## Check
 
 In the Admin Console, open **Directory > Groups**. dept_growth is listed. dept_marketing is gone. app_zoom_users is still there. Each keeps its old ID, the last part of its page URL. dept_growth has the ID you noted in step 1. app_zoom_users has the ID from [Import](../06_import/BASICS.md) step 1.
-
-Compare your files with `answer/` if `plan` differs from the expected result.
 
 ## What you learned
 

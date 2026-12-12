@@ -1,6 +1,6 @@
 # Network zones
 
-Do every step. [EXTRA_PRACTICE.md](EXTRA_PRACTICE.md) is optional and comes after.
+Do every step.
 
 Goal: an IP network zone, office_zone, takes its range from a variable you set in `terraform.tfvars`, and nothing uses it.
 
@@ -12,7 +12,6 @@ Goal: an IP network zone, office_zone, takes its range from a variable you set i
 ## You need
 
 - [Sign-on policies](../11_sign_on_policies/BASICS.md) done.
-- `test-tenant/` holds the files from the earlier labs.
 
 ## What to build
 
@@ -76,9 +75,7 @@ See [`okta_network_zone`](https://github.com/okta/terraform-provider-okta/blob/v
    terraform fmt
    ```
 
-   Expected result: no output, or the names of the files `fmt` changed.
-
-   Short on time or stuck? Copy the answers instead:
+   Stuck? Copy the answers:
 
    ```
    cp ../labs/12_network_zones/answer/variables.tf .
@@ -109,7 +106,7 @@ See [`okta_network_zone`](https://github.com/okta/terraform-provider-okta/blob/v
    terraform apply
    ```
 
-   Type `yes` when asked. Expected result: `Apply complete! Resources: 1 added, 0 changed, 0 destroyed.`
+   Expected result: `Apply complete! Resources: 1 added, 0 changed, 0 destroyed.`
 
 5. **Override the value for one run.**
 
@@ -143,8 +140,6 @@ See [`okta_network_zone`](https://github.com/okta/terraform-provider-okta/blob/v
 
 In the Admin Console, **Security > Networks** lists office_zone as an IP zone with the range 203.0.113.0/24. No policy uses it.
 
-Compare your files with `answer/` if `plan` differs from the expected result.
-
 ## What you learned
 
 - A variable with `type`, `description` and `validation` checks its value before any change.
@@ -158,7 +153,7 @@ Compare your files with `answer/` if `plan` differs from the expected result.
 
 ## Extra practice
 
-Optional: [EXTRA_PRACTICE.md](EXTRA_PRACTICE.md) has a shared-login app with a sensitive variable, a trusted origin, behavior detections, hooks and device assurance policies. Skip it if you like. The next lab does not need it.
+Optional: [EXTRA_PRACTICE.md](EXTRA_PRACTICE.md) has a shared-login app with a sensitive variable, a trusted origin, behavior detections, hooks and device assurance policies.
 
 ## Next lab
 

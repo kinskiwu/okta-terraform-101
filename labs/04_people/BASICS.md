@@ -1,6 +1,6 @@
 # People
 
-Do every step. [EXTRA_PRACTICE.md](EXTRA_PRACTICE.md) is optional and comes after.
+Do every step.
 
 Goal: three staged test users with a department appear under Directory > People, and a group rule puts the Engineering user in dept_engineering.
 
@@ -13,7 +13,6 @@ Goal: three staged test users with a department appear under Directory > People,
 ## You need
 
 - [Change and delete](../03_change_and_delete/BASICS.md) done.
-- `test-tenant/` holds the files from the earlier labs.
 
 ## What to build
 
@@ -93,9 +92,7 @@ See [`okta_group_rule`](https://github.com/okta/terraform-provider-okta/blob/v8.
    terraform fmt
    ```
 
-   Expected result: no output, or the names of the files `fmt` changed, such as `users.tf`.
-
-   Short on time or stuck? Copy the answer instead:
+   Stuck? Copy the answer:
 
    ```
    cp ../labs/04_people/answer/users.tf .
@@ -115,7 +112,7 @@ See [`okta_group_rule`](https://github.com/okta/terraform-provider-okta/blob/v8.
    terraform apply
    ```
 
-   Type `yes` when asked. Expected result: `Apply complete! Resources: 3 added, 0 changed, 0 destroyed.`
+   Expected result: `Apply complete! Resources: 3 added, 0 changed, 0 destroyed.`
 
    If you see this instead: a `403` error. See [If Terraform can't sign in](../01_setup/BASICS.md#if-terraform-cant-sign-in).
 
@@ -127,11 +124,9 @@ See [`okta_group_rule`](https://github.com/okta/terraform-provider-okta/blob/v8.
    terraform fmt
    ```
 
-   Expected result: no output, or the names of the files `fmt` changed, such as `group_rules.tf`.
-
    If you see this instead: an error at the `expression_value` line, such as `Missing newline after argument`. A `\"` around `engineering` is missing its backslash. Compare the line with What to build.
 
-   Short on time or stuck? Copy the answer instead:
+   Stuck? Copy the answer:
 
    ```
    cp ../labs/04_people/answer/group_rules.tf .
@@ -151,7 +146,7 @@ See [`okta_group_rule`](https://github.com/okta/terraform-provider-okta/blob/v8.
    terraform apply
    ```
 
-   Type `yes` when asked. Expected result: `Apply complete! Resources: 1 added, 0 changed, 0 destroyed.`
+   Expected result: `Apply complete! Resources: 1 added, 0 changed, 0 destroyed.`
 
 ## Check
 
@@ -160,8 +155,6 @@ In the Admin Console:
 - **Directory > People** lists Alex Rivera, Sam Patel and Jordan Lee with status Staged. Each profile shows its department.
 - **Directory > Groups > dept_engineering > People** lists Alex Rivera, managed by rule dept_engineering_rule, and still staged. Sam Patel and Jordan Lee are not members. If the list is empty, refresh the page after a minute.
 - Under **Directory > Groups**, the **Rules** tab lists dept_engineering_rule.
-
-Compare your files with `answer/` if `plan` differs from the expected result.
 
 ## What you learned
 
@@ -176,7 +169,7 @@ Compare your files with `answer/` if `plan` differs from the expected result.
 
 ## Extra practice
 
-Optional: [EXTRA_PRACTICE.md](EXTRA_PRACTICE.md) has group memberships and linked objects. Skip it if you like. The next lab does not need it.
+Optional: [EXTRA_PRACTICE.md](EXTRA_PRACTICE.md) has group memberships and linked objects.
 
 ## Next lab
 
