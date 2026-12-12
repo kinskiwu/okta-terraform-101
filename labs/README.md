@@ -31,6 +31,17 @@ Each lab folder holds:
 | [Branding](15_branding/BASICS.md) | A new brand has its own theme colors, and no domain uses it. |
 | [Department groups](16_department_groups/BASICS.md) | One block makes the four department groups, and `plan` shows only moves. |
 
+## How extra practice works
+
+- Write the exercise's blocks into `test-tenant/practice.tf`, below its first line. Edit no other file.
+- Do one exercise at a time, so the destroy count proves only that exercise goes.
+- To tear an exercise down:
+  1. Delete every line below the first line of `practice.tf`.
+  2. Run `terraform plan`. Check it destroys exactly the exercise's count.
+  3. Run `terraform apply`.
+- An exercise names only its own blocks, `okta_group.practice_users`, the three test users, `var.org_name` and `var.base_url`.
+- Every scope is already granted from [Setup](01_setup/BASICS.md).
+
 ## If you copy the answers
 
 Copying every lab's `answer/` in order skips these steps. Do them yourself:
