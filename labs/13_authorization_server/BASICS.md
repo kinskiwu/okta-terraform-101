@@ -15,7 +15,7 @@ Goal: Terraform refuses to delete Expense API, a custom authorization server wit
 
 ## What to build
 
-An authorization server issues tokens for one API. Its scope, claim, policy and rule are children.
+The scope, claim, policy and rule are children of the server.
 
 In `test-tenant/api.tf`, below the first line, add:
 
@@ -64,7 +64,6 @@ resource "okta_auth_server_policy_rule" "practice_users_rule" {
 
 Why the code looks this way:
 
-- Each child names the server's ID. That reference makes Terraform create the server first.
 - The `lifecycle` block with `prevent_destroy` makes Terraform refuse any plan that would delete the server.
 
 The required arguments of each resource, from the provider pages:
@@ -85,7 +84,7 @@ In the Admin Console, these values show as:
 
 ## Steps
 
-1. **Write the code.** In a text editor, add the five blocks to `test-tenant/api.tf`, with the `lifecycle` block. Then, in `test-tenant/`:
+1. **Write the code.** In a text editor, add the five blocks to `test-tenant/api.tf`. Then, in `test-tenant/`:
 
    ```
    terraform fmt
@@ -145,9 +144,7 @@ In the Admin Console, these values show as:
 
      `prevent_destroy` does not stop this, because it guards only the server.
 
-     **If the count is not 2, stop. Do not apply.**
-
-     Compare `api.tf` with the answer.
+     **If the count is not 2, stop. Do not apply.** Compare `api.tf` with the answer.
 
    - Run `terraform apply`. Expected result: `Apply complete! Resources: 0 added, 0 changed, 2 destroyed.`
 
@@ -162,7 +159,7 @@ In the Admin Console, these values show as:
 
    - Run `terraform apply`. Expected result: `Apply complete! Resources: 2 added, 0 changed, 0 destroyed.`
 
-   The guard stays for the rest of the course. Every `plan -destroy` fails until you remove it. [When you're done](../../README.md#when-youre-done) removes it first.
+   The guard stays. [When you're done](../../README.md#when-youre-done) removes it first.
 
 ## Check
 
@@ -176,12 +173,10 @@ In the Admin Console, **Security > API > Authorization Servers** lists Expense A
 
 - Terraform creates a parent before its children, and destroys children before the parent.
 - `prevent_destroy` makes any plan that deletes the object fail.
-- Deleting the whole resource block removes the guard with it. `prevent_destroy` does not stop that delete.
 
 ## At work
 
 - Put `prevent_destroy` on objects whose loss breaks sign-in for many apps, such as an authorization server ([what deletes a real object](../../docs/concepts.md#what-deletes-a-real-object)).
-- Never manage the org's default authorization server in a lab project.
 
 ## Extra practice
 

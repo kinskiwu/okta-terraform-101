@@ -15,10 +15,7 @@ Goal: you change, replace and delete a group and read each plan symbol, and prac
 
 ## What to build
 
-You create practice_users in `groups.tf`, change it and replace it. Then you create and delete a throwaway group in `practice.tf`.
-
-- practice_users is an empty group that every extra practice exercise is scoped to.
-- A teardown never deletes it: it lives in `groups.tf`, not `practice.tf`.
+A teardown never deletes practice_users: it lives in `groups.tf`, not `practice.tf`.
 
 ## Steps
 
@@ -65,8 +62,6 @@ You create practice_users in `groups.tf`, change it and replace it. Then you cre
    cp ../labs/03_change_and_delete/answer/groups.tf .
    ```
 
-   It replaces the whole `groups.tf`.
-
    Then run:
 
    ```
@@ -89,7 +84,7 @@ You create practice_users in `groups.tf`, change it and replace it. Then you cre
 
    **Note the ID.** In the Admin Console, open **Directory > Groups > practice_users**. The ID is the last part of the page URL. Step 5 compares it with the new one.
 
-4. **Preview a replacement (`-/+`).** Keep the quotes: they stop PowerShell splitting the argument at the dot, and other terminals accept them.
+4. **Preview a replacement (`-/+`).**
 
    ```
    terraform plan "-replace=okta_group.practice_users"
@@ -97,7 +92,7 @@ You create practice_users in `groups.tf`, change it and replace it. Then you cre
 
    Expected result: `okta_group.practice_users will be replaced, as requested`, marked `-/+`, and `Plan: 1 to add, 0 to change, 1 to destroy.`
 
-   `-replace` asks for a new object in place of the old one. At work, the same `-/+` appears when you change an argument that forces replacement ([read a plan](../../docs/concepts.md#read-a-plan-before-you-apply)).
+   Keep the quotes: PowerShell needs them. `-replace` asks for a new object in place of the old one.
 
 5. **Replace it.**
 
@@ -107,7 +102,7 @@ You create practice_users in `groups.tf`, change it and replace it. Then you cre
 
    Expected result: `Apply complete! Resources: 1 added, 0 changed, 1 destroyed.`
 
-   Open **Directory > Groups > practice_users** again. The last part of the page URL is a different ID from the one you noted in step 3.
+   Check the ID of practice_users again, as in step 3. It is different.
 
 6. **Check the plan is clean.**
 
@@ -148,15 +143,11 @@ You create practice_users in `groups.tf`, change it and replace it. Then you cre
 
    Expected result: `okta_group.practice_teardown will be destroyed`, with `(because okta_group.practice_teardown is not in configuration)`, and `Plan: 0 to add, 0 to change, 1 to destroy.`
 
-   Check that the plan destroys exactly one address, `okta_group.practice_teardown`.
-
    If you see this instead: a destroy of any other address, `okta_group.practice_users` included.
 
    **Stop. Do not type `yes`.**
 
    Restore the lines you deleted.
-
-   Deleting a block tells Terraform the object should not exist. This time you expect the destroy.
 
 9. **Apply the teardown.**
 
@@ -166,22 +157,17 @@ You create practice_users in `groups.tf`, change it and replace it. Then you cre
 
    Expected result: `Apply complete! Resources: 0 added, 0 changed, 1 destroyed.`
 
-   Every extra practice page tears an exercise down this way.
-
 ## Check
 
-In the Admin Console, open **Directory > Groups**. practice_users is listed with 0 people and the description Empty group that extra practice objects are scoped to. practice_teardown is gone.
+In the Admin Console, open **Directory > Groups**. practice_users is listed with 0 people and its description. practice_teardown is gone.
 
 ## What you learned
 
-- `~` changes an object in place, and it keeps its ID.
-- `-/+` replaces an object: Okta gets a new one with a new ID.
-- Deleting a block destroys its object. That is how a `practice.tf` teardown works.
+- Read `~`, `-/+` and `-` in a plan before you apply ([read a plan](../../docs/concepts.md#read-a-plan-before-you-apply)).
 
 ## At work
 
-- Before you type `yes`, find the cause of any destroy or replacement you did not expect ([read a plan](../../docs/concepts.md#read-a-plan-before-you-apply)).
-- `-replace` is the tool for an object that is broken in Okta but correct in code ([plan](https://developer.hashicorp.com/terraform/cli/commands/plan)).
+- `-replace` is the tool for an object that is broken in Okta but correct in code ([replace](../../docs/glossary.md#replace)).
 
 ## Next lab
 

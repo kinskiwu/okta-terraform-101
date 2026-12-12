@@ -15,7 +15,7 @@ Goal: a group made by hand in the Admin Console comes under Terraform, and `plan
 
 ## What to build
 
-`imports.tf` (new) holds an `import` block with the group's ID. The block tells Terraform which existing Okta object a resource block should take over:
+`imports.tf` (new) holds an `import` block. `to` is the address the group gets, and `id` is its Okta ID:
 
 ```hcl
 import {
@@ -30,13 +30,9 @@ import {
 
 1. **Create the group by hand.** In the Admin Console, open **Directory > Groups**. Click **Add group**. Name it `app_zoom_users`. Leave the description empty. Click **Save**.
 
-   Expected result: `app_zoom_users` is in the group list.
-
-   Click it. The page URL ends in the group ID, which starts with `00g`.
+   Click it and copy the group ID from the page URL, as in [Groups](../02_groups/BASICS.md). It starts with `00g`.
 
 2. **Write `imports.tf`.** In a text editor, create `imports.tf` in `test-tenant/` with the block from What to build. Replace `paste-group-id-here` with the group ID, and keep the quotes. Then run `terraform fmt`.
-
-   Expected result: `imports.tf` reads `id = "00g..."`, with your group ID inside the quotes.
 
    Stuck? Copy the answer, then paste the group ID the same way:
 
@@ -44,7 +40,7 @@ import {
    cp ../labs/06_import/answer/imports.tf .
    ```
 
-3. **Let Terraform write the block for you.** The file name must not exist yet. The quotes keep PowerShell from splitting the argument at the dot.
+3. **Let Terraform write the block for you.** The file name must not exist yet. Keep the quotes, as in [Change and delete](../03_change_and_delete/BASICS.md).
 
    ```
    terraform plan "-generate-config-out=generated.tf"
@@ -53,8 +49,6 @@ import {
    Expected result: `Plan: 1 to import, 0 to add, 0 to change, 0 to destroy.`, and a new file, `generated.tf`.
 
    If you see this instead: `Cannot import non-existent remote object`. The ID in `imports.tf` is wrong. Copy it from the group's URL again.
-
-   For sign-in errors, see [If Terraform can't sign in](../01_setup/BASICS.md#if-terraform-cant-sign-in).
 
 4. **Read `generated.tf`.** Open it in a text editor.
 
@@ -73,7 +67,7 @@ import {
      }
      ```
 
-     The deleted lines held only empty values, the same as the group has in Okta. Leaving them out changes nothing. Step 6 confirms it.
+     The deleted lines held only empty values, the same as the group has in Okta.
 
    - Run `terraform fmt`.
    - Delete `generated.tf`, and list the files:
@@ -103,12 +97,9 @@ import {
 
    Expected result: `Plan: 1 to import, 0 to add, 0 to change, 0 to destroy.`, with no line marked `~`.
 
-   If you see this instead: `1 to change`.
+   If you see this instead: `1 to change`. The `~` line names an argument that differs from Okta. Change it in `groups.tf` to Okta's value, or delete it, then run `plan` again.
 
-   - The `~` line names an argument in the app_zoom_users block that differs from the group in Okta.
-   - Change that line in `groups.tf` to the value Okta has, or delete it if the group has none.
-   - Run `plan` again.
-   - **Without the fix, `apply` changes the group in Okta to match the block.**
+   **Without the fix, `apply` changes the group in Okta to match the block.**
 
 7. **Import the group.**
 
@@ -118,15 +109,7 @@ import {
 
    Expected result: `Apply complete! Resources: 1 imported, 0 added, 0 changed, 0 destroyed.`
 
-8. **Confirm Terraform and Okta agree.**
-
-   ```
-   terraform plan
-   ```
-
-   Expected result: `No changes. Your infrastructure matches the configuration.`
-
-9. **Delete `imports.tf`.** An import block's job is done once applied.
+8. **Delete `imports.tf`.** An import block's job is done once applied.
 
    ```
    rm imports.tf
@@ -143,12 +126,11 @@ In the Admin Console, open **Directory > Groups > app_zoom_users**. The group is
 
 - An `import` block brings an existing object under Terraform without recreating it.
 - `-generate-config-out` drafts the resource block.
-- Run `plan` until it shows only the import, before you `apply`.
 
 ## At work
 
 - Use `import` blocks rather than the `terraform import` command, so each import shows in a plan someone can review ([terraform import](https://developer.hashicorp.com/terraform/cli/commands/import)).
-- `-generate-config-out` is experimental, so treat its file as a draft ([generating configuration](https://developer.hashicorp.com/terraform/language/import/generating-configuration)). Importing a whole tenant is in [production](../../docs/production.md#adopt-an-existing-tenant).
+- `-generate-config-out` is experimental, so treat its file as a draft ([generating configuration](https://developer.hashicorp.com/terraform/language/import/generating-configuration)).
 
 ## Next lab
 

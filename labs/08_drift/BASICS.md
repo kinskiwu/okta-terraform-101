@@ -32,7 +32,7 @@ Goal: a console edit to a group Terraform manages shows in `plan`, and `apply` p
    If you see this instead:
 
    - `No changes.` The edit was not saved. Repeat step 1.
-   - `No configuration files`. The terminal is not in `test-tenant/`. Open it there as in [Setup](../01_setup/BASICS.md) step 6.
+   - `No configuration files`. See [If Terraform can't sign in](../01_setup/BASICS.md#if-terraform-cant-sign-in).
 
 3. **Put it back.**
 
@@ -56,13 +56,13 @@ In the Admin Console, open **Directory > Groups > dept_sales**. The description 
 
 ## What you learned
 
-- Drift is a change made in Okta outside Terraform. `plan` shows it. `apply` undoes it by making Okta match the configuration ([Desired state, not a script](../../docs/concepts.md#desired-state-not-a-script)).
+- `plan` shows drift. `apply` undoes it ([Desired state, not a script](../../docs/concepts.md#desired-state-not-a-script)).
 - **A Terraform-managed object is changed only through Terraform.**
 
 ## At work
 
 - Copy a correct console edit into the code instead: `plan` then shows no changes.
-- Use `ignore_changes` so Terraform leaves alone an argument another team owns: see [Console-owned settings](../10_console_owned_settings/BASICS.md).
+- For an argument another team owns, see [Console-owned settings](../10_console_owned_settings/BASICS.md).
 
 ## Next lab
 
