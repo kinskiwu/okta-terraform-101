@@ -15,7 +15,7 @@ Provider page:
 
 Guard: the pages sit on their own brand, which no domain uses, so no user sees them.
 
-- The answer keeps the HTML in a [local value](https://developer.hashicorp.com/terraform/language/values/locals), `signin_page_html`, written as a [heredoc string](https://developer.hashicorp.com/terraform/language/expressions/strings#heredoc-strings) ([Department groups](../16_department_groups/BASICS.md) covers `locals`). Putting it in each `page_content` also works.
+- The answer keeps the HTML in a [local value](https://developer.hashicorp.com/terraform/language/values/locals), `signin_page_html`, written as a [heredoc string](https://developer.hashicorp.com/terraform/language/expressions/strings#heredoc-strings). [Department groups](../16_department_groups/BASICS.md) covers `locals`. Putting the HTML in each `page_content` also works.
 - Set `widget_version = "^7"` (the newest 7.x) and `widget_generation = "G3"`.
 
 Expected plan: `3 to add`.

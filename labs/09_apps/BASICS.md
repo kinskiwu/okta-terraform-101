@@ -136,7 +136,7 @@ In the Admin Console:
 
 ## Extra practice
 
-Optional: [EXTRA_PRACTICE.md](EXTRA_PRACTICE.md) has SAML, bookmark, SWA and other app types, an AWS app from the Okta Integration Network, a single-page app, a service app and an app with a user and schema properties.
+Optional: [EXTRA_PRACTICE.md](EXTRA_PRACTICE.md) has eleven app exercises: SAML, bookmark, SWA, an Okta Integration Network AWS app, a single-page app and a service app, among others.
 
 ## Next lab
 

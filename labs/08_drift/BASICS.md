@@ -57,7 +57,7 @@ In the Admin Console, open **Directory > Groups > dept_sales**. The description 
 ## What you learned
 
 - `plan` shows drift. `apply` undoes it ([Desired state, not a script](../../docs/concepts.md#desired-state-not-a-script)).
-- Change a managed object in the code, or `apply` reverts the change.
+- Change managed arguments in the code. `apply` reverts a console edit to them.
 
 ## At work
 
