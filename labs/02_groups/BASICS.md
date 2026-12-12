@@ -36,7 +36,7 @@ The whole `resource` section is a [block](../../docs/glossary.md#block). Each `n
 | `name` | yes | Name |
 | `description` | no | Description |
 
-See [`okta_group`](https://github.com/okta/terraform-provider-okta/blob/v8.0.0/docs/resources/group.md) for every argument.
+See [`okta_group`](https://registry.terraform.io/providers/okta/okta/8.0.0/docs/resources/group) for every argument.
 
 ## Steps
 
