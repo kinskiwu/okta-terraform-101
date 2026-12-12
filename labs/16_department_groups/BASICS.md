@@ -91,7 +91,7 @@ Change the seven references that still name the old addresses, as this table sho
    terraform fmt
    ```
 
-   Stuck? Copy the answer:
+   Stuck? Copy the answers:
 
    ```
    cp ../labs/16_department_groups/answer/groups.tf .

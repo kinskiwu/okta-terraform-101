@@ -64,7 +64,7 @@ resource "okta_group" "dept_it" {
    terraform fmt
    ```
 
-   Stuck? Copy the answer:
+   Stuck? Copy the answers:
 
    ```
    cp ../labs/05_group_attribute/answer/profile_editor.tf .
