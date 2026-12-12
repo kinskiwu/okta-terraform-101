@@ -1,6 +1,6 @@
 # Authorization server
 
-Do every step. [EXTRA_PRACTICE.md](EXTRA_PRACTICE.md) is optional and comes after.
+Do every step.
 
 Goal: Terraform refuses to delete Expense API, a custom authorization server with a scope, a claim, a policy and a rule.
 
@@ -12,7 +12,6 @@ Goal: Terraform refuses to delete Expense API, a custom authorization server wit
 ## You need
 
 - [Network zones](../12_network_zones/BASICS.md) done.
-- `test-tenant/` holds the files from the earlier labs.
 
 ## What to build
 
@@ -92,9 +91,7 @@ In the Admin Console, these values show as:
    terraform fmt
    ```
 
-   Expected result: no output, or the names of the files `fmt` changed.
-
-   Short on time or stuck? Copy the answer instead:
+   Stuck? Copy the answer:
 
    ```
    cp ../labs/13_authorization_server/answer/api.tf .
@@ -114,7 +111,7 @@ In the Admin Console, these values show as:
    terraform apply
    ```
 
-   Type `yes` when asked. Expected result: `Apply complete! Resources: 5 added, 0 changed, 0 destroyed.`
+   Expected result: `Apply complete! Resources: 5 added, 0 changed, 0 destroyed.`
 
    The output shows `okta_auth_server.expense_api: Creation complete` before the other four start. References set the order: parent first.
 
@@ -152,7 +149,7 @@ In the Admin Console, these values show as:
 
      Compare `api.tf` with the answer.
 
-   - Run `terraform apply`. Type `yes` when asked. Expected result: `Apply complete! Resources: 0 added, 0 changed, 2 destroyed.`
+   - Run `terraform apply`. Expected result: `Apply complete! Resources: 0 added, 0 changed, 2 destroyed.`
 
      Above it, `okta_auth_server_policy_rule.practice_users_rule: Destruction complete` comes before `okta_auth_server_policy.expense_api_policy: Destroying...`: children go first.
 
@@ -163,7 +160,7 @@ In the Admin Console, these values show as:
 
      Expected result: `Plan: 2 to add, 0 to change, 0 to destroy.`
 
-   - Run `terraform apply`. Type `yes` when asked. Expected result: `Apply complete! Resources: 2 added, 0 changed, 0 destroyed.`
+   - Run `terraform apply`. Expected result: `Apply complete! Resources: 2 added, 0 changed, 0 destroyed.`
 
    The guard stays for the rest of the course. Every `plan -destroy` fails until you remove it. [When you're done](../../README.md#when-youre-done) removes it first.
 
@@ -174,8 +171,6 @@ In the Admin Console, **Security > API > Authorization Servers** lists Expense A
 - **Scopes** lists expenses.read.
 - **Claims** lists email.
 - **Access Policies** lists Expense API policy, with Practice users rule.
-
-Compare your files with `answer/` if `plan` differs from the expected result.
 
 ## What you learned
 
@@ -190,7 +185,7 @@ Compare your files with `answer/` if `plan` differs from the expected result.
 
 ## Extra practice
 
-Optional: [EXTRA_PRACTICE.md](EXTRA_PRACTICE.md) has a custom admin role and resource set that are never assigned. Skip it if you like. The next lab does not need it.
+Optional: [EXTRA_PRACTICE.md](EXTRA_PRACTICE.md) has a custom admin role and resource set that are never assigned.
 
 ## Next lab
 

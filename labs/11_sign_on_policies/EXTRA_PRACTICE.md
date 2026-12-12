@@ -1,17 +1,6 @@
 # Sign-on policies: extra practice
 
-You finished the basics in [BASICS.md](BASICS.md). This page is optional practice with less help.
-
-## How every exercise works
-
-- Write the exercise's blocks into `test-tenant/practice.tf`, below its first line. Edit no other file.
-- Do one exercise at a time, so the destroy count proves only that exercise goes.
-- To tear an exercise down:
-  1. Delete every line below the first line of `practice.tf`.
-  2. Run `terraform plan`. Check it destroys exactly the exercise's count.
-  3. Run `terraform apply`.
-- Each exercise names only its own blocks, `okta_group.practice_users`, the three test users and the root variables `var.org_name` and `var.base_url`. That keeps its answer working after every later lab.
-- Every scope is already granted from [Setup](../01_setup/BASICS.md).
+Every exercise follows [How extra practice works](../README.md#how-extra-practice-works).
 
 ## practice_policy_rule
 
@@ -106,8 +95,6 @@ Guard: the scope in the lockout warning above.
 
 1. **Write the code.** Add the policy and its two rules to `test-tenant/practice.tf`, below its first line. Then, in `test-tenant/`, run `terraform fmt`.
 
-   Expected result: no output, or the names of the files `fmt` changed.
-
 2. **Check the scope before you apply.**
 
    ```
@@ -136,7 +123,7 @@ Guard: the scope in the lockout warning above.
    terraform apply
    ```
 
-   Type `yes` when asked. Expected result: `Apply complete! Resources: 3 added, 0 changed, 0 destroyed.` The output lists `practice_off_network_rule` finishing before `practice_anywhere_rule` starts.
+   Expected result: `Apply complete! Resources: 3 added, 0 changed, 0 destroyed.` The output lists `practice_off_network_rule` finishing before `practice_anywhere_rule` starts.
 
 4. **Confirm you can still sign in.** Keep the Admin Console open, and sign in to it again in a private window.
 
@@ -148,7 +135,7 @@ Guard: the scope in the lockout warning above.
    terraform apply
    ```
 
-   Type `yes` when asked. Expected result: `Apply complete! Resources: 0 added, 0 changed, 3 destroyed.`
+   Expected result: `Apply complete! Resources: 0 added, 0 changed, 3 destroyed.`
 
    This works while you are locked out. The policy governs how a user signs in to Okta ([Okta policies](https://developer.okta.com/docs/concepts/policies/)). Terraform signs in with the client credentials flow, which has no user ([Okta service app guide](https://developer.okta.com/docs/guides/implement-oauth-for-okta-serviceapp/main/)).
 
@@ -299,7 +286,7 @@ Build:
 
 Expected plan: `4 to add`.
 
-Apply it before phase 2. Run `terraform apply`. Type `yes` when asked. Expected result: `Apply complete! Resources: 4 added, 0 changed, 0 destroyed.`
+Apply it before phase 2. Run `terraform apply`. Expected result: `Apply complete! Resources: 4 added, 0 changed, 0 destroyed.`
 
 **Do phase 2 right away. Until then, the policy's Catch-all Rule lets anyone who opens Signup Portal register.**
 
@@ -369,7 +356,7 @@ Adopt the Catch-all Rule with an import block, as in [Import](../06_import/BASIC
 
    If you see this instead: a change to a `profile_attributes` block. The resource's attributes differ from the rule's. Compare them with the JSON from step 2.
 
-5. **Apply.** Run `terraform apply`. Type `yes` when asked. Expected result: `Apply complete! Resources: 1 imported, 0 added, 1 changed, 0 destroyed.`
+5. **Apply.** Run `terraform apply`. Expected result: `Apply complete! Resources: 1 imported, 0 added, 1 changed, 0 destroyed.`
 
 Try next (optional): set `ui_schema_id = okta_ui_schema.signup_form.id` inside `profile_enrollment`, and run `plan`: `1 to change`.
 
@@ -450,7 +437,7 @@ After phase 2, this teardown differs from the other exercises. Deleting the poli
    ```
 
 2. Run `terraform plan`. Expected result: `okta_policy_rule_profile_enrollment.signup_portal_catch_all_rule will no longer be managed by Terraform` and `Plan: 0 to add, 0 to change, 4 to destroy.`
-3. Run `terraform apply`. Type `yes` when asked. Expected result: `Apply complete! Resources: 0 added, 0 changed, 4 destroyed.`
+3. Run `terraform apply`. Expected result: `Apply complete! Resources: 0 added, 0 changed, 4 destroyed.`
 4. Delete the `removed` block too, and run `terraform plan`. Expected result: `No changes.`
 
 Back to [Sign-on policies](BASICS.md).

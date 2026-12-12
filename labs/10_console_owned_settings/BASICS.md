@@ -12,7 +12,6 @@ Goal: an admin adds a redirect URI to Salesforce in the Admin Console, and `plan
 ## You need
 
 - [Apps](../09_apps/BASICS.md) done.
-- `test-tenant/` holds the files from the earlier labs.
 
 ## What to build
 
@@ -47,9 +46,7 @@ resource "okta_app_oauth" "salesforce" {
    terraform fmt
    ```
 
-   Expected result: no output, or the names of the files `fmt` changed.
-
-   Short on time or stuck? Copy the answer instead:
+   Stuck? Copy the answer:
 
    ```
    cp ../labs/10_console_owned_settings/answer/apps.tf .
@@ -84,8 +81,6 @@ resource "okta_app_oauth" "salesforce" {
 ## Check
 
 In the Admin Console, **Applications and Resources > Applications > Salesforce > General** shows both redirect URIs.
-
-Compare your files with `answer/` if `plan` differs from the expected result.
 
 ## What you learned
 

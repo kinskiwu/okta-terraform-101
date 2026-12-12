@@ -13,7 +13,6 @@ Goal: four department groups appear in the Admin Console, and an output prints t
 ## You need
 
 - [Setup](../01_setup/BASICS.md) done.
-- `test-tenant/` holds the files from the earlier labs.
 
 ## What to build
 
@@ -141,7 +140,7 @@ See [`okta_group`](https://github.com/okta/terraform-provider-okta/blob/v8.0.0/d
 
    Expected result: no output, or the names of the files `fmt` changed.
 
-   Short on time or stuck? Copy the answers instead. Run them from `test-tenant/`. Each copy replaces the whole file, dept_it included.
+   Stuck? Copy the answers. Run them from `test-tenant/`. Each copy replaces the whole file, dept_it included.
 
    ```
    cp ../labs/02_groups/answer/groups.tf .
@@ -179,8 +178,6 @@ See [`okta_group`](https://github.com/okta/terraform-provider-okta/blob/v8.0.0/d
 ## Check
 
 - In the Admin Console, open **Directory > Groups**. dept_it is listed with the description IT department members, next to dept_engineering, dept_sales and dept_marketing.
-
-Compare your files with `answer/` if `plan` differs from the expected result.
 
 ## What you learned
 

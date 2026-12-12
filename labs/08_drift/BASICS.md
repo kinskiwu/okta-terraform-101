@@ -11,7 +11,6 @@ Goal: a console edit to a group Terraform manages shows in `plan`, and `apply` p
 ## You need
 
 - [Move and remove](../07_move_and_remove/BASICS.md) done.
-- `test-tenant/` holds the files from the earlier labs.
 - No file changes in this lab.
 
 ## Steps
@@ -41,7 +40,7 @@ Goal: a console edit to a group Terraform manages shows in `plan`, and `apply` p
    terraform apply
    ```
 
-   Type `yes` when asked. Expected result: `Apply complete! Resources: 0 added, 1 changed, 0 destroyed.`
+   Expected result: `Apply complete! Resources: 0 added, 1 changed, 0 destroyed.`
 
 4. **Confirm Terraform and Okta agree.**
 

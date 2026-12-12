@@ -12,7 +12,6 @@ Goal: a group made by hand in the Admin Console comes under Terraform, and `plan
 ## You need
 
 - [Group attribute](../05_group_attribute/BASICS.md) done.
-- `test-tenant/` holds the files from the earlier labs.
 
 ## What to build
 
@@ -39,7 +38,7 @@ import {
 
    Expected result: `imports.tf` reads `id = "00g..."`, with your group ID inside the quotes.
 
-   Short on time or stuck? Copy the answer instead, then paste the group ID the same way:
+   Stuck? Copy the answer, then paste the group ID the same way:
 
    ```
    cp ../labs/06_import/answer/imports.tf .
@@ -88,7 +87,7 @@ import {
 
    Expected result: `ls` lists `imports.tf` and no `generated.tf`.
 
-   Short on time or stuck? Copy the answer instead:
+   Stuck? Copy the answer:
 
    ```
    cp ../labs/06_import/answer/groups.tf .
@@ -117,7 +116,7 @@ import {
    terraform apply
    ```
 
-   Type `yes` when asked. Expected result: `Apply complete! Resources: 1 imported, 0 added, 0 changed, 0 destroyed.`
+   Expected result: `Apply complete! Resources: 1 imported, 0 added, 0 changed, 0 destroyed.`
 
 8. **Confirm Terraform and Okta agree.**
 
@@ -139,8 +138,6 @@ import {
 ## Check
 
 In the Admin Console, open **Directory > Groups > app_zoom_users**. The group is unchanged, with the same ID as in step 1. `terraform state list` now includes `okta_group.app_zoom_users`.
-
-Compare your files with `answer/` if `plan` differs from the expected result.
 
 ## What you learned
 

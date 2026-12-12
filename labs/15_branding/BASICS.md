@@ -1,6 +1,6 @@
 # Branding
 
-Do every step. [EXTRA_PRACTICE.md](EXTRA_PRACTICE.md) is optional and comes after.
+Do every step.
 
 Goal: a new brand, Partner portal, has its own theme colors, and no domain uses it.
 
@@ -13,7 +13,6 @@ Goal: a new brand, Partner portal, has its own theme colors, and no domain uses 
 ## You need
 
 - [Identity providers](../14_identity_providers/BASICS.md) done.
-- `test-tenant/` holds the files from the earlier labs.
 
 ## What to build
 
@@ -69,9 +68,7 @@ See [`okta_brand`](https://github.com/okta/terraform-provider-okta/blob/v8.0.0/d
    terraform fmt
    ```
 
-   Expected result: no output, or the names of the files `fmt` changed.
-
-   Short on time or stuck? Copy the answer instead:
+   Stuck? Copy the answer:
 
    ```
    cp ../labs/15_branding/answer/brands.tf .
@@ -93,7 +90,7 @@ See [`okta_brand`](https://github.com/okta/terraform-provider-okta/blob/v8.0.0/d
    terraform apply
    ```
 
-   Type `yes` when asked. Expected result: `Apply complete! Resources: 2 added, 0 changed, 0 destroyed.`
+   Expected result: `Apply complete! Resources: 2 added, 0 changed, 0 destroyed.`
 
 4. **Explore the result.** `terraform console` opens a prompt that evaluates what you type and changes nothing.
 
@@ -123,8 +120,6 @@ See [`okta_brand`](https://github.com/okta/terraform-provider-okta/blob/v8.0.0/d
 
 In the Admin Console, open **Customizations > Brands**. Partner portal is listed with no domain. Select **Partner portal**. The **Theme** tab shows the primary color #1662dd.
 
-Compare your files with `answer/` if `plan` differs from the expected result.
-
 ## What you learned
 
 - A function such as `tolist` turns a value into the shape another argument needs.
@@ -138,7 +133,7 @@ Compare your files with `answer/` if `plan` differs from the expected result.
 
 ## Extra practice
 
-Optional: [EXTRA_PRACTICE.md](EXTRA_PRACTICE.md) has a preview and a customized sign-in page on a brand of their own. Skip it if you like. The next lab does not need it.
+Optional: [EXTRA_PRACTICE.md](EXTRA_PRACTICE.md) has a preview and a customized sign-in page on a brand of their own.
 
 ## Next lab
 

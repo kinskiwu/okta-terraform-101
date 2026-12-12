@@ -1,6 +1,6 @@
 # Group attribute
 
-Do every step. [EXTRA_PRACTICE.md](EXTRA_PRACTICE.md) is optional and comes after.
+Do every step.
 
 Goal: every group Terraform manages shows a custom attribute, Managed by Terraform, set to true on its profile.
 
@@ -13,7 +13,6 @@ Goal: every group Terraform manages shows a custom attribute, Managed by Terrafo
 ## You need
 
 - [People](../04_people/BASICS.md) done.
-- `test-tenant/` holds the files from the earlier labs.
 
 ## What to build
 
@@ -65,9 +64,7 @@ resource "okta_group" "dept_it" {
    terraform fmt
    ```
 
-   Expected result: no output, or the names of the files `fmt` changed.
-
-   Short on time or stuck? Copy the answers instead:
+   Stuck? Copy the answer:
 
    ```
    cp ../labs/05_group_attribute/answer/profile_editor.tf .
@@ -90,7 +87,7 @@ resource "okta_group" "dept_it" {
    terraform apply
    ```
 
-   Type `yes` when asked. Expected result: `Apply complete! Resources: 1 added, 5 changed, 0 destroyed.`
+   Expected result: `Apply complete! Resources: 1 added, 5 changed, 0 destroyed.`
 
    If you see this instead: an error that the attribute does not exist in the group profile. A group block without its `depends_on` line let Terraform set the attribute before creating it. Add the line and run `terraform apply` again.
 
@@ -107,8 +104,6 @@ resource "okta_group" "dept_it" {
 - In the Admin Console, open **Directory > Profile Editor > Groups > Okta group**. Managed by Terraform is listed as an attribute.
 - Open **Directory > Groups > dept_sales** and its **Profile** tab. Managed by Terraform reads true.
 
-Compare your files with `answer/` if `plan` differs from the expected result.
-
 ## What you learned
 
 - A custom group attribute can record who manages a group, leaving the description for its purpose.
@@ -122,7 +117,7 @@ Compare your files with `answer/` if `plan` differs from the expected result.
 
 ## Extra practice
 
-Optional: [EXTRA_PRACTICE.md](EXTRA_PRACTICE.md) has a Contractor user type with its own attributes. Skip it if you like. The next lab does not need it.
+Optional: [EXTRA_PRACTICE.md](EXTRA_PRACTICE.md) has a Contractor user type with its own attributes.
 
 ## Next lab
 
