@@ -147,7 +147,6 @@ Introduced in [Department groups](../labs/16_department_groups/BASICS.md). See [
 - The checksums prove a download is the expected file.
 - `providers.tf` allows a range of versions ([provider](#provider)). The lock file records which one.
 - The repo includes it in `test-tenant/` to give every learner the same build.
-- When a lab adds a [provider](#provider), `init` records it here.
 
 Introduced in [Setup](../labs/01_setup/BASICS.md). See [Dependency lock file](https://developer.hashicorp.com/terraform/language/files/dependency-lock).
 
@@ -197,7 +196,7 @@ Introduced in [Sign-on policies](../labs/11_sign_on_policies/BASICS.md).
 
 The secret half of the key pair the [service app](#service-app) signs in with.
 
-Okta shows it only once. It lives in `test-tenant/okta.pem`, which `.gitignore` keeps out of git.
+It lives in `test-tenant/okta.pem`, which `.gitignore` keeps out of git.
 
 Introduced in [Setup](../labs/01_setup/BASICS.md).
 
@@ -205,7 +204,7 @@ Introduced in [Setup](../labs/01_setup/BASICS.md).
 
 A plugin that lets Terraform work with one product's API.
 
-These labs use `okta/okta` with `~> 8.0`, which allows any 8.x version. [Identity providers](../labs/14_identity_providers/BASICS.md) adds `hashicorp/tls`.
+`~> 8.0` allows any 8.x version.
 
 Introduced in [Setup](../labs/01_setup/BASICS.md). See [Providers](https://developer.hashicorp.com/terraform/language/providers).
 
@@ -246,7 +245,6 @@ Introduced in [Groups](../labs/02_groups/BASICS.md). See [Resources](https://dev
 The name Terraform tracks an object by: its type and name, such as `okta_group.dept_it`.
 
 - `terraform state list` prints the addresses.
-- In the labs the name matches the Okta object's name. Policy and rule names end in `_policy`, `_rule` or `_rules`.
 - HashiCorp's [style guide](https://developer.hashicorp.com/terraform/language/style) leaves the type out, such as `okta_group.admins`. Expect both styles in other code.
 
 Introduced in [Move and remove](../labs/07_move_and_remove/BASICS.md). See [Resource addressing](https://developer.hashicorp.com/terraform/cli/state/resource-addressing).
@@ -287,7 +285,6 @@ Introduced in [Branding](../labs/15_branding/BASICS.md). See [Types](https://dev
 
 `terraform.tfstate`, Terraform's record of which Okta object belongs to each [resource address](#resource-address).
 
-- `apply` writes it.
 - It holds object details in plain text, including secrets such as an app's client secret. `.gitignore` keeps it out of git.
 - Keys Terraform generates, such as the tls key in [Identity providers](../labs/14_identity_providers/BASICS.md), are stored here too.
 - Marking a value `sensitive` does not keep it out of the state file ([Sensitive data](https://developer.hashicorp.com/terraform/language/manage-sensitive-data)).
