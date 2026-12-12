@@ -38,7 +38,7 @@ Why the code looks this way:
 - `type` rejects a value of the wrong kind.
 - `description` shows when Terraform asks you for a value.
 - CIDR form is an address, a slash and the number of fixed leading bits: `203.0.113.0/24` covers `203.0.113.0` to `203.0.113.255`.
-- [`cidrnetmask`](https://developer.hashicorp.com/terraform/language/functions/cidrnetmask) fails on anything else. `can` turns that failure into `false`.
+- [`cidrnetmask`](https://developer.hashicorp.com/terraform/language/functions/cidrnetmask) fails on a value that is not IPv4 CIDR notation. `can` turns that failure into `false`. It accepts host bits, so `203.0.113.5/24` passes too.
 
 `networks.tf`: below the first line, add:
 

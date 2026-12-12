@@ -56,7 +56,8 @@ Why the code looks this way:
 | `okta_theme` `brand_id` | yes | The brand whose **Theme** tab you edit |
 | `okta_theme` `theme_id` | in practice | None: Okta made the theme with the brand |
 | `okta_theme` `primary_color_hex`, `secondary_color_hex` | no | Primary color, Secondary color |
-| `okta_theme` `*_touch_point_variant` | no | How the sign-in page, dashboard, error page and emails use the theme |
+| `okta_theme` `primary_color_contrast_hex`, `secondary_color_contrast_hex` | in practice | None: the text color on the primary and secondary colors |
+| `okta_theme` `*_touch_point_variant` | in practice | How the sign-in page, dashboard, error page and emails use the theme |
 
 See [`okta_brand`](https://github.com/okta/terraform-provider-okta/blob/v8.0.0/docs/resources/brand.md), [`okta_theme`](https://github.com/okta/terraform-provider-okta/blob/v8.0.0/docs/resources/theme.md) and the data source [`okta_themes`](https://github.com/okta/terraform-provider-okta/blob/v8.0.0/docs/data-sources/themes.md) for every argument.
 

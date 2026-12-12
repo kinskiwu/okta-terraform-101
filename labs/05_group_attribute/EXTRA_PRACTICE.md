@@ -20,7 +20,7 @@ Guard: no user has the Contractor type.
 
 Expected plan: `3 to add`.
 
-The plan right after `apply` sometimes shows `1 to change` on `contractor_first_name`. That change reaches no user, because no user has the Contractor type. The teardown removes it.
+If the plan right after `apply` shows `1 to change` on `contractor_first_name`, it reaches no user, because no user has the Contractor type. The teardown removes it.
 
 Check: **Directory > Profile Editor** lists Contractor, and its profile lists Agency.
 

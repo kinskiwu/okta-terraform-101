@@ -13,7 +13,7 @@ Each lab folder holds:
 |---|---|
 | [Setup](01_setup/BASICS.md) | `terraform plan` in `test-tenant/` reads your configuration and reports no changes. |
 | [Groups](02_groups/BASICS.md) | Four department groups appear in the Admin Console, and an output prints their IDs. |
-| [Change and delete](03_change_and_delete/BASICS.md) | You change, replace and delete a group, and practice_users is ready for extra practice. |
+| [Change and delete](03_change_and_delete/BASICS.md) | You change, replace and delete a group and read each plan symbol, and practice_users is ready for extra practice. |
 | [People](04_people/BASICS.md) | Three staged test users appear under **Directory > People**, and a group rule places one in dept_engineering. |
 | [Group attribute](05_group_attribute/BASICS.md) | Every group Terraform manages shows Managed by Terraform on its profile. |
 | [Import](06_import/BASICS.md) | A group made in the Admin Console comes under Terraform, and `plan` shows no changes. |

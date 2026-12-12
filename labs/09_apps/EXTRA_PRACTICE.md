@@ -50,7 +50,7 @@ Fix: write `$${user.userName}`. The extra `$` passes `${...}` to Okta unchanged 
 | `sso_url` | yes, for a custom app | Single sign-on URL |
 | `recipient`, `destination` | yes, for a custom app | Recipient URL and Destination URL, shown when Use this for Recipient URL and Destination URL is cleared |
 | `audience` | yes, for a custom app | Audience URI (SP Entity ID) |
-| `subject_name_id_template` | yes, for a custom app | None: the assertion's subject, set only through the API |
+| `subject_name_id_template` | yes, for a custom app | Application username format |
 | `subject_name_id_format` | yes, for a custom app | Name ID format |
 | `signature_algorithm`, `digest_algorithm` | yes, for a custom app | Signature Algorithm and Digest Algorithm, under Show Advanced Settings |
 | `authn_context_class_ref` | yes, for a custom app | Authentication context class, under Show Advanced Settings |
@@ -108,7 +108,7 @@ Provider pages: [`okta_app_bookmark`](https://github.com/okta/terraform-provider
 
 Guard: a link only, assigned to practice_users.
 
-Use `okta_app_group_assignment` or `okta_app_group_assignments` for an app, not both ([At work](BASICS.md#at-work)).
+Use one assignment resource per app: `okta_app_group_assignments` owns every group on its app ([At work](BASICS.md#at-work)).
 
 Expected plan: `2 to add`.
 
@@ -314,6 +314,8 @@ Copy `groupFilter` from here, not from the provider page, whose `\\\\d` sends Ok
 
 Expected plan: `2 to add`.
 
+If you see this instead: `apply` fails with the permission error from [zendesk](#zendesk). Skip this exercise: delete every line below the first line of `practice.tf`.
+
 Check: **Applications and Resources > Applications** lists Amazon Web Services.
 
 Teardown: `2 to destroy`.
@@ -395,11 +397,11 @@ Build:
 
 Provider pages: [`okta_app_oauth`](https://github.com/okta/terraform-provider-okta/blob/v8.0.0/docs/resources/app_oauth.md), [`okta_app_oauth_api_scope`](https://github.com/okta/terraform-provider-okta/blob/v8.0.0/docs/resources/app_oauth_api_scope.md), [`okta_principal_rate_limits`](https://github.com/okta/terraform-provider-okta/blob/v8.0.0/docs/resources/prinicipal_rate_limits.md).
 
-Guard: `omit_secret = true` keeps the secret out of state, and no one holds it. Nothing can call as this app. It gets read-only `okta.users.read`.
+Guard: `omit_secret = true` keeps the secret out of state. The app gets only the read scope `okta.users.read`.
 
 `issuer` uses Terraform's own `${var.org_name}` and `${var.base_url}`, so no extra `$`.
 
-The provider page lists `default_percentage` under Read-Only, but provider 8.0.0 accepts it as an optional argument.
+The provider page lists `default_percentage` under Read-Only, but its own example sets `default_percentage = 49`, so write it as an argument.
 
 Expected plan: `3 to add`.
 

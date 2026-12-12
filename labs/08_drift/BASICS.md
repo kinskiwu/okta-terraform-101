@@ -57,7 +57,7 @@ In the Admin Console, open **Directory > Groups > dept_sales**. The description 
 ## What you learned
 
 - `plan` shows drift. `apply` undoes it ([Desired state, not a script](../../docs/concepts.md#desired-state-not-a-script)).
-- **A Terraform-managed object is changed only through Terraform.**
+- Change a managed object in the code, or `apply` reverts the change.
 
 ## At work
 
