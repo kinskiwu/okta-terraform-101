@@ -8,7 +8,7 @@ Ticket: the help desk wants a role that can read one group.
 
 Build `okta_resource_set.practice_users_set` (label `practice_users_set`, description `Only the practice_users group`, one resource: the practice_users group) and `okta_admin_role_custom.group_reader` (label `group_reader`, description `Can read groups and nothing else`, permission `okta.groups.read`).
 
-Provider pages: [`okta_resource_set`](https://github.com/okta/terraform-provider-okta/blob/v8.0.0/docs/resources/resource_set.md), [`okta_admin_role_custom`](https://github.com/okta/terraform-provider-okta/blob/v8.0.0/docs/resources/admin_role_custom.md).
+Provider pages: [`okta_resource_set`](https://registry.terraform.io/providers/okta/okta/8.0.0/docs/resources/resource_set), [`okta_admin_role_custom`](https://registry.terraform.io/providers/okta/okta/8.0.0/docs/resources/admin_role_custom).
 
 Guard: the role is never assigned to anyone, so it grants nothing.
 
