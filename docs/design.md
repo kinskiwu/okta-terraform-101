@@ -41,7 +41,7 @@ A public repo that teaches Okta administrators who have never used Terraform to 
 - **Resource names.** A resource's Terraform name mirrors the Okta object's name in snake_case. A group's Terraform name equals its Okta name (`resource "okta_group" "app_salesforce_users" { name = "app_salesforce_users" }`). Policies end in `_policy`, rules in `_rule`, and a consolidated rules block in `_rules`. Apps take no suffix (`okta_app_oauth.salesforce`). Okta publishes no naming standard, so the labs present this as the course's convention, not an Okta rule. HashiCorp's style guide leaves the type out of the name; the glossary names both styles.
 - **Descriptions.** A group's description says what the group is for, in one short line. It never says it is managed by Terraform.
 - **Original content.** Okta's docs repo has no license, so prose is written fresh, code is new and tested on the versions in [Versions](#versions), and pages link to Okta's guides.
-- **No employer, person or tenant information.** Names look like a real tenant's but identify no real employer, person or tenant (`dept_engineering`, `app_salesforce_users`). Well-known app product names, such as Salesforce, are allowed. Test users use `@example.com`, a domain reserved for documentation (RFC 2606), so no email reaches a real person. Example tenant names use the Integrator Free Plan form with a fake number, `integrator-1234567`.
+- **No employer, person or tenant information.** Names look like a real tenant's but identify no real employer, person or tenant (`dept_engineering`, `app_salesforce_users`). Test users use `@example.com`, a domain reserved for documentation (RFC 2606), so no email reaches a real person. Example tenant names use the Integrator Free Plan form with a fake number, `integrator-1234567`.
 - **License.** MIT for the whole repo.
 
 ## Approaches considered
@@ -59,7 +59,7 @@ A public repo that teaches Okta administrators who have never used Terraform to 
 | Scopes | Per lab; **all at once in setup** | All at once: one grant step, and no lab stops for a scope. Least privilege is in `production.md` |
 | Extra practice | Separate labs; **optional `EXTRA_PRACTICE.md` per lab, exercises in `practice.tf`** | Optional pages: the core path stays short, and each exercise tears down on its own |
 | Setup | Follow Okta's guide; **steps in lab 01, guide as reference** | Steps in lab 01, so one page holds every setup step ([Authentication](#authentication)) |
-| Agent help | None; coach only; **tutor to the request** | Tutor to the request: the `okta-tutor` skill coaches by default and does more when the learner asks. It never reads the credentials: Claude Code enforces this with a deny rule, Codex follows the text |
+| Agent help | None; coach only; **tutor to the request** | Tutor to the request: the `okta-tutor` skill coaches by default and does more when the learner asks. It never reads the credentials |
 
 ## Repository layout
 
@@ -165,7 +165,11 @@ okta-terraform-101/
 - Lab folders carry a two-digit order prefix (`01_setup`), so GitHub lists them in course order. The number appears only in the folder name: pages and docs call a lab by its name. A new lab at the end takes the next number; inserting a lab renames the folders after it and their links.
 - `test-tenant/` plays the part of a development environment. `production.md` notes that real layouts vary by company.
 - `.gitignore`: `*.tfvars`, `*.pem`, `*.tfstate`, `*.tfstate.*`, `.terraform/`, `*.tfplan`, `crash.log`, `.claude/worktrees/`, `.claude/settings.local.json`, `__pycache__/`, `.DS_Store`.
-- The tutor applies when someone is learning the labs. `AGENTS.md` holds two hard rules, for every session: never read, ask for or repeat `okta.pem`, `terraform.tfvars` or the service app's client ID; and agents run `fmt`, `validate` and `plan`, while the person runs `apply`, `destroy`, `import`, state commands and `terraform console`, and does the Admin Console steps. Codex reads it directly ([Codex](https://learn.chatgpt.com/docs/agent-configuration/agents-md)). It points to the tutor, `.agents/skills/okta-tutor/SKILL.md`, which Codex, Copilot and Gemini CLI load when a learner working through the labs asks about a lab, their `test-tenant/` files, or a Terraform command or error ([Codex skills](https://learn.chatgpt.com/docs/build-skills), [Copilot skills](https://docs.github.com/en/copilot/concepts/customizations/agent-skills), [Gemini CLI skills](https://geminicli.com/docs/cli/skills/)). `AGENTS.md` and the skill's description name the same triggers, because without them Codex skipped the skill for "run terraform apply for me". Claude Code does not read `.agents/skills/`, so `CLAUDE.md` imports both files in every session ([memory](https://code.claude.com/docs/en/memory)). Neither file holds lab values; those stay on the lab pages, and the sign-in error table stays in Setup ([Authentication](#authentication)).
+- The tutor applies when someone is learning the labs. `AGENTS.md` holds two hard rules, for every session, and Codex reads it directly ([Codex](https://learn.chatgpt.com/docs/agent-configuration/agents-md)):
+  - Never read, ask for or repeat `okta.pem`, `terraform.tfvars` or the service app's client ID.
+  - Agents run `fmt`, `validate` and `plan`. The person runs `apply`, `destroy`, `import`, state commands and `terraform console`, and does the Admin Console steps.
+- `AGENTS.md` points to the tutor, `.agents/skills/okta-tutor/SKILL.md`. Codex, Copilot and Gemini CLI load it when a learner working through the labs asks about a lab, their `test-tenant/` files, or a Terraform command or error ([Codex skills](https://learn.chatgpt.com/docs/build-skills), [Copilot skills](https://docs.github.com/en/copilot/concepts/customizations/agent-skills), [Gemini CLI skills](https://geminicli.com/docs/cli/skills/)). `AGENTS.md` and the skill's description name the same triggers, because without them Codex skipped the skill for "run terraform apply for me".
+- Claude Code does not read `.agents/skills/`, so `CLAUDE.md` imports both files in every session ([memory](https://code.claude.com/docs/en/memory)). Neither file holds lab values; those stay on the lab pages, and the sign-in error table stays in Setup ([Authentication](#authentication)).
 - `.agents/skills/okta-tutor/evals/run.sh` tests the tutor. Each probe is one learner message in its own `claude -p` session with only the project's instructions: auto-memory, user settings, user hooks and MCP servers are off, as for a learner. A deny rule stops the tutor's file tools from opening the probes and the grader, though a shell `grep -r` can still reach them. Transcripts go to a temporary folder outside the repo. `grade.py` checks the hard rules and each probe's expected behaviour by keyword, so a failed check is a lead to read, not a verdict.
 - `.claude/settings.json` denies Claude Code's `Read` of `**/*.tfvars` and `**/*.pem`, which also stops `cat`, `head`, `tail`, `sed` and `tee` on them, but not a script or `grep -r` ([permissions](https://code.claude.com/docs/en/permissions)). Codex gets the rule only as text in `AGENTS.md`.
 
@@ -280,19 +284,6 @@ Lab decisions:
 - The app in Apps is a generic OIDC app named Salesforce, not the Okta Integration Network's Salesforce integration, and the page says so. `omit_secret = true` keeps the client secret out of state, because no lab uses it ([provider docs](https://github.com/okta/terraform-provider-okta/blob/v8.0.0/docs/resources/app_oauth.md)).
 - Sign-on policies uses `okta_app_signon_policy` plus the consolidated `okta_app_signon_policy_rules`, which applies all rules in order as one unit.
 
-## Extra practice
-
-| Lab | Exercises |
-|---|---|
-| People | `group_memberships` and `user_group_memberships` (group memberships), `linked_objects` (definition and value) |
-| Group attribute | `contractor_profile`: a user type, a user schema property scoped to it, and a user base schema property |
-| Apps | `zendesk` (SAML, `${}` then the `$${}` escape), `intranet` (bookmark), `workday` (SWA), `jenkins` (Basic Auth), `adp` (three-field), `box` (auto-login), `dropbox` (secure password store), `aws` (Okta Integration Network SAML app and app settings), `expense_portal` (SPA with a federated claim), `reporting_service` (service app with an API scope and principal rate limits), `bamboohr` (app user and app user schema properties) |
-| Sign-on policies | `global_session_policy` (full lockout warning box and steps), `mfa_enrollment_policy` (inactive, scoped to practice_users), `profile_enrollment` (policy, apps, UI schema, an import block that adopts the Catch-all Rule, a removed block for teardown), and a single app sign-on policy rule (`okta_app_signon_policy_rule`) |
-| Network zones | `linkedin` (shared credentials app with a sensitive variable), `partner_portal` (trusted origin), `behaviors` (four behavior detections), `hooks` (hook key, inline hook, event hook), `device_assurance` (four device assurance policies) |
-| Authorization server | `group_reader_role`: a custom admin role and resource set, never assigned |
-| Identity providers | `partner_oidc_idp` (OIDC IdP with a profile mapping and its data source), `google_idp` (social IdP), `fcm_push_provider` (push provider) |
-| Branding | `signin_pages`: preview and customized sign-in pages |
-| Department groups | `bulk_import`: an import block with `for_each` |
 ## Left out
 
 | Resource | Reason |
@@ -330,7 +321,7 @@ Lab decisions:
 
 | Tool | Version | Why |
 |---|---|---|
-| Terraform | `required_version = ">= 1.8.5"`; labs tested on 1.17.2 | 1.8.5 is the floor Okta's import guide states, and covers `moved` and `removed` blocks; 1.17.2 was the latest release on 2026-11-30 ([install](https://developer.hashicorp.com/terraform/install)) |
+| Terraform | `required_version = ">= 1.8.5"`; labs tested on 1.17.2 | 1.8.5 is the floor Okta's import guide states, and covers `moved` and `removed` blocks ([install](https://developer.hashicorp.com/terraform/install)) |
 | `okta/okta` provider | `version = "~> 8.0"`; the lock file holds 8.0.0 | 8.0.0 is the latest, released 2026-11-24 ([releases](https://github.com/okta/terraform-provider-okta/releases)). `~> 8.0` allows 8.x and blocks 9.0, since major releases such as 7.0.0 and 8.0.0 have breaking changes. HashiCorp recommends a `~>` constraint for each provider of a root module ([version constraints](https://developer.hashicorp.com/terraform/language/expressions/version-constraints)) |
 | `hashicorp/tls` provider | `version = "~> 4.0"`, added in Identity providers; tested on 4.4.2 | 4.4.2 is the latest, released 2026-10-21 ([releases](https://github.com/hashicorp/terraform-provider-tls/releases)). `~>` per HashiCorp, as for `okta/okta` |
 
@@ -373,7 +364,6 @@ Lab decisions:
 - Setup and one full run are repeated on Windows.
 - **CI:** each pull request runs `terraform fmt -check -recursive`, `terraform validate` in `test-tenant/`, and the pre-commit hook, failing if `CLAUDE.md` changes. The hook runs locally after `git config core.hooksPath .githooks`, once per clone; without it, a new skill leaves `CLAUDE.md` stale and CI fails. `CLAUDE.md` is generated: edit `AGENTS.md` or a skill, never `CLAUDE.md`. Codex reads `AGENTS.md` and `.agents/skills/` itself; Claude Code reads only what `CLAUDE.md` imports.
 - Okta's published examples are a starting point only. Several contain errors or predate provider 8.0.0.
-- The first run also records the exact text of each error in the sign-in error table ([Authentication](#authentication)), and confirms that `terraform apply` still works while the global session policy exercise is applied.
 
 ## Releases
 
