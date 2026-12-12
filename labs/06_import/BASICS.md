@@ -30,7 +30,7 @@ import {
 
 1. **Create the group by hand.** In the Admin Console, open **Directory > Groups**. Click **Add group**. Name it `app_zoom_users`. Leave the description empty. Click **Save**.
 
-   Click it and copy the group ID from the page URL, as in [Groups](../02_groups/BASICS.md). It starts with `00g`.
+   Click it and copy the group ID from the end of the page URL. It starts with `00g`.
 
 2. **Write `imports.tf`.** In a text editor, create `imports.tf` in `test-tenant/` with the block from What to build. Replace `paste-group-id-here` with the group ID, and keep the quotes. Then run `terraform fmt`.
 

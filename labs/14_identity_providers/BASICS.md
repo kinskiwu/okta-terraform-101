@@ -69,6 +69,11 @@ resource "okta_idp_saml" "partner_saml_idp" {
 }
 ```
 
+Why the code looks this way:
+
+- Copy the `x5c` line as it is. It strips the certificate's header, footer and line breaks, which Okta's `x5c` field rejects.
+- A signing key can't be updated in place, or removed while an IdP uses it. A changed `x5c` makes a new key and moves every IdP on the old one to it, even IdPs Terraform does not manage ([`okta_idp_saml_key`](https://github.com/okta/terraform-provider-okta/blob/v8.0.0/docs/resources/idp_saml_key.md)).
+
 | Resource | Required arguments |
 |---|---|
 | [`okta_idp_saml`](https://github.com/okta/terraform-provider-okta/blob/v8.0.0/docs/resources/idp_saml.md) | `issuer`, `kid`, `name`, `sso_url` |
@@ -152,6 +157,7 @@ In the Admin Console, **Security > Identity Providers** lists Partner SAML IdP w
 ## At work
 
 - Keys usually come from a secrets manager, not from Terraform. Keep state in a protected backend ([state and secrets](../../docs/production.md#state-and-secrets)).
+- An IdP takes effect only through a routing rule; test one on a test group first.
 
 ## Extra practice
 

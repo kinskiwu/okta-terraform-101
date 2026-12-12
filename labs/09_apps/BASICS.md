@@ -45,7 +45,7 @@ Goal: an OpenID Connect (OIDC) web app named Salesforce is assigned to a new gro
 Why the code looks this way:
 
 - Provider pages list nested blocks, such as `group { ... }`, under "Nested Schema".
-- The app is a generic OIDC web app named Salesforce, not the Okta Integration Network's Salesforce integration, so it signs no one in to Salesforce.
+- The app is a generic OIDC web app named Salesforce, not the Okta Integration Network's Salesforce integration. It signs no one in to Salesforce.
 - `grant_types = ["authorization_code"]` and `response_types = ["code"]` set the authorization code flow. Okta recommends it for web apps ([Okta guide](https://developer.okta.com/docs/guides/implement-grant-type/authcode/main/)).
 - `redirect_uris` is where Okta sends the user back with the code. `localhost` works because the lab runs no real app.
 - `omit_secret = true` keeps the app's client secret out of the [state file](../../docs/glossary.md#state-file). This lab never uses it.

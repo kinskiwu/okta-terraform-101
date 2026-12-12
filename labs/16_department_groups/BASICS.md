@@ -80,7 +80,7 @@ Change the seven references the table lists.
 
    Expected result: four lines such as `"dept_it" = "00g..."`, one per department group. Keep them in a note.
 
-2. **Write the changes.** Make the changes above in `test-tenant/`. Then, in `test-tenant/`:
+2. **Write the changes.** Edit `groups.tf`, `group_rules.tf`, `policies.tf` and `outputs.tf` in `test-tenant/`, and create `moves.tf`. Then, in `test-tenant/`:
 
    ```
    terraform fmt

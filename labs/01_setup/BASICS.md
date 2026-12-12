@@ -49,7 +49,7 @@ Goal: `terraform plan` in `test-tenant/` reads your configuration and reports no
 
 3. **Create an Integrator Free Plan tenant** at [developer.okta.com/signup](https://developer.okta.com/signup/). A [30-day free trial](https://www.okta.com/free-trial/) also works, but it expires. Use a browser profile that has never signed in to a work Okta account.
 
-   Sign up with a business email, such as a work address or one on your own domain. Okta doesn't accept personal addresses such as Gmail. One email creates one org ([org defaults](https://developer.okta.com/docs/reference/org-defaults/)).
+   Sign up with a business email, such as a work address or an address on your own domain. Some email addresses can't be used to sign up. Each email can create only one Integrator Free Plan org ([org defaults](https://developer.okta.com/docs/reference/org-defaults/)).
 
    Expected result: an Admin Console at a URL like `https://integrator-1234567-admin.okta.com`.
 
@@ -176,6 +176,8 @@ Find the row that matches your error. Before you share an error, see [If you get
 | `invalid private key` | The provider found no key in `okta.pem`: the file is missing, is named `okta.pem.txt`, or is not plain text. | Save the key again as in step 4, check it as in step 5, then check the name with `ls`. |
 | `Custom scopes are not allowed for this request` | `providers.tf` requests a scope that does not exist, such as a misspelled one. | Compare the `scopes` list with the one in the repo's `providers.tf`, and fix the spelling. |
 | `403` | The app does not have an admin role that can change the object. | Assign the app Super Administrator (step 4). |
+| `429` | You reached Okta's [rate limit](https://developer.okta.com/docs/reference/rate-limits/) for that API. Most limits count requests per minute. | Wait one minute, then run the command again. [production.md](../../docs/production.md#rate-limits) covers rate limits for large configurations. |
+| `No configuration files` | Terraform ran outside `test-tenant/`. | Open the terminal in `test-tenant/`. Check the folder with `pwd`, then run the command again. |
 
 ## Next lab
 
