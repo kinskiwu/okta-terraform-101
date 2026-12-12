@@ -59,7 +59,7 @@ Why the code looks this way:
 | `okta_theme` `primary_color_contrast_hex`, `secondary_color_contrast_hex` | in practice | None: the text color on the primary and secondary colors |
 | `okta_theme` `*_touch_point_variant` | in practice | How the sign-in page, dashboard, error page and emails use the theme |
 
-See [`okta_brand`](https://github.com/okta/terraform-provider-okta/blob/v8.0.0/docs/resources/brand.md), [`okta_theme`](https://github.com/okta/terraform-provider-okta/blob/v8.0.0/docs/resources/theme.md) and the data source [`okta_themes`](https://github.com/okta/terraform-provider-okta/blob/v8.0.0/docs/data-sources/themes.md) for every argument.
+See [`okta_brand`](https://registry.terraform.io/providers/okta/okta/8.0.0/docs/resources/brand), [`okta_theme`](https://registry.terraform.io/providers/okta/okta/8.0.0/docs/resources/theme) and the data source [`okta_themes`](https://registry.terraform.io/providers/okta/okta/8.0.0/docs/data-sources/themes) for every argument.
 
 ## Steps
 

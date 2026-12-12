@@ -64,7 +64,7 @@ Why the code looks this way:
 | `app_id` | yes | The app whose Assignments tab this fills |
 | `group` | no | One block per group on the Assignments tab |
 
-See [`okta_app_oauth`](https://github.com/okta/terraform-provider-okta/blob/v8.0.0/docs/resources/app_oauth.md), [`okta_app_group_assignments`](https://github.com/okta/terraform-provider-okta/blob/v8.0.0/docs/resources/app_group_assignments.md) and the [`okta_group` data source](https://github.com/okta/terraform-provider-okta/blob/v8.0.0/docs/data-sources/group.md) for every argument.
+See [`okta_app_oauth`](https://registry.terraform.io/providers/okta/okta/8.0.0/docs/resources/app_oauth), [`okta_app_group_assignments`](https://registry.terraform.io/providers/okta/okta/8.0.0/docs/resources/app_group_assignments) and the [`okta_group` data source](https://registry.terraform.io/providers/okta/okta/8.0.0/docs/data-sources/group) for every argument.
 
 `outputs.tf`: at the end, add an output named `everyone_group_id`, with description `Okta ID of the built-in Everyone group, read but not managed`. Its value is the id of `data.okta_group.everyone`.
 

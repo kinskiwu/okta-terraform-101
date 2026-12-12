@@ -224,7 +224,7 @@ Each `BASICS.md` has these sections, in order:
 3. `Goal:` one sentence, one checkable outcome.
 4. **New words:** at most three glossary links.
 5. **You need:** the previous lab.
-6. **What to build:** per file, what to add and where, with the exact values; an argument table (Argument, Required, In the Admin Console) for each new resource type; the type's v8.0.0 provider doc link. Why the code looks as it does follows the code where the reader can do without it first, one fact a bullet, after a lead line such as "Why the code looks this way:". Each bullet is a fact about this lab's code; a definition the glossary owns is a link.
+6. **What to build:** per file, what to add and where, with the exact values; an argument table (Argument, Required, In the Admin Console) for each new resource type; the type's Terraform Registry page at 8.0.0 (`https://registry.terraform.io/providers/okta/okta/8.0.0/docs/resources/<name>`). Link GitHub only for provider source code that no doc covers. Why the code looks as it does follows the code where the reader can do without it first, one fact a bullet, after a lead line such as "Why the code looks this way:". Each bullet is a fact about this lab's code; a definition the glossary owns is a link.
 7. **Steps:** bold lead sentence, exact command, `Expected result:`, and `If you see this instead:` where an error is likely, written as the output, then its cause, then its fix, linking "If Terraform can't sign in" in Setup for sign-in errors. The part of a step that writes the code ends with "Stuck? Copy the answer:" ("answers" for more than one file) and the `cp` lines in a code block, before any `plan` or `apply` in that step. A warning not to apply is bold, on its own line: "**Stop. Do not apply.**" **`plan` matching the expected result is the learner's check that the code is right.**
 8. **Check:** the Admin Console path and what to see there. It does not repeat the last step's output.
 9. **What you learned:** at most three bullets, each naming a skill. A bullet repeats no "Why the code looks this way" bullet and no glossary definition.
@@ -281,7 +281,7 @@ Lab decisions:
 
 - `okta_group.practice_users` and the three test users stay out of the `for_each` map of Department groups, so exercise answers that name them never break.
 - The global session policy is an exercise in Sign-on policies extra practice. The page keeps the full lockout warning box and a recovery step.
-- The app in Apps is a generic OIDC app named Salesforce, not the Okta Integration Network's Salesforce integration, and the page says so. `omit_secret = true` keeps the client secret out of state, because no lab uses it ([provider docs](https://github.com/okta/terraform-provider-okta/blob/v8.0.0/docs/resources/app_oauth.md)).
+- The app in Apps is a generic OIDC app named Salesforce, not the Okta Integration Network's Salesforce integration, and the page says so. `omit_secret = true` keeps the client secret out of state, because no lab uses it ([provider docs](https://registry.terraform.io/providers/okta/okta/8.0.0/docs/resources/app_oauth)).
 - Sign-on policies uses `okta_app_signon_policy` plus the consolidated `okta_app_signon_policy_rules`, which applies all rules in order as one unit.
 
 ## Left out
@@ -289,9 +289,9 @@ Lab decisions:
 | Resource | Reason |
 |---|---|
 | `okta_policy_password`, `okta_policy_rule_password` | The labs never manage a password policy; see [Anti-goals](#anti-goals) |
-| `okta_app_access_policy_assignment` | The provider docs say not to use it: it and an app's `authentication_policy` overwrite each other ([provider docs](https://github.com/okta/terraform-provider-okta/blob/v8.0.0/docs/resources/app_access_policy_assignment.md)) |
-| `okta_role_subscription` | Changes email notifications for every admin who holds a role, an org-wide default ([provider docs](https://github.com/okta/terraform-provider-okta/blob/v8.0.0/docs/resources/role_subscription.md)) |
-| `okta_api_service_integration` | Grants Okta API scopes to an outside service's integration ([provider docs](https://github.com/okta/terraform-provider-okta/blob/v8.0.0/docs/resources/api_service_integration.md)) |
+| `okta_app_access_policy_assignment` | The provider docs say not to use it: it and an app's `authentication_policy` overwrite each other ([provider docs](https://registry.terraform.io/providers/okta/okta/8.0.0/docs/resources/app_access_policy_assignment)) |
+| `okta_role_subscription` | Changes email notifications for every admin who holds a role, an org-wide default ([provider docs](https://registry.terraform.io/providers/okta/okta/8.0.0/docs/resources/role_subscription)) |
+| `okta_api_service_integration` | Grants Okta API scopes to an outside service's integration ([provider docs](https://registry.terraform.io/providers/okta/okta/8.0.0/docs/resources/api_service_integration)) |
 
 ## README sections
 
@@ -312,7 +312,7 @@ Lab decisions:
 
 ## Authentication
 
-- An **API Services** app using OAuth 2.0 client credentials with a private key, created with the steps in `labs/01_setup/BASICS.md`, which also holds the sign-in error table under "If Terraform can't sign in"; Okta's [Enable Terraform access](https://developer.okta.com/docs/guides/terraform-enable-org-access/main/) guide is a reference link. The provider docs recommend OAuth 2.0 ([docs/index.md](https://github.com/okta/terraform-provider-okta/blob/v8.0.0/docs/index.md)).
+- An **API Services** app using OAuth 2.0 client credentials with a private key, created with the steps in `labs/01_setup/BASICS.md`, which also holds the sign-in error table under "If Terraform can't sign in"; Okta's [Enable Terraform access](https://developer.okta.com/docs/guides/terraform-enable-org-access/main/) guide is a reference link. The provider docs recommend OAuth 2.0 ([provider docs overview](https://registry.terraform.io/providers/okta/okta/8.0.0/docs)).
 - **Scopes:** granted in setup: every scope listed in `test-tenant/providers.tf`, the only list. `.manage` includes read.
 - **Roles:** the service app gets **Super Administrator**; the reason is in `labs/01_setup/BASICS.md` step 4. `production.md` covers custom least-privilege roles.
 - **Credentials** live in `test-tenant/terraform.tfvars` and `test-tenant/okta.pem`, both gitignored. For production, Okta's guide says to keep the private key in a secrets management system.
