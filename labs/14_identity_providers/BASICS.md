@@ -79,7 +79,7 @@ resource "okta_idp_saml" "partner_saml_idp" {
 | `okta_idp_saml` `sso_destination` | no | None: set it equal to `sso_url` |
 | `okta_idp_saml_key` `x5c` | yes | The certificate under **IdP Signature Certificate** |
 
-See [`okta_idp_saml`](https://github.com/okta/terraform-provider-okta/blob/v8.0.0/docs/resources/idp_saml.md) and [`okta_idp_saml_key`](https://github.com/okta/terraform-provider-okta/blob/v8.0.0/docs/resources/idp_saml_key.md) for every argument. The tls resources are on HashiCorp's pages: [`tls_private_key`](https://registry.terraform.io/providers/hashicorp/tls/latest/docs/resources/private_key) and [`tls_self_signed_cert`](https://registry.terraform.io/providers/hashicorp/tls/latest/docs/resources/self_signed_cert).
+See [`okta_idp_saml`](https://registry.terraform.io/providers/okta/okta/8.0.0/docs/resources/idp_saml) and [`okta_idp_saml_key`](https://registry.terraform.io/providers/okta/okta/8.0.0/docs/resources/idp_saml_key) for every argument. The tls resources are on HashiCorp's pages: [`tls_private_key`](https://registry.terraform.io/providers/hashicorp/tls/latest/docs/resources/private_key) and [`tls_self_signed_cert`](https://registry.terraform.io/providers/hashicorp/tls/latest/docs/resources/self_signed_cert).
 
 ## Steps
 

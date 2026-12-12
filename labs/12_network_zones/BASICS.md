@@ -61,7 +61,7 @@ resource "okta_network_zone" "office_zone" {
 
 **Never use `BLOCKLIST` here: it blocks sign-in from the zone.**
 
-See [`okta_network_zone`](https://github.com/okta/terraform-provider-okta/blob/v8.0.0/docs/resources/network_zone.md) for every argument.
+See [`okta_network_zone`](https://registry.terraform.io/providers/okta/okta/8.0.0/docs/resources/network_zone) for every argument.
 
 ## Steps
 

@@ -11,7 +11,7 @@ Ticket: a partner signs in with its own OIDC provider, and its first name fills 
 
 Build `okta_idp_oidc.partner_oidc_idp` (name `Partner OIDC IdP`, scope `openid`, placeholder client ID and secret), `data.okta_user_profile_mapping_source.okta_user`, and `okta_profile_mapping.partner_oidc_idp` from the IdP to the Okta user profile, mapping `firstName`.
 
-Provider page: [`okta_idp_oidc`](https://github.com/okta/terraform-provider-okta/blob/v8.0.0/docs/resources/idp_oidc.md), [`okta_profile_mapping`](https://github.com/okta/terraform-provider-okta/blob/v8.0.0/docs/resources/profile_mapping.md), data source [`okta_user_profile_mapping_source`](https://github.com/okta/terraform-provider-okta/blob/v8.0.0/docs/data-sources/user_profile_mapping_source.md).
+Provider page: [`okta_idp_oidc`](https://registry.terraform.io/providers/okta/okta/8.0.0/docs/resources/idp_oidc), [`okta_profile_mapping`](https://registry.terraform.io/providers/okta/okta/8.0.0/docs/resources/profile_mapping), data source [`okta_user_profile_mapping_source`](https://registry.terraform.io/providers/okta/okta/8.0.0/docs/data-sources/user_profile_mapping_source).
 
 Guard: no routing rule points at the IdP, and its URLs and client values are placeholders.
 
@@ -62,7 +62,7 @@ Ticket: contractors will sign in with Google later.
 
 Build `okta_idp_social.google` (name `Google`, type `GOOGLE`, protocol `OIDC`, scopes `openid`, `email` and `profile`, placeholder client ID and secret).
 
-Provider page: [`okta_idp_social`](https://github.com/okta/terraform-provider-okta/blob/v8.0.0/docs/resources/idp_social.md).
+Provider page: [`okta_idp_social`](https://registry.terraform.io/providers/okta/okta/8.0.0/docs/resources/idp_social).
 
 Guard: the client is a placeholder, and no routing rule points at the IdP.
 
@@ -92,7 +92,7 @@ Ticket: the mobile team prepares a Firebase push provider.
 
 Build `tls_private_key.fcm_push_provider` and `okta_push_provider.fcm_push_provider` (name `fcm_push_provider`, type `FCM`), with a placeholder service account whose private key comes from the tls key.
 
-Provider page: [`okta_push_provider`](https://github.com/okta/terraform-provider-okta/blob/v8.0.0/docs/resources/push_provider.md).
+Provider page: [`okta_push_provider`](https://registry.terraform.io/providers/okta/okta/8.0.0/docs/resources/push_provider).
 
 Guard: the project and service account are placeholders, so Okta sends no push notifications through it.
 

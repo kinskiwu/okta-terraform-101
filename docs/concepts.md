@@ -45,6 +45,6 @@ In Okta, a replacement is a new object with a new ID, so anything set up outside
 - When a new policy or rule takes a priority already in use, Okta shifts the existing one and those below it down by one ([Okta priority guide](https://developer.okta.com/docs/guides/policy-rule-prioritization/main/)). A policy created at priority 1 in a working org moves every existing custom policy of that type down.
 - Every new app, except API service apps, starts on the shared default app sign-on policy.
   - Editing that default changes every app on it ([Okta app sign-on policies](https://help.okta.com/oie/en-us/content/topics/identity-engine/policies/about-app-sign-on-policies.htm)).
-  - Removing `authentication_policy` from an app ([`okta_app_oauth`](https://github.com/okta/terraform-provider-okta/blob/v8.0.0/docs/resources/app_oauth.md)) puts it back on the default.
-  - Destroying a custom policy ([`okta_app_signon_policy`](https://github.com/okta/terraform-provider-okta/blob/v8.0.0/docs/resources/app_signon_policy.md)) puts its apps back on the default.
+  - Removing `authentication_policy` from an app ([`okta_app_oauth`](https://registry.terraform.io/providers/okta/okta/8.0.0/docs/resources/app_oauth)) puts it back on the default.
+  - Destroying a custom policy ([`okta_app_signon_policy`](https://registry.terraform.io/providers/okta/okta/8.0.0/docs/resources/app_signon_policy)) puts its apps back on the default.
 - A global session policy covers only the users in its groups. The global session policy exercise in [Sign-on policies extra practice](../labs/11_sign_on_policies/EXTRA_PRACTICE.md) scopes it to practice_users, a group with no members, not your admin account. A scope that covers your own account can lock you out.

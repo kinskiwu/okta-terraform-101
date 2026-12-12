@@ -36,7 +36,7 @@ resource "okta_group_schema_property" "managed_by_terraform" {
 | `type` | yes | Data type: `string`, `boolean`, `number`, `integer`, `array` or `object` |
 | `description` | no | Description |
 
-See [`okta_group_schema_property`](https://github.com/okta/terraform-provider-okta/blob/v8.0.0/docs/resources/group_schema_property.md) for every argument.
+See [`okta_group_schema_property`](https://registry.terraform.io/providers/okta/okta/8.0.0/docs/resources/group_schema_property) for every argument.
 
 In `groups.tf`, add a comment once, after the first line. Terraform ignores a line that starts with `#`.
 
@@ -53,7 +53,7 @@ resource "okta_group" "dept_it" {
 }
 ```
 
-- `custom_profile_attributes` takes a JSON string ([`okta_group`](https://github.com/okta/terraform-provider-okta/blob/v8.0.0/docs/resources/group.md)). `jsonencode` builds it.
+- `custom_profile_attributes` takes a JSON string ([`okta_group`](https://registry.terraform.io/providers/okta/okta/8.0.0/docs/resources/group)). `jsonencode` builds it.
 - Okta's rule for the order: [group schema API](https://developer.okta.com/docs/api/openapi/okta-management/management/tags/schema/other/updategroupschema).
 
 ## Steps
