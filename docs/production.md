@@ -1,6 +1,6 @@
 # Production
 
-This page names production ideas worth looking up. The labs build none of them: they use one tenant, local files and a broad admin role, so you can start fast.
+This page names production ideas worth looking up. The labs build none of them: they use one tenant, local files and a broad admin role.
 
 ## Environments
 
@@ -10,16 +10,16 @@ Environments usually share code but keep separate state and credentials. Look up
 
 ## How a change moves
 
-A common flow: a pull request runs `terraform fmt -check`, `terraform validate` and `terraform plan`, someone reviews the plan, then `apply` runs. Where and when `apply` runs differs by team ([Running Terraform in automation](https://developer.hashicorp.com/terraform/tutorials/automation/automate-terraform)). A saved plan and `-auto-approve` apply with no prompt, so review comes first ([apply](https://developer.hashicorp.com/terraform/cli/commands/apply)).
+A common flow: a pull request runs `terraform fmt -check`, `terraform validate` and `terraform plan`, someone reviews the plan, then `apply` runs. Where `apply` runs differs by team ([Running Terraform in automation](https://developer.hashicorp.com/terraform/tutorials/automation/automate-terraform)). A saved plan and `-auto-approve` apply with no prompt, so review comes first ([apply](https://developer.hashicorp.com/terraform/cli/commands/apply)).
 
 ## State and secrets
 
-- Shared projects keep state in a [remote backend](https://developer.hashicorp.com/terraform/language/backend) with [state locking](https://developer.hashicorp.com/terraform/language/state/locking). State holds secrets in plain text, including keys Terraform generates ([sensitive data](https://developer.hashicorp.com/terraform/language/manage-sensitive-data), [state file](glossary.md#state-file)).
+- Shared projects keep state in a [remote backend](https://developer.hashicorp.com/terraform/language/backend) with [state locking](https://developer.hashicorp.com/terraform/language/state/locking). State holds secrets in plain text ([sensitive data](https://developer.hashicorp.com/terraform/language/manage-sensitive-data), [state file](glossary.md#state-file)).
 - The service app's private key goes in a secrets manager or the CI system's secret store, not a file. The provider reads it from environment variables such as `OKTA_API_PRIVATE_KEY` ([provider docs](https://github.com/okta/terraform-provider-okta/blob/v8.0.0/docs/index.md)).
 
 ## Custom least-privilege roles
 
-The labs grant every scope in `providers.tf` at once, so no lab stops for a scope step. They also give the service app Super Administrator. Step 4 of [Setup](../labs/01_setup/BASICS.md) says why.
+The labs grant every scope in `providers.tf` and give the service app Super Administrator. Step 4 of [Setup](../labs/01_setup/BASICS.md) says why.
 
 At work, grant only the scopes a project uses. Look up [custom admin roles](https://help.okta.com/oie/en-us/content/topics/security/custom-admin-role/custom-admin-roles.htm) and resource sets, so the app can change only what Terraform manages.
 
@@ -46,8 +46,6 @@ If Terraform manages users, set `status = "DEPROVISIONED"` and apply before you 
 Look up `import` blocks, as in the [import lab](../labs/06_import/BASICS.md), and `-generate-config-out` ([generating configuration](https://developer.hashicorp.com/terraform/language/import/generating-configuration)). Import many objects with one `import` block and `for_each`, as in the [Department groups extra practice](../labs/16_department_groups/EXTRA_PRACTICE.md). Okta's guide advises against importing users ([Okta import guide](https://developer.okta.com/docs/guides/terraform-import-existing-resources/main/)).
 
 ## Tools
-
-Some tools you will see:
 
 - [OpenTofu](https://opentofu.org/) is a fork of Terraform that runs most Terraform code unchanged ([migration guide](https://opentofu.org/docs/intro/migration/)). Its [registry](https://search.opentofu.org/provider/okta/okta/latest) carries the same `okta/okta` provider.
 - [Pulumi](https://www.pulumi.com/registry/packages/okta/) has an Okta provider for code in general-purpose languages.
