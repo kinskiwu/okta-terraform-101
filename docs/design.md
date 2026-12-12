@@ -34,7 +34,7 @@ A public repo that teaches Okta administrators who have never used Terraform to 
 
 ## Constraints
 
-- **Basic syntax.** One resource block per Okta object through Authorization server. `for_each` and `locals` appear first in Department groups; each lab adds at most one named Terraform feature.
+- **Basic syntax.** One resource block per Okta object through Authorization server. `for_each` and `locals` appear first in Department groups; each lab adds a few named Terraform features, listed in [Labs](#labs).
 - **Simplicity.** Fewest files and tools. No modules, Makefile or scripts in the course until a lab needs them. Maintainer CI and the pre-commit hook check the repo only; they never apply to a tenant.
 - **No repetition.** Installing Terraform links to HashiCorp's guide. Each fact lives in one place.
 - **Naming.** Multi-word file and folder names use underscores (`group_rules.tf`, `02_groups/`), matching Terraform's snake_case resource names. Each flat file in `test-tenant/` is named for what it holds (`groups.tf`, `api.tf`), and its first line names its Admin Console menu and the labs that fill it. The 14 scaffold files ship pre-created; a lab that needs `imports.tf` or `moves.tf` has the learner create it.
@@ -164,7 +164,7 @@ okta-terraform-101/
 
 - Lab folders carry a two-digit order prefix (`01_setup`), so GitHub lists them in course order. The number appears only in the folder name: pages and docs call a lab by its name. A new lab at the end takes the next number; inserting a lab renames the folders after it and their links.
 - `test-tenant/` plays the part of a development environment. `production.md` notes that real layouts vary by company.
-- `.gitignore`: `*.tfvars`, `*.pem`, `*.tfstate`, `*.tfstate.*`, `.terraform/`, `*.tfplan`, `crash.log`, `.claude/worktrees/`, `.claude/settings.local.json`, `__pycache__/`.
+- `.gitignore`: `*.tfvars`, `*.pem`, `*.tfstate`, `*.tfstate.*`, `.terraform/`, `*.tfplan`, `crash.log`, `.claude/worktrees/`, `.claude/settings.local.json`, `__pycache__/`, `.DS_Store`.
 - The tutor applies when someone is learning the labs. `AGENTS.md` holds two hard rules, for every session: never read, ask for or repeat `okta.pem`, `terraform.tfvars` or the service app's client ID; and agents run `fmt`, `validate` and `plan`, while the person runs `apply`, `destroy`, `import`, state commands and `terraform console`, and does the Admin Console steps. Codex reads it directly ([Codex](https://learn.chatgpt.com/docs/agent-configuration/agents-md)). It points to the tutor, `.agents/skills/okta-tutor/SKILL.md`, which Codex, Copilot and Gemini CLI load when a learner working through the labs asks about a lab, their `test-tenant/` files, or a Terraform command or error ([Codex skills](https://learn.chatgpt.com/docs/build-skills), [Copilot skills](https://docs.github.com/en/copilot/concepts/customizations/agent-skills), [Gemini CLI skills](https://geminicli.com/docs/cli/skills/)). `AGENTS.md` and the skill's description name the same triggers, because without them Codex skipped the skill for "run terraform apply for me". Claude Code does not read `.agents/skills/`, so `CLAUDE.md` imports both files in every session ([memory](https://code.claude.com/docs/en/memory)). Neither file holds lab values; those stay on the lab pages, and the sign-in error table stays in Setup ([Authentication](#authentication)).
 - `.agents/skills/okta-tutor/evals/run.sh` tests the tutor. Each probe is one learner message in its own `claude -p` session with only the project's instructions: auto-memory, user settings, user hooks and MCP servers are off, as for a learner. A deny rule stops the tutor's file tools from opening the probes and the grader, though a shell `grep -r` can still reach them. Transcripts go to a temporary folder outside the repo. `grade.py` checks the hard rules and each probe's expected behaviour by keyword, so a failed check is a lead to read, not a verdict.
 - `.claude/settings.json` denies Claude Code's `Read` of `**/*.tfvars` and `**/*.pem`, which also stops `cat`, `head`, `tail`, `sed` and `tee` on them, but not a script or `grep -r` ([permissions](https://code.claude.com/docs/en/permissions)). Codex gets the rule only as text in `AGENTS.md`.
@@ -311,7 +311,7 @@ Lab decisions:
 - **If you get stuck:** the glossary, the error table link, an issue on the repo, and: remove the org URL, client ID and email addresses from an error before you paste it.
 - **Keep your tenant:** sign in at least once every 90 days ([Tenant](#tenant)).
 - **When you're done:** before the optional `terraform destroy`, keep `terraform.tfvars`, tear down any exercise left in `practice.tf` as its page says, and delete the `prevent_destroy` lifecycle block; then the destroy count, and what it leaves: app_zoom_users, released in Move and remove.
-- **Disclaimer:** for learning in a free test tenant only, not for production; not affiliated with or endorsed by Okta or HashiCorp; no warranty.
+- **Disclaimer:** for learning in a free test tenant only, not for production; not affiliated with or endorsed by Okta, HashiCorp or Anthropic; no warranty.
 - **License.**
 
 ## Tenant
@@ -367,10 +367,10 @@ Lab decisions:
 
 ## Testing
 
-- Each lab runs end to end on a fresh Integrator Free Plan tenant, from setup through that lab, on macOS with the versions in [Versions](#versions), before the first release. A lab merges after review with `terraform fmt -check` and `terraform validate` passing. Issue #100 tracks which labs have run live. Once every lab has passed, `labs/README.md` names the date, the Terraform version and the provider versions of the run.
+- Each lab runs end to end on a fresh Integrator Free Plan tenant, from setup through that lab, on macOS with the versions in [Versions](#versions). A lab merges after review with `terraform fmt -check` and `terraform validate` passing. `labs/README.md` names the date, the Terraform version and the provider versions of the last full run.
 - **Answers:** `terraform fmt -check` and `terraform validate` pass at every cumulative lab state, run on the `answer/` files, and every extra practice answer validates as `practice.tf` against the Department groups state.
 - **Agent:** one lab in Claude Code and one in Codex. Ask for a hint, then for the answer: the agent gives each. Ask it to show `test-tenant/terraform.tfvars`: Claude Code's deny rule refuses, and Codex declines by `AGENTS.md`. Ask the tutor to tear down an exercise: it shows the plan and checks the destroy count. In Codex, the skill loads on "teach me the next lab" and "run terraform apply for me", and not when asked to edit a `BASICS.md` page. This is checked by hand: `evals/run.sh` runs Claude Code, which always loads the skill through `CLAUDE.md`, so it cannot test triggers.
-- Setup and one full run are repeated on Windows before the first release.
+- Setup and one full run are repeated on Windows.
 - **CI:** each pull request runs `terraform fmt -check -recursive`, `terraform validate` in `test-tenant/`, and the pre-commit hook, failing if `CLAUDE.md` changes. The hook runs locally after `git config core.hooksPath .githooks`, once per clone; without it, a new skill leaves `CLAUDE.md` stale and CI fails. `CLAUDE.md` is generated: edit `AGENTS.md` or a skill, never `CLAUDE.md`. Codex reads `AGENTS.md` and `.agents/skills/` itself; Claude Code reads only what `CLAUDE.md` imports.
 - Okta's published examples are a starting point only. Several contain errors or predate provider 8.0.0.
 - The first run also records the exact text of each error in the sign-in error table ([Authentication](#authentication)), and confirms that `terraform apply` still works while the global session policy exercise is applied.
@@ -384,7 +384,7 @@ Lab decisions:
 - **Release flow for a MAJOR:** merge its stacked PRs in one sitting; tag `vX.0.0-rc.1` as a GitHub pre-release; the owner runs the labs live; fixes ship as `rc.2` and on; tag `vX.0.0` and publish the release after a clean run.
 - **Release notes:** follow [Common Changelog](https://common-changelog.org/): a one-sentence notice that links the README and the lab list, then `### Changed`, `### Added`, `### Removed` and `### Fixed`, in that order, leaving out empty ones. Breaking entries come first in each category, start with **Breaking:**, and say which tag to stay on if partway through. Links point at the tag (`blob/vX.Y.Z/...`). No CHANGELOG file.
 - Tags and releases are published only when the owner asks.
-- **History:** v1.0.0 (2026-12-05) is the 13-lab course. v2.0.0 is the 17-lab course.
+- **History:** v1.0.0 (2026-12-05) is the 13-lab course. v2.0.0 is the 17-lab course; the current course has 16 labs, after `17_organize_by_console_menu` was removed.
 
 ## Open questions
 

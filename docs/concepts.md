@@ -4,7 +4,7 @@ Each lab links to the section it needs.
 
 ## Desired state, not a script
 
-Your `.tf` files describe how Okta should end up, not the steps to get there ([What is Terraform?](https://developer.hashicorp.com/terraform/intro)). On each `plan`, Terraform compares your files, its [state file](glossary.md#state-file) and Okta, then changes only the difference. So:
+Your `.tf` files describe how Okta should end up, not the steps to get there ([What is Terraform?](https://developer.hashicorp.com/terraform/intro)). On each `plan`, Terraform compares your files, its [state file](glossary.md#state-file) and Okta, then `apply` changes only the difference. So:
 
 - An Admin Console edit to a managed object is [drift](glossary.md#drift). The next `apply` puts it back.
 - Removing a block means the object should not exist. The next `apply` deletes it.
@@ -31,8 +31,8 @@ In Okta, a replacement is a new object with a new ID, so anything set up outside
 ## What deletes a real object
 
 - **Deleting a resource block** plans a destroy of its object.
+- **Removing a `for_each` key** plans a destroy of the object that key made ([for_each](https://developer.hashicorp.com/terraform/language/meta-arguments/for_each)).
 - **Renaming a resource block**, such as `okta_group.dept_sales` to `okta_group.sales`, changes the object's [resource address](glossary.md#resource-address), so Terraform plans to delete the object and create a new one with a new ID. A [moved block](glossary.md#moved-block) turns that into a move ([moved](https://developer.hashicorp.com/terraform/language/block/moved)).
-- **A [removed block](glossary.md#removed-block) with `destroy = false`** stops Terraform from tracking the object and leaves it in Okta ([removed](https://developer.hashicorp.com/terraform/language/block/removed)).
 - **`prevent_destroy`** in a `lifecycle` block does not help when you delete the block itself: the setting goes with it ([lifecycle](https://developer.hashicorp.com/terraform/language/meta-arguments/lifecycle)). [Authorization server](../labs/13_authorization_server/BASICS.md) sets it.
 - **Users** are deleted for good: Okta can't undo a user deletion (see [destroy](glossary.md#destroy)).
 

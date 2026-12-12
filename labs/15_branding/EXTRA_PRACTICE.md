@@ -8,17 +8,14 @@ Ticket: design wants to try a custom sign-in page on a test brand.
 
 Build `okta_brand.signin_practice` (name `Sign-in practice`), `okta_preview_signin_page.signin_practice` and `okta_customized_signin_page.signin_practice`, both on that brand. Both pages take the same HTML. Copy it from the answer: writing it is not part of the exercise.
 
-The answer keeps the HTML in a local value, `signin_page_html` ([Department groups](../16_department_groups/BASICS.md) covers `locals`). Putting it in each `page_content` also works.
-
 Provider page:
 
 - [`okta_preview_signin_page`](https://github.com/okta/terraform-provider-okta/blob/v8.0.0/docs/resources/preview_signin_page.md)
 - [`okta_customized_signin_page`](https://github.com/okta/terraform-provider-okta/blob/v8.0.0/docs/resources/customized_signin_page.md)
-- [heredoc strings](https://developer.hashicorp.com/terraform/language/expressions/strings#heredoc-strings)
-- [locals](https://developer.hashicorp.com/terraform/language/values/locals)
 
 Guard: the pages sit on their own brand, which no domain uses, so no user sees them.
 
+- The answer keeps the HTML in a [local value](https://developer.hashicorp.com/terraform/language/values/locals), `signin_page_html`, written as a [heredoc string](https://developer.hashicorp.com/terraform/language/expressions/strings#heredoc-strings) ([Department groups](../16_department_groups/BASICS.md) covers `locals`). Putting it in each `page_content` also works.
 - Set `widget_version = "^7"` (the newest 7.x) and `widget_generation = "G3"`.
 
 Expected plan: `3 to add`.

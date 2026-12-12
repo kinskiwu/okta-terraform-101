@@ -122,7 +122,7 @@ Goal: `terraform plan` in `test-tenant/` reads your configuration and reports no
    | `client_id` | Applications and Resources > Applications > okta-terraform-101 > General > Client Credentials. |
    | `private_key_id` | The key's ID (KID), in the **Public Keys** list on the same General tab, next to the key you generated. |
 
-   Expected result: `org_name` reads `integrator-` followed by your tenant's number.
+   Expected result: `org_name` is the part of your tenant URL before the first dot, without `-admin`.
 
 10. **Check your files.**
 
