@@ -46,7 +46,7 @@ resource "okta_theme" "partner_portal" {
 
 Why the code looks this way:
 
-- Okta makes one theme with every brand. `okta_theme` takes over that theme instead of creating one. The theme API only reads and updates, which makes `theme_id` required in practice.
+- Okta makes one theme with every brand. `okta_theme` takes over that theme instead of creating one, so it needs `theme_id`.
 - The data source `okta_themes` reads the brand's themes to find that ID.
 - `data.okta_themes.partner_portal.themes` is a set ("Set of Object" on the provider page). `[0]` fails on it. [tolist](https://developer.hashicorp.com/terraform/language/functions/tolist) makes it a list. The brand has one theme, so `[0]` is that theme.
 

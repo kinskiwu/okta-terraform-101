@@ -47,15 +47,15 @@ Goal: `terraform plan` in `test-tenant/` reads your configuration and reports no
 
    Expected result: `Terraform v1.8.5` or a later version.
 
-3. **Create an Integrator Free Plan tenant** at [developer.okta.com/signup](https://developer.okta.com/signup/). A [30-day free trial](https://www.okta.com/free-trial/) also works, but it expires. Use a browser profile that has never signed in to a work Okta account.
+3. **Create an Integrator Free Plan tenant** at [developer.okta.com/signup](https://developer.okta.com/signup/). Use a browser profile that has never signed in to a work Okta account.
 
-   Sign up with a business email, such as a work address or an address on your own domain. Some email addresses can't be used to sign up. Each email can create only one Integrator Free Plan org ([org defaults](https://developer.okta.com/docs/reference/org-defaults/)).
+   Sign up with a business email, such as a work address or an address on your own domain. Each email can create only one Integrator Free Plan org ([org defaults](https://developer.okta.com/docs/reference/org-defaults/)).
 
    Expected result: an Admin Console at a URL like `https://integrator-1234567-admin.okta.com`.
 
 4. **Create the okta-terraform-101 [service app](../../docs/glossary.md#service-app).** In the Admin Console:
 
-   1. Open **Applications and Resources > Applications**. Click **Create App Integration**. Select **API Services**. Click **Next**. Not on an Integrator Free Plan org? The path is **Create App Integration > Classic experience**.
+   1. Open **Applications and Resources > Applications**. Click **Create App Integration**. Select **API Services**. Click **Next**.
    2. Name it `okta-terraform-101`. Click **Save**.
    3. On the **General** tab, in **Client Credentials**, click **Edit**. Select **Public key / Private key**.
    4. Click **Add key**. Click **Generate new key**. In **Private key**, click **PEM**. Okta shows the [private key](../../docs/glossary.md#private-key) only once: do not click **Done** until you save it.
@@ -74,8 +74,6 @@ Goal: `terraform plan` in `test-tenant/` reads your configuration and reports no
    - Notepad on Windows: in **Save as**, set **Save as type** to **All files**, and type the name with its quotes, `"okta.pem"`, so Notepad adds no `.txt`.
 
    Expected result: the file's first line starts with `-----BEGIN` and its last line starts with `-----END`.
-
-   Okta's [guide](https://developer.okta.com/docs/guides/terraform-enable-org-access/main/) converts the key to PKCS#1. Skip that: provider 8.0.0 reads both `BEGIN RSA PRIVATE KEY` and `BEGIN PRIVATE KEY` keys ([provider docs](https://registry.terraform.io/providers/okta/okta/8.0.0/docs)).
 
 6. **Open a terminal in `test-tenant/`.** A new terminal starts in your home folder, where step 1 put the project. Downloaded the ZIP? Use `okta-terraform-101-main` in the `cd`.
 

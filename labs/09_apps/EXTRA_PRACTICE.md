@@ -64,7 +64,7 @@ Guard: the URLs are placeholders on `example.com`, and only practice_users is as
 
 Expected plan: `2 to add`.
 
-If you see this instead: `apply` fails with `You do not have permission to access the feature you are requesting`. Your org lacks the `ADVANCED_SSO` feature flag. Email `dev-inquiries@okta.com` to request it. Until then, skip this exercise: delete every line below the first line of `practice.tf`.
+If you see this instead: `apply` fails with `You do not have permission to access the feature you are requesting`. Your org lacks the `ADVANCED_SSO` feature. Skip this exercise: delete every line below the first line of `practice.tf`.
 
 Check: **Applications and Resources > Applications > Zendesk > Sign On** shows SAML 2.0.
 
@@ -311,7 +311,7 @@ Guard: no AWS account is connected, and no one is assigned.
 
 `$${accountid}` and `$${role}` are Okta templates, escaped as in [zendesk](#zendesk).
 
-Copy `groupFilter` from here, not from the provider page, whose `\\\\d` sends Okta a literal backslash.
+Copy `groupFilter` from here, not from the provider page.
 
 Expected plan: `2 to add`.
 
@@ -402,7 +402,7 @@ Guard: `omit_secret = true` keeps the secret out of state. The app gets only the
 
 `issuer` uses Terraform's own `${var.org_name}` and `${var.base_url}`, so no extra `$`.
 
-The provider page lists `default_percentage` under Read-Only, but its own example sets `default_percentage = 49`, so write it as an argument.
+Set `default_percentage` as an argument, even though the provider page lists it under Read-Only.
 
 Expected plan: `3 to add`.
 

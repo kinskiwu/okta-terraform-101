@@ -71,8 +71,7 @@ resource "okta_idp_saml" "partner_saml_idp" {
 
 Why the code looks this way:
 
-- Copy the `x5c` line as it is. It strips the certificate's header, footer and line breaks, which Okta's `x5c` field rejects.
-- A signing key can't be updated in place, or removed while an IdP uses it. A changed `x5c` makes a new key and moves every IdP on the old one to it, even IdPs Terraform does not manage ([`okta_idp_saml_key`](https://registry.terraform.io/providers/okta/okta/8.0.0/docs/resources/idp_saml_key)).
+- Copy the `x5c` line as it is.
 
 | Argument | Required | In the Admin Console |
 |---|---|---|

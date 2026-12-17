@@ -25,12 +25,10 @@ Goal: Salesforce uses its own app sign-on policy with two ordered rules, and the
 
 Why the code looks this way:
 
-- `okta_app_signon_policy_rules` holds every rule of the policy and applies them as one unit ([Okta guide](https://developer.okta.com/docs/guides/terraform-migrate-consolidated-app-sign-on-policy-rules/main/)).
+- `okta_app_signon_policy_rules` holds every rule of the policy.
 - Okta checks the rule with the lowest `priority` number first, whatever the order of the `rule` blocks in the file. Set it on every rule. Without one, Okta assigns a number that can shift when rules change ([Priority Behavior](https://registry.terraform.io/providers/okta/okta/8.0.0/docs/resources/app_signon_policy_rules#priority-behavior)).
-- Every policy has a built-in Catch-all Rule at priority 99 ([provider docs](https://registry.terraform.io/providers/okta/okta/8.0.0/docs/resources/app_signon_policy_rules)).
-  - Okta manages it. Do not declare it or give a rule priority 99.
-  - In a new policy it allows access with any two factor types ([Okta help](https://help.okta.com/oie/en-us/content/topics/identity-engine/policies/add-app-sign-on-policy-rule.htm)). A user no rule matches can still sign in.
-  - The console's **Priority** column numbers rules by their place in the list. It shows the Catch-all Rule last, after your rules.
+- Every policy has a built-in Catch-all Rule at priority 99 ([provider docs](https://registry.terraform.io/providers/okta/okta/8.0.0/docs/resources/app_signon_policy_rules)). Okta manages it. Do not declare it or give a rule priority 99.
+- A user no rule matches can still sign in through the Catch-all Rule.
 - By course convention, a policy's Terraform name ends in `_policy` and its rules block in `_rules`.
 
 | `okta_app_signon_policy` argument | Required | In the Admin Console |

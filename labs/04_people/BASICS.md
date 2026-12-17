@@ -115,7 +115,7 @@ See [`okta_group_rule`](https://registry.terraform.io/providers/okta/okta/8.0.0/
 
    If you see this instead: a `403` error. See [If Terraform can't sign in](../01_setup/BASICS.md#if-terraform-cant-sign-in).
 
-   If you see this instead: `In a free org, the email and secondary email domain must match the email domain of the org creator.` In `users.tf`, change `<your-domain>` in each `login` and `email` to the domain of the email you signed up with. Then run `terraform apply` again.
+   If you see this instead: `In a free org, the email and secondary email domain must match the email domain of the org creator.` In `users.tf`, set `<your-domain>` to your signup email's domain. Then run `terraform apply` again.
 
 4. **Write the rule.** Add it to `group_rules.tf`.
 
