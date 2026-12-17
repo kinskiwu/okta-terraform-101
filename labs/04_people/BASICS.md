@@ -22,8 +22,8 @@ Goal: three staged test users appear under Directory > People, and a group rule 
 resource "okta_user" "alex_rivera" {
   first_name = "Alex"
   last_name  = "Rivera"
-  login      = "alex.rivera@example.com"
-  email      = "alex.rivera@example.com"
+  login      = "test.alex.rivera@<your-domain>"
+  email      = "test.alex.rivera@<your-domain>"
   department = "Engineering"
   status     = "STAGED"
 }
@@ -33,10 +33,10 @@ Write the other two the same way:
 
 | Terraform name | Name | Login and email | Department |
 |---|---|---|---|
-| `sam_patel` | Sam Patel | `sam.patel@example.com` | `Sales` |
-| `jordan_lee` | Jordan Lee | `jordan.lee@example.com` | `Marketing` |
+| `sam_patel` | Sam Patel | `test.sam.patel@<your-domain>` | `Sales` |
+| `jordan_lee` | Jordan Lee | `test.jordan.lee@<your-domain>` | `Marketing` |
 
-`example.com` is a placeholder. A free org accepts only the domain of the email you signed up with. Use that domain, for example `test.alex.rivera@<your-domain>`.
+Replace `<your-domain>` with the domain of the email you signed up with. A free org accepts only that domain.
 
 Why the code looks this way:
 
@@ -115,7 +115,7 @@ See [`okta_group_rule`](https://registry.terraform.io/providers/okta/okta/8.0.0/
 
    If you see this instead: a `403` error. See [If Terraform can't sign in](../01_setup/BASICS.md#if-terraform-cant-sign-in).
 
-   If you see this instead: `In a free org, the email and secondary email domain must match the email domain of the org creator.` In `users.tf`, change `example.com` in each `login` and `email` to the domain of the email you signed up with. Then run `terraform apply` again.
+   If you see this instead: `In a free org, the email and secondary email domain must match the email domain of the org creator.` In `users.tf`, change `<your-domain>` in each `login` and `email` to the domain of the email you signed up with. Then run `terraform apply` again.
 
 4. **Write the rule.** Add it to `group_rules.tf`.
 
