@@ -36,6 +36,8 @@ Write the other two the same way:
 | `sam_patel` | Sam Patel | `sam.patel@example.com` | `Sales` |
 | `jordan_lee` | Jordan Lee | `jordan.lee@example.com` | `Marketing` |
 
+`example.com` is a placeholder. A free org accepts only the domain of the email you signed up with. Use that domain, for example `test.alex.rivera@<your-domain>`.
+
 Why the code looks this way:
 
 - Staged users get no activation email: Okta sends it only when a user is activated ([activate users](https://help.okta.com/oie/en-us/content/topics/users-groups-profiles/usgp-activate-user-account.htm)).
@@ -112,6 +114,8 @@ See [`okta_group_rule`](https://registry.terraform.io/providers/okta/okta/8.0.0/
    Expected result: `Apply complete! Resources: 3 added, 0 changed, 0 destroyed.`
 
    If you see this instead: a `403` error. See [If Terraform can't sign in](../01_setup/BASICS.md#if-terraform-cant-sign-in).
+
+   If you see this instead: `In a free org, the email and secondary email domain must match the email domain of the org creator.` In `users.tf`, change `example.com` in each `login` and `email` to the domain of the email you signed up with. Then run `terraform apply` again.
 
 4. **Write the rule.** Add it to `group_rules.tf`.
 
