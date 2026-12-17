@@ -447,7 +447,7 @@ Build:
 - `okta_app_swa.bamboohr` (label `BambooHR`, URL `https://bamboohr.example.com/login`, button `btn-login`, username field `txtbox-username`, password field `txtbox-password`).
 - `okta_app_user_schema_property.bamboohr_employee_id` (index `employeeId`, title `Employee ID`, type `string`).
 - `okta_app_user_base_schema_property.bamboohr_username` (index `userName`, title `Username`, type `string`, `master = "PROFILE_MASTER"`, `required = true`).
-- `okta_app_user.bamboohr_jordan_lee`, assigning `okta_user.jordan_lee` with username `jordan.lee@example.com`.
+- `okta_app_user.bamboohr_jordan_lee`, assigning `okta_user.jordan_lee` with Jordan Lee's login as the username.
 
 Provider pages: [`okta_app_swa`](https://registry.terraform.io/providers/okta/okta/8.0.0/docs/resources/app_swa), [`okta_app_user_schema_property`](https://registry.terraform.io/providers/okta/okta/8.0.0/docs/resources/app_user_schema_property), [`okta_app_user_base_schema_property`](https://registry.terraform.io/providers/okta/okta/8.0.0/docs/resources/app_user_base_schema_property), [`okta_app_user`](https://registry.terraform.io/providers/okta/okta/8.0.0/docs/resources/app_user).
 
@@ -492,7 +492,7 @@ resource "okta_app_user_base_schema_property" "bamboohr_username" {
 resource "okta_app_user" "bamboohr_jordan_lee" {
   app_id   = okta_app_swa.bamboohr.id
   user_id  = okta_user.jordan_lee.id
-  username = "jordan.lee@example.com"
+  username = okta_user.jordan_lee.login
 }
 ```
 
