@@ -90,7 +90,7 @@ Why the line is safe:
 
 ## Check
 
-Check in the Admin Console only. The `@example.com` test users cannot sign in to try it. Open **Security > Authentication Policies > App sign-in policies > Salesforce policy**.
+Check in the Admin Console only. The staged test users cannot sign in to try it. Open **Security > Authentication Policies > App sign-in policies > Salesforce policy**.
 
 - The sign-in rules read, top to bottom: Engineering two factor rule, Sales one factor rule, Catch-all Rule.
 - A second list, which starts "After device signals are collected, determine how users can identify themselves", holds only its own Catch-all Rule. Okta manages it. This lab does not change it.
