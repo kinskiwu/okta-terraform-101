@@ -45,18 +45,18 @@ Goal: an OpenID Connect (OIDC) web app named Salesforce is assigned to a new gro
 Why the code looks this way:
 
 - Provider pages list nested blocks, such as `group { ... }`, under "Nested Schema".
-- The app is a generic OIDC web app named Salesforce, not the Okta Integration Network's Salesforce integration. It signs no one in to Salesforce.
-- `grant_types = ["authorization_code"]` and `response_types = ["code"]` set the authorization code flow. Okta recommends it for web apps ([Okta guide](https://developer.okta.com/docs/guides/implement-grant-type/authcode/main/)).
-- `redirect_uris` is where Okta sends the user back with the code. `localhost` works because the lab runs no real app.
-- `omit_secret = true` keeps the app's client secret out of the [state file](../../docs/glossary.md#state-file). This lab never uses it.
+- The app is a stand-in named Salesforce. It signs no one in to Salesforce.
+- `grant_types = ["authorization_code"]` and `response_types = ["code"]` set the authorization code flow.
+- `redirect_uris` is where Okta sends the user back with the code.
+- `omit_secret = true` keeps the app's client secret out of the [state file](../../docs/glossary.md#state-file).
 
 | `okta_app_oauth` argument | Required | In the Admin Console |
 |---|---|---|
 | `label` | yes | App integration name |
-| `type` | yes, unless the app comes from the catalog | The application type you pick when you create the app, here Web Application |
+| `type` | yes | The application type you pick when you create the app, here Web Application |
 | `grant_types` | no | Grant type, on the General tab |
 | `response_types` | no | No console field |
-| `redirect_uris` | yes, for every type except a service app | Sign-in redirect URIs |
+| `redirect_uris` | yes | Sign-in redirect URIs |
 | `omit_secret` | no | No console field. Default `false` |
 
 | `okta_app_group_assignments` argument | Required | In the Admin Console |

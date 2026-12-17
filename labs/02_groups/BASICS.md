@@ -70,8 +70,6 @@ See [`okta_group`](https://registry.terraform.io/providers/okta/okta/8.0.0/docs/
 
    Expected result: `Plan: 1 to add, 0 to change, 0 to destroy.` with `okta_group.dept_it will be created`.
 
-   This `plan` does not sign in to your tenant, so a clean plan does not yet prove your credentials work.
-
 5. **Create the group.** Terraform signs in to your tenant for the first time.
 
    ```

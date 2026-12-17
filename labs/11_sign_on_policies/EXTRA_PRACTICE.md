@@ -4,7 +4,7 @@ Every exercise follows [How extra practice works](../README.md#how-extra-practic
 
 ## practice_policy_rule
 
-Ticket: security wants one app sign-on rule as its own resource, as older projects write rules.
+Ticket: security wants one app sign-on rule as its own resource.
 
 Build `okta_app_signon_policy.practice_policy` (name `Practice policy`, description `Sign-on rules for practice_users only, used by no app`) and `okta_app_signon_policy_rule.practice_two_factor_rule` in it (name `Practice two factor rule`, `status = "INACTIVE"`, `priority = 1`, `access = "ALLOW"`, `factor_mode = "2FA"`, `groups_included` holding the id of `okta_group.practice_users`).
 
@@ -13,7 +13,6 @@ Provider pages: [`okta_app_signon_policy`](https://registry.terraform.io/provide
 Guard: no app uses the policy. The rule is inactive. practice_users has no members.
 
 - Set `priority` explicitly: the single-rule resource keeps `priority = 0` in state when it is left out ([migration from `okta_app_signon_policy_rule`](https://registry.terraform.io/providers/okta/okta/8.0.0/docs/resources/app_signon_policy_rules#migration-from-okta_app_signon_policy_rule)).
-- To move single rules into the consolidated resource from the basics, release them with `removed` blocks first. That way, no policy's rules are managed by both resource types.
 
 Expected plan: `2 to add`.
 
@@ -136,7 +135,7 @@ Guard: the scope in the lockout warning above.
 
    Expected result: `Apply complete! Resources: 0 added, 0 changed, 3 destroyed.`
 
-   This works while you are locked out. The policy governs how a user signs in to Okta ([Okta policies](https://developer.okta.com/docs/concepts/policies/)). Terraform signs in with the client credentials flow, which has no user ([Okta service app guide](https://developer.okta.com/docs/guides/implement-oauth-for-okta-serviceapp/main/)).
+   This works while you are locked out: Terraform signs in as an app, not as a user.
 
 Expected plan: `3 to add`.
 
@@ -353,12 +352,6 @@ Adopt the Catch-all Rule with an import block, as in [Import](../06_import/BASIC
    If you see this instead: a change to a `profile_attributes` block. The resource's attributes differ from the rule's. Compare them with the JSON from step 2.
 
 5. **Apply.** Run `terraform apply`. Expected result: `Apply complete! Resources: 1 imported, 0 added, 1 changed, 0 destroyed.`
-
-Try next (optional): set `ui_schema_id = okta_ui_schema.signup_form.id` inside `profile_enrollment`, and run `plan`: `1 to change`.
-
-**Do not apply it.**
-
-The teardown assumes the rule has no form. Remove the line again before the teardown.
 
 <details>
 <summary>Answer, phase 2: add below the phase 1 blocks</summary>

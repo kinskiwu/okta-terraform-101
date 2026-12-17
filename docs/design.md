@@ -308,7 +308,6 @@ Lab decisions:
 ## Tenant
 
 - **Default: the Okta Integrator Free Plan** from [developer.okta.com/signup](https://developer.okta.com/signup/). It has 10 active users and is deactivated after 90 days without a sign-in ([org defaults](https://developer.okta.com/docs/reference/org-defaults/)).
-- **Alternative: the 30-day trial** at [okta.com/free-trial](https://www.okta.com/free-trial/). It expires, so learners doing an hour a day may not finish.
 
 ## Authentication
 

@@ -38,7 +38,7 @@ Why the code looks this way:
 - `type` rejects a value of the wrong kind.
 - `description` shows when Terraform asks you for a value.
 - CIDR form is an address, a slash and the number of fixed leading bits: `203.0.113.0/24` covers `203.0.113.0` to `203.0.113.255`.
-- [`cidrnetmask`](https://developer.hashicorp.com/terraform/language/functions/cidrnetmask) fails on a value that is not IPv4 CIDR notation. `can` turns that failure into `false`. It accepts host bits, so `203.0.113.5/24` passes too.
+- [`cidrnetmask`](https://developer.hashicorp.com/terraform/language/functions/cidrnetmask) fails on a value that is not IPv4 CIDR notation. `can` turns that failure into `false`.
 
 `networks.tf`: below the first line, add:
 
@@ -114,7 +114,7 @@ See [`okta_network_zone`](https://registry.terraform.io/providers/okta/okta/8.0.
 
    **Do not apply.**
 
-   `-var` beats `terraform.tfvars` for that run only. Both ranges in this lab are reserved for documentation (RFC 5737), so no real traffic uses them.
+   `-var` beats `terraform.tfvars` for that run only. Both ranges in this lab are reserved for documentation, so no real traffic uses them.
 
 6. **Try a bad value.** The range below has no `/24`, so it is not in CIDR form.
 

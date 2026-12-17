@@ -54,7 +54,6 @@ resource "okta_group" "dept_it" {
 ```
 
 - `custom_profile_attributes` takes a JSON string ([`okta_group`](https://registry.terraform.io/providers/okta/okta/8.0.0/docs/resources/group)). `jsonencode` builds it.
-- Okta needs the attribute in the group profile before a group can set it, so each group has `depends_on` ([group schema API](https://developer.okta.com/docs/api/openapi/okta-management/management/tags/schema/other/updategroupschema)).
 
 ## Steps
 

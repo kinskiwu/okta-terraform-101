@@ -16,7 +16,7 @@ Provider page: [`okta_idp_oidc`](https://registry.terraform.io/providers/okta/ok
 Guard: no routing rule points at the IdP, and its URLs and client values are placeholders.
 
 - The endpoints are `authorization_url` (`/authorize`, binding `HTTP-REDIRECT`), `token_url` (`/token`, binding `HTTP-POST`), `jwks_url` (`/keys`, binding `HTTP-REDIRECT`) and `issuer_url` (the host itself).
-- Okta needs a `client_secret` of at least 32 characters for the default HS256 request signing.
+- `client_secret` needs at least 32 characters.
 - In a profile mapping, the IdP's attributes are `appuser.`, not `idpuser.`.
 
 Expected plan: `2 to add`. The data source is read, not counted.
