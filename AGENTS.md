@@ -16,3 +16,11 @@ files, or a Terraform command or error, use the okta-tutor skill in
 
 To test the tutor, run .agents/skills/okta-tutor/evals/run.sh: it turns off
 auto-memory, so results match what a learner gets.
+
+For maintainers changing this repo, not learners: load the agent-safeguards
+`conventions` skill before opening any PR, even a docs one. Open the issue
+first (Problem, Outcome, Acceptance criteria), then a draft PR whose title
+ends in `(#issue)` and whose body has What and Why lines and three ticked
+boxes ending `Closes #N`. This repo has no PR template file, so use the
+kit's. Never use `gh pr create --fill`. Keep commit subjects to 50
+characters or fewer. Merge by rebase only.
