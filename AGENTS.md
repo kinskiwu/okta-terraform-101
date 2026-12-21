@@ -22,5 +22,5 @@ For maintainers changing this repo, not learners: load the agent-safeguards
 first (Problem, Outcome, Acceptance criteria), then a draft PR whose title
 ends in `(#issue)` and whose body has What and Why lines and three ticked
 boxes ending `Closes #N`. This repo has no PR template file, so use the
-kit's. Never use `gh pr create --fill`. Keep commit subjects to 50
+agent-safeguards PR template. Never use `gh pr create --fill`. Keep commit subjects to 50
 characters or fewer. Merge by rebase only.
