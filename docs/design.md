@@ -73,7 +73,7 @@ okta-terraform-101/
 ├── .githooks/
 │   └── pre-commit                  # rewrites CLAUDE.md from AGENTS.md and .agents/skills/
 ├── .github/
-│   └── workflows/ci.yml            # on pull requests: fmt, validate, CLAUDE.md in step
+│   └── workflows/ci.yml            # on pull requests: fmt, validate, CLAUDE.md in step, tutor grader self-test
 ├── .agents/
 │   └── skills/
 │       └── okta-tutor/
