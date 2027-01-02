@@ -321,11 +321,11 @@ Lab decisions:
 | Tool | Version | Why |
 |---|---|---|
 | Terraform | `required_version = ">= 1.8.5"`; labs tested on 1.17.2 | 1.8.5 is the floor Okta's import guide states, and covers `moved` and `removed` blocks ([install](https://developer.hashicorp.com/terraform/install)) |
-| `okta/okta` provider | `version = "~> 8.0"`; the lock file holds 8.0.0 | 8.0.0 is the latest, released 2026-11-24 ([releases](https://github.com/okta/terraform-provider-okta/releases)). `~> 8.0` allows 8.x and blocks 9.0, since major releases such as 7.0.0 and 8.0.0 have breaking changes. HashiCorp recommends a `~>` constraint for each provider of a root module ([version constraints](https://developer.hashicorp.com/terraform/language/expressions/version-constraints)) |
+| `okta/okta` provider | `version = "~> 8.0"`; the lock file pins one 8.x release | `~> 8.0` allows 8.x and blocks 9.0, since major releases such as 7.0.0 and 8.0.0 have breaking changes ([releases](https://github.com/okta/terraform-provider-okta/releases)). HashiCorp recommends a `~>` constraint for each provider of a root module ([version constraints](https://developer.hashicorp.com/terraform/language/expressions/version-constraints)) |
 | `hashicorp/tls` provider | `version = "~> 4.0"`, added in Identity providers; tested on 4.4.2 | 4.4.2 is the latest, released 2026-10-21 ([releases](https://github.com/hashicorp/terraform-provider-tls/releases)). `~>` per HashiCorp, as for `okta/okta` |
 
 - Learners install the latest Terraform and never change the constraints or run `terraform init -upgrade`.
-- The committed `test-tenant/.terraform.lock.hcl` records provider 8.0.0 and its checksums, so every learner's `terraform init` gets the same provider build ([dependency lock file](https://developer.hashicorp.com/terraform/language/files/dependency-lock)). The `init` in Identity providers adds the tls entry.
+- The committed `test-tenant/.terraform.lock.hcl` records the provider version and its checksums, so every learner's `terraform init` gets the same provider build ([dependency lock file](https://developer.hashicorp.com/terraform/language/files/dependency-lock)). The `init` in Identity providers adds the tls entry.
 - The repo moves to a newer provider (`terraform init -upgrade`, which rewrites the lock file) only after every lab passes again on it ([Testing](#testing)).
 
 ## docs/ pages

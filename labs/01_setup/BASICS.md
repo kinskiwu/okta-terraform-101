@@ -91,7 +91,7 @@ Goal: `terraform plan` in `test-tenant/` reads your configuration and reports no
    - `required_version` is the oldest Terraform these labs run on.
    - `required_providers` names the provider Terraform downloads: `okta/okta` from the Terraform Registry.
    - `~> 8.0` allows any 8.x release.
-   - The [lock file](../../docs/glossary.md#lock-file) in `test-tenant/` pins 8.0.0, the version these labs were tested on.
+   - The [lock file](../../docs/glossary.md#lock-file) in `test-tenant/` pins one provider version. The labs were tested on 8.0.0.
    - The `provider "okta"` block says how to sign in: your org, its domain, the service app's client ID and key ID, and the key file. `var.` reads a variable. [`path.module`](../../docs/glossary.md#pathmodule) is this folder.
 
    See the provider's [configuration docs](https://registry.terraform.io/providers/okta/okta/8.0.0/docs) for every argument.
