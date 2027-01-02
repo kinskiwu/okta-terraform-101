@@ -321,7 +321,7 @@ Lab decisions:
 | Tool | Version | Why |
 |---|---|---|
 | Terraform | `required_version = ">= 1.8.5"`; labs tested on 1.17.2 | 1.8.5 is the floor Okta's import guide states, and covers `moved` and `removed` blocks ([install](https://developer.hashicorp.com/terraform/install)) |
-| `okta/okta` provider | `version = "~> 8.0"`; the lock file pins one 8.x release | `~> 8.0` allows 8.x and blocks 9.0, since major releases such as 7.0.0 and 8.0.0 have breaking changes ([releases](https://github.com/okta/terraform-provider-okta/releases)). HashiCorp recommends a `~>` constraint for each provider of a root module ([version constraints](https://developer.hashicorp.com/terraform/language/expressions/version-constraints)) |
+| `okta/okta` provider | `version = "~> 8.0"`; labs tested on 8.0.0; the lock file pins one 8.x release | `~> 8.0` allows 8.x and blocks 9.0, since major releases such as 7.0.0 and 8.0.0 have breaking changes ([releases](https://github.com/okta/terraform-provider-okta/releases)). HashiCorp recommends a `~>` constraint for each provider of a root module ([version constraints](https://developer.hashicorp.com/terraform/language/expressions/version-constraints)) |
 | `hashicorp/tls` provider | `version = "~> 4.0"`, added in Identity providers; tested on 4.4.2 | 4.4.2 is the latest, released 2026-10-21 ([releases](https://github.com/hashicorp/terraform-provider-tls/releases)). `~>` per HashiCorp, as for `okta/okta` |
 
 - Learners install the latest Terraform and never change the constraints or run `terraform init -upgrade`.
